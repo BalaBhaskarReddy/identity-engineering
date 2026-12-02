@@ -54,3 +54,8 @@ models; the kind targets above run the Kubernetes and Istio parts against real c
 ## Book chapters and labs
 
 The lab index of the book (Back matter → Lab index) maps every lab to its chapters, tests and Enterprise One elements.
+
+## Licence
+
+Everything in this repository, including the labs, is dedicated to the public domain under CC0 1.0 Universal (see `LICENSE`
+at the repository root). The book and labs are AI generated: use them with caution.

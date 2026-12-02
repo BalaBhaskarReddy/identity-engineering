@@ -58,6 +58,3 @@ which the recommendation would be wrong.
 
 [How to use this book](how-to-use.html) suggests reading paths by role, explains the structure of a chapter, the
 notation, the Enterprise One identifiers and the verification markers, and shows how to run the laboratories.
-
-> **[Author's note — to be written by the author.]** A personal paragraph: why this book, the experience it draws on,
-> and acknowledgements. Left as a placeholder deliberately; it should be in the author's own words.

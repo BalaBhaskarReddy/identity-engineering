@@ -1,3 +1,6 @@
+// Book navigation: closed by default; the reader's last choice is remembered (review: navigation took too much space).
+try { if (localStorage.getItem("ie-nav-open") === "1") document.documentElement.classList.add("nav-open"); } catch (e) { /* no storage */ }
+
 /* Identity Engineering — interactive edition runtime.
    Shared helpers for figures, Mermaid rendering, mobile navigation and the on-this-page highlighter. */
 (function () {
@@ -183,11 +186,23 @@
   };
 
   document.addEventListener("DOMContentLoaded", function () {
-    var toggle = document.querySelector(".menu-toggle"), nav = document.querySelector(".booknav");
-    if (toggle && nav) toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    var toggle = document.querySelector(".menu-toggle"), nav = document.querySelector(".booknav"), root = document.documentElement;
+    function setNav(open) {
+      root.classList.toggle("nav-open", open);
+      if (nav) nav.classList.toggle("open", open);
+      if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      try { localStorage.setItem("ie-nav-open", open ? "1" : "0"); } catch (e) { /* storage unavailable: state lasts for this page */ }
+    }
+    if (toggle && nav) {
+      toggle.setAttribute("aria-expanded", root.classList.contains("nav-open") ? "true" : "false");
+      toggle.addEventListener("click", function () { setNav(!root.classList.contains("nav-open")); });
+      document.addEventListener("keydown", function (e) {
+        var t = e.target && e.target.tagName;
+        if (t === "INPUT" || t === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "\\") { e.preventDefault(); setNav(!root.classList.contains("nav-open")); }
+        else if (e.key === "Escape" && root.classList.contains("nav-open") && window.innerWidth <= 860) setNav(false);
+      });
+    }
     var links = Array.prototype.slice.call(document.querySelectorAll(".onpage a"));
     if (links.length && "IntersectionObserver" in window) {
       var map = {};

@@ -4,6 +4,9 @@
 
 **Read the book:** <https://balabhaskarreddy.github.io/identity-engineering/>
 
+> **This book is AI generated. Use with caution.** It was produced with an AI model (Claude, by Anthropic) under human
+> direction and review, and can contain errors. Check anything you rely on against the primary sources it cites.
+
 Seventy chapters in twelve parts, from the foundations of digital identity to a complete enterprise identity
 architecture: authentication and passkeys, OAuth 2.0 and OpenID Connect, SAML and federation, authorization models and
 policy engines, machine and workload identity, Zero Trust, identity governance, distributed and multi-tenant identity,
@@ -52,4 +55,5 @@ The output goes to `publication/html/site/`; copy it to `docs/` to publish.
 - Statements about standards and regulations are as checked in November–December 2026 and are not legal or audit advice.
 - Enterprise One and its subsidiaries are fictional.
 
-Copyright and licence: see the copyright page of the book (`frontmatter/copyright.md`).
+Licence: fully open — everything in this repository is dedicated to the public domain under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) (see `LICENSE`).

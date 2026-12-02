@@ -130,7 +130,7 @@ def booknav(toc, built, current=None):
     out.append("</ol>")
     out.append(matter_nav("Back matter", current))
     out.append(matter_nav("Appendices", current))
-    return ('<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong>'
+    return ('<nav class="booknav" id="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong>'
             '<span>Interactive edition</span></a>' + "".join(out) + "</nav>")
 
 
@@ -149,7 +149,7 @@ def page(title, nav, main, aside="", mermaid=False):
 {mer}
 </head>
 <body>
-<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="booknav" title="Show or hide the book contents (press \\)"><span aria-hidden="true">☰</span> Contents</button>
 <div class="shell">
 {nav}
 <main>{main}</main>
@@ -247,6 +247,9 @@ def build():
 <div class="eyebrow">Interactive edition</div>
 <h1>Identity Engineering</h1>
 <p class="subtitle">The Complete Guide to Modern Authentication, Authorization, Digital Identity, Federation and Zero Trust</p>
+<p class="ai-notice" role="note"><strong>This book is AI generated. Use with caution.</strong> It was produced with an AI model under human
+direction and review and can contain errors: check anything you rely on against the primary sources it cites. See
+<a href="copyright.html">Copyright and publication</a>.</p>
 <p style="max-width:68ch">A technical reference for identity architects and engineers, built around one continuous case study:
 Enterprise One, a regulated payments and lending organization with a workforce, two million customers, five hundred partners,
 two hundred microservices on Kubernetes and its first AI agents. Figures marked <em>Interactive</em> can be played, stepped through
