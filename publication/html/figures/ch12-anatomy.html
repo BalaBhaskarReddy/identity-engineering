@@ -1,0 +1,74 @@
+<figure class="ifig" id="fig-ch12-anatomy" aria-labelledby="fig-ch12-anatomy-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.1</div><div class="ifig-title" id="fig-ch12-anatomy-t">Anatomy of a SAML Response — select a part, then try a signature-wrapping attack</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="xsw" aria-pressed="false">Signature wrapping attack</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 400" role="img" aria-label="Nested boxes: a samlp:Response containing Issuer, Status and a saml:Assertion; the Assertion contains Issuer, ds:Signature, Subject with NameID and SubjectConfirmation, Conditions with Audience, AuthnStatement and AttributeStatement. In the attack view a forged unsigned Assertion is inserted before the genuine signed one; the signature still verifies because its reference points to the genuine assertion's ID, and a naive SP reads the first assertion."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12-anatomy .panel { font-size: 14px; min-height: 4em; margin-top: 8px; }
+    #fig-ch12-anatomy .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch12-anatomy svg g.part { cursor: pointer; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch12-anatomy"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var info = {
+      resp: ["samlp:Response", "The protocol message. Destination must equal the SP's ACS URL; InResponseTo, if present, must match the request the SP sent. The Response may also be signed, but the SP must still require a signature over the Assertion it uses."],
+      riss: ["Response Issuer", "Who sent the message. Must equal the IdP's entity ID from metadata."],
+      stat: ["Status", "Success, or an error code (Requester, Responder, AuthnFailed…). Anything but Success means no session."],
+      asr: ["saml:Assertion", "The signed statement the SP actually relies on. Its ID is what the signature's Reference points to. Require exactly one, and use only the element the signature covers."],
+      aiss: ["Assertion Issuer", "Must equal the IdP entity ID; checked after signature verification, on the signed element."],
+      sig: ["ds:Signature", "XML Signature (enveloped, exclusive C14N, RSA-SHA256 or ECDSA). Verify with the certificate pinned from IdP metadata, never with a certificate taken from KeyInfo in the message."],
+      subj: ["Subject: NameID + SubjectConfirmation", "NameID identifies the user (persistent, transient or e-mail format). Bearer SubjectConfirmationData carries Recipient (the ACS URL), NotOnOrAfter and InResponseTo; all three are checked. Read NameID from the signed, canonicalised element so comments cannot truncate it."],
+      cond: ["Conditions", "NotBefore and NotOnOrAfter bound the validity window (allow a small clock skew). AudienceRestriction must contain the SP's own entity ID."],
+      authn: ["AuthnStatement", "When and how the user authenticated (AuthnInstant, AuthnContextClassRef) and the SessionIndex used for Single Logout. Map the context class to an assurance level only by agreement with the IdP."],
+      attr: ["AttributeStatement", "Claims about the user: roles, e-mail, employee number. Treat them as input to authorisation, filtered by what this IdP is allowed to assert (Chapter 17)."],
+      forged: ["Forged Assertion (attack)", "An unsigned copy with NameID changed to 'admin', inserted before the genuine assertion. The signature still verifies: its Reference points to the genuine assertion's ID. An SP that verifies 'a signature in the document' and then reads the first Assertion it finds logs the attacker in as admin. Defence: exactly one assertion, and continue only with the element the verifier returns as signed (Lab 07)."]
+    };
+    var parts = {}, xsw = false, layer = B.svg("g", {}); svg.appendChild(layer);
+    function box(id, x, y, w, h, label, fill, stroke) {
+      var g = B.svg("g", { class: "part", tabindex: 0, role: "button", "aria-label": info[id][0] });
+      g.appendChild(B.svg("rect", { x: x, y: y, width: w, height: h, rx: 8, fill: fill || "var(--surface)", stroke: stroke || "var(--rule)", "stroke-width": 1.5 }));
+      g.appendChild(B.svg("text", { x: x + 10, y: y + 18, "font-size": 12.5, "font-weight": 600, fill: "var(--ink)" }, label));
+      g.addEventListener("click", function (e) { e.stopPropagation(); select(id); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } });
+      layer.appendChild(g); parts[id] = g.firstChild; return g;
+    }
+    function draw() {
+      while (layer.firstChild) layer.removeChild(layer.firstChild); parts = {};
+      var off = xsw ? 60 : 0;
+      box("resp", 20, 10, 560, 380 + 0, "samlp:Response  Destination=…/acs  InResponseTo=_a1");
+      box("riss", 40, 38, 250, 28, "Issuer: idp.e1.example");
+      box("stat", 300, 38, 260, 28, "Status: Success");
+      if (xsw) {
+        box("forged", 40, 76, 520, 50, "saml:Assertion ID=_forged   (no signature)", "var(--warn-soft)", "var(--warn)");
+        layer.appendChild(B.svg("text", { x: 52, y: 116, "font-size": 12, fill: "var(--warn)" }, "NameID: admin"));
+      }
+      var ay = 76 + off, ah = 304 - off;
+      box("asr", 40, ay, 520, ah, "saml:Assertion ID=_9f2c");
+      var h = (ah - 40) / 6, labels = [["aiss", "Issuer"], ["sig", "ds:Signature  Reference URI=#_9f2c"], ["subj", "Subject: NameID alice · Bearer: Recipient, InResponseTo"], ["cond", "Conditions: NotBefore/NotOnOrAfter · Audience"], ["authn", "AuthnStatement: AuthnInstant · SessionIndex"], ["attr", "AttributeStatement: role=teller"]];
+      labels.forEach(function (l, i) { box(l[0], 60, ay + 30 + i * h, 480, h - 6, l[1], l[0] === "sig" ? "var(--accent-soft)" : null, l[0] === "sig" ? "var(--accent)" : null); });
+      // signature coverage bracket
+      layer.appendChild(B.svg("path", { d: "M600," + ay + " h14 v" + ah + " h-14", fill: "none", stroke: "var(--accent)", "stroke-width": 2 }));
+      layer.appendChild(B.svg("text", { x: 622, y: ay + ah / 2, "font-size": 12.5, fill: "var(--accent)" }, "covered by the signature"));
+      if (xsw) {
+        layer.appendChild(B.svg("path", { d: "M600,76 h14 v50 h-14", fill: "none", stroke: "var(--warn)", "stroke-width": 2 }));
+        layer.appendChild(B.svg("text", { x: 622, y: 98, "font-size": 12.5, fill: "var(--warn)" }, "not signed —"));
+        layer.appendChild(B.svg("text", { x: 622, y: 114, "font-size": 12.5, fill: "var(--warn)" }, "a naive SP reads this first"));
+      }
+    }
+    function select(id) {
+      Object.keys(parts).forEach(function (k) { parts[k].setAttribute("stroke-width", k === id ? 3 : 1.5); });
+      panel.innerHTML = "<span class='k'>" + info[id][0] + "</span>" + info[id][1];
+    }
+    root.querySelector("[data-act=xsw]").onclick = function () {
+      xsw = !xsw; this.setAttribute("aria-pressed", xsw ? "true" : "false"); draw(); select(xsw ? "forged" : "asr");
+    };
+    draw();
+    panel.innerHTML = "<span class='k'>Select a part</span>Each box is an element of a real Web Browser SSO response. The bracket shows what the signature protects; everything outside it can be changed by whoever carries the message — including the browser.";
+  })();
+  </script>
+</figure>

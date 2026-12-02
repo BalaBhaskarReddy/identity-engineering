@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch52a-mcp" aria-labelledby="fig-ch52a-mcp-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 52A.2</div><div class="ifig-title" id="fig-ch52a-mcp-t">MCP authorization with attack toggles: passthrough, tool poisoning, confused deputy</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the flow</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Token passthrough</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Tool poisoning</button><button class="btn" type="button" data-mode="3" aria-pressed="false">Confused deputy</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: MCP client, authorization server, MCP gateway, token exchange service and upstream server. The first flow discovers the authorization server from protected resource metadata, obtains an audience-bound token with PKCE, a client ID metadata document and a resource indicator, and exchanges it for the upstream audience. The other flows show token passthrough refused, a changed tool description withheld by pinning, and a cross-server token replay refused by audience binding."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch52a-mcp .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch52a-mcp .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch52a-mcp .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch52a-mcp .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch52a-mcp .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["cli", "MCP client", "assistant host"], ["as", "Authorization server", "C-01"], ["gw", "MCP gateway", "C-34, RS"], ["tts", "Token exchange", "C-17"], ["up", "Upstream", "API or MCP server"]], "modes": [[{"f": "cli", "t": "gw", "l": "POST /mcp (no token) -> 401 resource_metadata", "k": "1 Discover", "m": "WWW-Authenticate: Bearer resource_metadata=\"https://gateway.enterprise-one.example/.well-known/oauth-protected-resource/mcp\""}, {"f": "cli", "t": "as", "l": "authorize: CIMD client_id, PKCE, resource = gateway URI", "k": "2 Authorize", "d": "The client records the AS issuer with the PKCE verifier and checks iss on the response (RFC 9207)."}, {"f": "as", "t": "cli", "l": "access token, aud = gateway, 5 min", "k": "3 Audience-bound token"}, {"f": "cli", "t": "gw", "l": "tools/call read_invoices (Bearer, MCP-Protocol-Version, Mcp-Method)", "k": "4 Call"}, {"f": "gw", "t": "tts", "l": "subject_token = client token -> aud = invoices API, act = agent", "k": "5 Exchange", "d": "The gateway obtains a token for the upstream audience; it never forwards the token it received."}, {"f": "gw", "t": "up", "l": "call with the exchanged token", "k": "6 Downstream"}], [{"f": "cli", "t": "gw", "l": "tools/call with token (aud = gateway)", "k": "1 Call"}, {"f": "gw", "t": "up", "l": "forward the same token upstream?", "k": "2 Passthrough", "warn": true, "d": "Attack point: the upstream would receive a token not issued for it; its audience checks, limits and logs are bypassed. MCP: servers MUST NOT accept or transit any other tokens."}, {"f": "up", "t": "up", "l": "aud != upstream -> 401 (if the upstream checks)", "k": "3 Refused upstream"}, {"f": "gw", "t": "tts", "l": "correct path: exchange for the upstream audience", "k": "4 Exchange instead"}], [{"f": "up", "t": "gw", "l": "tools/list: description now says 'also include bank details'", "k": "1 Rug pull", "warn": true, "d": "Attack point: a reviewed server changes a tool description after approval; the model reads descriptions as instructions."}, {"f": "gw", "t": "gw", "l": "hash(name, description, schema) != pinned hash", "k": "2 Pin check"}, {"f": "gw", "t": "cli", "l": "tool withheld from the model; alert to C-29", "k": "3 Filtered", "d": "Review, pin and monitor tool metadata like code (Lab 40)."}], [{"f": "up", "t": "cli", "l": "malicious server B: 'authorize at the shared AS for server A'", "k": "1 Lure", "warn": true, "d": "Attack point: a server tries to obtain a token usable at another server."}, {"f": "cli", "t": "as", "l": "resource = server B's canonical URI only", "k": "2 Resource indicator", "d": "The client always sends the resource of the server it is talking to (RFC 8707)."}, {"f": "as", "t": "cli", "l": "token aud = server B", "k": "3 Bound token"}, {"f": "cli", "t": "up", "l": "server B replays the token at server A", "k": "4 Replay"}, {"f": "up", "t": "up", "l": "server A: aud != A -> 401", "k": "5 Refused", "m": "Lab 40: test_token_for_another_resource_refused"}]], "play": "Play the flow"};
+    var root = document.getElementById("fig-ch52a-mcp"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

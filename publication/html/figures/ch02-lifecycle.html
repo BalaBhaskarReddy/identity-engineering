@@ -1,0 +1,83 @@
+<figure class="ifig" id="fig-ch02-life" aria-labelledby="fig-ch02-life-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 2.4</div><div class="ifig-title" id="fig-ch02-life-t">One lifecycle, four kinds of principal — how each step is implemented at Enterprise One</div></div>
+    <div class="controls" role="group" aria-label="Choose a principal"></div>
+  </div>
+  <div class="ifig-body">
+    <ol class="steps" aria-label="Fourteen lifecycle steps"></ol>
+    <div class="note">Select a principal type; the fourteen steps stay the same while their mechanisms change. Each mechanism is specified in the chapter shown.</div>
+  </div>
+  <style>
+    #fig-ch02-life .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+    #fig-ch02-life .steps li { margin: 0; border: 1px solid var(--rule); border-radius: 9px; padding: 8px 10px; background: var(--paper); font-size: 13px; line-height: 1.38;
+      transition: background 0.4s ease, border-color 0.4s ease; }
+    #fig-ch02-life .steps li .h { font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; gap: 6px; }
+    #fig-ch02-life .steps li .h span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+    #fig-ch02-life .steps li .m { margin-top: 3px; }
+    #fig-ch02-life .steps li .c { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+    #fig-ch02-life .steps li.flash { background: var(--accent-soft); border-color: var(--accent); }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch02-life"), B = window.Book;
+    var steps = ["Creation", "Proofing or registration", "Enrollment", "Credential issuance", "Authentication", "Authorization", "Delegation",
+                 "Access evaluation", "Monitoring", "Rotation", "Revocation", "Suspension", "Termination", "Audit and accountability"];
+    var P = {
+      "Employee": [
+        ["HR hire record creates the identity", "41"], ["Identity documents checked at hiring (IAL2)", "11"], ["Device-bound passkey registered on a managed laptop", "8"],
+        ["Passkey and device certificate; no reusable password where possible", "8, 31A"], ["Passkey to the workforce IdP (AAL2; AAL3 for privileged roles)", "5, 16"],
+        ["Roles from IGA-governed groups; application policies", "22, 42"], ["Consent to applications; bounded delegation to agents", "28, 52"],
+        ["Every request at gateways; conditional access with device posture", "27, 40"], ["Sign-in risk and ITDR detections", "53"],
+        ["Passkey replaced with the device", "8"], ["Lost device: revoke passkey and sessions (Continuous Access Evaluation Profile event)", "40A"],
+        ["Leave of absence: sign-in disabled, data kept", "41"], ["Leaver: disable, revoke tokens, deprovision via SCIM", "19, 41"],
+        ["Sign-in and access logs; quarterly access certification", "42, 55"]],
+      "Customer": [
+        ["Self-registration in the app", "11"], ["Regulated onboarding: document and liveness checks (IAL2)", "11"], ["Synced passkey; password + OTP fallback", "8, 7"],
+        ["Passkey; app refresh tokens sender-constrained (Demonstrating Proof of Possession)", "14"], ["Passkey or password + OTP; step-up for payments", "7"],
+        ["Account ownership and product entitlements", "23, 24"], ["Consent to third-party providers; family or adviser sharing", "24, 28"],
+        ["Per-request API authorization; transaction-bound for payments", "15, 45"], ["Fraud and account-takeover detection", "7, 53"],
+        ["Refresh-token rotation; passkeys managed by the user's provider", "13, 8"], ["Removed device or suspected compromise: revoke sessions and tokens", "10, 15"],
+        ["Fraud hold or regulatory freeze", "11"], ["Account closure; records kept for the retention period", "51"], ["Consent and transaction evidence for disputes", "55"]],
+      "Microservice": [
+        ["Registered in the service catalogue with an accountable owner", "29"], ["Deployment manifest reviewed; attestation selectors defined", "32"],
+        ["SPIRE registration entry created by the pipeline", "32"], ["Short-lived SVIDs (SPIFFE Verifiable Identity Documents) after attestation", "32"],
+        ["Mutual TLS with its SVID", "31, 36"], ["Mesh policy by SPIFFE ID; business PDP for resources", "36, 27"],
+        ["Token exchange or transaction token for downstream calls", "15, 30"], ["Every call through the mesh enforcement point", "36"],
+        ["Issuance and rotation telemetry; anomalous call graphs", "55, 53"], ["Automatic SVID rotation, within hours", "32"],
+        ["Registration entry removed; trust bundle rotated on compromise", "32, 56"], ["Scaled to zero or denied by policy", "36"],
+        ["Decommission: entry, IAM role and policies removed with owner sign-off", "29"], ["Call logs carry SPIFFE IDs; registration change history", "55"]],
+      "AI agent": [
+        ["Registered in the agent registry with an accountable owner", "52"], ["Review of purpose, tools and data classes", "52"],
+        ["Workload identity registered (SPIFFE ID)", "32, 52"], ["SVID for the agent itself; no standing user tokens", "52"],
+        ["Authenticates as a workload", "32"], ["Capability policy per tool", "52A"],
+        ["Token exchange: subject is the user, actor is the agent, narrow scope, minutes-long", "15, 52"], ["Gateway evaluates every tool call; human approval for high risk", "52A"],
+        ["Action logs, anomaly and prompt-injection indicators", "53"], ["SVID rotation; delegated tokens expire in minutes", "52"],
+        ["Delegation revoked; kill switch", "52"], ["Agent paused", "52"], ["Retired: registration, tools and policies removed", "52"],
+        ["Audit trail links user, agent, tool and decision", "55"]]
+    };
+    var head = root.querySelector(".ifig-head .controls"), list = root.querySelector(".steps");
+    var cards = steps.map(function (s, i) {
+      var li = document.createElement("li");
+      li.innerHTML = "<div class='h'>" + s + "<span>" + (i + 1) + "</span></div><div class='m'></div><div class='c'></div>";
+      list.appendChild(li); return li;
+    });
+    var btns = Object.keys(P).map(function (k) {
+      var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", "false");
+      b.onclick = function () { show(k); }; head.appendChild(b); return b;
+    });
+    function show(k) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.textContent === k ? "true" : "false"); });
+      cards.forEach(function (li, i) {
+        var set = function () {
+          li.querySelector(".m").textContent = P[k][i][0];
+          li.querySelector(".c").textContent = "Chapter " + P[k][i][1];
+          li.classList.add("flash");
+          setTimeout(function () { li.classList.remove("flash"); }, 450);
+        };
+        if (B.reducedMotion()) set(); else setTimeout(set, i * 45);
+      });
+    }
+    show("Employee");
+  })();
+  </script>
+</figure>

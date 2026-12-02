@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch38-pe-pa-pep" aria-labelledby="fig-ch38-pe-pa-pep-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 38.2</div><div class="ifig-title" id="fig-ch38-pe-pa-pep-t">SP 800-207 components in action — a grant, then re-evaluation and revocation</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the decision</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Grant</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Re-evaluate and revoke</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Five columns: subject and device, policy enforcement point, policy administrator, policy engine and data sources. The first flow shows a request, the policy engine gathering identity, device, threat and activity inputs, a grant with a session lifetime, and the policy administrator configuring the PEP with a bound session credential. The second flow shows a device-compliance signal leading to re-evaluation and the PEP tearing the session down."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch38-pe-pa-pep .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch38-pe-pa-pep .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch38-pe-pa-pep .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch38-pe-pa-pep .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch38-pe-pa-pep .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["sub", "Subject + device", "employee laptop"], ["pep", "PEP", "access proxy C-19"], ["pa", "Policy administrator", "session control"], ["pe", "Policy engine", "C-15, trust algorithm"], ["src", "Data sources", "IdM, CDM, TI, logs"]], "modes": [[{"f": "sub", "t": "pep", "l": "request ops-console (device cert + ID token)", "k": "1 Request", "d": "An analyst on a managed laptop opens the operations console. The PEP authenticates the device certificate and the user's ID token; it knows who and on what, but has decided nothing."}, {"f": "pep", "t": "pa", "l": "access request: subject, device, resource", "k": "2 Ask the PA", "d": "The PEP forwards the request on the control plane. In SP 800-207 the PE and PA together form the policy decision point."}, {"f": "pa", "t": "pe", "l": "evaluate", "k": "3 Ask the PE", "d": "The PA asks the policy engine for a decision about this subject, device and resource, now."}, {"f": "pe", "t": "src", "l": "HR status, groups, posture, IP reputation, recent denials", "k": "4 Gather inputs", "d": "ID management: active, in ops-console. CDM: managed, compliant, posture 10 minutes old. Threat intelligence: address clean. Activity log: no recent denials.", "m": "subject.hr_status=active  subject.aal=2\ndevice.managed=true compliant=true posture_age=600s\nenv.ip_reputation=clean recent_denials=0"}, {"f": "pe", "t": "pe", "l": "trust algorithm: criteria-based, contextual", "k": "5 Decide", "d": "Every criterion holds and AAL2 suffices for a confidential resource: grant, with a 30-minute session lifetime. The decision and its inputs are logged."}, {"f": "pe", "t": "pa", "l": "grant, ttl 1800 s", "k": "6 Decision", "d": "The PE returns grant with reasons (none) and a session lifetime chosen by resource sensitivity. It keeps no session state; the PA does."}, {"f": "pa", "t": "pep", "l": "per-session credential bound to subject, device, resource", "k": "7 Configure the PEP", "d": "The PA issues a signed session credential for this PEP only and opens the path. Nothing else on the network has become reachable."}, {"f": "pep", "t": "sub", "l": "200 OK - session admitted", "k": "8 Enforce", "d": "Each request presents the session credential; the PEP checks signature, binding and expiry. After 30 minutes the PEP sends the subject back through the PA."}], [{"f": "sub", "t": "pep", "l": "requests on the live session", "k": "1 Session in use", "d": "The session from the first flow is in use; the PEP admits each request with the session credential."}, {"f": "src", "t": "pa", "l": "CAEP device-compliance-change: not-compliant", "k": "2 Signal", "warn": true, "d": "Device management reports that endpoint protection stopped on the laptop. The signal arrives at the PA (Chapter 40A carries it as a SET)."}, {"f": "pa", "t": "pe", "l": "re-evaluate every live session of the subject", "k": "3 Re-evaluate", "d": "The PA does not decide itself: it asks the PE again with the new posture."}, {"f": "pe", "t": "pa", "l": "deny: device is not compliant", "k": "4 New decision"}, {"f": "pa", "t": "pep", "l": "tear down session", "k": "5 Revoke", "d": "The PA tells the PEP to end the session. The PEP refuses the next request even though the credential has not expired."}, {"f": "sub", "t": "pep", "l": "next request", "k": "6 Refused", "warn": true, "d": "403 with a reason the help desk can act on. When the device is compliant again, a new request starts at step 1 of the first flow."}]], "play": "Play the decision"};
+    var root = document.getElementById("fig-ch38-pe-pa-pep"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

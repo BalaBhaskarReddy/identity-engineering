@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 56 — Identity Incident Response and Recovery — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html" aria-current="page"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part X · Identity Threat Modelling and Security Operations</div><h1>Chapter 56 — Identity Incident Response and Recovery</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Removing malware from a laptop ends a host incident. Identity incidents do not end that way. A compromised password has produced sessions; the sessions have produced refresh tokens; the refresh tokens produce access tokens that downstream services cache; a stolen signing key produces new tokens on demand, for anyone, until every relying party stops trusting it. The attacker may have registered authenticators, consented applications, added credentials to service principals, changed federation settings and read the keys of the very systems the responders will use to recover.</p>
+<p>This chapter is about ending such incidents: classifying them, containing them by cutting trust rather than chasing artefacts, evicting the attacker's persistence, invalidating what was issued, restoring trust in the right order, and learning. It completes the Halyard case — a partner identity provider whose token-signing key was stolen — with a recovery order that Lab 45 checks mechanically, and measures with Lab 45 how long a stolen key keeps working after rotation.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify identity incidents and choose the first containment move for each class.</li>
+<li>Explain why revoking a credential does not revoke what it issued, and invalidate sessions, tokens, tickets, certificates and delegations at scale.</li>
+<li>Run signing-key and identity-provider compromise playbooks, including rotating twice where systems remember the previous key.</li>
+<li>Order recovery by dependency so that trust is restored last, and verify the order.</li>
+<li>Restore federation trust with a partner after compromise, with conditions.</li>
+<li>Run lessons learned that change controls, not just documents.</li>
+</ol>
+<h2 id="561-why">56.1 Why</h2>
+<h3 id="5611-the-problem-identity-outlives-the-intrusion">56.1.1 The problem: identity outlives the intrusion</h3>
+<p>An identity compromise leaves state everywhere the identity was trusted. Some of that state was created by the attacker (a new authenticator, an OAuth grant, a federated identity provider); some was created legitimately by the identity system on the attacker's behalf (sessions, tokens, tickets); and some is trust that others place in the compromised element (relying parties trusting a key, partners trusting a tenant). A response that resets a password leaves all three.</p>
+<p>The scale problem is real. After the CircleCI incident of January 2023, the company's advice to customers was that anyone who stored secrets on the platform during the affected period should "assume they have been accessed" and rotate them — every customer, every secret (Section 56.10.3). After Storm-0558, the question for relying parties was whether a stolen consumer signing key could still be used, and against what. In both cases recovery was an exercise in invalidating issued trust at scale.</p>
+<h3 id="5612-what-came-before-and-its-limits">56.1.2 What came before, and its limits</h3>
+<p><strong>Host-centric incident response.</strong> Isolate, reimage, restore from backup. <em>Limit:</em> identity state is not on the host. A reimaged laptop does not revoke the refresh token copied from it.</p>
+<p><strong>Password reset as the universal remedy.</strong> <em>Limit:</em> resets do not end existing sessions everywhere, do not revoke tokens in all systems, do not remove attacker-registered authenticators, and do nothing against forged artefacts.</p>
+<p><strong>Certificate revocation lists as the universal remedy for keys.</strong> <em>Limit:</em> relying parties often do not check revocation, or check it from caches; and a signing key for tokens has no revocation list at all — its "revocation" is removal from every relying party's trust.</p>
+<p>Identity incident response treats the identity graph — principals, credentials, sessions, tokens, keys, trust relationships — as the thing to be recovered.</p>
+<h3 id="5613-problems-being-solved">56.1.3 Problems being solved</h3>
+<ol>
+<li><strong>Speed of containment</strong> without destroying the business (cutting one partner trust rather than disabling all federation).</li>
+<li><strong>Completeness of eviction:</strong> every persistence mechanism found and removed.</li>
+<li><strong>Invalidation at scale:</strong> sessions and tokens ended across hundreds of relying parties.</li>
+<li><strong>Correct order:</strong> trust restored only after its prerequisites, so the attacker is not re-admitted.</li>
+<li><strong>Proof:</strong> each step evidenced (Chapter 55) for supervisors and auditors.</li>
+</ol>
+<h2 id="562-foundations">56.2 Foundations</h2>
+<h3 id="5621-where-this-sits">56.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch56-where" aria-labelledby="fig-ch56-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 56.0</div><div class="ifig-title" id="fig-ch56-where-t">Where identity incident response acts on the attack surface</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 560" style="max-width:936px;margin:0 auto" role="img" aria-label="Where identity incident response acts on the attack surface. Canonical diagram CD-9 (Identity attack surface) with these components highlighted: Kerberoasting, golden ticket (AT-05); Signing-key theft (AT-07); Workforce IdP (C-01); Customer IdP (C-03); Directory and KDC (C-02); HSM / KMS (C-26); Sessions and tokens (Ch 10); Federation broker (C-06); MCP gateway (C-34); Session and token theft (AT-08); Rogue partner IdP (AT-10); Prompt injection (AT-14)."><defs><marker id="ch56-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch56-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HUM"><rect x="258" y="23.8" width="174" height="501.5" rx="12"/><text x="270" y="40.8"><tspan x="270" dy="0">People, identity</tspan><tspan x="270" dy="13">planes</tspan></text></g><g class="gf-g hl" data-id="MACH"><rect x="468" y="23.8" width="174" height="501.5" rx="12"/><text x="480" y="40.8"><tspan x="480" dy="0">Sessions, machines,</tspan><tspan x="480" dy="13">agents</tspan></text></g><g class="gf-e solid warn" data-id="AT-01&gt;C-01" data-from="AT-01" data-to="C-01" style="--d:35ms"><path d="M190,84 L270,84" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-02&gt;C-08" data-from="AT-02" data-to="C-08" style="--d:175ms"><path d="M190,152 L270,152" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-03&gt;REC" data-from="AT-03" data-to="REC" style="--d:315ms"><path d="M190,220 L270,220" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-04&gt;C-03" data-from="AT-04" data-to="C-03" style="--d:455ms"><path d="M190,288 L270,288" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-05&gt;C-02" data-from="AT-05" data-to="C-02" style="--d:595ms"><path d="M190,356 L270,356" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-06&gt;C-13" data-from="AT-06" data-to="C-13" style="--d:735ms"><path d="M190,424 L270,424" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-07&gt;C-26" data-from="AT-07" data-to="C-26" style="--d:875ms"><path d="M190,492 L270,492" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-08&gt;SESS" data-from="AT-08" data-to="SESS" style="--d:105ms"><path d="M710,84 L630,84" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-09&gt;OAUTH" data-from="AT-09" data-to="OAUTH" style="--d:245ms"><path d="M710,152 L630,152" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-10&gt;C-06" data-from="AT-10" data-to="C-06" style="--d:385ms"><path d="M710,220 L630,220" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-11&gt;C-27" data-from="AT-11" data-to="C-27" style="--d:525ms"><path d="M710,288 L630,288" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-12&gt;C-22" data-from="AT-12" data-to="C-22" style="--d:665ms"><path d="M710,356 L630,356" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn" data-id="AT-13&gt;C-14" data-from="AT-13" data-to="C-14" style="--d:805ms"><path d="M710,424 L630,424" marker-end="url(#ch56-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-14&gt;C-34" data-from="AT-14" data-to="C-34" style="--d:945ms"><path d="M710,492 L630,492" marker-end="url(#ch56-where-a)"/></g><g class="gf-n L-attack" data-id="AT-01" tabindex="0" role="button" aria-label="Phishing and AiTM (AT-01): Real-time phishing proxies relay credentials and MFA and steal the session (Ch 7, 8, 10)." style="--d:0ms"><rect class="gf-box" x="20" y="62.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="81.2" text-anchor="middle">Phishing and AiTM</text><text class="gf-id" x="105" y="97.2" text-anchor="middle">AT-01</text></g><g class="gf-n L-attack" data-id="AT-02" tabindex="0" role="button" aria-label="MFA fatigue (AT-02): Repeated push prompts until the user approves; mitigated by number matching and phishing-resistant MFA (Ch 7)." style="--d:140ms"><rect class="gf-box" x="20" y="130.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="149.2" text-anchor="middle">MFA fatigue</text><text class="gf-id" x="105" y="165.2" text-anchor="middle">AT-02</text></g><g class="gf-n L-attack" data-id="AT-03" tabindex="0" role="button" aria-label="Help-desk social engineering (AT-03): Attackers impersonate employees to reset MFA or passwords (Scattered Spider; Ch 11)." style="--d:280ms"><rect class="gf-box" x="20" y="191" width="170" height="58" rx="8"/><rect class="gf-bar" x="21" y="192" width="4" height="56" rx="2"/><text class="gf-t" x="105" y="209.5" text-anchor="middle">Help-desk social</text><text class="gf-t" x="105" y="225" text-anchor="middle">engineering</text><text class="gf-id" x="105" y="241" text-anchor="middle">AT-03</text></g><g class="gf-n L-attack" data-id="AT-04" tabindex="0" role="button" aria-label="Credential stuffing (AT-04): Breached passwords replayed against customer sign-in (Ch 6)." style="--d:420ms"><rect class="gf-box" x="20" y="266.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="285.2" text-anchor="middle">Credential stuffing</text><text class="gf-id" x="105" y="301.2" text-anchor="middle">AT-04</text></g><g class="gf-n L-attack hl" data-id="AT-05" tabindex="0" role="button" aria-label="Kerberoasting, golden ticket (AT-05): Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18)." style="--d:560ms"><rect class="gf-box" x="20" y="327" width="170" height="58" rx="8"/><rect class="gf-bar" x="21" y="328" width="4" height="56" rx="2"/><text class="gf-t" x="105" y="345.5" text-anchor="middle">Kerberoasting, golden</text><text class="gf-t" x="105" y="361" text-anchor="middle">ticket</text><text class="gf-id" x="105" y="377" text-anchor="middle">AT-05</text></g><g class="gf-n L-attack" data-id="AT-06" tabindex="0" role="button" aria-label="Administrator takeover (AT-06): Compromise of a privileged account or its workstation (Ch 43)." style="--d:700ms"><rect class="gf-box" x="20" y="402.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="421.2" text-anchor="middle">Administrator takeover</text><text class="gf-id" x="105" y="437.2" text-anchor="middle">AT-06</text></g><g class="gf-n L-attack hl" data-id="AT-07" tabindex="0" role="button" aria-label="Signing-key theft (AT-07): A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35)." style="--d:840ms"><rect class="gf-box" x="20" y="470.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="489.2" text-anchor="middle">Signing-key theft</text><text class="gf-id" x="105" y="505.2" text-anchor="middle">AT-07</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and token issuance." style="--d:35ms"><rect class="gf-box" x="270" y="62.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="81.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="345" y="97.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification." style="--d:175ms"><rect class="gf-box" x="270" y="130.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="149.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="345" y="165.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov" data-id="REC" tabindex="0" role="button" aria-label="Help desk, recovery (Ch 11): Account recovery and authenticator reset." style="--d:315ms"><rect class="gf-box" x="270" y="198.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="217.2" text-anchor="middle">Help desk, recovery</text><text class="gf-id" x="345" y="233.2" text-anchor="middle">Ch 11</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Customer sign-in." style="--d:455ms"><rect class="gf-box" x="270" y="266.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="285.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="345" y="301.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory and KDC (C-02): Active Directory and Kerberos (C-02)." style="--d:595ms"><rect class="gf-box" x="270" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="353.2" text-anchor="middle">Directory and KDC</text><text class="gf-id" x="345" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-gov" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:735ms"><rect class="gf-box" x="270" y="402.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="421.2" text-anchor="middle">PAM</text><text class="gf-id" x="345" y="437.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Signing keys and CA keys." style="--d:875ms"><rect class="gf-box" x="270" y="470.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="489.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="345" y="505.2" text-anchor="middle">C-26</text></g><g class="gf-n L-idp hl" data-id="SESS" tabindex="0" role="button" aria-label="Sessions and tokens (Ch 10): Cookies, access and refresh tokens held by browsers and apps." style="--d:70ms"><rect class="gf-box" x="480" y="62.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="81.2" text-anchor="middle">Sessions and tokens</text><text class="gf-id" x="555" y="97.2" text-anchor="middle">Ch 10</text></g><g class="gf-n L-enforce" data-id="OAUTH" tabindex="0" role="button" aria-label="OAuth apps and SaaS (Ch 15): Third-party integrations holding delegated grants." style="--d:210ms"><rect class="gf-box" x="480" y="130.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="149.2" text-anchor="middle">OAuth apps and SaaS</text><text class="gf-id" x="555" y="165.2" text-anchor="middle">Ch 15</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Accepts partner assertions." style="--d:350ms"><rect class="gf-box" x="480" y="198.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="217.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="555" y="233.2" text-anchor="middle">C-06</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets and NHI keys (C-27): Non-human credentials." style="--d:490ms"><rect class="gf-box" x="480" y="266.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="285.2" text-anchor="middle">Secrets and NHI keys</text><text class="gf-id" x="555" y="301.2" text-anchor="middle">C-27</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuance." style="--d:630ms"><rect class="gf-box" x="480" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="353.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="555" y="369.2" text-anchor="middle">C-22</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy pipeline (C-14): Policy administration and bundles." style="--d:770ms"><rect class="gf-box" x="480" y="402.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="421.2" text-anchor="middle">Policy pipeline</text><text class="gf-id" x="555" y="437.2" text-anchor="middle">C-14</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool calls." style="--d:910ms"><rect class="gf-box" x="480" y="470.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="489.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="555" y="505.2" text-anchor="middle">C-34</text></g><g class="gf-n L-attack hl" data-id="AT-08" tabindex="0" role="button" aria-label="Session and token theft (AT-08): Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14)." style="--d:105ms"><rect class="gf-box" x="710" y="62.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="81.2" text-anchor="middle">Session and token theft</text><text class="gf-id" x="795" y="97.2" text-anchor="middle">AT-08</text></g><g class="gf-n L-attack" data-id="AT-09" tabindex="0" role="button" aria-label="Consent phishing (AT-09): A malicious OAuth app obtains delegated access through user consent (Ch 15, 28)." style="--d:245ms"><rect class="gf-box" x="710" y="130.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="149.2" text-anchor="middle">Consent phishing</text><text class="gf-id" x="795" y="165.2" text-anchor="middle">AT-09</text></g><g class="gf-n L-attack hl" data-id="AT-10" tabindex="0" role="button" aria-label="Rogue partner IdP (AT-10): A compromised or malicious federated IdP asserts identities it does not own (Ch 17)." style="--d:385ms"><rect class="gf-box" x="710" y="198.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="217.2" text-anchor="middle">Rogue partner IdP</text><text class="gf-id" x="795" y="233.2" text-anchor="middle">AT-10</text></g><g class="gf-n L-attack" data-id="AT-11" tabindex="0" role="button" aria-label="Leaked NHI secret (AT-11): Keys in repositories, images, logs or CI variables (Ch 29, 35)." style="--d:525ms"><rect class="gf-box" x="710" y="266.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="285.2" text-anchor="middle">Leaked NHI secret</text><text class="gf-id" x="795" y="301.2" text-anchor="middle">AT-11</text></g><g class="gf-n L-attack" data-id="AT-12" tabindex="0" role="button" aria-label="Workload impersonation (AT-12): Abuse of registration entries or node attestation to obtain another workload&#x27;s SVID (Ch 32)." style="--d:665ms"><rect class="gf-box" x="710" y="334.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Workload impersonation</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">AT-12</text></g><g class="gf-n L-attack" data-id="AT-13" tabindex="0" role="button" aria-label="Policy tampering (AT-13): An unreviewed or unsigned policy change widens access (Ch 25, 26)." style="--d:805ms"><rect class="gf-box" x="710" y="402.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="421.2" text-anchor="middle">Policy tampering</text><text class="gf-id" x="795" y="437.2" text-anchor="middle">AT-13</text></g><g class="gf-n L-attack hl" data-id="AT-14" tabindex="0" role="button" aria-label="Prompt injection (AT-14): Injected instructions make an agent misuse its delegated tools (Ch 52, 52A)." style="--d:945ms"><rect class="gf-box" x="710" y="470.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="489.2" text-anchor="middle">Prompt injection</text><text class="gf-id" x="795" y="505.2" text-anchor="middle">AT-14</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Kerberoasting, golden ticket</td><td>AT-05</td><td>Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18).</td><td>→ C-02</td></tr><tr><td>Signing-key theft</td><td>AT-07</td><td>A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35).</td><td>→ C-26</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and token issuance.</td><td>← AT-01</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Customer sign-in.</td><td>← AT-04</td></tr><tr><td>Directory and KDC</td><td>C-02</td><td>Active Directory and Kerberos (C-02). In this chapter: Directory eviction: service-account resets, krbtgt reset twice with replication between.</td><td>← AT-05</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Signing keys and CA keys. In this chapter: New issuer keys are generated non-exportable in the HSM; old keys destroyed after the window.</td><td>← AT-07</td></tr><tr><td>Sessions and tokens</td><td>SESS</td><td>Cookies, access and refresh tokens held by browsers and apps. In this chapter: Token invalidation: revoke refresh families, emit CAEP session-revoked; access tokens age out or are refused by introspecting APIs.</td><td>← AT-08</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Accepts partner assertions. In this chapter: First containment lever: disable the partner trust; restored last, after the issuer key is rotated twice and re-pinned.</td><td>← AT-10</td></tr><tr><td>MCP gateway</td><td>C-34</td><td>Agent tool calls.</td><td>← AT-14</td></tr><tr><td>Session and token theft</td><td>AT-08</td><td>Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14).</td><td>→ SESS</td></tr><tr><td>Rogue partner IdP</td><td>AT-10</td><td>A compromised or malicious federated IdP asserts identities it does not own (Ch 17).</td><td>→ C-06</td></tr><tr><td>Prompt injection</td><td>AT-14</td><td>Injected instructions make an agent misuse its delegated tools (Ch 52, 52A).</td><td>→ C-34</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch56-where", {"nodes": {"AT-01": {"t": "Phishing and AiTM", "s": "AT-01", "d": "Real-time phishing proxies relay credentials and MFA and steal the session (Ch 7, 8, 10)."}, "AT-02": {"t": "MFA fatigue", "s": "AT-02", "d": "Repeated push prompts until the user approves; mitigated by number matching and phishing-resistant MFA (Ch 7)."}, "AT-03": {"t": "Help-desk social engineering", "s": "AT-03", "d": "Attackers impersonate employees to reset MFA or passwords (Scattered Spider; Ch 11)."}, "AT-04": {"t": "Credential stuffing", "s": "AT-04", "d": "Breached passwords replayed against customer sign-in (Ch 6)."}, "AT-05": {"t": "Kerberoasting, golden ticket", "s": "AT-05", "d": "Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18)."}, "AT-06": {"t": "Administrator takeover", "s": "AT-06", "d": "Compromise of a privileged account or its workstation (Ch 43)."}, "AT-07": {"t": "Signing-key theft", "s": "AT-07", "d": "A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and token issuance."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification."}, "REC": {"t": "Help desk, recovery", "s": "Ch 11", "d": "Account recovery and authenticator reset."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Customer sign-in."}, "C-02": {"t": "Directory and KDC", "s": "C-02", "d": "Active Directory and Kerberos (C-02). In this chapter: Directory eviction: service-account resets, krbtgt reset twice with replication between."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Signing keys and CA keys. In this chapter: New issuer keys are generated non-exportable in the HSM; old keys destroyed after the window."}, "SESS": {"t": "Sessions and tokens", "s": "Ch 10", "d": "Cookies, access and refresh tokens held by browsers and apps. In this chapter: Token invalidation: revoke refresh families, emit CAEP session-revoked; access tokens age out or are refused by introspecting APIs."}, "OAUTH": {"t": "OAuth apps and SaaS", "s": "Ch 15", "d": "Third-party integrations holding delegated grants."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Accepts partner assertions. In this chapter: First containment lever: disable the partner trust; restored last, after the issuer key is rotated twice and re-pinned."}, "C-27": {"t": "Secrets and NHI keys", "s": "C-27", "d": "Non-human credentials."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuance."}, "C-14": {"t": "Policy pipeline", "s": "C-14", "d": "Policy administration and bundles."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool calls."}, "AT-08": {"t": "Session and token theft", "s": "AT-08", "d": "Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14)."}, "AT-09": {"t": "Consent phishing", "s": "AT-09", "d": "A malicious OAuth app obtains delegated access through user consent (Ch 15, 28)."}, "AT-10": {"t": "Rogue partner IdP", "s": "AT-10", "d": "A compromised or malicious federated IdP asserts identities it does not own (Ch 17)."}, "AT-11": {"t": "Leaked NHI secret", "s": "AT-11", "d": "Keys in repositories, images, logs or CI variables (Ch 29, 35)."}, "AT-12": {"t": "Workload impersonation", "s": "AT-12", "d": "Abuse of registration entries or node attestation to obtain another workload's SVID (Ch 32)."}, "AT-13": {"t": "Policy tampering", "s": "AT-13", "d": "An unreviewed or unsigned policy change widens access (Ch 25, 26)."}, "AT-14": {"t": "Prompt injection", "s": "AT-14", "d": "Injected instructions make an agent misuse its delegated tools (Ch 52, 52A)."}}, "edges": [["AT-01>C-01", "AT-01", "C-01", ""], ["AT-02>C-08", "AT-02", "C-08", ""], ["AT-03>REC", "AT-03", "REC", ""], ["AT-04>C-03", "AT-04", "C-03", ""], ["AT-05>C-02", "AT-05", "C-02", ""], ["AT-06>C-13", "AT-06", "C-13", ""], ["AT-07>C-26", "AT-07", "C-26", ""], ["AT-08>SESS", "AT-08", "SESS", ""], ["AT-09>OAUTH", "AT-09", "OAUTH", ""], ["AT-10>C-06", "AT-10", "C-06", ""], ["AT-11>C-27", "AT-11", "C-27", ""], ["AT-12>C-22", "AT-12", "C-22", ""], ["AT-13>C-14", "AT-13", "C-14", ""], ["AT-14>C-34", "AT-14", "C-34", ""]], "intro": "<strong>CD-9 · Identity attack surface.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch56-where-a", "markerHl": "ch56-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 56.0 — Where identity incident response acts on the attack surface (CD-9).</em></p>
+<p>In canonical diagram CD-9 incident response works on the components that attacks enter. At the federation broker C-06 (TB-7) it disables a partner identity provider's trust — the fastest containment lever for AT-10 — and later restores it (Chapter 17). Against session and token theft (AT-08) it revokes sessions at the identity providers C-01 and C-03 and token families at the authorization servers (Chapter 13), and broadcasts CAEP <code>session-revoked</code> through the Shared Signals hub C-30 to every receiver (AZ-12; Chapter 40A). Against signing-key theft (AT-07) it rotates keys held in C-26 (TB-9; Chapter 35) and republishes key sets. Against directory compromise (AT-05) it resets service accounts and <code>krbtgt</code> in C-02 (TB-6; Chapter 44). Against agent misuse (AT-14) it suspends delegations at C-34 (Chapter 52A). Every privileged response action runs through C-13 (AF-07, AZ-08; Chapter 43) and is logged for Chapter 55's evidence. What crosses each edge during response is an administrative change or a signed security event.</p>
+<h3 id="5622-before-you-read">56.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapters 53–55</strong> — the Halyard case, its techniques and its evidence.</li>
+<li><strong>Chapters 12A, 13, 35</strong> — JWKS, token families, key custody.</li>
+<li><strong>Chapter 40A</strong> — CAEP and RISC delivery.</li>
+<li><strong>Chapter 44</strong> — Active Directory, <code>krbtgt</code>, service accounts.</li>
+</ul>
+<h3 id="5623-key-terms">56.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Containment</td>
+<td>Stopping further harm without yet removing the attacker's footholds.</td>
+</tr>
+<tr>
+<td>Eviction</td>
+<td>Removing every persistence mechanism the attacker created.</td>
+</tr>
+<tr>
+<td>Invalidation</td>
+<td>Ending sessions, tokens, tickets and delegations already issued.</td>
+</tr>
+<tr>
+<td>Trust restoration</td>
+<td>Re-enabling relationships (federation, keys, partner access) after their prerequisites are met.</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>Everything that trusts the compromised element, directly or transitively.</td>
+</tr>
+<tr>
+<td>Exposure window</td>
+<td>Time between compromise and the last moment a stolen artefact is still accepted (Lab 45).</td>
+</tr>
+<tr>
+<td>Break-glass</td>
+<td>Emergency access that does not depend on the systems under recovery (Chapter 60).</td>
+</tr>
+<tr>
+<td>Out-of-band</td>
+<td>Communication and tooling that the attacker cannot observe through the compromised identity system.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.1 — Incident response terms.</em></p>
+<h2 id="563-mental-models">56.3 Mental models</h2>
+<h3 id="5631-revoking-a-credential-does-not-revoke-what-it-issued">56.3.1 Revoking a credential does not revoke what it issued</h3>
+<p>A password is a parent. Its children are sessions; their children are refresh tokens; theirs are access tokens; and access tokens create sessions and cached authorizations in downstream services. Revocation must walk the tree: reset the credential, end the sessions, revoke the token families, and either wait for access tokens to expire or refuse them where it matters.</p>
+<p><strong>Rule:</strong> for every compromised credential, list its descendants and invalidate each generation explicitly.</p>
+<h3 id="5632-contain-by-cutting-edges-not-by-chasing-artefacts">56.3.2 Contain by cutting edges, not by chasing artefacts</h3>
+<p>A stolen signing key can mint tokens faster than responders can find them. The effective containment is to cut the trust edge: disable the partner IdP at the broker, unpublish the key, block the issuer at the gateway. Artefact-by-artefact revocation comes after.</p>
+<p><strong>Rule:</strong> first cut the trust edge the attacker is using; then clean up what crossed it.</p>
+<h3 id="5633-restore-trust-last-in-dependency-order">56.3.3 Restore trust last, in dependency order</h3>
+<p>Recovery steps depend on each other. Rotating a token-signing key while the account that can read it is still compromised hands the attacker the new key. Re-enabling a partner trust before the key is rotated re-admits forged assertions. Lab 45 encodes these dependencies and rejects plans that violate them.</p>
+<p><strong>Rule:</strong> restore a trust relationship only after everything that could re-compromise it has been fixed.</p>
+<h3 id="5634-the-attacker-is-watching-the-response">56.3.4 The attacker is watching the response</h3>
+<p>If the identity provider itself is compromised, so is everything authenticated by it: chat, ticketing, email, the cloud console. Attackers have read incident channels. Response for control-plane incidents uses out-of-band communication and break-glass identities that do not depend on the compromised system.</p>
+<p><strong>Rule:</strong> when the identity control plane is compromised, coordinate and act through channels it does not control.</p>
+<h3 id="5635-rotate-twice-where-systems-remember-once">56.3.5 Rotate twice where systems remember once</h3>
+<p>Some systems keep the previous key or password deliberately: Active Directory's <code>krbtgt</code> account keeps a two-password history, and some relying parties of AD FS retain the previous token-signing certificate. One rotation leaves the stolen value valid. Lab 45's "pinned, keeps previous" relying party accepts forgeries after one rotation and refuses them after two.</p>
+<p><strong>Rule:</strong> know which systems remember the previous secret, and rotate them twice with the propagation wait between.</p>
+<h2 id="564-mechanics">56.4 Mechanics</h2>
+<h3 id="5641-incident-classification">56.4.1 Incident classification</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Example</th>
+<th>Severity driver</th>
+<th>First containment move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single credential compromise</td>
+<td>A sprayed password with MFA fatigue (Halyard step 2–3)</td>
+<td>Privileges of the account</td>
+<td>Revoke sessions and families; reset; remove new authenticators</td>
+</tr>
+<tr>
+<td>Customer account takeover</td>
+<td>Stuffing success, recovery abuse (AT-03, AT-04)</td>
+<td>Payment capability; number of accounts</td>
+<td>Lock and step-up; RISC to RPs; fraud review</td>
+</tr>
+<tr>
+<td>Privileged account compromise</td>
+<td>Administrator session stolen (AT-06)</td>
+<td>Scope of administration</td>
+<td>Remove elevation (C-13); review changes made</td>
+</tr>
+<tr>
+<td>Token-signing key compromise</td>
+<td>IdP or partner key stolen (AT-07)</td>
+<td>Number of relying parties trusting the key</td>
+<td>Cut trust or unpublish key; emergency rotation</td>
+</tr>
+<tr>
+<td>Certificate or CA compromise</td>
+<td>Issuing CA key stolen</td>
+<td>Certificates chained to it</td>
+<td>Remove CA from trust stores; re-issue</td>
+</tr>
+<tr>
+<td>Identity provider compromise</td>
+<td>Attacker controls C-01 administration</td>
+<td>Everything federated</td>
+<td>Break-glass; out-of-band; freeze configuration</td>
+</tr>
+<tr>
+<td>Partner IdP compromise</td>
+<td>Halyard</td>
+<td>Partner roles at Enterprise One</td>
+<td>Disable partner trust at C-06</td>
+</tr>
+<tr>
+<td>Non-human secret leak</td>
+<td>CI or workload secret exposed (AT-11)</td>
+<td>What the secret can do</td>
+<td>Revoke and rotate; federate instead</td>
+</tr>
+<tr>
+<td>Agent misuse</td>
+<td>Prompt injection drives tool calls (AT-14)</td>
+<td>Tools the agent can reach</td>
+<td>Suspend delegation at C-34</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.2 — Identity incident classes at Enterprise One.</em></p>
+<p>Severity combines the class with blast radius. A token-signing key trusted by one internal API is serious; the same key trusted by 300 applications is a control-plane incident.</p>
+<h3 id="5642-credential-compromise-and-account-takeover">56.4.2 Credential compromise and account takeover</h3>
+<p>For a workforce credential: (1) revoke the user's sessions at the IdP and emit CAEP <code>session-revoked</code> to receivers (Chapter 40A); (2) revoke token families at every authorization server; (3) remove authenticators registered since the compromise and require re-registration through proofed recovery (Chapter 11); (4) reset the credential (or retire the password); (5) review the account's activity window for consents, grants, mailbox rules, new credentials on applications and role changes, and reverse them; (6) monitor. For customers, RISC <code>account-credential-change-required</code> informs relying parties; the payments service applies step-up for every sensitive action until recovery completes (AF-05).</p>
+<h3 id="5643-signing-key-compromise-token-issuers">56.4.3 Signing-key compromise (token issuers)</h3>
+<p>A JWT signing key is trusted wherever its public half is published. Emergency rotation at Enterprise One means: generate the new key in the issuer's own key store — non-exportable in C-26 where the product signs there, in the Keycloak key provider for the Keycloak issuers (Table 4A.6); activate it and unpublish the compromised key in the same change (no overlap — Section 60.4.6 covers the overlapping scheduled rotation); push a key-revoked notification to relying parties that subscribe; and work through the relying-party inventory for those that cache the key set.</p>
+<p>Lab 45 measures the exposure window after the emergency rotation (Figure 56.2):</p>
+<figure class="ifig" id="fig-ch56-exposure" aria-labelledby="fig-ch56-exposure-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 56.2</div><div class="ifig-title" id="fig-ch56-exposure-t">How long a stolen signing key keeps working after rotation (Lab 45)</div></div>
+    <div class="controls"><span role="group" aria-label="Measured" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six relying-party behaviours after an emergency rotation, measured in Lab 45 on a simulated clock: 24-hour caches trust the stolen key for about a day; refetch on unknown kid learns new keys but does not forget old ones; a one-hour cache bounds the window; a key-revoked push closes it; pinned relying parties need a human, and some need two rotations."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch56-exposure .controls, #fig-ch56-exposure .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch56-exposure .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch56-exposure .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch56-exposure .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch56-exposure .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch56-exposure .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch56-exposure .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch56-exposure .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch56-exposure .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["24 h JWKS cache", "24 h cache + refetch on unknown kid", "1 h cache + refetch", "Key-revoked push", "Pinned (one re-pin)", "Pinned, keeps previous"], "opts": [["Exposure after rotation", [["bad", "About 23 h"], ["bad", "About 23 h: refetch adds, never removes"], ["part", "Under 1 h"], ["good", "None"], ["part", "Until an administrator re-pins"], ["bad", "Until the second rotation"]]]], "tags": {"bad": "long window", "part": "bounded", "good": "closed"}, "sum": ["closed", "bounded", "long window"]};
+    var root = document.getElementById("fig-ch56-exposure"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 56.2 — How long a stolen signing key keeps working after rotation (Lab 45). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relying-party behaviour</th>
+<th>Exposure after rotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 h JWKS cache</td>
+<td>About 23 h</td>
+</tr>
+<tr>
+<td>24 h cache + refetch on unknown <code>kid</code></td>
+<td>About 23 h — refetch learns new keys, never forgets old ones</td>
+</tr>
+<tr>
+<td>1 h cache + refetch</td>
+<td>Under 1 h</td>
+</tr>
+<tr>
+<td>Key-revoked push</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Pinned (one re-pin)</td>
+<td>Until an administrator re-pins</td>
+</tr>
+<tr>
+<td>Pinned, keeps previous</td>
+<td>Until the second rotation</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Two findings drive Enterprise One's standards. First, refetch-on-unknown-<code>kid</code> — the behaviour libraries implement to pick up new keys quickly — does nothing for removal: a relying party only forgets a key when its cache expires. Second, the same 24-hour cache that keeps the stolen key alive also <em>rejects the new key</em> for real users if the relying party does not refetch on unknown <code>kid</code> (Lab 45 <code>test_emergency_rotation_breaks_ttl_only_rps_for_legitimate_users</code>). Enterprise One therefore requires JWKS cache lifetimes of at most one hour for relying parties of C-01, C-03 and C-07, refetch on unknown <code>kid</code> with rate limiting, and a subscription to the key-revoked event for high-value relying parties. The key-revoked event is an Enterprise One-defined event type carried over the SSF stream; it is not a CAEP event type.</p>
+<p>Access tokens already issued with the compromised key are indistinguishable from forgeries and are treated the same: refused once the key is gone. High-value APIs that introspect (Chapter 45, Table 45.5) refuse them immediately.</p>
+<h3 id="5644-certificate-and-ca-compromise">56.4.4 Certificate and CA compromise</h3>
+<p>A compromised end-entity certificate is revoked at the CA and published through CRL and OCSP (Chapter 31); because many relying parties check revocation from caches or not at all, short certificate lifetimes are the real bound — SPIFFE SVIDs at Enterprise One live hours, not months (Chapter 32). A compromised issuing CA is removed from trust bundles (SPIRE bundle, mesh trust, cert-manager issuers), a new issuing CA is created under the offline root, and every certificate under the old one is re-issued; automation (cert-manager, SPIRE) makes this hours of work rather than months. A compromised root is a re-rooting project with every relying party's trust store in scope; dual control and offline storage (AP-09) exist to make it improbable.</p>
+<h3 id="5645-identity-provider-compromise">56.4.5 Identity provider compromise</h3>
+<p>When the attacker controls an IdP's administration or its signing material, every relying party is exposed. Enterprise One's playbook for C-01 or C-03:</p>
+<ol>
+<li><strong>Out-of-band.</strong> Move coordination to the pre-arranged out-of-band channel; use break-glass identities that do not authenticate through the compromised IdP (Chapter 60).</li>
+<li><strong>Freeze.</strong> Lock configuration changes except through the response team; snapshot configuration for comparison.</li>
+<li><strong>Find the attacker's changes:</strong> new administrators, new federated identity providers or domains, changed claim rules, new application credentials, conditional-access exclusions, new signing certificates.</li>
+<li><strong>Rotate signing material.</strong> For AD FS-based federation, Microsoft's emergency guidance is to create two new token-signing certificates — the first with <code>-Urgent</code>, then a second — because Microsoft Entra ID "holds on to information about the previous certificate", and without the second "it might be possible for the old token-signing certificate to authenticate users"; it warns that rotation "might also result in a service outage as trusts update", and that partners must pick up new certificates from metadata or receive them manually.</li>
+<li><strong>Revoke refresh tokens and sessions</strong> for all users (Microsoft's guidance uses <code>Revoke-EntraUserAllRefreshToken</code>), accepting that everyone signs in again.</li>
+<li><strong>Directory.</strong> If the IdP is backed by Active Directory and the directory may be compromised, reset <code>krbtgt</code> twice. CISA's eviction guidance explains that the account has a two-password history, so a single reset leaves the old password usable by domain controllers, and recommends waiting at least 10 hours between resets in large environments — longer if ticket lifetimes were extended.</li>
+<li><strong>Restore and watch</strong> with heightened detection on the attacker's known techniques.</li>
+</ol>
+<h3 id="5646-emergency-revocation-and-token-invalidation-at-scale">56.4.6 Emergency revocation and token invalidation at scale</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>How to invalidate</th>
+<th>Time to effect</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password</td>
+<td>Reset; or disable password sign-in</td>
+<td>Immediate for new sign-ins</td>
+<td>Does not end sessions</td>
+</tr>
+<tr>
+<td>IdP session</td>
+<td>Revoke at C-01/C-03</td>
+<td>Immediate at the IdP</td>
+<td>Relying-party sessions continue unless told</td>
+</tr>
+<tr>
+<td>Relying-party sessions</td>
+<td>CAEP <code>session-revoked</code> (C-30); back-channel logout (Chapter 16)</td>
+<td>Seconds to minutes for receivers</td>
+<td>Non-receivers keep sessions until they expire</td>
+</tr>
+<tr>
+<td>Refresh tokens</td>
+<td>Family revocation at the AS</td>
+<td>Immediate</td>
+<td>FS-09 mechanism</td>
+</tr>
+<tr>
+<td>JWT access tokens</td>
+<td>Wait for <code>exp</code>; deny-list <code>jti</code> or subject at gateways; introspection on high-value APIs</td>
+<td>Minutes (Enterprise One: five minutes, ten at most for any API class)</td>
+<td>Short lifetimes are the control</td>
+</tr>
+<tr>
+<td>SAML assertions and SP sessions</td>
+<td>Disable trust at the broker; SP session revocation via CAEP where supported</td>
+<td>Immediate at the broker</td>
+<td>SLO is unreliable for this</td>
+</tr>
+<tr>
+<td>Kerberos tickets</td>
+<td><code>krbtgt</code> double reset (golden tickets); service-account reset (silver)</td>
+<td>After ticket lifetime and second reset</td>
+<td>Plan the outage</td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>Revocation plus trust-store removal</td>
+<td>Cache-dependent</td>
+<td>Short lifetimes bound it</td>
+</tr>
+<tr>
+<td>Cloud session credentials</td>
+<td>Deny policy on sessions issued before a time (AWS); revoke role sessions</td>
+<td>Immediate for new calls</td>
+<td>Chapter 58</td>
+</tr>
+<tr>
+<td>Agent delegations</td>
+<td>Suspend at C-34; revoke exchanged tokens at C-17</td>
+<td>Immediate</td>
+<td>Chapter 52</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.3 — Invalidating identity artefacts.</em></p>
+<p>Bulk revocation is itself a risk. Revoking every session in a 10,000-person workforce at 09:00 creates a sign-in storm against C-01 and C-08 and a help-desk queue; Enterprise One staggers bulk revocation by population when the incident allows and pre-warns the service desk.</p>
+<h3 id="5647-trust-relationship-recovery">56.4.7 Trust-relationship recovery</h3>
+<p>Restoring a federation trust after an issuer compromise is a negotiated change, not a toggle. Enterprise One requires of the partner: evidence of eviction (service accounts reset, <code>krbtgt</code> reset twice, administrator review), a new signing key generated in an HSM, metadata with only the new certificate, log sharing restored, and a named contact for the next 30 days. Enterprise One then re-pins the certificate at C-06, enables the trust for a pilot group of the partner's users, watches ITDR-05 and the issuance correlation for a week, and widens it. Partner roles may be temporarily narrowed (AZ-10) — for Halden, <code>partner-finance-admin</code> requires step-up at Enterprise One for 30 days after restoration.</p>
+<p><em>Listing 56.1 — The recovery dependencies used to check a plan (excerpt of <code>labs/lab-45-key-compromise-drill/src/drill.py</code>; Python 3.13; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">RECOVERY_DEPENDENCIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># action -&gt; actions that must be complete first. Order from Chapter 56, Table 56.4 (Halyard case).</span>
+    <span class="s2">"cut_partner_trust"</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s2">"revoke_sessions_and_families"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cut_partner_trust"</span><span class="p">],</span>
+    <span class="s2">"isolate_adfs_farm"</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s2">"reset_service_accounts"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"isolate_adfs_farm"</span><span class="p">],</span>
+    <span class="s2">"reset_krbtgt_first"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"isolate_adfs_farm"</span><span class="p">],</span>
+    <span class="s2">"reset_krbtgt_second"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"reset_krbtgt_first"</span><span class="p">],</span>                 <span class="c1"># after replication; &gt;= 10 h in large forests</span>
+    <span class="s2">"rotate_token_signing_first"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"isolate_adfs_farm"</span><span class="p">,</span> <span class="s2">"reset_service_accounts"</span><span class="p">],</span>
+    <span class="s2">"rotate_token_signing_second"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"rotate_token_signing_first"</span><span class="p">],</span>
+    <span class="s2">"repin_broker"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"rotate_token_signing_second"</span><span class="p">],</span>
+    <span class="s2">"reset_affected_credentials"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"reset_krbtgt_second"</span><span class="p">,</span> <span class="s2">"rotate_token_signing_second"</span><span class="p">],</span>
+    <span class="s2">"restore_partner_trust"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"repin_broker"</span><span class="p">,</span> <span class="s2">"reset_affected_credentials"</span><span class="p">,</span> <span class="s2">"revoke_sessions_and_families"</span><span class="p">],</span>
+    <span class="s2">"heightened_monitoring"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"restore_partner_trust"</span><span class="p">],</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="5648-forensic-investigation">56.4.8 Forensic investigation</h3>
+<p>Forensics in identity incidents answers four questions from the records of Chapter 55: how the attacker got in (initial access), what they created (persistence), what they used (access and data), and what they could have done (exposure). The last matters for regulators and partners: in Halyard, <code>user101</code>'s forged session could see settlement reports for Halden's merchants for about twenty minutes; the agent's payout change was denied. Forensics works from preserved, verified records (Section 55.4.10), and treats gaps honestly.</p>
+<h3 id="5649-disaster-recovery-for-identity">56.4.9 Disaster recovery for identity</h3>
+<p>Some identity incidents become availability incidents: a compromised IdP may need to be rebuilt; a mass revocation may overload it; an emergency rotation may break relying parties. Chapter 60 owns identity disaster recovery — multi-region design, backup and restore of configuration, break-glass — and its Lab 45 extension rehearses scheduled rotation. Incident response depends on it: a team that has never restored the IdP's configuration from code should not discover how during a compromise.</p>
+<h3 id="56410-lessons-learned">56.4.10 Lessons learned</h3>
+<p>A lessons-learned review produces changes, each with an owner and a date: controls (custody, number matching, managed service accounts), detections (new rules, source connections), playbooks (steps that were missing or wrong), and contracts (partner obligations). It asks what would have ended the chain earliest (Section 54.5.3) and what made response slow. It is blameless about people and specific about systems.</p>
+<h2 id="565-end-to-end-flows">56.5 End-to-end flows</h2>
+<h3 id="5651-recovery-order-in-one-figure">56.5.1 Recovery order in one figure</h3>
+<p>Figure 56.1 is interactive in the HTML edition: the right order, trust restored too early, and a single rotation.</p>
+<figure class="ifig" id="fig-ch56-recovery" aria-labelledby="fig-ch56-recovery-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 56.1</div><div class="ifig-title" id="fig-ch56-recovery-t">Recovering from a partner IdP signing-key compromise: right order, trust restored too early, rotated once</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the recovery</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Right order</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Trust restored early</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Rotated once</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Six columns: incident lead, federation broker, the partner&#x27;s AD and AD FS, Enterprise One&#x27;s identity providers, the Shared Signals hub and relying parties. The first flow contains, evicts, resets Kerberos twice, rotates the issuer key twice, and restores trust last. The second restores trust before eviction and is re-compromised. The third rotates once and leaves the stolen certificate trusted."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch56-recovery .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch56-recovery .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch56-recovery .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch56-recovery .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch56-recovery .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["ir", "IR lead", "incident commander"], ["brk", "Broker C-06", "partner trust"], ["pad", "Halden AD / AD FS", "partner estate"], ["idp", "C-01 / C-03", "Enterprise One IdPs"], ["ssf", "C-30 SSF", "receivers"], ["rp", "Relying parties", "portal, APIs"]], "modes": [[{"f": "ir", "t": "brk", "l": "T+0: disable Halden IdP trust at the broker", "k": "1 Contain", "d": "Cutting trust stops new forged sessions immediately, whatever the key."}, {"f": "ir", "t": "ssf", "l": "session-revoked + families revoked for Halden users", "k": "2 Evict sessions"}, {"f": "ssf", "t": "rp", "l": "receivers end sessions; refresh fails", "k": "3 Enforced"}, {"f": "ir", "t": "pad", "l": "isolate AD FS farm; reset svc-adfs and service accounts", "k": "4 Evict persistence"}, {"f": "pad", "t": "pad", "l": "krbtgt reset #1 ... >= 10 h ... reset #2", "k": "5 Kerberos", "d": "Two resets because the account keeps a two-password history."}, {"f": "pad", "t": "pad", "l": "token-signing rotation #1, then #2 (new key in HSM)", "k": "6 Issuer key"}, {"f": "ir", "t": "brk", "l": "re-pin new certificate; re-enable trust for a pilot group", "k": "7 Restore trust", "d": "Only after steps 4-6; Lab 45 check_plan() rejects any earlier order."}, {"f": "ir", "t": "ir", "l": "monitor; lessons learned; migrate early", "k": "8 Recover"}], [{"f": "ir", "t": "brk", "l": "disable trust", "k": "1 Contain"}, {"f": "ir", "t": "pad", "l": "rotate token-signing once; re-enable trust", "k": "2 Restore too early", "warn": true, "d": "Attack point: svc-adfs still compromised and krbtgt not reset: the attacker re-reads the new key."}, {"f": "pad", "t": "brk", "l": "new forged assertions with the new key", "k": "3 Re-compromise"}], [{"f": "ir", "t": "pad", "l": "rotate once; relying party keeps previous certificate", "k": "1 Rotate once"}, {"f": "rp", "t": "rp", "l": "old (stolen) certificate still honoured", "k": "2 Window open", "warn": true, "d": "Attack point: some relying parties retain the previous certificate; Microsoft's AD FS guidance is to create two certificates."}, {"f": "ir", "t": "pad", "l": "rotate again", "k": "3 Rotate twice"}]], "play": "Play the recovery"};
+    var root = document.getElementById("fig-ch56-recovery"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 56.1 — Recovering from a partner IdP signing-key compromise: right order, trust restored too early, rotated once. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Right order</th>
+<th>Trust restored early</th>
+<th>Rotated once</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Disable Halden trust at C-06</td>
+<td>Disable trust</td>
+<td>Rotate once</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Revoke sessions and families (CAEP)</td>
+<td>Rotate once; re-enable trust</td>
+<td>Old certificate still honoured</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Isolate AD FS; reset <code>svc-adfs</code></td>
+<td>Attacker re-reads the new key</td>
+<td>Rotate again</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>krbtgt</code> reset twice</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Token-signing rotation twice (HSM)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Re-pin; pilot group</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Monitor; lessons learned</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5652-halyard-containment-and-recovery-a-complete-walkthrough">56.5.2 Halyard: containment and recovery — a complete walkthrough</h3>
+<p>This walkthrough completes the Halyard case after correlation (Section 53.5.2, step 10) and evidence preservation (Section 55.5.3, steps 1–3). It extends flagship scenario FS-09 (Chapter 10, Section 10.5.3; extended in Chapter 53) from one compromised refresh token to invalidation across a partner population. Times are UTC, 7 November 2026 (synthetic).</p>
+<ol>
+<li><strong>Declare (C-29 → incident commander).</strong> 04:20: the case is declared a partner-IdP compromise (Table 56.2), severity high. The incident commander opens an out-of-band bridge — Enterprise One's own IdP is not compromised, but Halden's is, and Halden staff join from personal devices verified by phone.</li>
+<li><strong>Cut the trust edge (C-13 → C-06).</strong> 04:26: through a C-13 elevation with two-person approval, the identity on-call disables the <code>halden</code> identity provider in the broker's partner realm. New Halden sign-ins fail; forged assertions signed with the stolen key are refused because the trust no longer exists. This single change ends the attacker's access path regardless of the key.</li>
+<li><strong>Invalidate what crossed the edge (C-06, C-30).</strong> 04:31: C-06 revokes all sessions and refresh-token families of Halden users; C-30 sends CAEP <code>session-revoked</code> for each to the partner portal and APIs, which end their sessions. Portal access tokens (five-minute lifetime) age out by 04:36; the settlement API introspects and refuses immediately. The suspension of the support assistant's delegation for ticket T-88412 at C-34 (made at 04:14, Section 53.5.2, step 10) stays in force. This is FS-09 at scale: the family-revocation mechanism of one stolen token, applied to a population.</li>
+<li><strong>Contain the partner estate (Halden IT, with Enterprise One).</strong> 05:10: the AD FS farm is isolated from the network except for the response team's access; <code>user042</code>'s account is disabled and the attacker's registered authenticator removed; <code>svc-adfs</code> and the other roasted service accounts get new random 120-character passwords (moving to gMSA in the remediation plan).</li>
+<li><strong>First <code>krbtgt</code> reset (Halden AD).</strong> 06:00: the attacker had domain user rights and service-account credentials; golden tickets cannot be excluded. The first reset is made; replication is verified.</li>
+<li><strong>Token-signing key, first rotation (Halden AD FS).</strong> 07:30: a new token-signing key is generated in Halden's newly provisioned HSM partition (the remediation that would have prevented step 6 of the attack) and made primary urgently.</li>
+<li><strong>Second <code>krbtgt</code> reset.</strong> 16:30, more than ten hours after the first, per CISA's guidance; replication verified.</li>
+<li><strong>Token-signing key, second rotation.</strong> 16:45: a second new certificate is created, so that no relying party retains the stolen one as "previous" (Lab 45 <code>test_retains_previous_requires_rotating_twice</code>). Halden's metadata now contains only the second certificate.</li>
+<li><strong>Credentials of affected users.</strong> 17:00: every Halden user whose account was sprayed (140) is required to change their password at next sign-in, and RISC <code>account-credential-change-required</code> events are sent; <code>user101</code> re-registers her authenticators through proofed recovery.</li>
+<li><strong>Check the plan (Lab 45).</strong> Before restoring trust, the incident commander runs the recorded order through <code>check_plan()</code>: no violations.</li>
+<li><strong>Restore trust (C-06).</strong> 8 November, 10:00: Enterprise One re-pins the new certificate at C-06, enables the Halden IdP for a 20-person pilot group with step-up at Enterprise One for <code>partner-finance-admin</code>, and widens to all Halden users after 48 hours without ITDR-05 or ITDR-01b alerts.</li>
+<li><strong>Final state.</strong> The stolen key is trusted nowhere; attacker persistence (authenticator, service-account credentials, tickets) is removed; Halden users are signed in with new credentials; partner roles are narrowed for 30 days; Chapter 55's reports are filed; and the migration of Halden users to C-01 (Chapter 60) is brought forward from the second quarter to the first.</li>
+</ol>
+<p><strong>Failure branch — trust restored too early.</strong> Suppose, under business pressure, Halden rotates the token-signing key once at 05:00 — before the farm is isolated and the roasted service accounts are reset (step 4) — and Enterprise One re-pins and restores the trust straight away. <code>svc-adfs</code> still has its cracked password. The attacker, still holding it, reads the new key from the farm and resumes forging at 09:00 the next morning. ITDR-05 fires again; the response starts over, now with a second regulatory update. Lab 45's <code>check_plan()</code> rejects this order, beginning with "rotate_token_signing_first before isolate_adfs_farm, reset_service_accounts" and "repin_broker before rotate_token_signing_second"; even when the service accounts are reset first, restoring trust after one rotation is rejected with "repin_broker before rotate_token_signing_second" and "missing reset_krbtgt_second" (<code>test_restoring_trust_before_double_rotation_is_rejected</code>).</p>
+<p><strong>Failure branch — rotated once.</strong> Suppose step 8 is skipped. A relying party of Halden's AD FS that retains the previous certificate (Halden's own Microsoft 365 tenant, in this scenario) continues to accept assertions signed with the stolen key. The Enterprise One broker is safe — it pins exactly one certificate — but Halden's own estate is not. This is why the Microsoft guidance creates two certificates.</p>
+<h2 id="566-failure-modes">56.6 Failure modes</h2>
+<h3 id="5661-operational-failure-modes">56.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response through compromised channels</td>
+<td>Incident chat authenticated by the compromised IdP</td>
+<td>Attacker watches and adapts</td>
+<td>Out-of-band channel and break-glass identities, tested</td>
+</tr>
+<tr>
+<td>Relying-party inventory missing</td>
+<td>Nobody knows who trusts the key</td>
+<td>Long exposure window</td>
+<td>Inventory with JWKS cache settings (Section 56.8.2)</td>
+</tr>
+<tr>
+<td>Sign-in storm after mass revocation</td>
+<td>All users re-authenticate at once</td>
+<td>IdP and help desk overload</td>
+<td>Staggered revocation; capacity headroom (Chapter 60)</td>
+</tr>
+<tr>
+<td>Emergency rotation breaks relying parties</td>
+<td>TTL-only caches reject the new key</td>
+<td>Outage for real users</td>
+<td>Refetch on unknown <code>kid</code>; short TTLs</td>
+</tr>
+<tr>
+<td>Persistence missed</td>
+<td>Only the obvious credential reset</td>
+<td>Re-compromise</td>
+<td>Persistence checklist (authenticators, grants, app credentials, federation, mailbox rules)</td>
+</tr>
+<tr>
+<td>Evidence destroyed by response</td>
+<td>Reimaging before collection</td>
+<td>Unprovable timeline</td>
+<td>Preserve first (Chapter 55)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.4 — Operational failure modes of identity incident response.</em></p>
+<h3 id="5662-common-mistakes">56.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Resetting the password and closing the ticket.</strong> Sessions, tokens and authenticators survive.</li>
+<li><strong>Rotating a key while the account that reads it is compromised.</strong></li>
+<li><strong>Rotating once where systems remember the previous value.</strong></li>
+<li><strong>Disabling all federation instead of one partner.</strong> Containment should be proportionate.</li>
+<li><strong>No pre-approved emergency changes.</strong> Waiting for a change board during a key compromise extends the window.</li>
+</ul>
+<h2 id="567-trade-offs">56.7 Trade-offs</h2>
+<h3 id="5671-decisions">56.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Containment scope</td>
+<td>Cut one trust edge; disable a population; disable all federation</td>
+<td>The narrowest edge that stops the attacker's path</td>
+<td>Wider scope = more business disruption</td>
+</tr>
+<tr>
+<td>Speed vs completeness of rotation</td>
+<td>Emergency (no overlap); scheduled (overlap)</td>
+<td>Emergency when the key is known stolen</td>
+<td>Outage for relying parties that cannot refetch</td>
+</tr>
+<tr>
+<td>Bulk revocation timing</td>
+<td>Immediate for all; staggered</td>
+<td>Immediate for the compromised population; staggered for precautionary scope</td>
+<td>Storm vs exposure</td>
+</tr>
+<tr>
+<td>Automated containment</td>
+<td>Automatic session revocation; human-approved trust cuts</td>
+<td>Automate per-user revocation; humans cut trust edges</td>
+<td>Mis-fires vs delay</td>
+</tr>
+<tr>
+<td>Rebuild vs clean</td>
+<td>Rebuild the IdP or directory; clean in place</td>
+<td>Rebuild when persistence cannot be bounded</td>
+<td>Weeks of work vs residual doubt</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.5 — Incident response decisions.</em></p>
+<h3 id="5672-comparison-with-alternatives">56.7.2 Comparison with alternatives</h3>
+<p>Against "rebuild everything", targeted recovery is faster and riskier: it relies on finding every persistence mechanism. Against "wait and watch", immediate containment loses intelligence about the attacker but ends harm. Enterprise One's default for partner-IdP compromise is immediate edge cut, targeted eviction, and rebuild only if persistence cannot be bounded within 48 hours.</p>
+<h3 id="5673-when-not-to-use-it">56.7.3 When not to use it</h3>
+<ul>
+<li><strong><code>krbtgt</code> resets for cloud-only incidents.</strong> If the attacker never had domain access, a double reset causes outage risk for no benefit. Reset service accounts and directory secrets the attacker actually touched.</li>
+<li><strong>Emergency key rotation for a suspected but unconfirmed exposure of a key in an HSM.</strong> If the HSM audit shows only the IdP signed, schedule a normal rotation (Chapter 60) instead of breaking relying parties.</li>
+<li><strong>Mass password resets as reassurance.</strong> Resetting 10,000 passwords after a single-user compromise trains users to accept reset prompts — a phishing gift — and does not touch tokens. Reset the affected population.</li>
+<li><strong>Disabling all federation.</strong> Cut the compromised partner's edge; leave the other 499 partners working.</li>
+<li><strong>Rebuilding the IdP when configuration is in code and diffable.</strong> Restore known-good configuration and rotate secrets; rebuild only if you cannot prove what changed.</li>
+</ul>
+<h2 id="568-production-reality">56.8 Production reality</h2>
+<h3 id="5681-playbooks-and-roles">56.8.1 Playbooks and roles</h3>
+<p>Enterprise One keeps a playbook per class of Table 56.2, each with roles (incident commander, identity on-call, directory on-call, partner liaison, legal, communications), pre-approved emergency changes (disable a partner IdP; revoke a population's sessions; emergency key rotation), the commands or console paths, and the evidence each step must leave. Playbooks are exercised: the Halyard drill (Lab 45 plus a tabletop) runs twice a year.</p>
+<h3 id="5682-relying-party-inventory">56.8.2 Relying-party inventory</h3>
+<p>Every relying party of C-01, C-03, C-06 and C-07 is registered (LF-07) with its validation library, JWKS cache lifetime, refetch behaviour, whether it introspects, whether it receives CAEP, and an owner. The inventory turns Figure 56.2 from a lab result into a per-incident exposure estimate.</p>
+<h3 id="5683-out-of-band-and-break-glass">56.8.3 Out-of-band and break-glass</h3>
+<p>An out-of-band bridge (telephony and a messaging workspace authenticated by a separate identity provider), printed contact lists, and break-glass identities for C-01, C-10 and C-13 are maintained and tested quarterly (Chapter 60, Section 60.4.10).</p>
+<h2 id="569-security">56.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Playbooks; break-glass credentials; out-of-band channels; pre-approved emergency changes; case data</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>The same attacker, still present; insiders exploiting emergency powers; social engineers impersonating responders</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Incident chat; ticketing; emergency change process; help desk during mass resets</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-8 (privileged plane); TB-7 (partner coordination); TB-9 (key rotation)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Attacker reads the incident channel (Information disclosure); impersonates a responder to the help desk (Spoofing); abuses emergency change to add persistence (Elevation of privilege); triggers mass revocation as a distraction (Denial of service)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Out-of-band channels; responder verification by call-back; emergency changes through C-13 with two-person approval; break-glass use alerts</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Alerts on break-glass use and emergency changes; review of all changes made during the incident</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Post-incident review of every emergency change; rotation of break-glass credentials after use</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 56.6 — Threat model of the incident response process.</em></p>
+<h2 id="5610-practice">56.10 Practice</h2>
+<h3 id="56101-practical-implementation-lab-45">56.10.1 Practical implementation: Lab 45</h3>
+<p>Lab 45 (<code>labs/lab-45-key-compromise-drill/</code>), part one, runs an emergency rotation against four relying-party behaviours and measures exposure; shows the new key breaking TTL-only relying parties; shows "keeps previous" relying parties needing two rotations; checks Halyard's recovery plan against its dependencies; and counts family revocations. 11 tests. Deviation (recorded): in-process issuer and relying-party models on a simulated clock rather than Keycloak, Lab 06's RP and Lab 39's receiver.</p>
+<h3 id="56102-exercises">56.10.2 Exercises</h3>
+<ol>
+<li>Add a relying party that introspects every request to Lab 45 and measure its exposure. What does it cost in latency and AS load at Enterprise One's 8,000 requests per second (Appendix A, §1.3)?</li>
+<li>Extend <code>RECOVERY_DEPENDENCIES</code> with "remove attacker authenticators" and "review OAuth grants". Where do they belong in the order?</li>
+<li>Write the playbook for a compromise of C-07's signing key (M2M tokens for 500 partners). Which partners can refetch keys automatically, and how would you find out?</li>
+<li>Plan bulk revocation for 10,000 employees. C-01's normal volume is about 40,000 workforce authentications per day (Appendix A, §1.3, illustrative). What peak rate results if everyone signs in again within one hour, and how would you stagger it?</li>
+</ol>
+<h3 id="56103-investigation-circleci-january-2023">56.10.3 Investigation: CircleCI (January 2023)</h3>
+<p>Read CircleCI's "CircleCI incident report for January 4, 2023 security incident". CircleCI states that malware was deployed to an engineer's laptop on 16 December 2022 and was not detected by its antivirus; that the malware executed session-cookie theft, enabling the attacker to impersonate the employee with a valid, 2FA-backed SSO session and reach a subset of production systems; that unauthorized access began on 19 December and exfiltration occurred on 22 December; that customer environment variables, tokens and keys were taken, and that encryption keys were extracted from a running process; and that customers who stored secrets during the period should assume they were accessed and rotate them. CircleCI added step-up authentication for employees with production access, restricted production access, and added detections for the malware's behaviours.</p>
+<p>Questions: (a) Which artefact let the attacker bypass 2FA, and which Enterprise One control (Chapters 10, 14) would have bound it? (b) Why could CircleCI not revoke its customers' secrets itself, and what does that imply for Enterprise One's use of CI platforms (Chapter 29: federation instead of stored secrets)? (c) Draft Enterprise One's response if its CI provider published this report tomorrow: which secrets would need rotating (AF-14 uses OIDC federation; which secrets remain?), in what order, and how would you prove completion? (d) What does "assume they have been accessed" mean for Chapter 55's evidence?</p>
+<h3 id="56104-architecture-challenge">56.10.4 Architecture challenge</h3>
+<p>Design the response to a compromise of Enterprise One's own customer IdP signing key (C-03), trusted by the mobile app, 100 APIs and the BFF (Chapter 46). Specify containment (what edge can you cut without stopping all customers?), invalidation (2,000,000 customers' sessions — all, or a subset?), rotation (JWKS behaviour of each consumer class), customer communication, and how DPoP binding (AF-04) changes the attacker's ability to use tokens it forges. Record the order and check it with Lab 45's <code>check_plan()</code> after adding your steps.</p>
+<h3 id="56105-review-questions">56.10.5 Review questions</h3>
+<ol>
+<li>Why does a password reset not end an identity incident?</li>
+<li>What is the first containment move in a partner-IdP compromise, and why does it work regardless of the stolen key?</li>
+<li>Why does refetch-on-unknown-<code>kid</code> not shorten the exposure window after an emergency rotation?</li>
+<li>Which systems in Enterprise One's estate require rotating twice, and why?</li>
+<li>Name three persistence mechanisms an identity attacker leaves, and how each is removed.</li>
+<li>When should the identity provider be rebuilt rather than cleaned?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Identity incidents leave state across sessions, tokens, keys and trust relationships; recover the identity graph, not the host.</li>
+<li>Contain by cutting the trust edge in use, then invalidate what crossed it.</li>
+<li>Restore trust last, in dependency order, and check the order mechanically.</li>
+<li>Rotate twice where systems remember once; reset <code>krbtgt</code> twice with propagation time between.</li>
+<li>Short token lifetimes, short JWKS caches and push signals bound the exposure window more than any heroic response.</li>
+<li>Respond through channels the attacker cannot see.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Microsoft, "Emergency rotation of the AD FS certificates" — two-certificate rotation, refresh-token revocation and partner updates.</li>
+<li>CISA Eviction Strategies Tool, countermeasure CM0050 "Reset Kerberos Ticket Granting Ticket (KRBTGT) Password Twice".</li>
+<li>Microsoft, "Active Directory Forest Recovery — Reset the krbtgt password".</li>
+<li>CircleCI, January 2023 incident report — secret rotation at scale.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Microsoft Learn, "Emergency rotation of the AD FS certificates" — https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-emergency-ad-fs-certificate-rotation (accessed 2026-11-24).</li>
+<li>CISA, Eviction Strategies Tool, CM0050 — https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0050 (accessed 2026-11-24).</li>
+<li>Microsoft Learn, "AD Forest Recovery — Resetting the krbtgt password" — https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery-resetting-the-krbtgt-password (accessed 2026-11-24).</li>
+<li>CircleCI incident report — https://circleci.com/blog/jan-4-2023-incident-report (accessed 2026-11-24).</li>
+<li>OpenID CAEP 1.0 and RISC 1.0 (OpenID Final) — https://openid.net/specs/ (accessed 2026-11-24).</li>
+<li>RFC 7009 (OAuth 2.0 Token Revocation, Proposed Standard); RFC 7517 (JSON Web Key) — https://www.rfc-editor.org/.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch55.html">← Chapter 55</a><a href="ch57.html">Chapter 57 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#561-why">56.1 Why</a><a href="#562-foundations">56.2 Foundations</a><a href="#563-mental-models">56.3 Mental models</a><a href="#564-mechanics">56.4 Mechanics</a><a href="#565-end-to-end-flows">56.5 End-to-end flows</a><a href="#566-failure-modes">56.6 Failure modes</a><a href="#567-trade-offs">56.7 Trade-offs</a><a href="#568-production-reality">56.8 Production reality</a><a href="#569-security">56.9 Security</a><a href="#5610-practice">56.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

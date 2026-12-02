@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 40A — Shared Signals: SSF, CAEP and RISC — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html" aria-current="page"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VI · Zero Trust Architecture</div><h1>Chapter 40A — Shared Signals: SSF, CAEP and RISC</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Continuous evaluation (Chapter 40) needs news to travel: the IdP that disables an account must tell every application holding a session for it; the device manager that sees endpoint protection stop must tell every enforcement point that admitted the device; the SaaS provider that sees a session used from a new continent must tell the customer's risk engine. Inside one product, that is an internal message. Across products and organisations it needs a standard — signed messages with agreed meanings, a way to subscribe, and a way to deliver.</p>
+<p>The OpenID <strong>Shared Signals Framework</strong> (SSF) 1.0 is that standard, with two event profiles: the <strong>Continuous Access Evaluation Profile</strong> (CAEP) 1.0 for session-level events and the <strong>Risk Incident Sharing and Coordination</strong> (RISC) profile 1.0 for account-level events. All three became OpenID Final Specifications on 29 August 2025. They build on IETF work: <strong>Security Event Tokens</strong> (RFC 8417), <strong>push</strong> and <strong>poll</strong> delivery over HTTP (RFC 8935, RFC 8936) and <strong>subject identifiers</strong> (RFC 9493). This chapter explains each layer — the token, the subject, the stream and its management, delivery, verification — and the security properties a transmitter and a receiver must enforce. Lab 39 implements a transmitter and receiver over HTTPS with real signatures. The walkthrough extends flagship scenario FS-08 across organisations, and the investigation analyses the CircleCI incident disclosed in January 2023.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe a Security Event Token and the SSF rules for its claims.</li>
+<li>Identify subjects with RFC 9493 identifier formats and SSF complex subjects.</li>
+<li>Configure an SSF stream: metadata discovery, creation, events, subjects, status.</li>
+<li>Implement push and poll delivery and validate SETs before acknowledging them.</li>
+<li>Choose CAEP or RISC events for a scenario.</li>
+<li>Defend a transmitter and a receiver against forged, replayed and harvesting requests.</li>
+</ol>
+<h2 id="40a1-why">40A.1 Why</h2>
+<h3 id="40a11-historical-background">40A.1.1 Historical background</h3>
+<p>Before shared signals, revocation across systems used three imperfect tools, each with a known limit. <strong>Token and session lifetimes</strong> bounded the damage but did not stop it (Chapter 40). <strong>Logout protocols</strong> — OpenID Connect back-channel logout and SAML single logout — ended sessions when a user signed out, but carried only "logged out", not "disabled", "credential compromised" or "device non-compliant" (Chapter 10). <strong>Proprietary webhooks</strong> between a vendor and its customers carried richer events, each with its own format, authentication and semantics, so every integration was bespoke.</p>
+<p>The standards came in layers. The IETF's Security Events working group published the <strong>Security Event Token</strong> in July 2018 (RFC 8417): a JWT that states that a security event happened to a subject. It followed with <strong>push-based</strong> and <strong>poll-based</strong> delivery of SETs over HTTP in November 2020 (RFC 8935, RFC 8936) and <strong>subject identifiers</strong> for SETs in December 2023 (RFC 9493). In the OpenID Foundation, the Shared Signals working group defined the <strong>Shared Signals Framework</strong> for streams between transmitters and receivers, and two profiles of events: <strong>RISC</strong>, for account-level security events, and <strong>CAEP</strong>, for continuous access evaluation. All three were published as OpenID Final Specifications on 29 August 2025, and the Foundation announced their approval on 2 September 2025. For provisioning state rather than security events, SCIM has its own SET profile, RFC 9967 (May 2026; Chapter 19).</p>
+<h3 id="40a12-problems-being-solved">40A.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Cross-organisation revocation</strong>: an IdP's disablement takes effect in SaaS tenants and partner applications within seconds, not at token expiry (R-11).</li>
+<li><strong>Shared risk</strong>: a relying party's observation (session replay, new device) reaches the IdP's risk engine, and the reverse.</li>
+<li><strong>One format and contract</strong> instead of a webhook per vendor.</li>
+<li><strong>Verifiable delivery</strong>: receivers can check that a stream is alive.</li>
+<li><strong>Privacy-aware subjects</strong>: events identify subjects in agreed formats, with controls on who learns what.</li>
+</ul>
+<h2 id="40a2-foundations">40A.2 Foundations</h2>
+<h3 id="40a21-where-this-sits">40A.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch40a-where" aria-labelledby="fig-ch40a-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40A.0</div><div class="ifig-title" id="fig-ch40a-where-t">Where the Shared Signals Framework sits in the human identity lifecycle</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 500" style="max-width:936px;margin:0 auto" role="img" aria-label="Where the Shared Signals Framework sits in the human identity lifecycle. Canonical diagram CD-2 (Human identity lifecycle) with these components highlighted: 8 Access evaluation (step 8); 11 Revocation (step 11); IGA (C-11); Workforce IdP (C-01); Logging (C-38); Apps and SaaS (300 apps); SIEM / ITDR (C-29); Shared Signals (C-30)."><defs><marker id="ch40a-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch40a-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="STEPS"><rect x="2" y="9" width="896" height="180" rx="12"/><text x="14" y="26"><tspan x="14" dy="0">The fourteen lifecycle steps</tspan></text></g><g class="gf-g hl" data-id="SYS"><rect x="8" y="210.8" width="894" height="280.5" rx="12"/><text x="20" y="227.8"><tspan x="20" dy="0">Systems that perform the steps at Enterprise One</tspan></text></g><g class="gf-e solid" data-id="LS-01&gt;LS-02" data-from="LS-01" data-to="LS-02" style="--d:35ms"><path d="M130,64 L140,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-02&gt;LS-03" data-from="LS-02" data-to="LS-03" style="--d:70ms"><path d="M256,64 L266,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-03&gt;LS-04" data-from="LS-03" data-to="LS-04" style="--d:105ms"><path d="M382,64 L392,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-04&gt;LS-05" data-from="LS-04" data-to="LS-05" style="--d:140ms"><path d="M508,64 L518,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-05&gt;LS-06" data-from="LS-05" data-to="LS-06" style="--d:175ms"><path d="M634,64 L644,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-06&gt;LS-07" data-from="LS-06" data-to="LS-07" style="--d:210ms"><path d="M760,64 L770,64" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-07&gt;LS-08" data-from="LS-07" data-to="LS-08" style="--d:455ms"><path d="M828,85.2 L828,119" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-08&gt;LS-09" data-from="LS-08" data-to="LS-09" style="--d:455ms"><path d="M770,148 L760,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-09&gt;LS-10" data-from="LS-09" data-to="LS-10" style="--d:420ms"><path d="M644,148 L634,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-10&gt;LS-11" data-from="LS-10" data-to="LS-11" style="--d:385ms"><path d="M518,148 L508,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-11&gt;LS-12" data-from="LS-11" data-to="LS-12" style="--d:350ms"><path d="M392,148 L382,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-12&gt;LS-13" data-from="LS-12" data-to="LS-13" style="--d:315ms"><path d="M266,148 L256,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="LS-13&gt;LS-14" data-from="LS-13" data-to="LS-14" style="--d:280ms"><path d="M140,148 L130,148" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:525ms"><path d="M140,278 L205,278" marker-end="url(#ch40a-where-a)"/><text x="172" y="252" text-anchor="middle">joiner, mover, leaver</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:560ms"><path d="M325,278 L395,278" marker-end="url(#ch40a-where-a)"/><text x="360" y="252" text-anchor="middle">accounts, groups</text></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:700ms"><path d="M265,299.2 L265,346.8" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="C-37&gt;APPS" data-from="C-37" data-to="APPS" style="--d:735ms"><path d="M325,368 L395,368" marker-end="url(#ch40a-where-a)"/><text x="360" y="364" text-anchor="middle">SCIM</text></g><g class="gf-e solid hl" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:735ms"><path d="M455,299.2 L455,346.8" marker-end="url(#ch40a-where-a)"/><text x="455" y="327" text-anchor="middle">SSO</text></g><g class="gf-e solid" data-id="P-EMP&gt;C-08" data-from="P-EMP" data-to="C-08" style="--d:630ms"><path d="M770,278 L705,278" marker-end="url(#ch40a-where-a)"/><text x="738" y="252" text-anchor="middle">enrol, verify</text></g><g class="gf-e solid" data-id="C-08&gt;C-01" data-from="C-08" data-to="C-01" style="--d:595ms"><path d="M585,278 L515,278" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid" data-id="C-02&gt;C-01" data-from="C-02" data-to="C-01" style="--d:770ms"><path d="M645,347 L645,330 Q645,322 637,322 L498,322 Q490,322 490,314 L490,299" marker-end="url(#ch40a-where-a)"/><text x="567" y="326" text-anchor="middle">sync</text></g><g class="gf-e dotted" data-id="APPS&gt;C-15" data-from="APPS" data-to="C-15" style="--d:805ms"><path d="M515,376 L532,376 Q540,376 540,384 L540,404 Q540,412 548,412 L822,412 Q830,412 830,404 L830,389" marker-end="url(#ch40a-where-a)"/><text x="700" y="416" text-anchor="middle">access evaluation</text></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:840ms"><path d="M80,389.2 L80,436.8" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e solid hl" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:875ms"><path d="M140,464 L205,464" marker-end="url(#ch40a-where-a)"/></g><g class="gf-e dotted hl" data-id="C-11&gt;C-30" data-from="C-11" data-to="C-30" style="--d:875ms"><path d="M205,290 L180,290 Q172,290 172,298 L172,442 Q172,450 180,450 L205,450" marker-end="url(#ch40a-where-a)"/><text x="172" y="412" text-anchor="middle">leaver</text></g><g class="gf-e solid hl" data-id="C-30&gt;APPS" data-from="C-30" data-to="APPS" style="--d:875ms"><path d="M325,458 L447,458 Q455,458 455,450 L455,389.2" marker-end="url(#ch40a-where-a)"/><text x="400" y="454" text-anchor="middle">session revoked</text></g><g class="gf-e dotted hl" data-id="APPS&gt;C-38" data-from="APPS" data-to="C-38" style="--d:735ms"><path d="M405,389 L405,395.5 Q405,402 398.5,402 L158,402 Q150,402 150,394 L150,373 Q150,368 145,368 L140,368" marker-end="url(#ch40a-where-a)"/><text x="300" y="406" text-anchor="middle">events</text></g><g class="gf-n L-gov" data-id="LS-01" tabindex="0" role="button" aria-label="1 Creation (step 1): HR creates the worker record (C-12); IGA creates the identity (C-11)." style="--d:0ms"><rect class="gf-box" x="14" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="61.2" text-anchor="middle">1 Creation</text><text class="gf-id" x="72" y="77.2" text-anchor="middle">step 1</text></g><g class="gf-n L-gov" data-id="LS-02" tabindex="0" role="button" aria-label="2 Proofing (step 2): Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)." style="--d:35ms"><rect class="gf-box" x="140" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="61.2" text-anchor="middle">2 Proofing</text><text class="gf-id" x="198" y="77.2" text-anchor="middle">step 2</text></g><g class="gf-n L-gov" data-id="LS-03" tabindex="0" role="button" aria-label="3 Enrollment (step 3): The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)." style="--d:70ms"><rect class="gf-box" x="266" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="61.2" text-anchor="middle">3 Enrollment</text><text class="gf-id" x="324" y="77.2" text-anchor="middle">step 3</text></g><g class="gf-n L-gov" data-id="LS-04" tabindex="0" role="button" aria-label="4 Credential issuance (step 4): Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)." style="--d:105ms"><rect class="gf-box" x="392" y="35" width="116" height="58" rx="8"/><rect class="gf-bar" x="393" y="36" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="53.5" text-anchor="middle">4 Credential</text><text class="gf-t" x="450" y="69" text-anchor="middle">issuance</text><text class="gf-id" x="450" y="85" text-anchor="middle">step 4</text></g><g class="gf-n L-gov" data-id="LS-05" tabindex="0" role="button" aria-label="5 Authentication (step 5): The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)." style="--d:140ms"><rect class="gf-box" x="518" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="61.2" text-anchor="middle">5 Authentication</text><text class="gf-id" x="576" y="77.2" text-anchor="middle">step 5</text></g><g class="gf-n L-gov" data-id="LS-06" tabindex="0" role="button" aria-label="6 Authorization (step 6): Entitlements come from IGA-governed roles and from policy (C-11, C-15)." style="--d:175ms"><rect class="gf-box" x="644" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="61.2" text-anchor="middle">6 Authorization</text><text class="gf-id" x="702" y="77.2" text-anchor="middle">step 6</text></g><g class="gf-n L-gov" data-id="LS-07" tabindex="0" role="button" aria-label="7 Delegation (step 7): Approvals and agents act with bounded, recorded delegation (C-17)." style="--d:210ms"><rect class="gf-box" x="770" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="828" y="61.2" text-anchor="middle">7 Delegation</text><text class="gf-id" x="828" y="77.2" text-anchor="middle">step 7</text></g><g class="gf-n L-gov hl" data-id="LS-08" tabindex="0" role="button" aria-label="8 Access evaluation (step 8): Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)." style="--d:455ms"><rect class="gf-box" x="770" y="119" width="116" height="58" rx="8"/><rect class="gf-bar" x="771" y="120" width="4" height="56" rx="2"/><text class="gf-t" x="828" y="137.5" text-anchor="middle">8 Access</text><text class="gf-t" x="828" y="153" text-anchor="middle">evaluation</text><text class="gf-id" x="828" y="169" text-anchor="middle">step 8</text></g><g class="gf-n L-gov" data-id="LS-09" tabindex="0" role="button" aria-label="9 Monitoring (step 9): Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)." style="--d:420ms"><rect class="gf-box" x="644" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="145.2" text-anchor="middle">9 Monitoring</text><text class="gf-id" x="702" y="161.2" text-anchor="middle">step 9</text></g><g class="gf-n L-gov" data-id="LS-10" tabindex="0" role="button" aria-label="10 Rotation (step 10): Credentials and keys are rotated on schedule and after incidents (C-08, C-26)." style="--d:385ms"><rect class="gf-box" x="518" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="145.2" text-anchor="middle">10 Rotation</text><text class="gf-id" x="576" y="161.2" text-anchor="middle">step 10</text></g><g class="gf-n L-gov hl" data-id="LS-11" tabindex="0" role="button" aria-label="11 Revocation (step 11): Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)." style="--d:350ms"><rect class="gf-box" x="392" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="393" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="145.2" text-anchor="middle">11 Revocation</text><text class="gf-id" x="450" y="161.2" text-anchor="middle">step 11</text></g><g class="gf-n L-gov" data-id="LS-12" tabindex="0" role="button" aria-label="12 Suspension (step 12): Access is suspended during leave or an investigation (C-11, C-01)." style="--d:315ms"><rect class="gf-box" x="266" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="145.2" text-anchor="middle">12 Suspension</text><text class="gf-id" x="324" y="161.2" text-anchor="middle">step 12</text></g><g class="gf-n L-gov" data-id="LS-13" tabindex="0" role="button" aria-label="13 Termination (step 13): Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)." style="--d:280ms"><rect class="gf-box" x="140" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="145.2" text-anchor="middle">13 Termination</text><text class="gf-id" x="198" y="161.2" text-anchor="middle">step 13</text></g><g class="gf-n L-gov" data-id="LS-14" tabindex="0" role="button" aria-label="14 Audit (step 14): Evidence of who had which access, and who used it, is retained (C-29, C-11)." style="--d:245ms"><rect class="gf-box" x="14" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="145.2" text-anchor="middle">14 Audit</text><text class="gf-id" x="72" y="161.2" text-anchor="middle">step 14</text></g><g class="gf-n L-gov" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)." style="--d:490ms"><rect class="gf-box" x="20" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="275.2" text-anchor="middle">HR system</text><text class="gf-id" x="80" y="291.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications." style="--d:525ms"><rect class="gf-box" x="205" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="275.2" text-anchor="middle">IGA</text><text class="gf-id" x="265" y="291.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers." style="--d:560ms"><rect class="gf-box" x="395" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="275.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="455" y="291.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Enrolment and verification of device-bound passkeys and other authenticators." style="--d:595ms"><rect class="gf-box" x="585" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="275.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="645" y="291.2" text-anchor="middle">C-08</text></g><g class="gf-n L-principal actor" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): The person whose identity this is." style="--d:630ms"><rect class="gf-box" x="770" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="275.2" text-anchor="middle">Employee</text><text class="gf-id" x="830" y="291.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging (C-38): Logging pipeline: collects events from the IdP, applications and PDP in a common schema." style="--d:665ms"><rect class="gf-box" x="20" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="365.2" text-anchor="middle">Logging</text><text class="gf-id" x="80" y="381.2" text-anchor="middle">C-38</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Pushes create, update and deactivate operations to applications and SaaS." style="--d:700ms"><rect class="gf-box" x="205" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="365.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="265" y="381.2" text-anchor="middle">C-37</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Apps and SaaS (300 apps): Relying parties and SCIM service providers holding local accounts and sessions." style="--d:735ms"><rect class="gf-box" x="395" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="365.2" text-anchor="middle">Apps and SaaS</text><text class="gf-id" x="455" y="381.2" text-anchor="middle">300 apps</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01." style="--d:770ms"><rect class="gf-box" x="585" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="365.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="645" y="381.2" text-anchor="middle">C-02</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Evaluates entitlements and attributes at access time." style="--d:805ms"><rect class="gf-box" x="770" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="365.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="830" y="381.2" text-anchor="middle">C-15</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Monitors use of the identity; detects anomalies and stale access." style="--d:840ms"><rect class="gf-box" x="20" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="455.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="80" y="471.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Sends CAEP session-revoked and credential-change events to relying parties." style="--d:875ms"><rect class="gf-box" x="205" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="455.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="265" y="471.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>8 Access evaluation</td><td>LS-08</td><td>Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19).</td><td>← LS-07; → LS-09</td></tr><tr><td>11 Revocation</td><td>LS-11</td><td>Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01).</td><td>← LS-10; → LS-12</td></tr><tr><td>IGA</td><td>C-11</td><td>Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: The leaver workflow triggers session revocation for the subject (FS-08).</td><td>← C-12; → C-01 (accounts, groups); → C-37; → C-30 (leaver)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers.</td><td>← C-11; → APPS (SSO); ← C-08; ← C-02</td></tr><tr><td>Logging</td><td>C-38</td><td>Logging pipeline: collects events from the IdP, applications and PDP in a common schema.</td><td>→ C-29; ← APPS</td></tr><tr><td>Apps and SaaS</td><td>APPS</td><td>Relying parties and SCIM service providers holding local accounts and sessions. In this chapter: Receivers: the access proxy, the API gateway, BFFs and SaaS tenants that end sessions on CAEP events.</td><td>← C-37; ← C-01; → C-15 (access evaluation); ← C-30; → C-38 (events)</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Monitors use of the identity; detects anomalies and stale access.</td><td>← C-38; → C-30</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>Sends CAEP session-revoked and credential-change events to relying parties. In this chapter: Shared Signals hub: receives SETs from IdPs, IGA and SIEM, and transmits them to subscribed receivers over SSF streams (Lab 39).</td><td>← C-29; ← C-11; → APPS (session revoked)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch40a-where", {"nodes": {"LS-01": {"t": "1 Creation", "s": "step 1", "d": "HR creates the worker record (C-12); IGA creates the identity (C-11)."}, "LS-02": {"t": "2 Proofing", "s": "step 2", "d": "Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)."}, "LS-03": {"t": "3 Enrollment", "s": "step 3", "d": "The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)."}, "LS-04": {"t": "4 Credential issuance", "s": "step 4", "d": "Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)."}, "LS-05": {"t": "5 Authentication", "s": "step 5", "d": "The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)."}, "LS-06": {"t": "6 Authorization", "s": "step 6", "d": "Entitlements come from IGA-governed roles and from policy (C-11, C-15)."}, "LS-07": {"t": "7 Delegation", "s": "step 7", "d": "Approvals and agents act with bounded, recorded delegation (C-17)."}, "LS-08": {"t": "8 Access evaluation", "s": "step 8", "d": "Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)."}, "LS-09": {"t": "9 Monitoring", "s": "step 9", "d": "Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)."}, "LS-10": {"t": "10 Rotation", "s": "step 10", "d": "Credentials and keys are rotated on schedule and after incidents (C-08, C-26)."}, "LS-11": {"t": "11 Revocation", "s": "step 11", "d": "Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)."}, "LS-12": {"t": "12 Suspension", "s": "step 12", "d": "Access is suspended during leave or an investigation (C-11, C-01)."}, "LS-13": {"t": "13 Termination", "s": "step 13", "d": "Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)."}, "LS-14": {"t": "14 Audit", "s": "step 14", "d": "Evidence of who had which access, and who used it, is retained (C-29, C-11)."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: The leaver workflow triggers session revocation for the subject (FS-08)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Enrolment and verification of device-bound passkeys and other authenticators."}, "P-EMP": {"t": "Employee", "s": "P-EMP", "d": "The person whose identity this is."}, "C-38": {"t": "Logging", "s": "C-38", "d": "Logging pipeline: collects events from the IdP, applications and PDP in a common schema."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Pushes create, update and deactivate operations to applications and SaaS."}, "APPS": {"t": "Apps and SaaS", "s": "300 apps", "d": "Relying parties and SCIM service providers holding local accounts and sessions. In this chapter: Receivers: the access proxy, the API gateway, BFFs and SaaS tenants that end sessions on CAEP events."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Evaluates entitlements and attributes at access time."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Monitors use of the identity; detects anomalies and stale access."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Sends CAEP session-revoked and credential-change events to relying parties. In this chapter: Shared Signals hub: receives SETs from IdPs, IGA and SIEM, and transmits them to subscribed receivers over SSF streams (Lab 39)."}}, "edges": [["LS-01>LS-02", "LS-01", "LS-02", ""], ["LS-02>LS-03", "LS-02", "LS-03", ""], ["LS-03>LS-04", "LS-03", "LS-04", ""], ["LS-04>LS-05", "LS-04", "LS-05", ""], ["LS-05>LS-06", "LS-05", "LS-06", ""], ["LS-06>LS-07", "LS-06", "LS-07", ""], ["LS-07>LS-08", "LS-07", "LS-08", ""], ["LS-08>LS-09", "LS-08", "LS-09", ""], ["LS-09>LS-10", "LS-09", "LS-10", ""], ["LS-10>LS-11", "LS-10", "LS-11", ""], ["LS-11>LS-12", "LS-11", "LS-12", ""], ["LS-12>LS-13", "LS-12", "LS-13", ""], ["LS-13>LS-14", "LS-13", "LS-14", ""], ["C-12>C-11", "C-12", "C-11", "joiner, mover, leaver"], ["C-11>C-01", "C-11", "C-01", "accounts, groups"], ["C-11>C-37", "C-11", "C-37", ""], ["C-37>APPS", "C-37", "APPS", "SCIM"], ["C-01>APPS", "C-01", "APPS", "SSO"], ["P-EMP>C-08", "P-EMP", "C-08", "enrol, verify"], ["C-08>C-01", "C-08", "C-01", ""], ["C-02>C-01", "C-02", "C-01", "sync"], ["APPS>C-15", "APPS", "C-15", "access evaluation"], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-11>C-30", "C-11", "C-30", "leaver"], ["C-30>APPS", "C-30", "APPS", "session revoked"], ["APPS>C-38", "APPS", "C-38", "events"]], "intro": "<strong>CD-2 · Human identity lifecycle.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch40a-where-a", "markerHl": "ch40a-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 40A.0 — Where the Shared Signals Framework sits in the human identity lifecycle (CD-2).</em></p>
+<p>Shared signals connect the lifecycle steps of canonical diagram CD-2 that happen <em>after</em> access is granted — access evaluation (step 8) and revocation (step 11) — to the systems that hold sessions. Enterprise One's <strong>Shared Signals hub</strong> C-30 is both a receiver and a transmitter: it receives SETs from the workforce IdP C-01, the customer IdP C-03, the IGA platform C-11 (whose leaver workflow is driven by the HR system C-12, Chapter 41), device management C-31 and the risk engine C-05 and SIEM/ITDR C-29, and transmits them over SSF streams to subscribed receivers — the access proxy C-19, the API gateway C-18, the customer BFFs, SaaS tenants and partner applications across TB-7. Each receiver applies the decisions of Chapter 40 (AZ-12). C-30 logs every SET it receives and sends to C-38 (AP-08). Provisioning changes travel separately, over SCIM from C-37 (Chapter 19); logout over OIDC back-channel logout (Chapter 10). This chapter extends flagship scenario FS-08 — the leaver — across organisations (Section 40A.5.3).</p>
+<h3 id="40a22-before-you-read">40A.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 40</strong> — what receivers decide when an event arrives; CAEP event types (Table 40.2).</li>
+<li><strong>Chapter 12A</strong> — JWT validation and typed JWTs.</li>
+<li><strong>Chapter 10</strong> — sessions and back-channel logout.</li>
+<li><strong>Chapter 19</strong> — SCIM and FS-08.</li>
+</ul>
+<h3 id="40a23-key-terms">40A.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security Event Token (SET)</td>
+<td>A JWT stating that a security event occurred to a subject (RFC 8417).</td>
+</tr>
+<tr>
+<td>Transmitter</td>
+<td>The party that sends SETs and offers the stream management API.</td>
+</tr>
+<tr>
+<td>Receiver</td>
+<td>The party that consumes SETs and configures streams at the transmitter.</td>
+</tr>
+<tr>
+<td>Event stream</td>
+<td>A transmitter–receiver subscription with configured events, subjects and delivery method.</td>
+</tr>
+<tr>
+<td>Subject identifier</td>
+<td>A JSON object identifying a subject in a stated format (RFC 9493): <code>email</code>, <code>iss_sub</code>, <code>opaque</code>, …</td>
+</tr>
+<tr>
+<td><code>sub_id</code></td>
+<td>The JWT claim carrying the subject identifier of an SSF SET (RFC 9493 §4.1).</td>
+</tr>
+<tr>
+<td>Complex subject</td>
+<td>SSF subject with members such as <code>user</code>, <code>device</code>, <code>session</code>, <code>tenant</code>.</td>
+</tr>
+<tr>
+<td>Push delivery</td>
+<td>Transmitter POSTs each SET to the receiver (RFC 8935, <code>urn:ietf:rfc:8935</code>).</td>
+</tr>
+<tr>
+<td>Poll delivery</td>
+<td>Receiver POSTs to the transmitter to fetch and acknowledge SETs (RFC 8936, <code>urn:ietf:rfc:8936</code>).</td>
+</tr>
+<tr>
+<td>Verification event</td>
+<td>An SSF event the receiver requests to check that a stream delivers.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40A.1 — Shared Signals terms.</em></p>
+<h2 id="40a3-mental-models">40A.3 Mental models</h2>
+<h3 id="40a31-a-set-is-a-signed-statement-of-fact-not-a-command">40A.3.1 A SET is a signed statement of fact, not a command</h3>
+<p>RFC 8417 is explicit that security events are statements of fact and cannot be assumed to be commands or requests; the recipient decides what, if anything, to do. A <code>session-revoked</code> event says "the transmitter revoked this subject's session"; the receiver's policy says "therefore we end ours".</p>
+<p><strong>Rule:</strong> map each event type to a receiver policy decision; never execute an event.</p>
+<h3 id="40a32-a-stream-is-a-contract">40A.3.2 A stream is a contract</h3>
+<p>A stream fixes who sends what to whom, about whom, and how: issuer, audience, events, subjects, delivery method and endpoint, authorization. Both sides must hold to it — a SET outside the contract (wrong audience, unrequested event, unknown subject) is an error, not a bonus.</p>
+<p><strong>Rule:</strong> configure streams explicitly, review them like trust relationships, and reject what falls outside them.</p>
+<h3 id="40a33-validate-persist-then-acknowledge">40A.3.3 Validate, persist, then acknowledge</h3>
+<p>RFC 8935 requires the recipient to validate a SET — parse, authenticate, check audience and issuer, check it is accepted from this transmitter — and persist it before returning success; other processing can follow asynchronously. An acknowledged SET may be discarded by the transmitter.</p>
+<p><strong>Rule:</strong> acknowledge only what you have validated and stored; everything else gets an error code.</p>
+<h3 id="40a34-subjects-are-a-privacy-decision">40A.3.4 Subjects are a privacy decision</h3>
+<p>Every subject identifier tells the receiver something, and every add-subject request tells the transmitter that the receiver is interested in someone. SSF warns about both: identifiers that let receivers correlate information they did not already have, and add-subject requests used to harvest information.</p>
+<p><strong>Rule:</strong> share events only about subjects both parties already know, in an identifier format both already use.</p>
+<h3 id="40a35-silence-is-not-safety">40A.3.5 Silence is not safety</h3>
+<p>No events may mean nothing happened — or a broken stream, a paused stream, a misconfigured audience. Verification events turn silence into a testable state.</p>
+<p><strong>Rule:</strong> verify every stream on a schedule and alert when verification fails, as you would for a heartbeat.</p>
+<h2 id="40a4-mechanics">40A.4 Mechanics</h2>
+<h3 id="40a41-the-security-event-token">40A.4.1 The Security Event Token</h3>
+<p>A SET is a JWT whose <code>events</code> claim is an object with at least one member, keyed by event-type URI, each with a JSON object payload. RFC 8417 requires <code>iss</code>, <code>iat</code> and <code>jti</code> (unique within an event feed), recommends <code>aud</code>, and makes <code>sub</code>, <code>txn</code> (transaction identifier correlating related events) and <code>toe</code> (time of event) optional; it recommends <code>typ</code> <code>secevent+jwt</code> and makes <code>exp</code> NOT RECOMMENDED, because a SET records something that already happened. SSF tightens this: the <code>typ</code> header must be <code>secevent+jwt</code>; the subject goes in the top-level <code>sub_id</code> claim and the JWT <code>sub</code> claim must not appear; <code>exp</code> must not be used; <code>txn</code> should be set, unique to the underlying event and shared by SETs with the same cause; and <code>iss</code> must match the stream's issuer and the issuer the receiver used to fetch the transmitter's configuration. A SET for Enterprise One's leaver looks like this (illustrative values):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://signals.enterprise-one.example"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795400000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"jti"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6b1f0c2e9a7d4f3b8e21c5d0a4f7b913"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://iap.enterprise-one.example"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"txn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8c2e1f6a0b4d4e7c9a3f2b5d6e8c1a0f"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sub_id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iss_sub"</span><span class="p">,</span><span class="w"> </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://login.enterprise-one.example/workforce"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u-2001"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"https://schemas.openid.net/secevent/caep/event-type/session-revoked"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"event_timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795400000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"initiating_entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reason_admin"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Leaver workflow: employment ended"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The prohibition on <code>exp</code> and <code>sub</code> is not pedantry: RFC 8417 notes that ID-token validation does not check <code>typ</code>, so a SET that could pass as an ID token is dangerous.</p>
+<h3 id="40a42-subject-identifiers">40A.4.2 Subject identifiers</h3>
+<p>RFC 9493 defines identifier formats and their required members: <code>account</code> (<code>uri</code>), <code>email</code> (<code>email</code>), <code>iss_sub</code> (<code>iss</code>, <code>sub</code>), <code>opaque</code> (<code>id</code>), <code>phone_number</code> (<code>phone_number</code>), <code>did</code> (<code>url</code>), <code>uri</code> (<code>uri</code>) and <code>aliases</code> (<code>identifiers</code>); it also defines the <code>sub_id</code> JWT claim. SSF adds <strong>complex subjects</strong> with optional members <code>user</code>, <code>device</code>, <code>session</code>, <code>application</code>, <code>tenant</code>, <code>org_unit</code> and <code>group</code>, so that an event can say "this session of this user on this device". Enterprise One uses <code>iss_sub</code> for workforce users between its own systems (the IdP's issuer and subject are stable and not personal data in themselves), <code>email</code> with SaaS vendors whose accounts are keyed by email, and complex subjects with a <code>device</code> member for device-compliance events.</p>
+<h3 id="40a43-transmitter-configuration-metadata">40A.4.3 Transmitter configuration metadata</h3>
+<p>A receiver discovers a transmitter from its issuer: SSF places the metadata at <code>/.well-known/ssf-configuration</code> inserted between the host and any issuer path. The metadata names the <code>issuer</code>, the <code>jwks_uri</code> (required if the transmitter signs), <code>delivery_methods_supported</code>, the management endpoints (<code>configuration_endpoint</code>, <code>status_endpoint</code>, <code>add_subject_endpoint</code>, <code>remove_subject_endpoint</code>, <code>verification_endpoint</code>), <code>authorization_schemes</code>, and <code>default_subjects</code> — <code>ALL</code> or <code>NONE</code> — which says whether a new stream covers every subject or only those added. Enterprise One's hub publishes <code>default_subjects: NONE</code>: receivers must add the subjects they serve.</p>
+<h3 id="40a44-stream-management">40A.4.4 Stream management</h3>
+<p>The <strong>configuration endpoint</strong> manages streams: <code>POST</code> creates one (201), <code>GET</code> reads, <code>PATCH</code> updates, <code>PUT</code> replaces (200), <code>DELETE</code> removes (204). The stream's fields divide by who sets them: the transmitter supplies <code>stream_id</code>, <code>iss</code>, <code>aud</code>, <code>events_supported</code>, <code>events_delivered</code> and optionally <code>min_verification_interval</code> and <code>inactivity_timeout</code>; the receiver supplies <code>events_requested</code> and <code>description</code>; both concern <code>delivery</code>. For push, the receiver sets the delivery <code>endpoint_url</code> and may supply an <code>authorization_header</code> that the transmitter must then send with every request; for poll, the transmitter supplies the <code>endpoint_url</code>. The <strong>status endpoint</strong> reads (<code>GET</code>) and changes (<code>POST</code>) the stream's status: <code>enabled</code> (transmit), <code>paused</code> (do not transmit, and <em>should</em> hold events for later — though the transmitter <em>may</em> drop some of them), and <code>disabled</code> (do not transmit and do not hold). The <strong>add-subject</strong> endpoint (<code>POST</code>, 200) and <strong>remove-subject</strong> endpoint (<code>POST</code>, 204) manage the stream's subjects.</p>
+<p>Management endpoints must use standard HTTP authentication and authorization tying the receiver to its streams and audiences; SSF does not mandate a scheme, and its examples use bearer tokens. Enterprise One uses OAuth client credentials with Private Key JWT (Chapter 34) for receivers calling its hub, and the vendor's documented scheme where Enterprise One is the receiver.</p>
+<h3 id="40a45-verification-and-stream-updated-events">40A.4.5 Verification and stream-updated events</h3>
+<p>A receiver checks a stream by <code>POST</code>ing to the verification endpoint with an optional opaque <code>state</code>; the transmitter returns 204 and sends a <strong>verification</strong> event (<code>https://schemas.openid.net/secevent/ssf/event-type/verification</code>) over the stream, echoing the <code>state</code>. A 204 means only that the event was or will be sent; the receiver must not depend on its timing. Requests more frequent than <code>min_verification_interval</code> may get 429. When the transmitter changes a stream's status on its own, it must send a <strong>stream-updated</strong> event (<code>https://schemas.openid.net/secevent/ssf/event-type/stream-updated</code>, claims <code>status</code> and optional <code>reason</code>, <code>sub_id</code> of format <code>opaque</code> with the stream's identifier) — before pausing or disabling, and when re-enabling. Lab 39 implements both and tests that the stream-updated event arrives before a unilateral pause takes effect.</p>
+<h3 id="40a46-push-delivery-rfc-8935">40A.4.6 Push delivery (RFC 8935)</h3>
+<p>The transmitter <code>POST</code>s each SET to the receiver's endpoint with <code>Content-Type: application/secevent+jwt</code> and <code>Accept: application/json</code> over TLS (at least 1.2, TLS 1.3 recommended), verifying the receiver's certificate. The receiver returns <strong>202 Accepted</strong> with an empty body, or <strong>400</strong> with a JSON body of <code>err</code> and <code>description</code>, using registered error codes: <code>invalid_request</code>, <code>invalid_key</code>, <code>invalid_issuer</code>, <code>invalid_audience</code>, <code>authentication_failed</code>, <code>access_denied</code>. Push suits receivers that can expose an HTTPS endpoint and need low latency.</p>
+<h3 id="40a47-poll-delivery-rfc-8936">40A.4.7 Poll delivery (RFC 8936)</h3>
+<p>The receiver <code>POST</code>s JSON to the transmitter's poll endpoint with optional members <code>maxEvents</code> (0 means acknowledge only), <code>returnImmediately</code> (default false: long poll), <code>ack</code> (array of <code>jti</code>s successfully received) and <code>setErrs</code> (object keyed by <code>jti</code> with <code>err</code> and <code>description</code>); the response contains <code>sets</code>, an object of SETs keyed by <code>jti</code>, and <code>moreAvailable</code>. The transmitter may redeliver unacknowledged SETs and may discard undelivered ones after deployment-specific limits; after acknowledgement, retention is the receiver's problem. Poll suits receivers that cannot accept inbound connections — partner applications behind strict firewalls, batch systems — at the cost of polling latency.</p>
+<h3 id="40a48-receiver-validation">40A.4.8 Receiver validation</h3>
+<p>Listing 40A.1 is Lab 39's receiver-side validation: everything is checked before the receiver acts or acknowledges, and each failure maps to an RFC 8935 error code.</p>
+<p><em>Listing 40A.1 — Validating a SET before acknowledging it (excerpt of <code>labs/lab-39-shared-signals/src/ssf.py</code>; Python 3.13, PyJWT 2.15; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">get_unverified_header</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">InvalidTokenError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_request"</span><span class="p">,</span> <span class="s2">"not a JWT"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"typ"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"secevent+jwt"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_request"</span><span class="p">,</span> <span class="s2">"typ is not secevent+jwt"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alg"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"ES256"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_key"</span><span class="p">,</span> <span class="s2">"unexpected algorithm"</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kid"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_key"</span><span class="p">,</span> <span class="s2">"unknown kid"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="s2">"ES256"</span><span class="p">],</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"verify_aud"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"verify_iss"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                                                                  <span class="s2">"require"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"iss"</span><span class="p">,</span> <span class="s2">"iat"</span><span class="p">,</span> <span class="s2">"jti"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">]})</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">InvalidSignatureError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_key"</span><span class="p">,</span> <span class="s2">"signature does not verify"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">InvalidTokenError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_request"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"malformed SET: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"iat"</span><span class="p">],</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> <span class="n">c</span><span class="p">[</span><span class="s2">"iat"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">LEEWAY</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_request"</span><span class="p">,</span> <span class="s2">"iat is not a NumericDate or is in the future"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"iss"</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected_issuer</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_issuer"</span><span class="p">,</span> <span class="s2">"issuer not accepted"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">aud</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"aud"</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">),</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">)]):</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_audience"</span><span class="p">,</span> <span class="s2">"SET not addressed to this receiver"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"exp"</span> <span class="ow">in</span> <span class="n">c</span> <span class="ow">or</span> <span class="s2">"sub"</span> <span class="ow">in</span> <span class="n">c</span> <span class="ow">or</span> <span class="s2">"sub_id"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">c</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SetError</span><span class="p">(</span><span class="s2">"invalid_request"</span><span class="p">,</span> <span class="s2">"SSF SETs carry sub_id and no exp or sub"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">c</span>
+</code></pre></div>
+<p>Two receiver duties sit outside this function. <strong>De-duplication by <code>jti</code></strong>: redelivery is normal in poll mode, so the receiver acknowledges a duplicate but does not process it twice (Lab 39's test). <strong>Ordering by event time</strong>: the receiver applies events in <code>event_timestamp</code> order per subject and type (Chapter 40, Lab 29).</p>
+<h3 id="40a49-caep-and-risc-events">40A.4.9 CAEP and RISC events</h3>
+<p>CAEP's eight session-level events and the receiver decisions Enterprise One takes on each are in Table 40.2 (Chapter 40). RISC 1.0 defines account-level events:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>RISC event</th>
+<th>Meaning</th>
+<th>Enterprise One use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>account-credential-change-required</code></td>
+<td>The account was required to change a credential</td>
+<td>Customer accounts after a breach notification</td>
+</tr>
+<tr>
+<td><code>account-purged</code></td>
+<td>The account was permanently deleted</td>
+<td>Leaver retention ends (Chapter 41)</td>
+</tr>
+<tr>
+<td><code>account-disabled</code></td>
+<td>The account was disabled (optional reason <code>hijacking</code> or <code>bulk-account</code>)</td>
+<td>Fraud lock of a customer account; workforce disablement to SaaS</td>
+</tr>
+<tr>
+<td><code>account-enabled</code></td>
+<td>The account was enabled</td>
+<td>After verified recovery</td>
+</tr>
+<tr>
+<td><code>identifier-changed</code> / <code>identifier-recycled</code></td>
+<td>An email or phone identifier changed / was reassigned to a new user</td>
+<td>Prevent account takeover via recycled phone numbers (Chapter 11)</td>
+</tr>
+<tr>
+<td><code>credential-compromise</code></td>
+<td>The identifier was found to be compromised</td>
+<td>Leaked-credential feeds to the customer IdP</td>
+</tr>
+<tr>
+<td><code>opt-in</code>, <code>opt-out-initiated</code>, <code>opt-out-cancelled</code>, <code>opt-out-effective</code></td>
+<td>Account's participation in RISC event exchange</td>
+<td>Customer consent where required</td>
+</tr>
+<tr>
+<td><code>recovery-activated</code>, <code>recovery-information-changed</code></td>
+<td>Account recovery started / recovery information changed</td>
+<td>Recovery fraud detection (Chapter 11)</td>
+</tr>
+<tr>
+<td><code>sessions-revoked</code></td>
+<td>All sessions revoked — <strong>deprecated</strong>; use CAEP <code>session-revoked</code></td>
+<td>Not used</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40A.2 — RISC 1.0 event types.</em></p>
+<p>The split is a useful rule of thumb: <strong>CAEP</strong> for "something changed about access that is in progress", <strong>RISC</strong> for "something happened to the account".</p>
+<h3 id="40a410-neighbours-back-channel-logout-and-scim-events">40A.4.10 Neighbours: back-channel logout and SCIM events</h3>
+<p>Back-channel logout (Chapter 10) remains the right mechanism for "the user signed out of the IdP": it is widely supported by OpenID providers and relying parties (though optional, so not universal), and it is scoped to sessions the IdP created. SCIM's SET profile (RFC 9967, Chapter 19) carries provisioning changes — a resource created, modified, deactivated — between SCIM clients and service providers. SSF carries security events. A leaver produces all three: SCIM deactivates the account, CAEP revokes its sessions, and RISC tells account-oriented partners that the account is disabled.</p>
+<h2 id="40a5-end-to-end-flows">40A.5 End-to-end flows</h2>
+<h3 id="40a51-setting-up-a-stream">40A.5.1 Setting up a stream</h3>
+<p>Figure 40A.1 shows a receiver setting up a push stream with Enterprise One's hub and verifying it.</p>
+<figure class="ifig gf-fig" id="fig-ch40a-mmd-1" aria-labelledby="fig-ch40a-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40A.1</div><div class="ifig-title" id="fig-ch40a-mmd-1-t">Stream setup: discovery, keys, creation, subjects and a verification round trip</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 651" role="img" aria-label="Sequence diagram: Stream setup: discovery, keys, creation, subjects and a verification round trip. Participants: Receiver (access proxy C-19), Transmitter (hub C-30)."><defs><marker id="ch40a-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch40a-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="335" y1="57" x2="335" y2="645"/><line class="sq-life" x1="565" y1="57" x2="565" y2="645"/><g class="sq-head"><rect x="235" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="335" y="30.5" text-anchor="middle">Receiver</text><text class="sq-hs" x="335" y="46" text-anchor="middle">access proxy C-19</text></g><g class="sq-head"><rect x="465" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="565" y="30.5" text-anchor="middle">Transmitter</text><text class="sq-hs" x="565" y="46" text-anchor="middle">hub C-30</text></g><g class="sq-i sq-m" data-step="0" data-x1="335" data-x2="565" data-y="102.5"><text class="sq-l" x="450" y="93" text-anchor="middle">GET /.well-known/ssf-configuration</text><line x1="335" y1="102.5" x2="563.5" y2="102.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="1" data-x1="565" data-x2="335" data-y="153.5"><text class="sq-l" x="450" y="130.5" text-anchor="middle">metadata (issuer, jwks_uri,</text><text class="sq-l" x="450" y="144" text-anchor="middle">endpoints, delivery methods)</text><line x1="565" y1="153.5" x2="336.5" y2="153.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="2" data-x1="335" data-x2="565" data-y="191"><text class="sq-l" x="450" y="181.5" text-anchor="middle">GET jwks_uri</text><line x1="335" y1="191" x2="563.5" y2="191" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="3" data-x1="565" data-x2="335" data-y="228.5"><text class="sq-l" x="450" y="219" text-anchor="middle">JWKS (ES256 keys)</text><line x1="565" y1="228.5" x2="336.5" y2="228.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="4" data-x1="335" data-x2="565" data-y="306.5"><text class="sq-l" x="450" y="256.5" text-anchor="middle">POST configuration_endpoint</text><text class="sq-l" x="450" y="270" text-anchor="middle">(delivery push, endpoint_url,</text><text class="sq-l" x="450" y="283.5" text-anchor="middle">authorization_header,</text><text class="sq-l" x="450" y="297" text-anchor="middle">events_requested)</text><line x1="335" y1="306.5" x2="563.5" y2="306.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="5" data-x1="565" data-x2="335" data-y="357.5"><text class="sq-l" x="450" y="334.5" text-anchor="middle">201 stream (stream_id, iss, aud,</text><text class="sq-l" x="450" y="348" text-anchor="middle">events_delivered)</text><line x1="565" y1="357.5" x2="336.5" y2="357.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="6" data-x1="335" data-x2="565" data-y="408.5"><text class="sq-l" x="450" y="385.5" text-anchor="middle">POST add_subject_endpoint</text><text class="sq-l" x="450" y="399" text-anchor="middle">(stream_id, subject)</text><line x1="335" y1="408.5" x2="563.5" y2="408.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="7" data-x1="565" data-x2="335" data-y="446"><text class="sq-l" x="450" y="436.5" text-anchor="middle">200</text><line x1="565" y1="446" x2="336.5" y2="446" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="8" data-x1="335" data-x2="565" data-y="497"><text class="sq-l" x="450" y="474" text-anchor="middle">POST verification_endpoint</text><text class="sq-l" x="450" y="487.5" text-anchor="middle">(stream_id, state)</text><line x1="335" y1="497" x2="563.5" y2="497" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="9" data-x1="565" data-x2="335" data-y="534.5"><text class="sq-l" x="450" y="525" text-anchor="middle">204</text><line x1="565" y1="534.5" x2="336.5" y2="534.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="10" data-x1="565" data-x2="335" data-y="585.5"><text class="sq-l" x="450" y="562.5" text-anchor="middle">POST SET verification event with</text><text class="sq-l" x="450" y="576" text-anchor="middle">state (application/secevent+jwt)</text><line x1="565" y1="585.5" x2="336.5" y2="585.5" marker-end="url(#ch40a-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="11" data-x1="335" data-x2="565" data-y="623"><text class="sq-l" x="450" y="613.5" text-anchor="middle">202 Accepted</text><line x1="335" y1="623" x2="563.5" y2="623" marker-end="url(#ch40a-mmd-1-a)"/></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch40a-mmd-1", {"steps": [{"k": "Message 1", "d": "Receiver → Transmitter: GET /.well-known/ssf-configuration", "w": false}, {"k": "Message 2", "d": "Transmitter → Receiver: metadata (issuer, jwks_uri, endpoints, delivery methods)", "w": false}, {"k": "Message 3", "d": "Receiver → Transmitter: GET jwks_uri", "w": false}, {"k": "Message 4", "d": "Transmitter → Receiver: JWKS (ES256 keys)", "w": false}, {"k": "Message 5", "d": "Receiver → Transmitter: POST configuration_endpoint (delivery push, endpoint_url, authorization_header, events_requested)", "w": false}, {"k": "Message 6", "d": "Transmitter → Receiver: 201 stream (stream_id, iss, aud, events_delivered)", "w": false}, {"k": "Message 7", "d": "Receiver → Transmitter: POST add_subject_endpoint (stream_id, subject)", "w": false}, {"k": "Message 8", "d": "Transmitter → Receiver: 200", "w": false}, {"k": "Message 9", "d": "Receiver → Transmitter: POST verification_endpoint (stream_id, state)", "w": false}, {"k": "Message 10", "d": "Transmitter → Receiver: 204", "w": false}, {"k": "Message 11", "d": "Transmitter → Receiver: POST SET verification event with state (application/secevent+jwt)", "w": false}, {"k": "Message 12", "d": "Receiver → Transmitter: 202 Accepted", "w": false}], "intro": "12 steps between 2 participants. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 40A.1 — Stream setup: discovery, keys, creation, subjects and a verification round trip. The receiver checks that the metadata's issuer is the one it asked for, and that the verification event echoes its state.</em></p>
+<h3 id="40a52-delivering-events-and-attacks-on-delivery">40A.5.2 Delivering events, and attacks on delivery</h3>
+<p>Figure 40A.2 is interactive in the HTML edition: a session-revoked event delivered by push and by poll, and five attacks.</p>
+<figure class="ifig" id="fig-ch40a-ssf-delivery" aria-labelledby="fig-ch40a-ssf-delivery-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40A.2</div><div class="ifig-title" id="fig-ch40a-ssf-delivery-t">Delivering a CAEP event over SSF — push, poll, and five attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the delivery</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Push (RFC 8935)</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Poll (RFC 8936)</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Four columns: the event source, the transmitter, the receiver and the receiver&#x27;s session state. The push flow builds a signed session-revoked SET, posts it, validates it before acknowledging and ends the sessions. The poll flow fetches a batch, validates and acknowledges in the next request. The attack flow shows a forged SET, a wrong audience, an unauthenticated push, a redelivered SET and subject harvesting."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch40a-ssf-delivery .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch40a-ssf-delivery .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch40a-ssf-delivery .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch40a-ssf-delivery .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch40a-ssf-delivery .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["src", "Event source", "IdP C-01, IGA C-11"], ["tx", "Transmitter", "Shared Signals hub C-30"], ["rx", "Receiver", "access proxy C-19"], ["app", "Receiver state", "sessions, tokens"]], "modes": [[{"f": "src", "t": "tx", "l": "leaver: disable u-2001, revoke sessions", "k": "1 Cause", "d": "The leaver workflow of FS-08 disables the account in C-01; C-01 reports it to the hub."}, {"f": "tx", "t": "tx", "l": "build SET: session-revoked, sub_id email, txn", "k": "2 Build the SET", "d": "One SET per stream that requested the event and covers the subject. Signed ES256 with typ secevent+jwt; no exp, no sub.", "m": "{\"iss\":\"https://signals.enterprise-one.example\",\"jti\":\"6b1f...\",\"iat\":1795400000,\n \"aud\":\"https://iap.enterprise-one.example\",\"txn\":\"8c2e...\",\n \"sub_id\":{\"format\":\"email\",\"email\":\"u-2001@enterprise-one.example\"},\n \"events\":{\"https://schemas.openid.net/secevent/caep/event-type/session-revoked\":\n   {\"event_timestamp\":1795400000,\"initiating_entity\":\"policy\"}}}"}, {"f": "tx", "t": "rx", "l": "POST application/secevent+jwt (RFC 8935)", "k": "3 Push", "d": "To the endpoint_url the receiver registered, with the authorization header it supplied."}, {"f": "rx", "t": "rx", "l": "typ, alg, kid, signature, iss, aud, sub_id", "k": "4 Validate before acknowledging", "d": "RFC 8935: the recipient validates and persists the SET before it returns success. A SET it cannot validate gets 400 with an error code."}, {"f": "rx", "t": "tx", "l": "202 Accepted", "k": "5 Acknowledge"}, {"f": "rx", "t": "app", "l": "end every session of u-2001", "k": "6 Act", "d": "The proxy deletes the subject's sessions; the next request goes to sign-in, which fails because the account is disabled."}], [{"f": "tx", "t": "tx", "l": "queue SET for stream (poll)", "k": "1 Queue", "d": "Receivers that cannot expose an endpoint use poll delivery (RFC 8936); the transmitter supplied the poll URL when the stream was created."}, {"f": "rx", "t": "tx", "l": "POST {\"maxEvents\":10,\"returnImmediately\":true}", "k": "2 Poll"}, {"f": "tx", "t": "rx", "l": "{\"sets\":{jti: SET, ...},\"moreAvailable\":false}", "k": "3 Batch"}, {"f": "rx", "t": "rx", "l": "validate each SET", "k": "4 Validate", "d": "Same checks as push."}, {"f": "rx", "t": "tx", "l": "POST {\"ack\":[jti...],\"setErrs\":{...}}", "k": "5 Acknowledge in the next poll", "d": "Acknowledged SETs may be discarded by the transmitter; unacknowledged ones may be redelivered, so the receiver de-duplicates by jti."}, {"f": "rx", "t": "app", "l": "apply events in timestamp order", "k": "6 Act"}], [{"f": "tx", "t": "rx", "l": "forged session-revoked (attacker's key)", "k": "A1 Forged SET", "warn": true, "d": "Signature does not verify against the transmitter's JWKS: 400 invalid_key. Without this check, anyone could sign users out en masse."}, {"f": "tx", "t": "rx", "l": "SET for another receiver's audience", "k": "A2 Wrong audience", "warn": true, "d": "400 invalid_audience: a SET meant for one relying party must not act at another."}, {"f": "tx", "t": "rx", "l": "POST without the agreed Authorization header", "k": "A3 Unauthenticated push", "warn": true, "d": "400 authentication_failed. The push URL is not a secret; the header and the signature are the controls."}, {"f": "tx", "t": "rx", "l": "same jti delivered twice", "k": "A4 Redelivery", "d": "Acknowledged, not reprocessed. Redelivery is normal in poll mode, so idempotence is a requirement, not an optimisation."}, {"f": "rx", "t": "tx", "l": "add subject for an arbitrary user", "k": "A5 Harvesting", "warn": true, "d": "SSF warns that add-subject requests can be used to learn about users. The transmitter treats them as expressions of interest and checks it may share."}]], "play": "Play the delivery"};
+    var root = document.getElementById("fig-ch40a-ssf-delivery"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 40A.2 — Delivering a CAEP event over SSF: push, poll, and five attacks. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Push (RFC 8935)</th>
+<th>Poll (RFC 8936)</th>
+<th>Attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leaver: C-01 disables the account and reports it</td>
+<td>Transmitter queues the SET for the poll stream</td>
+<td>Forged SET → 400 invalid_key</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Transmitter builds a signed session-revoked SET per stream</td>
+<td>Receiver polls with maxEvents and returnImmediately</td>
+<td>SET for another audience → 400 invalid_audience</td>
+</tr>
+<tr>
+<td>3</td>
+<td>POST application/secevent+jwt with the agreed authorization header</td>
+<td>Transmitter returns sets keyed by jti and moreAvailable</td>
+<td>Push without the authorization header → 400 authentication_failed</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Receiver validates type, algorithm, key, signature, issuer, audience, sub_id</td>
+<td>Receiver validates each SET</td>
+<td>Same jti twice → acknowledged, not reprocessed</td>
+</tr>
+<tr>
+<td>5</td>
+<td>202 Accepted</td>
+<td>Receiver acknowledges in the next poll (ack, setErrs)</td>
+<td>add-subject for arbitrary users → treated as interest, not obligation</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Receiver ends the subject's sessions</td>
+<td>Receiver applies events in timestamp order</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="40a53-fs-08-across-organisations-the-leavers-signals-a-complete-walkthrough">40A.5.3 FS-08 across organisations — the leaver's signals: a complete walkthrough</h3>
+<p>Section 19.5.4 owns the leaver walkthrough (FS-08); it named Shared Signals at step 3. This walkthrough follows those signals through every transmitter and receiver. A relationship manager's employment ends at 17:00.</p>
+<ol>
+<li><strong>Cause (C-12 → C-11 → C-01).</strong> At 17:00 the HR system C-12 marks her terminated; the IGA platform C-11 runs the leaver workflow and disables her account in the workforce IdP C-01 (Chapter 41).</li>
+<li><strong>Event at the source (C-01 → C-30).</strong> C-01 revokes her refresh tokens and sessions and, as a transmitter, sends two SETs to the hub C-30 on its stream: CAEP <code>session-revoked</code> and RISC <code>account-disabled</code>, with the same <code>txn</code> because they share a cause, <code>sub_id</code> in <code>iss_sub</code> format, <code>initiating_entity</code> <code>policy</code>.</li>
+<li><strong>Validation at the hub (C-30 as receiver).</strong> C-30 validates each SET against C-01's JWKS, issuer and its own audience, persists them, logs them to C-38 and returns 202.</li>
+<li><strong>Fan-out (C-30 as transmitter).</strong> For each stream whose <code>events_delivered</code> includes the event and whose subjects include her, C-30 creates a new SET signed with its own key, with the receiver's <code>aud</code> and the subject in the format agreed with that receiver: <code>iss_sub</code> for internal receivers, <code>email</code> for the SaaS collaboration tenant. The partner research portal (TB-7) receives only <code>session-revoked</code>; it did not request RISC events. SSF itself defines only transmitter–receiver pairs; the hub is Enterprise One's design, in which C-30 is a receiver of each source and a transmitter in its own name — so receivers trust C-30's issuer and keys, never the sources' directly, and the hub's signing key is as sensitive as any source's.</li>
+<li><strong>Push to internal receivers (C-19, C-18).</strong> C-30 POSTs to the access proxy and the API gateway with each stream's authorization header. Each validates (Listing 40A.1), persists, returns 202, then ends her sessions (C-19) or flushes cached decisions and rejects tokens issued before the event (C-18), as Chapter 40 describes.</li>
+<li><strong>Push to the SaaS tenant.</strong> The vendor's receiver validates and returns 202; its own session store ends her sessions. The 202 says only that the SET was accepted; the vendor's action is visible to Enterprise One only through the vendor's audit log, which C-29 ingests.</li>
+<li><strong>Poll by the partner portal.</strong> The partner's portal polls C-30 every 30 seconds (illustrative), receives the SET, validates it and acknowledges it in its next poll with <code>ack</code>. It ends her federated session.</li>
+<li><strong>Evidence (C-38 → C-29).</strong> For each receiver C-29 records the time from the C-01 event to the 202 (or acknowledgement) and, where available, to the receiver's own session-end log. Enterprise One's objective is one minute at receivers (illustrative, Section 10.8.1); the timestamps are the evidence for the leaver SLA that auditors test (Section 19.5.4, step 7).</li>
+<li><strong>Final state.</strong> No session at any receiver of the stream; account disabled at the source; RISC <code>account-disabled</code> recorded at the SaaS tenant, which suspends the account until SCIM deactivation arrives (Chapter 19).</li>
+</ol>
+<p><strong>Failure branch — the stream nobody was watching.</strong> Three weeks earlier, the SaaS vendor reconfigured its receiver and changed its expected audience value. Since then every push from C-30 has been answered with <code>400 invalid_audience</code>. C-30 kept the failed SETs and incremented a counter; nobody looked. In step 6 her session at the vendor survives — until the vendor's own session limit or SCIM deactivation ends it. Enterprise One's defences are built for this: C-30 requests a verification event on every stream every 15 minutes (illustrative, above <code>min_verification_interval</code>) and alerts the stream owner when verification fails or failed-SET counters rise; the leaver report of step 8 shows a receiver without a timestamp; and SaaS session lifetimes are bounded by contract as the backstop. The same defences catch the quieter variant — a vendor that <em>paused</em> the stream for maintenance: a stream-updated event should have arrived first, and its absence or the absence of verification responses is the alert. Silence was the symptom; verification made it visible.</p>
+<h2 id="40a6-failure-modes">40A.6 Failure modes</h2>
+<h3 id="40a61-operational-failure-modes">40A.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receiver rejects every SET</td>
+<td>Audience, key or issuer misconfiguration</td>
+<td>Events lost silently</td>
+<td>Failed-SET counters; scheduled verification; alerts to stream owners</td>
+</tr>
+<tr>
+<td>Stream paused or disabled</td>
+<td>Maintenance, unilateral change</td>
+<td>Events held, dropped or never sent</td>
+<td>Act on stream-updated events; verification; status polling</td>
+</tr>
+<tr>
+<td>Key rotation mismatch</td>
+<td>Transmitter rotates signing key; receiver caches JWKS</td>
+<td><code>invalid_key</code> rejections</td>
+<td>Publish new keys before use; receivers refresh JWKS on unknown <code>kid</code> (Chapter 12A)</td>
+</tr>
+<tr>
+<td>Poll backlog</td>
+<td>Receiver down; <code>maxEvents</code> too small</td>
+<td>Latency grows; transmitter may discard</td>
+<td>Monitor <code>moreAvailable</code>; alert on backlog age</td>
+</tr>
+<tr>
+<td>Duplicate processing</td>
+<td>Redelivery after lost acknowledgement</td>
+<td>Repeated side effects</td>
+<td>De-duplicate by <code>jti</code></td>
+</tr>
+<tr>
+<td>Subject mismatch</td>
+<td>Different identifier formats on each side</td>
+<td>Events never match a session</td>
+<td>Agree formats per stream; complex subjects with aliases where needed</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40A.3 — Operational failure modes of Shared Signals.</em></p>
+<h3 id="40a62-common-mistakes">40A.6.2 Common mistakes</h3>
+<ul>
+<li>Acknowledging before validating, or validating without checking audience and issuer.</li>
+<li>Treating events as commands, or acting on event types the stream did not request.</li>
+<li><code>default_subjects: ALL</code> on a stream to an external party.</li>
+<li>Not monitoring streams: no verification, no failed-SET alerts.</li>
+<li>Putting <code>exp</code> or <code>sub</code> in SETs, or accepting SETs that carry them.</li>
+<li>Using SSF for provisioning state that belongs in SCIM.</li>
+</ul>
+<h2 id="40a7-trade-offs">40A.7 Trade-offs</h2>
+<h3 id="40a71-decisions">40A.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>Push · poll</td>
+<td>Push for low latency where the receiver can expose an endpoint; poll behind strict firewalls</td>
+<td>Push: inbound endpoint; poll: latency, transmitter retention</td>
+</tr>
+<tr>
+<td>Topology</td>
+<td>Point-to-point · hub</td>
+<td>Hub (C-30) inside the enterprise to fan out and translate subjects; point-to-point for a single vendor</td>
+<td>Hub is a critical component and a key holder</td>
+</tr>
+<tr>
+<td>Default subjects</td>
+<td><code>ALL</code> · <code>NONE</code></td>
+<td><code>NONE</code> for external receivers; <code>ALL</code> only for internal receivers that serve every user</td>
+<td>Add-subject management</td>
+</tr>
+<tr>
+<td>Subject format</td>
+<td><code>iss_sub</code> · <code>email</code> · <code>opaque</code> · complex</td>
+<td><code>iss_sub</code> internally; the vendor's account key externally; complex for device and session events</td>
+<td>Mapping tables</td>
+</tr>
+<tr>
+<td>Authentication of management API</td>
+<td>Bearer tokens · OAuth with Private Key JWT · mTLS</td>
+<td>OAuth with asymmetric client authentication (Chapter 34)</td>
+<td>Client registration</td>
+</tr>
+<tr>
+<td>Event profile</td>
+<td>CAEP · RISC · both</td>
+<td>CAEP for session effects; RISC for account effects; both for leavers</td>
+<td>Receivers must handle both</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40A.4 — Shared Signals decisions.</em></p>
+<h3 id="40a72-comparison-with-alternatives">40A.7.2 Comparison with alternatives</h3>
+<p>Proprietary webhooks deliver the same kind of message with per-vendor formats and security. Back-channel logout covers only sign-out. SCIM events cover provisioning. Vendor continuous access evaluation (Microsoft CAE, Chapter 40) works inside one ecosystem. SSF is the cross-vendor transport for security events; its value grows with the number of transmitters and receivers that implement it.</p>
+<h3 id="40a73-when-not-to-use-it">40A.7.3 When not to use it</h3>
+<ul>
+<li><strong>Inside one application or service.</strong> Components of the same system should call each other or share a queue; SETs, streams and verification add overhead without adding trust.</li>
+<li><strong>Provisioning and attribute synchronisation.</strong> Account creation, attribute changes and deactivation belong in SCIM (Chapter 19), with RFC 9967 events where push notification of provisioning changes is needed. SSF events say what happened to security state, not what the record now contains.</li>
+<li><strong>High-volume telemetry.</strong> Sign-in logs and audit trails belong in the logging pipeline and SIEM (C-38, C-29). SETs are for events a receiver should act on.</li>
+<li><strong>As guaranteed delivery.</strong> SSF lets a transmitter drop held events from a paused stream, and RFC 8936 lets it discard undelivered SETs under deployment conditions. Keep bounded session and token lifetimes as the backstop; never rely on SSF alone for revocation.</li>
+<li><strong>Receivers that cannot act.</strong> Subscribing an application that has no way to end a session produces false assurance. Shorten its lifetimes or put a PEP in front instead (Chapter 40).</li>
+<li><strong>Sharing without a basis.</strong> Events about people are personal data. Where there is no contractual or legal basis to tell a party about a subject, do not add the subject — SSF's own privacy considerations require that a transmitter confirm it may share before sending.</li>
+</ul>
+<h2 id="40a8-production-reality">40A.8 Production reality</h2>
+<h3 id="40a81-architecture-at-enterprise-one">40A.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Hub (C-30):</strong> HA service in two regions; receives from C-01, C-03, C-11, C-31, C-05 and C-29; transmits to C-19, C-18, the customer BFFs, eight SaaS tenants and two partner applications (illustrative). Signing keys in KMS (C-26), rotated with overlap; JWKS published.</li>
+<li><strong>Streams:</strong> one per receiver; <code>default_subjects: NONE</code> for external receivers; subjects added by C-11 when an identity is provisioned to the receiver, removed at deprovisioning.</li>
+<li><strong>Events:</strong> CAEP <code>session-revoked</code>, <code>credential-change</code>, <code>device-compliance-change</code>, <code>risk-level-change</code>, <code>assurance-level-change</code>; RISC <code>account-disabled</code>, <code>account-enabled</code>, <code>account-purged</code>, <code>credential-compromise</code> (customers).</li>
+<li><strong>Monitoring:</strong> verification every 15 minutes per stream; failed-SET and backlog alerts to stream owners; per-receiver latency dashboards.</li>
+</ul>
+<h3 id="40a82-operations-and-monitoring">40A.8.2 Operations and monitoring</h3>
+<p>Metrics: SETs sent and acknowledged per stream; error codes received; verification success; latency from source event to acknowledgement; poll backlog age; receivers with no successful delivery in 24 hours. Onboarding a receiver includes a test subject whose session is revoked during acceptance testing.</p>
+<h2 id="40a9-security">40A.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Transmitter signing keys; stream configurations; subject lists; receiver session stores</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers forging events; malicious or compromised receivers harvesting subject information; insiders reconfiguring streams</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Push endpoints; poll and management endpoints; JWKS; subject management</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>Transmitter ↔ receiver (often TB-7); hub ↔ internal systems</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Forged <code>session-revoked</code> mass sign-out (Denial of service); forged "compliant" or <code>account-enabled</code> (Spoofing); subject probing through error responses and harvesting through add-subject (Information disclosure); malicious subject removal to suppress events (Repudiation); replayed SETs (Tampering)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Signed SETs validated against pinned JWKS; audience and issuer checks; authenticated management API bound to stream IDs; <code>default_subjects: NONE</code>; transmitters treat add-subject as interest and may answer without revealing existence</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Rejected-SET logs; unusual add-subject volume; verification failures; stream configuration change audit</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Rotate signing keys; disable compromised streams; replay events from the hub's log to receivers after an outage</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40A.5 — Shared Signals threat model.</em></p>
+<p>SSF's own security considerations add three points Enterprise One implements: transmitters may answer remove-subject and add-subject without revealing whether the subject exists; transmitters may keep sending events after a malicious removal and receivers must tolerate them; and identifier choices should avoid giving receivers correlation they did not have.</p>
+<h2 id="40a10-practice">40A.10 Practice</h2>
+<h3 id="40a101-practical-implementation-lab-39">40A.10.1 Practical implementation: Lab 39</h3>
+<p>Lab 39 (<code>labs/lab-39-shared-signals/</code>) implements a transmitter and a receiver over real TLS 1.3 with ES256-signed SETs: metadata discovery with issuer check, JWKS, stream create/read/update/delete, status with held and dropped events, add/remove subject, verification with <code>state</code> and 429, stream-updated before a unilateral pause, push with RFC 8935 error codes and authorization headers, poll with <code>ack</code>, <code>maxEvents</code> and <code>moreAvailable</code>, and receiver validation, de-duplication and session revocation. 13 tests. The lab is a Python teaching implementation of SSF 1.0, CAEP 1.0, RFC 8935 and RFC 8936 (no PUT, no OAuth for the management API, synchronous delivery). Run <code>make test</code>.</p>
+<h3 id="40a102-exercises">40A.10.2 Exercises</h3>
+<ol>
+<li>Add PUT (replace) to Lab 39's configuration endpoint and a test that the receiver cannot change <code>iss</code>, <code>aud</code> or <code>stream_id</code>.</li>
+<li>Implement JWKS refresh on an unknown <code>kid</code> in the receiver and a key-rotation test with overlap.</li>
+<li>Add a RISC <code>account-disabled</code> handler that suspends the account in the receiver until an <code>account-enabled</code> arrives.</li>
+<li>Make the transmitter retry failed pushes with exponential back-off and give up after a limit; show what the receiver sees.</li>
+<li>Write the stream contract (events, subjects, format, delivery, authentication, verification interval, latency objective) for Enterprise One and one SaaS vendor.</li>
+</ol>
+<h3 id="40a103-investigation">40A.10.3 Investigation</h3>
+<p>CircleCI's incident report on its 4 January 2023 security incident states that on 16 December 2022 malware not detected by antivirus compromised an engineer's laptop and stole a valid, 2FA-backed SSO session cookie; the attacker impersonated the engineer remotely, escalated access to a subset of production systems — the engineer could generate production access tokens — and on 22 December exfiltrated customer environment variables, tokens and keys, together with encryption keys extracted from a running process. CircleCI learned of the activity on 29 December from suspicious GitHub OAuth activity reported by a customer, and alerted customers on 4 January 2023; its remediation included revoking API tokens, rotating OAuth tokens for customers, MDM- and antivirus-based malware detection and step-up authentication for production access, with plans for "reducing session trust". Analyse: which signals existed at each stage and in which system — endpoint, IdP, production access, GitHub — and which CAEP or RISC event types could have carried them (<code>session-presented</code>, <code>device-compliance-change</code>, <code>risk-level-change</code>, <code>credential-compromise</code>); who would have been transmitter and receiver for each; how long the window between theft and revocation could have been with shared signals and with Chapter 40's re-evaluation; why customers rotating secrets after notification is a RISC-shaped problem at scale; and which parts of the attack no signal would have prevented.</p>
+<h3 id="40a104-architecture-challenge">40A.10.4 Architecture challenge</h3>
+<p>Enterprise One wants SSF with its forty most-used SaaS vendors, half of which support SSF as receivers and a quarter as transmitters. Design the programme: the hub's role and key management, stream contracts by vendor class, subject formats and their privacy review, onboarding and acceptance tests, monitoring and the escalation path when a vendor's receiver fails, what replaces SSF for vendors that support neither role, and how inbound signals from vendors (session-presented, risk) feed the risk engine without letting one vendor sign out the whole workforce.</p>
+<h3 id="40a105-review-questions">40A.10.5 Review questions</h3>
+<ol>
+<li>Which SET claims does RFC 8417 require, and which additional rules does SSF impose?</li>
+<li>Name four RFC 9493 identifier formats and the SSF complex-subject members.</li>
+<li>What do the stream statuses <code>enabled</code>, <code>paused</code> and <code>disabled</code> mean for events?</li>
+<li>What must a push receiver do before returning 202?</li>
+<li>How does poll delivery acknowledge SETs and report errors?</li>
+<li>When do you use CAEP, RISC, SCIM events and back-channel logout?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A SET is a signed statement of fact: SSF requires <code>typ</code> <code>secevent+jwt</code>, <code>sub_id</code>, and no <code>exp</code> or <code>sub</code>.</li>
+<li>Streams are contracts — events, subjects, delivery, authentication — discovered from <code>/.well-known/ssf-configuration</code> and managed through authenticated endpoints.</li>
+<li>Validate and persist before acknowledging; de-duplicate by <code>jti</code>; order by event time.</li>
+<li>CAEP carries session-level changes, RISC account-level ones; SCIM and back-channel logout keep their own roles.</li>
+<li>Verify streams on a schedule: silence is not safety, and lifetimes remain the backstop.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OpenID Foundation, <em>OpenID Shared Signals Framework Specification 1.0</em>, Final, 29 August 2025 — Sections on stream management and security considerations.</li>
+<li>RFC 8417, <em>Security Event Token (SET)</em>, July 2018.</li>
+<li>RFC 8935 and RFC 8936, push and poll delivery of SETs, November 2020.</li>
+<li>RFC 9493, <em>Subject Identifiers for Security Event Tokens</em>, December 2023.</li>
+<li>CircleCI, "CircleCI incident report for January 4, 2023 security incident", January 2023.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OpenID Foundation, <em>OpenID Shared Signals Framework Specification 1.0</em>, OpenID Final, 29 August 2025 [OIDF-SSF].</li>
+<li>OpenID Foundation, <em>OpenID Continuous Access Evaluation Profile 1.0</em>, OpenID Final, 29 August 2025 [OIDF-CAEP].</li>
+<li>OpenID Foundation, <em>OpenID RISC Profile Specification 1.0</em>, OpenID Final, 29 August 2025 [OIDF-RISC].</li>
+<li>IETF RFC 8417, <em>Security Event Token (SET)</em>, Proposed Standard, July 2018 [RFC8417].</li>
+<li>IETF RFC 8935, <em>Push-Based Security Event Token (SET) Delivery Using HTTP</em>, Proposed Standard, November 2020 [RFC8935].</li>
+<li>IETF RFC 8936, <em>Poll-Based Security Event Token (SET) Delivery Using HTTP</em>, Proposed Standard, November 2020 [RFC8936].</li>
+<li>IETF RFC 9493, <em>Subject Identifiers for Security Event Tokens</em>, Proposed Standard, December 2023 [RFC9493].</li>
+<li>CircleCI, <em>CircleCI incident report for January 4, 2023 security incident</em>, January 2023 [CIRCLECI-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch40.html">← Chapter 40</a><a href="ch41.html">Chapter 41 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#40a1-why">40A.1 Why</a><a href="#40a2-foundations">40A.2 Foundations</a><a href="#40a3-mental-models">40A.3 Mental models</a><a href="#40a4-mechanics">40A.4 Mechanics</a><a href="#40a5-end-to-end-flows">40A.5 End-to-end flows</a><a href="#40a6-failure-modes">40A.6 Failure modes</a><a href="#40a7-trade-offs">40A.7 Trade-offs</a><a href="#40a8-production-reality">40A.8 Production reality</a><a href="#40a9-security">40A.9 Security</a><a href="#40a10-practice">40A.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

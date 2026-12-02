@@ -1,0 +1,21 @@
+Lab 37 Java workbench -- Ubuntu 21.0.12.1
+J01 PASS  [shows correct practice] Ed25519 sign and verify; a changed message is rejected
+      signature bytes: 64
+J02 PASS  [shows correct practice] ECDSA P-256 sign and verify; two signatures of the same message differ (random nonce)
+      DER signature bytes: 70 (variable); P1363 form is 64
+J03 PASS  [regression check] Psychic-signature regression test (CVE-2022-21449): r = s = 0 is rejected
+      accepted in P1363 form: false; accepted in DER form: false
+J04 PASS  [demonstrates failure] ECDSA malleability: the twin signature (r, n - s) also verifies, so signatures are not unique IDs
+      twin accepted: true (curve 256-bit)
+J05 PASS  [shows correct practice] AES-256-GCM: tampering and a different associated-data context are both rejected
+      tag bits: 128; AEADBadTagException on tamper: true
+J06 PASS  [shows correct practice] HMAC-SHA-256 verified with the constant-time MessageDigest.isEqual (timing is not measured)
+      tag bytes: 32
+J07 PASS  [shows correct practice] X25519 key agreement: both sides compute the same 32-byte secret
+      shared secret bytes: 32
+J08 PASS  [shows correct practice] javax.crypto.KEM (JDK 21+) with DHKEM: encapsulate and decapsulate agree
+      encapsulation bytes: 32; key bytes: 32
+J09 INFO  Post-quantum algorithms in this runtime
+      ML-KEM: not in this runtime (OpenJDK added it in JDK 24, JEP 496); ML-DSA: not in this runtime (OpenJDK added it in JDK 24, JEP 497)
+
+all Java checks behaved as described

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch30-call-chain" aria-labelledby="fig-ch30-call-chain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 30.2</div><div class="ifig-title" id="fig-ch30-call-chain-t">A payment through three services with SVID mTLS and a Txn-Token — and four attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the chain</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal payment</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: gateway, transaction token service, payments-api, ledger and another workload. In the normal flow the gateway exchanges the customer token for a Txn-Token, each hop authenticates the peer by SPIFFE ID and verifies the Txn-Token, and the ledger makes both a workload and a transaction decision. The attack flow shows a valid but unauthorized peer, a forwarded user token, a tampered context and an over-limit amount, each refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch30-call-chain .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch30-call-chain .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch30-call-chain .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch30-call-chain .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch30-call-chain .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["gw", "Gateway", "edge workload"], ["tts", "TTS", "Txn-Token service"], ["pay", "payments-api", "SVID mTLS"], ["led", "ledger", "SVID mTLS"], ["att", "Other workload", "valid SVID"]], "modes": [[{"f": "gw", "t": "gw", "l": "customer access token valid (AZ-01)", "k": "1 Edge admission", "d": "The gateway has validated the customer's access token: issuer, audience, scope payments:post. It does not forward this token inside the trust domain."}, {"f": "gw", "t": "tts", "l": "token exchange: requested_token_type txn_token", "k": "2 Ask for a Txn-Token", "d": "RFC 8693 request with audience = prod.enterprise-one.example, scope payments:post, the customer token as subject_token and request_details amount 120.00, account a-200.", "m": "grant_type=urn:ietf:params:oauth:grant-type:token-exchange\nrequested_token_type=urn:ietf:params:oauth:token-type:txn_token\naudience=prod.enterprise-one.example&scope=payments:post"}, {"f": "tts", "t": "tts", "l": "requester is edge? scope within subject token?", "k": "3 TTS policy", "warn": true, "d": "Attack point: if any workload could ask, a compromised service could mint transactions. Only the gateway's SPIFFE ID may request; scope may only narrow."}, {"f": "tts", "t": "gw", "l": "Txn-Token (typ txntoken+jwt, 60 s)", "k": "4 Issue", "d": "Claims iat, aud (trust domain), exp, txn, sub cust-4711, scope payments:post, req_wl gateway, tctx {amount, account}, rctx {client_ip}. Signed by the TTS key."}, {"f": "gw", "t": "pay", "l": "mTLS (SVID gateway) + Txn-Token header", "k": "5 Hop 1", "d": "payments-api authenticates the peer's X.509-SVID against the trust bundle, extracts spiffe://.../edge/sa/gateway and checks it is allowed. Then it verifies the Txn-Token."}, {"f": "pay", "t": "led", "l": "mTLS (SVID payments-api) + same Txn-Token", "k": "6 Hop 2", "d": "The client checks the server presents the ledger's SPIFFE ID before sending anything. The Txn-Token is passed on unchanged; the txn id stays the same."}, {"f": "led", "t": "led", "l": "peer allowed; scope; tctx.amount <= limit", "k": "7 Two decisions", "d": "Workload authorization: only payments-api may call post-entry. Transaction authorization: scope payments:post and amount 120.00 within the ledger's own limit. Posted; audit records peer, sub and txn."}], [{"f": "att", "t": "led", "l": "reporting (valid SVID) calls post-entry", "k": "A1 Valid peer, wrong peer", "warn": true, "d": "TLS succeeds: the reporting service has a genuine SVID. The ledger's allowlist does not include it, so the request is denied before the Txn-Token is read."}, {"f": "pay", "t": "led", "l": "forwards customer access token as Txn-Token", "k": "A2 Forwarded user token", "warn": true, "d": "The header contains a JWT with typ at+jwt and the API audience. The ledger requires typ txntoken+jwt and aud = the trust domain: rejected."}, {"f": "pay", "t": "led", "l": "tctx.amount changed to 9,000,000.00", "k": "A3 Tampered context", "warn": true, "d": "The payload was edited in transit or by a compromised hop. The TTS signature no longer verifies: rejected."}, {"f": "pay", "t": "led", "l": "authentic chain, amount 25,000.00", "k": "A4 Authentic but over limit", "d": "Everything is genuine, but the ledger applies its own limit to the immutable transaction context and denies. Inner services keep their own checks."}, {"f": "led", "t": "led", "l": "each refusal logged with peer and reason", "k": "A5 Evidence", "d": "Refusals are security telemetry: peer SPIFFE ID, txn (if any), reason. New call-graph edges are alerted."}]], "play": "Play the chain"};
+    var root = document.getElementById("fig-ch30-call-chain"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

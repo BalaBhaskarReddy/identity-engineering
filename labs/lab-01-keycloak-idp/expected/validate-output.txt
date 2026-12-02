@@ -1,0 +1,17 @@
+PASS workforce and customer realms have different issuers - http://localhost:8080/realms/e1-workforce
+PASS workforce and customer realms share no key material - 2 and 2 keys compared by modulus or curve point
+PASS private_key_jwt client credentials grant succeeds - HTTP 200
+PASS access token verifies: signature, issuer, audience, lifetime - azp=e1-reporting-service aud=https://api.enterprise-one.test/reports lifetime=300s
+PASS access token lifetime is at most 300 seconds
+PASS token rejected for a different audience - audience 'https://api.enterprise-one.test/reports' does not include 'https://api.enterprise-one.test/payments'
+PASS token rejected by the customer realm's keys (key lookup) - signing key not found in the issuer's JWKS
+PASS token rejected for the customer issuer even with the workforce keys - issuer 'http://localhost:8080/realms/e1-workforce' is not 'http://localhost:8080/realms/e1-customers'
+PASS tampered payload rejected - signature invalid
+PASS unsigned (alg none) token rejected - algorithm 'none' not allowed for this issuer
+PASS replayed client assertion refused - first 200, replay 400 invalid_client
+PASS stored secret refused for a private_key_jwt client (basic and post) - authenticator client-jwt, stored secret 86 chars, HTTP 400/400 invalid_client
+PASS password grant refused for the HR portal - HTTP 400 unauthorized_client
+PASS authorization request without PKCE refused - HTTP 302 Missing+parameter:+code_challenge_method
+PASS unregistered redirect URI refused without redirecting - HTTP 400
+
+All checks passed

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch18-kerberos" aria-labelledby="fig-ch18-kerberos-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 18.2</div><div class="ifig-title" id="fig-ch18-kerberos-t">Kerberos exchanges and the attacks on them — choose a scenario</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the scenario</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal logon</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Kerberoasting</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Golden ticket</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Three columns: client, key distribution center and service. In a normal logon the client obtains a ticket-granting ticket sealed with the krbtgt key, then a service ticket sealed with the service account&#x27;s key, and presents it to the service. Kerberoasting requests service tickets and guesses weak service passwords offline. A golden ticket is a TGT forged with a stolen krbtgt key."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch18-kerberos .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch18-kerberos .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch18-kerberos .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch18-kerberos .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch18-kerberos .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["c", "Client", "workstation / user"], ["kdc", "KDC", "domain controller (AS + TGS)"], ["s", "Service", "HTTP/reports (svc account)"]], "modes": [[{"f": "c", "t": "kdc", "l": "AS-REQ + pre-auth", "k": "1 AS-REQ", "d": "The client proves knowledge of the password: a timestamp sealed with the key derived from the user's password (pre-authentication)."}, {"f": "kdc", "t": "c", "l": "AS-REP: TGT + session key", "k": "2 TGT", "d": "The TGT is sealed with the realm's krbtgt key, which only KDCs hold; the session key is sealed with the user's key."}, {"f": "c", "t": "kdc", "l": "TGS-REQ: TGT + authenticator + SPN", "k": "3 TGS-REQ", "d": "To reach a service the client sends the TGT, a fresh authenticator sealed with the TGT session key, and the SPN."}, {"f": "kdc", "t": "c", "l": "TGS-REP: service ticket", "k": "4 Service ticket", "d": "The service ticket is sealed with the service account's long-term key. The KDC does not check whether the user may use the service; the service decides."}, {"f": "c", "t": "s", "l": "AP-REQ: ticket + authenticator", "k": "5 AP-REQ", "d": "The service opens the ticket with its own key (keytab), checks the authenticator time (skew limit) and its replay cache. It never contacts the KDC."}, {"f": "s", "t": "c", "l": "AP-REP (mutual auth, optional)", "k": "6 Done", "d": "Optionally the service proves itself back. Single sign-on: no password was sent to the service."}], [{"f": "c", "t": "kdc", "l": "log on as any user", "k": "1 Foothold", "d": "The attacker controls any domain account, for example through phishing."}, {"f": "c", "t": "kdc", "l": "TGS-REQ for many SPNs", "k": "2 Ask for tickets", "warn": true, "d": "Attack point: any authenticated user may request a ticket for any SPN. The attacker requests tickets for service accounts that have SPNs."}, {"f": "kdc", "t": "c", "l": "tickets sealed with service keys", "k": "3 Receive", "d": "Each ticket is sealed with a key derived from the service account's password."}, {"f": "c", "t": "c", "l": "offline password guessing", "k": "4 Crack offline", "warn": true, "d": "Attack point: no further KDC traffic. A human-chosen password falls to a wordlist (Lab 49); a gMSA's long random key does not."}, {"f": "c", "t": "s", "l": "use cracked service account", "k": "5 Use", "d": "Service accounts are often privileged. Defences: gMSA, AES only, monitoring of bulk ticket requests."}], [{"f": "kdc", "t": "kdc", "l": "krbtgt key stolen from a DC", "k": "1 Tier-0 compromise", "warn": true, "d": "Attack point: with domain-controller access (or replication rights) the attacker extracts the krbtgt key."}, {"f": "c", "t": "c", "l": "forge TGT for any user", "k": "2 Forge", "d": "Offline, the attacker seals a TGT for Administrator (or anyone) with the stolen key."}, {"f": "c", "t": "kdc", "l": "TGS-REQ with forged TGT", "k": "3 Present", "d": "The TGS opens it with the krbtgt key and cannot distinguish it from a real one."}, {"f": "kdc", "t": "c", "l": "service tickets as that user", "k": "4 Tickets", "d": "The attacker receives tickets for any service as the impersonated user (Lab 49)."}, {"f": "c", "t": "s", "l": "access anything", "k": "5 Recover", "d": "Recovery: rebuild trust in domain controllers and rotate krbtgt twice (waiting for replication and ticket lifetimes between rotations)."}]], "play": "Play the scenario"};
+    var root = document.getElementById("fig-ch18-kerberos"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch19-jml" aria-labelledby="fig-ch19-jml-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 19.2</div><div class="ifig-title" id="fig-ch19-jml-t">Joiner, mover and leaver as SCIM operations — choose an event</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the event</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Joiner</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Mover</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Leaver</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Four columns: HR system, IGA, application and identity provider with shared signals. A joiner is created by SCIM POST and added to the department group. A mover has attributes replaced, the old group removed and the new group added. A leaver is deactivated, sessions and tokens are revoked and a CAEP event is sent."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch19-jml .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch19-jml .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch19-jml .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch19-jml .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch19-jml .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["hr", "HR system", "C-12 source"], ["iga", "IGA", "C-11 policy"], ["app", "Application", "SCIM service provider"], ["idp", "IdP / signals", "C-01, C-30"]], "modes": [[{"f": "hr", "t": "iga", "l": "new hire E100, start date", "k": "1 Hire", "d": "HR records the hire. HR is the authoritative source: no account exists without an HR (or contract) record."}, {"f": "iga", "t": "iga", "l": "birthright access: dept-treasury", "k": "2 Policy", "d": "IGA computes birthright access from department and role, and queues requests for anything else."}, {"f": "iga", "t": "app", "l": "POST /Users (externalId E100)", "k": "3 Create", "d": "The SCIM client creates the user with externalId = employee number, enterprise attributes and active: true.", "m": "POST /Users\n{\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\",\"urn:…:enterprise:2.0:User\"],\n \"userName\":\"ada@enterprise-one.example\",\"externalId\":\"E100\",\"active\":true,…}"}, {"f": "app", "t": "iga", "l": "201 Created (id, meta.version)", "k": "4 Response", "d": "The service provider assigns id and returns meta with location and ETag. The client stores the id for later PATCH calls."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{dept} add member", "k": "5 Groups", "d": "Membership in the department group grants birthright access in the application."}], [{"f": "hr", "t": "iga", "l": "E100 moves treasury → risk", "k": "1 Change", "d": "A department change in HR."}, {"f": "iga", "t": "app", "l": "PATCH /Users replace department", "k": "2 Update", "d": "Attributes follow the source; If-Match with the stored ETag avoids overwriting concurrent changes."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{old} remove member", "k": "3 Remove old access", "warn": true, "d": "Attack point (by omission): the step most often missed. Without it, movers accumulate access from every past role — privilege creep."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{new} add member", "k": "4 Add new access", "d": "Birthright access for the new department."}, {"f": "iga", "t": "iga", "l": "review non-birthright access", "k": "5 Review", "d": "Requested access from the old role goes to its owner for review (Chapter 42)."}], [{"f": "hr", "t": "iga", "l": "E100 terminated", "k": "1 Termination", "d": "HR records the termination, ideally before the last day ends."}, {"f": "iga", "t": "app", "l": "PATCH active: false", "k": "2 Deactivate", "d": "Deactivate in every application; deletion follows after the retention period."}, {"f": "iga", "t": "idp", "l": "revoke sessions and refresh tokens", "k": "3 Revoke", "warn": true, "d": "Attack point: a disabled account may still have live sessions, refresh tokens or personal access tokens. Revocation must happen in the same operation."}, {"f": "idp", "t": "app", "l": "CAEP session-revoked event", "k": "4 Signal", "d": "Applications subscribed to Shared Signals end sessions immediately instead of at expiry (Chapter 40A)."}, {"f": "app", "t": "iga", "l": "reconciliation: no orphan", "k": "5 Verify", "d": "Reconciliation reads confirm no active account remains without an HR record; the evidence is kept per leaver and application."}]], "play": "Play the event"};
+    var root = document.getElementById("fig-ch19-jml"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 212, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

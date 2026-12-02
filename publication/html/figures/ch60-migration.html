@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch60-migration" aria-labelledby="fig-ch60-migration-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60.1</div><div class="ifig-title" id="fig-ch60-migration-t">Migrating Halden from AD FS to C-01: waves with gates, and a rollback</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the migration</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Waves</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Rollback</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: Halden users, the old AD FS, the new workforce IdP C-01, relying parties, and the migration team. The first flow inventories, tests claim parity, pilots with a staged-rollout group, gates on error rate, migrates in waves with privileged users last, and retires AD FS. The second shows a parity miss tripping the gate and a rollback."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch60-migration .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch60-migration .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch60-migration .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch60-migration .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch60-migration .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["hr", "Halden users", "400, illustrative"], ["adfs", "Halden AD FS", "old IdP"], ["c01", "C-01", "new IdP"], ["brk", "C-06 / apps", "relying parties"], ["ops", "Migration team", "gates"]], "modes": [[{"f": "ops", "t": "brk", "l": "inventory: 23 apps trust AD FS; parity test per app", "k": "1 Inventory", "d": "Lab 45 parity(): every claim difference is an authorization change at cutover."}, {"f": "ops", "t": "c01", "l": "sync identities; configure apps on C-01; passkeys enrolled", "k": "2 Prepare"}, {"f": "hr", "t": "c01", "l": "pilot 50 users via staged rollout group", "k": "3 Pilot", "d": "Microsoft's staged rollout moves selected users to cloud authentication before the domain is defederated."}, {"f": "ops", "t": "ops", "l": "0.4% errors -> proceed", "k": "4 Gate"}, {"f": "hr", "t": "c01", "l": "early 10% -> general -> privileged last", "k": "5 Waves"}, {"f": "ops", "t": "adfs", "l": "defederate; AD FS read-only 30 days; decommission", "k": "6 Retire", "d": "The retired farm's keys are destroyed, not archived."}], [{"f": "hr", "t": "c01", "l": "early wave: finance users lose Finance-Admins group", "k": "1 Parity miss", "warn": true, "d": "Attack point (on availability and least privilege): a claim rule missed in migration silently removes or grants access."}, {"f": "ops", "t": "ops", "l": "3% > 1% gate", "k": "2 Gate trips"}, {"f": "ops", "t": "hr", "l": "remove wave from staged rollout group -> back on AD FS", "k": "3 Roll back"}, {"f": "ops", "t": "c01", "l": "fix group claim; rerun parity; resume", "k": "4 Fix forward"}]], "play": "Play the migration"};
+    var root = document.getElementById("fig-ch60-migration"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

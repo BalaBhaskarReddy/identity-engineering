@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 46 — Browser, Mobile, SPA and BFF Security — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html" aria-current="page"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VIII · Application, API and Distributed Identity</div><h1>Chapter 46 — Browser, Mobile, SPA and BFF Security</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Every identity design eventually meets a client: a server-rendered web page, a JavaScript single-page application (SPA), a mobile app, a desktop program. The client is where users type, where tokens are used, and where attackers have the most room — malicious script in the page, a malicious app on the phone, an infostealer on the laptop. The protocols are the same for all of them (Chapters 13–16); what differs is where secrets can be kept, how the authorization response gets back to the right program, and what an attacker on the same device can reach.</p>
+<p>This chapter is the client-side owner of two Best Current Practices: OAuth 2.0 for Native Apps (RFC 8252) and OAuth 2.0 for Browser-Based Applications (RFC 10017), both in BCP 212. It explains each client type as a public or confidential client, the Backend-for-Frontend (BFF) pattern in depth, secure token storage, redirect URI and deep-link security, app attestation with Apple App Attest and Google Play Integrity, and logout that ends the grant rather than the screen. Lab 48 builds a BFF on the book's authorization server and shows, in code, what injected script steals from a token-holding SPA and what it cannot steal from a BFF. The investigation analyses CVE-2023-28131, a redirect proxy in a mobile framework that turned OAuth sign-in into account takeover.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify web, SPA, native and desktop clients as public or confidential, and explain the consequences.</li>
+<li>Design a BFF for a sensitive SPA, including CSRF and login-CSRF defences and logout.</li>
+<li>Choose token storage per platform and state what each choice concedes.</li>
+<li>Validate native redirect URIs per RFC 8252 and secure deep links with verified app links.</li>
+<li>Use app attestation correctly — as a fraud signal, not as authentication.</li>
+<li>Design application logout that ends sessions, refresh tokens and federated sessions.</li>
+</ol>
+<h2 id="461-why">46.1 Why</h2>
+<h3 id="4611-historical-background">46.1.1 Historical background</h3>
+<p>The first web applications were <strong>server-rendered</strong>: the server was the OAuth client, kept tokens and gave the browser a session cookie. That pattern was secure by construction and is still the baseline.</p>
+<p><strong>Single-page applications</strong> moved the application into JavaScript. The OAuth implicit grant (RFC 6749 §4.2) was designed for them: tokens returned in the URL fragment, no client secret, no refresh token. It leaked tokens through browser history, referrers and open redirects, and RFC 9700 §2.1.2 now says clients SHOULD NOT use it unless access-token injection is prevented and those leakage vectors are mitigated. SPAs moved to the authorization code flow with PKCE as public clients — better, but the tokens still lived where any script on the page could read them. RFC 10017 (August 2026, BCP 212) completed the journey: for business applications, sensitive applications and applications handling personal data it strongly recommends a <strong>Backend-for-Frontend</strong> that keeps tokens server-side.</p>
+<p><strong>Native apps</strong> began by embedding a web view and asking for the user's password inside it — the app saw the credentials and the user could not tell a real login page from a fake one. RFC 8252 (2017) required the system browser instead: native apps MUST NOT use embedded user-agents for authorization requests (§8.12), must use PKCE as public clients (§6), and receive the response through a private-use URI scheme, a claimed <code>https</code> URI, or a loopback interface (§7.1–7.3). Platform features then strengthened each piece: hardware-backed keystores (Chapter 9), verified app links that bind a web domain to an app, and attestation services that let a server ask whether a request comes from a genuine app on a genuine device.</p>
+<h3 id="4612-problems-being-solved">46.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Token theft from the client</strong>: script injection, malicious libraries, infostealers and backups that copy tokens for use elsewhere.</li>
+<li><strong>Response interception</strong>: another app or page receiving the authorization response by claiming the same redirect URI.</li>
+<li><strong>Credential capture in embedded views</strong>: apps that see or can script the login page.</li>
+<li><strong>Fake clients</strong>: repackaged apps and scripts that call the API with real users' tokens.</li>
+<li><strong>Logout that does nothing</strong>: the screen changes while the refresh token stays valid for weeks.</li>
+</ul>
+<h2 id="462-foundations">46.2 Foundations</h2>
+<h3 id="4621-where-this-sits">46.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch46-where" aria-labelledby="fig-ch46-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 46.0</div><div class="ifig-title" id="fig-ch46-where-t">Where browser, mobile, SPA and BFF security sit in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where browser, mobile, SPA and BFF security sit in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Person (P-EMP · P-CUST); Authenticator (FIDO2 · OTP); Device platform (TPM · enclave); Browser or app (client); Customer IdP (C-03); MFA, passkeys (C-08); Risk engine (C-05); Session service (sessions); APIs (resource servers); Shared Signals (C-30)."><defs><marker id="ch46-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch46-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid hl" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch46-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted hl" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid hl" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch46-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch46-where-a)"/></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch46-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch46-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch46-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch46-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch46-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch46-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch46-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch46-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid hl" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch46-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch46-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal hl" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal hl" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine hl" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce hl" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp hl" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce hl" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Person</td><td>P-USER</td><td>An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator.</td><td>→ AUTHN (gesture, PIN, biometric)</td></tr><tr><td>Authenticator</td><td>AUTHN</td><td>Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows.</td><td>← P-USER; → PLAT (keys held in); → CLIENT (CTAP, platform API)</td></tr><tr><td>Device platform</td><td>PLAT</td><td>TPM, secure enclave or platform authenticator that holds keys and performs user verification. In this chapter: Hardware keystores and app attestation (App Attest, Play Integrity): a risk signal and a key-registration gate, not user authentication.</td><td>← AUTHN</td></tr><tr><td>Browser or app</td><td>CLIENT</td><td>The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens. In this chapter: Web banking: SPA + BFF (the BFF is the confidential OAuth client; the browser holds a __Host- cookie). Mobile: system browser, verified app links, DPoP key in the keystore (Lab 48).</td><td>← AUTHN; → C-01; → C-03 (authentication request)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>MFA, passkeys</td><td>C-08</td><td>Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance.</td><td>← C-01; ← C-03</td></tr><tr><td>Risk engine</td><td>C-05</td><td>Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up.</td><td>← C-03</td></tr><tr><td>Session service</td><td>SESS</td><td>Creates and tracks the IdP session; ends it on logout, revocation or risk. In this chapter: Logout destroys the BFF session and revokes the refresh token at C-03.</td><td>← C-03; ← C-30; → C-29 (events)</td></tr><tr><td>APIs</td><td>API</td><td>Resource servers that accept access tokens (C-18 gateway first).</td><td>← C-03</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>Receives and sends CAEP session-revoked and credential-change events.</td><td>→ SESS (revoke)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch46-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification. In this chapter: Hardware keystores and app attestation (App Attest, Play Integrity): a risk signal and a key-registration gate, not user authentication."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens. In this chapter: Web banking: SPA + BFF (the BFF is the confidential OAuth client; the browser holds a __Host- cookie). Mobile: system browser, verified app links, DPoP key in the keystore (Lab 48)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk. In this chapter: Logout destroys the BFF session and revokes the refresh token at C-03."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch46-where-a", "markerHl": "ch46-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 46.0 — Where browser and mobile client security sits in the authentication architecture (CD-3).</em></p>
+<p>In canonical diagram CD-3 the client — "browser or app" — sits between the person and everything else. Customers authenticate at the customer IdP C-03 (AF-04) with passkeys or a password and OTP (C-08; Chapters 6–8) through the <strong>system browser</strong>; the risk engine C-05 scores the sign-in using device signals, including app attestation results (Section 46.4.8). C-03 returns an authorization code to the client's redirect URI across TB-1, where PKCE, PAR and exact redirect matching protect it (Chapters 13–14). For the web banking SPA the OAuth client is a <strong>BFF</strong> on Enterprise One's own origin; the browser holds only a session cookie issued by the session service (Chapter 10). For the mobile app the client is the app itself, holding a DPoP key in the device platform's keystore and tokens bound to it (FS-04, Chapter 14). Both then call APIs through the API gateway C-18 (AZ-01; Chapter 45) with tokens minted across TB-3. Step-up for payments uses RFC 9470 challenges and AF-05 (Chapter 7). Session revocation arrives as CAEP events through the Shared Signals hub C-30 (Chapter 40A), and logout ends refresh tokens at C-03 (Section 46.4.10).</p>
+<h3 id="4622-before-you-read">46.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 10</strong> — sessions, cookies, the three RFC 10017 architectures, device-bound sessions.</li>
+<li><strong>Chapters 13–14</strong> — authorization code with PKCE, PAR, DPoP, RFC 9207; FS-04.</li>
+<li><strong>Chapter 9</strong> — platform keystores and hardware-backed keys.</li>
+</ul>
+<h3 id="4623-key-terms">46.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public client</td>
+<td>A client that cannot keep a secret: SPAs, native and desktop apps (RFC 6749).</td>
+</tr>
+<tr>
+<td>Confidential client</td>
+<td>A client running on a server that can authenticate to the AS: server-rendered apps, BFFs.</td>
+</tr>
+<tr>
+<td>Backend-for-Frontend (BFF)</td>
+<td>A server-side component on the app's origin that is the OAuth client and proxies API calls; the browser holds a session cookie (RFC 10017).</td>
+</tr>
+<tr>
+<td>Token-mediating backend</td>
+<td>A backend that obtains tokens and passes access tokens to the browser (RFC 10017).</td>
+</tr>
+<tr>
+<td>Client hijacking</td>
+<td>Malicious script using the legitimate client while the page is open (RFC 10017).</td>
+</tr>
+<tr>
+<td>Private-use URI scheme</td>
+<td>An app-specific scheme such as <code>com.example.app:/cb</code> (RFC 8252 §7.1).</td>
+</tr>
+<tr>
+<td>Claimed <code>https</code> redirect</td>
+<td>An <code>https</code> URL the operating system routes to a verified app (RFC 8252 §7.2).</td>
+</tr>
+<tr>
+<td>App attestation</td>
+<td>A platform service attesting that requests come from a genuine app instance (App Attest, Play Integrity).</td>
+</tr>
+<tr>
+<td>Embedded user-agent</td>
+<td>A web view inside an app; forbidden for authorization requests by RFC 8252.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.1 — Client security terms.</em></p>
+<h2 id="463-mental-models">46.3 Mental models</h2>
+<h3 id="4631-anything-script-can-read-script-can-steal">46.3.1 Anything script can read, script can steal</h3>
+<p>A token in <code>localStorage</code>, <code>sessionStorage</code>, a JavaScript variable or a non-HttpOnly cookie is readable by every script on the page — the application's, its dependencies', and an attacker's. Short lifetimes shrink the value of the theft; they do not prevent it.</p>
+<p><strong>Rule:</strong> keep tokens out of the reach of page script for anything sensitive; use a BFF.</p>
+<h3 id="4632-a-bff-moves-the-attack-it-does-not-abolish-it">46.3.2 A BFF moves the attack, it does not abolish it</h3>
+<p>With a BFF, injected script cannot carry tokens away, but it can still drive the application while the page is open — RFC 10017's client hijacking. The attack is confined in time and place; it is not gone.</p>
+<p><strong>Rule:</strong> a BFF stops exfiltration; content security policy, dependency hygiene and step-up for sensitive actions stop hijacking.</p>
+<h3 id="4633-the-redirect-uri-is-where-the-code-goes">46.3.3 The redirect URI is where the code goes</h3>
+<p>The authorization code is only as safe as the route it takes back. If another app can claim the redirect URI, or a shared proxy forwards it wherever its initiator says, PKCE binds the code to the wrong party: whoever started the flow.</p>
+<p><strong>Rule:</strong> redirect URIs are exact, owned and verified; never route them through shared proxies.</p>
+<h3 id="4634-attestation-says-genuine-app-not-legitimate-user">46.3.4 Attestation says "genuine app", not "legitimate user"</h3>
+<p>App Attest and Play Integrity tell a server that a request comes from a recognised build on a device that passes integrity checks. They say nothing about who holds the phone or whether malware on a genuine device is driving the app.</p>
+<p><strong>Rule:</strong> use attestation as a risk signal and a client-integrity gate; never as a substitute for user authentication.</p>
+<h3 id="4635-logout-ends-grants-not-screens">46.3.5 Logout ends grants, not screens</h3>
+<p>A logout that clears the page but leaves a refresh token valid is cosmetic. Logout must end the application session, revoke the refresh token and, where SSO is shared, tell the IdP.</p>
+<p><strong>Rule:</strong> every logout revokes something at the authorization server.</p>
+<h2 id="464-mechanics">46.4 Mechanics</h2>
+<h3 id="4641-client-types-and-their-trust-properties">46.4.1 Client types and their trust properties</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>OAuth client type</th>
+<th>Where tokens live</th>
+<th>Typical binding</th>
+<th>Main threats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server-rendered web app</td>
+<td>Confidential</td>
+<td>Server</td>
+<td>Session cookie; optionally mTLS to AS</td>
+<td>XSS-driven actions, CSRF, session theft</td>
+</tr>
+<tr>
+<td>SPA, tokens in browser</td>
+<td>Public</td>
+<td>JavaScript storage</td>
+<td>DPoP with non-extractable WebCrypto key (limits replay elsewhere)</td>
+<td>Script exfiltration, hijacking</td>
+</tr>
+<tr>
+<td>SPA + BFF</td>
+<td>Confidential (the BFF)</td>
+<td>Server</td>
+<td><code>__Host-</code> HttpOnly cookie; DBSC where available</td>
+<td>Hijacking while open, CSRF, cookie theft</td>
+</tr>
+<tr>
+<td>Native mobile app</td>
+<td>Public</td>
+<td>Platform keystore / encrypted storage</td>
+<td>DPoP key in hardware keystore</td>
+<td>Redirect interception, malware, repackaging</td>
+</tr>
+<tr>
+<td>Desktop app</td>
+<td>Public</td>
+<td>OS credential store</td>
+<td>DPoP; loopback redirect</td>
+<td>Local malware, port squatting</td>
+</tr>
+<tr>
+<td>Embedded web view</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Credential capture: not permitted for authorization (RFC 8252 §8.12)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.2 — Client types at a glance.</em></p>
+<h3 id="4642-traditional-web-applications">46.4.2 Traditional web applications</h3>
+<p>A server-rendered application is a confidential client: it authenticates to the AS (Private Key JWT or mTLS, Chapter 14), receives tokens on its back channel and keeps them in its session store. The browser carries only a session cookie with <code>__Host-</code>, <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code> (Chapter 10). Its weaknesses are the browser's: XSS can act within the session, and CSRF is prevented by <code>SameSite</code>, Origin checks and anti-CSRF tokens. Everything below that a BFF does, a server-rendered application already does.</p>
+<h3 id="4643-single-page-applications-and-rfc-10017">46.4.3 Single-page applications and RFC 10017</h3>
+<p>RFC 10017 describes three architectures (Chapter 10 introduced them): the BFF; the token-mediating backend, which keeps the refresh token but hands access tokens to the browser; and the browser-based OAuth client, a public client holding all tokens. For the browser-based client, the BCP requires the AS to rotate or sender-constrain refresh tokens issued to browsers (§6.3.2.3) and recommends short lifetimes and DPoP. DPoP with a non-extractable WebCrypto key prevents a stolen token from being used from another machine, but not from the page itself; it is a replay defence, not an XSS defence (Chapter 14).</p>
+<h3 id="4644-the-backend-for-frontend-in-detail">46.4.4 The Backend-for-Frontend in detail</h3>
+<p>The BFF is the OAuth client. It runs on the application's origin (<code>https://web.enterprise-one.example/bff/...</code>), so its cookie is first-party. Its responsibilities, each implemented in Lab 48:</p>
+<ol>
+<li><strong>Login.</strong> Start the authorization code flow with PKCE, <code>state</code> and PAR; bind <code>state</code> to the browser's pre-login cookie so that a callback not started by this browser is refused (login CSRF); verify <code>iss</code> on the response (RFC 9207); redeem the code with client authentication.</li>
+<li><strong>Session.</strong> Store tokens server-side, keyed by a random session identifier; send it as <code>__Host-</code> <code>Secure</code> <code>HttpOnly</code> <code>SameSite=Lax</code> (Chapter 10).</li>
+<li><strong>API proxy.</strong> Attach the access token to API calls, refresh it server-side, and never return it to the browser.</li>
+<li><strong>CSRF.</strong> For state-changing requests require the expected <code>Origin</code> and an anti-CSRF token (or a custom header that forces a CORS pre-flight); <code>SameSite</code> alone is not sufficient for same-site attackers.</li>
+<li><strong>Logout.</strong> Destroy the session, revoke the refresh token at the AS, and initiate RP-initiated logout at the IdP where single sign-on is shared (Chapter 16).</li>
+</ol>
+<p><em>Listing 46.1 — The BFF's API proxy: the token is attached server-side, refreshed server-side and never returned (excerpt of <code>labs/lab-48-spa-bff/src/spa_bff.py</code>; Python 3.13; teaching code reusing Labs 05 and 09).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">api_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cookie_sid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">csrf</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+             <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cookie_sid</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BffError</span><span class="p">(</span><span class="s2">"no session"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"GET"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">origin</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">BffError</span><span class="p">(</span><span class="s2">"cross-origin state-changing request refused"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">csrf</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">csrf</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"csrf"</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="n">BffError</span><span class="p">(</span><span class="s2">"missing or wrong anti-CSRF token"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="s2">"Bearer "</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">][</span><span class="s2">"access_token"</span><span class="p">],</span> <span class="n">now</span><span class="p">,</span> <span class="n">scope</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">OAuthError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">error</span> <span class="o">==</span> <span class="s2">"invalid_token"</span> <span class="ow">and</span> <span class="n">exc</span><span class="o">.</span><span class="n">expired</span><span class="p">):</span>  <span class="c1"># refresh only an expired token, by code and flag</span>
+            <span class="k">raise</span>
+    <span class="n">s</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">AS</span><span class="o">.</span><span class="n">token</span><span class="p">({</span><span class="s2">"grant_type"</span><span class="p">:</span> <span class="s2">"refresh_token"</span><span class="p">,</span> <span class="s2">"refresh_token"</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">][</span><span class="s2">"refresh_token"</span><span class="p">]},</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">client_auth</span><span class="p">(</span><span class="n">now</span><span class="p">),</span> <span class="n">now</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="s2">"Bearer "</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">][</span><span class="s2">"access_token"</span><span class="p">],</span> <span class="n">now</span><span class="p">,</span> <span class="n">scope</span><span class="p">)</span>
+</code></pre></div>
+<p>The cost is real: a stateful server component in the request path, session storage that must be highly available, and an extra hop for every API call. Enterprise One accepts it for web banking and keeps the BFF thin — a proxy with authentication, not a second application server.</p>
+<h3 id="4645-native-mobile-applications">46.4.5 Native mobile applications</h3>
+<p>Native apps follow RFC 8252 and, at Enterprise One, the FS-04 profile of Chapter 14: system browser (<code>ASWebAuthenticationSession</code> on iOS, Custom Tabs on Android), PKCE, PAR, a claimed <code>https</code> redirect, DPoP with a key generated in the hardware keystore, and refresh tokens bound to that key. RFC 8252's three redirect options differ in strength:</p>
+<ul>
+<li><strong>Claimed <code>https</code> (§7.2)</strong> is the strongest when the platform verifies the association. Android App Links are verified with a Digital Asset Links file at <code>https://&lt;domain&gt;/.well-known/assetlinks.json</code> and <code>autoVerify</code> in the app's intent filter; Apple Universal Links use an <code>apple-app-site-association</code> file served at <code>https://&lt;domain&gt;/.well-known/apple-app-site-association</code> over <code>https</code> with a valid certificate and no redirects, matched by <code>applinks:&lt;domain&gt;</code> entries in the app's Associated Domains entitlement; since iOS 14 and macOS 11 devices fetch the file through an Apple-managed CDN rather than from the site directly. Only the verified app receives the URL.</li>
+<li><strong>Private-use URI schemes (§7.1)</strong> must be reverse domain names the developer controls (<code>com.example.app:/cb</code>), but nothing stops another app registering the same scheme; PKCE is the defence against interception.</li>
+<li><strong>Loopback (§7.3)</strong> is for desktop apps: the AS must allow any port at request time, and §8.3 says <code>localhost</code> is NOT RECOMMENDED in favour of the IP literal.</li>
+</ul>
+<h3 id="4646-desktop-applications">46.4.6 Desktop applications</h3>
+<p>Desktop apps are public clients that use the system browser and a loopback redirect (<code>http://127.0.0.1:{port}/cb</code>) or a claimed scheme. Their tokens belong in the OS credential store (Keychain, Credential Manager, Secret Service), not in configuration files. Local malware running as the user can read the same store, so refresh tokens should be sender-constrained and short-lived, and high-risk operations should step up. The device authorization grant (RFC 8628, Chapter 13) is for input-constrained devices, not desktops with a browser — it is phishable by design.</p>
+<h3 id="4647-secure-token-storage">46.4.7 Secure token storage</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Store</th>
+<th>Protects against</th>
+<th>Does not protect against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser (SPA)</td>
+<td>Memory, <code>sessionStorage</code>, <code>localStorage</code>, IndexedDB with non-extractable keys</td>
+<td>Other origins</td>
+<td>Script on the same origin</td>
+</tr>
+<tr>
+<td>Browser (BFF)</td>
+<td>Server; HttpOnly cookie in the browser</td>
+<td>Script exfiltration</td>
+<td>Session riding while open; cookie theft by infostealers (DBSC narrows it, Chapter 10)</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>Keychain; Secure Enclave keys</td>
+<td>Other apps; extraction of keys</td>
+<td>Malware on a jailbroken device; the app's own compromise</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Keystore (TEE or StrongBox) with encrypted storage</td>
+<td>Other apps; key extraction</td>
+<td>Rooted devices; the app's own compromise</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>OS credential stores</td>
+<td>Other users</td>
+<td>Malware running as the user</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.3 — Token storage by platform.</em></p>
+<p>The pattern is constant: store the <em>key</em> in hardware and bind tokens to it with DPoP, so that copying the token without the key is useless; then the remaining threat is code running inside the app, which only attestation, integrity checks and step-up can address.</p>
+<h3 id="4648-mobile-device-security-and-app-attestation">46.4.8 Mobile device security and app attestation</h3>
+<p><strong>Apple App Attest</strong> generates a key pair in the Secure Enclave per user per device, asks Apple to attest the key with a hash of a one-time server challenge, and lets the server verify the attestation; later requests carry assertions signed with the attested key. Apple's documentation states that a compromised app can falsify its own checks, that not all devices support the service, and that keys do not survive reinstallation, device migration or restoration from backup. <strong>Google Play Integrity</strong> returns a verdict with <code>requestDetails</code>, <code>appIntegrity</code> (<code>PLAY_RECOGNIZED</code>, <code>UNRECOGNIZED_VERSION</code>, <code>UNEVALUATED</code>), <code>deviceIntegrity</code> (<code>MEETS_DEVICE_INTEGRITY</code> by default; <code>MEETS_BASIC_INTEGRITY</code> and <code>MEETS_STRONG_INTEGRITY</code> opt-in), <code>accountDetails</code> and <code>environmentDetails</code>; the server must first check the package name, the request hash or nonce, and the timestamp.</p>
+<p>Enterprise One uses attestation at three points: at first registration of the app's DPoP key (the key is accepted only with a valid attestation), as an input to C-05's sign-in risk score, and before high-value actions (an assertion over the payment request). An app without attestation support is not blocked: it gets lower limits and more step-up. Attestation never replaces the passkey.</p>
+<h3 id="4649-deep-linking-and-redirect-uri-security">46.4.9 Deep linking and redirect URI security</h3>
+<p>Deep links carry more than authorization responses — password-reset links, payment confirmations, magic links. Each is a capability delivered to whichever app the operating system chooses. Rules: use verified <code>https</code> links for anything carrying a code or token; never put long-lived secrets in links; make link tokens single-use and short-lived; validate in the app that the link's parameters belong to a transaction this app started. On the AS side: exact redirect URI matching (RFC 9700), no wildcards, no open redirectors on registered redirect hosts, and no shared "redirect proxies" — Lab 48's <code>RedirectProxy</code> shows that an attacker who starts the flow and controls the final destination receives a code that PKCE happily validates, because PKCE proves the code returns to the initiator, and the initiator is the attacker.</p>
+<h3 id="46410-application-logout">46.4.10 Application logout</h3>
+<p>Logout at Enterprise One is four steps: (1) the client clears local state (BFF session, app token store); (2) the client revokes the refresh token at C-03 (RFC 7009; Chapter 15), which also ends the access tokens derived from it where the AS supports that; (3) for web SSO, RP-initiated logout ends the IdP session (Chapter 16); (4) back-channel logout and CAEP <code>session-revoked</code> events tell other clients and APIs (Chapters 16, 40A). Mobile "log out of all devices" revokes every refresh-token family for the user. A lost phone is handled from the web: the customer lists sessions per device and revokes one, which revokes its token family and deregisters its DPoP key.</p>
+<h2 id="465-end-to-end-flows">46.5 End-to-end flows</h2>
+<h3 id="4651-the-bff-login-and-api-call">46.5.1 The BFF login and API call</h3>
+<p>Figure 46.1 shows the BFF's login and one API call.</p>
+<figure class="ifig gf-fig" id="fig-ch46-mmd-1" aria-labelledby="fig-ch46-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 46.1</div><div class="ifig-title" id="fig-ch46-mmd-1-t">BFF login with PAR, PKCE and RFC 9207, and API calls through the BFF (C-03, C-18, TB-1, TB-3)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 883.5" role="img" aria-label="Sequence diagram: BFF login with PAR, PKCE and RFC 9207, and API calls through the BFF (C-03, C-18, TB-1, TB-3). Participants: Browser, BFF (web.enterprise-one.example), C-03 Customer AS, C-18 API gateway."><defs><marker id="ch46-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch46-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="877.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="877.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="877.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="877.5"/><g class="sq-frame"><rect x="102.5" y="788" width="261" height="69.5" rx="6"/><path class="sq-tab" d="M102.5,794 q0,-6 6,-6 h22.3 v14 l-6,6 h-28.3 z"/><text class="sq-ft" x="109.5" y="802">alt</text><text class="sq-fc" x="138.8" y="802">[Origin or CSRF token wrong]</text></g><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">Browser</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">BFF</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">web.enterprise-one.example</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">C-03 Customer AS</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="37.2" text-anchor="middle">C-18 API gateway</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="102.5"><text class="sq-l" x="233" y="93" text-anchor="middle">GET /bff/login (pre-login cookie)</text><line x1="124.5" y1="102.5" x2="340" y2="102.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="1" data-y="129.2"><rect x="191.5" y="118.5" width="300" height="25.5" rx="6"/><text class="sq-l" x="341.5" y="134" text-anchor="middle">state, PKCE verifier, PAR</text></g><g class="sq-i sq-m" data-step="2" data-x1="341.5" data-x2="558.5" data-y="193"><text class="sq-l" x="450" y="170" text-anchor="middle">POST /par (client auth,</text><text class="sq-l" x="450" y="183.5" text-anchor="middle">code_challenge, resource)</text><line x1="341.5" y1="193" x2="557" y2="193" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="3" data-x1="558.5" data-x2="341.5" data-y="230.5"><text class="sq-l" x="450" y="221" text-anchor="middle">request_uri</text><line x1="558.5" y1="230.5" x2="343" y2="230.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="4" data-x1="341.5" data-x2="124.5" data-y="268"><text class="sq-l" x="233" y="258.5" text-anchor="middle">302 to /authorize?request_uri=...</text><line x1="341.5" y1="268" x2="126" y2="268" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="5" data-x1="124.5" data-x2="558.5" data-y="305.5"><text class="sq-l" x="341.5" y="296" text-anchor="middle">passkey sign-in (C-08), consent</text><line x1="124.5" y1="305.5" x2="557" y2="305.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="6" data-x1="558.5" data-x2="124.5" data-y="343"><text class="sq-l" x="341.5" y="333.5" text-anchor="middle">302 /bff/callback?code&amp;state&amp;iss</text><line x1="558.5" y1="343" x2="126" y2="343" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="7" data-x1="124.5" data-x2="341.5" data-y="380.5"><text class="sq-l" x="233" y="371" text-anchor="middle">GET /bff/callback?code&amp;state&amp;iss</text><line x1="124.5" y1="380.5" x2="340" y2="380.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="8" data-y="407.2"><rect x="191.5" y="396.5" width="300" height="25.5" rx="6"/><text class="sq-l" x="341.5" y="412" text-anchor="middle">state bound to this browser? iss = C-03?</text></g><g class="sq-i sq-m" data-step="9" data-x1="341.5" data-x2="558.5" data-y="471"><text class="sq-l" x="450" y="448" text-anchor="middle">POST /token (code, code_verifier,</text><text class="sq-l" x="450" y="461.5" text-anchor="middle">client auth)</text><line x1="341.5" y1="471" x2="557" y2="471" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="10" data-x1="558.5" data-x2="341.5" data-y="522"><text class="sq-l" x="450" y="499" text-anchor="middle">access token (5 min), refresh token</text><text class="sq-l" x="450" y="512.5" text-anchor="middle">(rotating)</text><line x1="558.5" y1="522" x2="343" y2="522" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="11" data-x1="341.5" data-x2="124.5" data-y="573"><text class="sq-l" x="233" y="550" text-anchor="middle">Set-Cookie __Host-e1sid (HttpOnly,</text><text class="sq-l" x="233" y="563.5" text-anchor="middle">Secure, SameSite=Lax)</text><line x1="341.5" y1="573" x2="126" y2="573" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="12" data-x1="124.5" data-x2="341.5" data-y="610.5"><text class="sq-l" x="233" y="601" text-anchor="middle">GET /bff/api/accounts (cookie)</text><line x1="124.5" y1="610.5" x2="340" y2="610.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="13" data-x1="341.5" data-x2="775.5" data-y="648"><text class="sq-l" x="558.5" y="638.5" text-anchor="middle">GET /accounts (Bearer access token)</text><line x1="341.5" y1="648" x2="774" y2="648" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="14" data-x1="775.5" data-x2="341.5" data-y="685.5"><text class="sq-l" x="558.5" y="676" text-anchor="middle">200 (filtered)</text><line x1="775.5" y1="685.5" x2="343" y2="685.5" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="15" data-x1="341.5" data-x2="124.5" data-y="723"><text class="sq-l" x="233" y="713.5" text-anchor="middle">200 (no tokens)</text><line x1="341.5" y1="723" x2="126" y2="723" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="16" data-x1="124.5" data-x2="341.5" data-y="774"><text class="sq-l" x="233" y="751" text-anchor="middle">POST /bff/api/payments (cookie,</text><text class="sq-l" x="233" y="764.5" text-anchor="middle">Origin, X-CSRF)</text><line x1="124.5" y1="774" x2="340" y2="774" marker-end="url(#ch46-mmd-1-a)"/></g><g class="sq-i sq-m warn dotted" data-step="17" data-x1="341.5" data-x2="124.5" data-y="841.5"><text class="sq-l" x="233" y="832" text-anchor="middle">403</text><line x1="341.5" y1="841.5" x2="126" y2="841.5" marker-end="url(#ch46-mmd-1-a)"/></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch46-mmd-1", {"steps": [{"k": "Message 1", "d": "Browser → BFF: GET /bff/login (pre-login cookie)", "w": false}, {"k": "Note", "d": "Over BFF: state, PKCE verifier, PAR", "w": false}, {"k": "Message 3", "d": "BFF → C-03 Customer AS: POST /par (client auth, code_challenge, resource)", "w": false}, {"k": "Message 4", "d": "C-03 Customer AS → BFF: request_uri", "w": false}, {"k": "Message 5", "d": "BFF → Browser: 302 to /authorize?request_uri=...", "w": false}, {"k": "Message 6", "d": "Browser → C-03 Customer AS: passkey sign-in (C-08), consent", "w": false}, {"k": "Message 7", "d": "C-03 Customer AS → Browser: 302 /bff/callback?code&state&iss", "w": false}, {"k": "Message 8", "d": "Browser → BFF: GET /bff/callback?code&state&iss", "w": false}, {"k": "Note", "d": "Over BFF: state bound to this browser? iss = C-03?", "w": false}, {"k": "Message 10", "d": "BFF → C-03 Customer AS: POST /token (code, code_verifier, client auth)", "w": false}, {"k": "Message 11", "d": "C-03 Customer AS → BFF: access token (5 min), refresh token (rotating)", "w": false}, {"k": "Message 12", "d": "BFF → Browser: Set-Cookie __Host-e1sid (HttpOnly, Secure, SameSite=Lax)", "w": false}, {"k": "Message 13", "d": "Browser → BFF: GET /bff/api/accounts (cookie)", "w": false}, {"k": "Message 14", "d": "BFF → C-18 API gateway: GET /accounts (Bearer access token)", "w": false}, {"k": "Message 15", "d": "C-18 API gateway → BFF: 200 (filtered)", "w": false}, {"k": "Message 16", "d": "BFF → Browser: 200 (no tokens)", "w": false}, {"k": "Message 17", "d": "Browser → BFF: POST /bff/api/payments (cookie, Origin, X-CSRF)", "w": false}, {"k": "Message 18", "d": "BFF → Browser: 403", "w": true}], "intro": "16 steps between 4 participants, with 2 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 46.1 — BFF login with PAR, PKCE and RFC 9207, and API calls through the BFF (C-03, C-18, TB-1, TB-3).</em></p>
+<h3 id="4652-client-designs-against-six-attacks">46.5.2 Client designs against six attacks</h3>
+<p>Figure 46.2 compares three client designs.</p>
+<figure class="ifig" id="fig-ch46-clients" aria-labelledby="fig-ch46-clients-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 46.2</div><div class="ifig-title" id="fig-ch46-clients-t">Three client designs against six client-side attacks — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Client design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six client-side attacks evaluated for three designs: a single-page application holding tokens in browser storage, the same application behind a Backend-for-Frontend, and Enterprise One&#x27;s native app using the system browser, a hardware keystore, DPoP-bound tokens and app attestation. The token-holding SPA loses tokens to script and infostealers; the BFF confines script to hijacking while the page is open; the native design blocks or flags the rest."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch46-clients .controls, #fig-ch46-clients .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch46-clients .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch46-clients .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch46-clients .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch46-clients .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch46-clients .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch46-clients .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch46-clients .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch46-clients .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Injected script in the page (XSS or compromised dependency)", "Infostealer copies browser or app storage", "Malicious app registers the same redirect", "Login page shown in an embedded web view", "Repackaged client calls the API with real tokens", "Device lost while signed in"], "opts": [["SPA, tokens in browser", [["bad", "Script reads localStorage and sends the refresh token away; it is redeemed from the attacker's machine (Lab 48)."], ["bad", "Tokens copied from the profile are replayed until they expire or rotate."], ["part", "Not applicable to a web origin; the redirect goes to the SPA's own https URL."], ["part", "Not applicable: the browser shows the IdP's real origin."], ["bad", "Any script can call the API with a stolen token; nothing distinguishes it."], ["part", "Session lasts until token expiry unless the user revokes it from another device."]]], ["SPA + BFF", [["part", "Nothing to steal: tokens stay server-side and the cookie is HttpOnly. Script can still drive the app while open (client hijacking); step-up stops large payments."], ["part", "The session cookie can be replayed until it expires; device-bound sessions (DBSC) narrow this."], ["part", "Not applicable: the BFF is a confidential web client."], ["part", "Not applicable."], ["good", "The BFF is the only OAuth client; there is no client token to repackage."], ["good", "Revoke the session from another device; the BFF revokes the refresh token."]]], ["Native app: system browser, keystore, DPoP, attestation", [["good", "No page script holds tokens; login happens in the system browser."], ["good", "Tokens are bound to a non-exportable keystore key: copies are useless elsewhere."], ["good", "Verified App Links / Universal Links route the response only to the verified app."], ["good", "Refused by design: RFC 8252 forbids embedded user-agents for authorization."], ["good", "Attestation fails for the repackaged build; the risk engine demands step-up or refuses."], ["good", "Revoke the token family and deregister the DPoP key from the web."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch46-clients"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 46.2 — Three client designs against six client-side attacks. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>SPA, tokens in browser</th>
+<th>SPA + BFF</th>
+<th>Native app (system browser, keystore, DPoP, attestation)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injected script</td>
+<td>Tokens exfiltrated</td>
+<td>Hijacking while open only</td>
+<td>Not applicable to the app; WebView-free login</td>
+</tr>
+<tr>
+<td>Infostealer copies storage</td>
+<td>Tokens replayed</td>
+<td>Cookie replayed until expiry (DBSC narrows)</td>
+<td>Tokens useless without the hardware key</td>
+</tr>
+<tr>
+<td>Malicious app claims redirect</td>
+<td>Not applicable</td>
+<td>Not applicable</td>
+<td>Blocked with verified App Links / Universal Links</td>
+</tr>
+<tr>
+<td>Embedded web view phishing</td>
+<td>Not applicable</td>
+<td>Not applicable</td>
+<td>Blocked: system browser only</td>
+</tr>
+<tr>
+<td>Repackaged client calls API</td>
+<td>Indistinguishable</td>
+<td>Not applicable (BFF is the client)</td>
+<td>Flagged: attestation fails</td>
+</tr>
+<tr>
+<td>Lost device</td>
+<td>Session until expiry</td>
+<td>Revoke session from another device</td>
+<td>Revoke token family and DPoP key</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4653-a-customer-uses-web-banking-through-the-bff-a-complete-walkthrough">46.5.3 A customer uses web banking through the BFF: a complete walkthrough</h3>
+<p>Ana, a customer, signs in to Enterprise One's web banking SPA on her laptop, views her accounts, makes a payment and logs out (flows AF-04, AF-05; decision AZ-01; revocation AZ-12). Each step names the component that acts.</p>
+<ol>
+<li><strong>Pre-login (BFF).</strong> The SPA's static code loads from <code>web.enterprise-one.example</code>. It has no OAuth logic. Ana clicks "Sign in"; the browser calls <code>/bff/login</code>, which sets a short pre-login cookie and generates <code>state</code>, a PKCE verifier and a nonce, all stored server-side against that cookie.</li>
+<li><strong>Pushed request (BFF → C-03).</strong> The BFF, a confidential client authenticating with Private Key JWT, pushes the authorization request (PAR) with the code challenge and <code>resource=https://api.enterprise-one.example/accounts</code>, and redirects the browser to C-03 with the returned <code>request_uri</code>.</li>
+<li><strong>Authentication (C-03, C-08, C-05).</strong> Ana signs in with her synced passkey (FS-02, Chapter 8). C-05 scores the sign-in (known device, usual country) as low risk. C-03 redirects to <code>/bff/callback</code> with <code>code</code>, <code>state</code> and <code>iss</code>.</li>
+<li><strong>Callback checks (BFF).</strong> The BFF checks that <code>state</code> belongs to the pre-login cookie of <em>this</em> browser, that <code>iss</code> is C-03 (RFC 9207), and redeems the code with the verifier and its client assertion. It receives a five-minute access token for the accounts API and a rotating refresh token, stores both server-side, deletes the pre-login state and sets <code>__Host-e1sid</code>.</li>
+<li><strong>API call (BFF → C-18 → service).</strong> The SPA requests <code>/bff/api/accounts</code>. The BFF attaches the access token; C-18 validates it (Chapter 45, AZ-01); the service decides object access (AZ-02). The SPA receives account data and an anti-CSRF token — never an OAuth token.</li>
+<li><strong>Payment with step-up (AF-05).</strong> Ana submits a 2,000 EUR payment. The browser sends the cookie, <code>Origin</code> and the anti-CSRF header; the BFF checks both and forwards. The payments service answers with an RFC 9470 challenge; the BFF starts a new authorization request with the payment's <code>authorization_details</code>; Ana approves with her passkey; the payment executes (Chapter 45, Section 45.5.3).</li>
+<li><strong>Refresh (BFF → C-03).</strong> Twenty minutes later, the access token has expired; the BFF refreshes server-side. The old refresh token is now single-use spent (rotation; Chapter 13).</li>
+<li><strong>Logout (BFF → C-03 → C-30).</strong> Ana clicks "Log out". The BFF destroys the session, revokes the refresh token at C-03, clears the cookie (<code>Max-Age=0</code>) and redirects to C-03's end-session endpoint to end the IdP session. C-03 emits back-channel logout to other relying parties and a CAEP <code>session-revoked</code> event through C-30 (Chapter 40A).</li>
+<li><strong>Records.</strong> C-03 logs sign-in, consent, step-up, refresh and revocation; the BFF logs session creation and end (session identifier hash, never tokens); C-38 correlates them with the API decisions.</li>
+<li><strong>Final state.</strong> No valid token, refresh token or session exists for this login; the laptop holds nothing reusable.</li>
+</ol>
+<p><strong>Attack branch — a compromised third-party script.</strong> A week later, a marketing analytics script loaded by the SPA is compromised at its CDN and starts reading storage and posting it to an attacker's server. There is nothing to read: no tokens are in storage, and the session cookie is <code>HttpOnly</code>. The script switches to hijacking: while Ana's page is open, it calls <code>/bff/api/payments</code>. It can read the anti-CSRF token from the page and send it from the same origin, so the BFF's checks pass — this is RFC 10017's client hijacking, which a BFF does not prevent. The payment is stopped at step 6's equivalent: the payments service demands step-up, as it does for every payment, and Ana's passkey prompt names a payee she did not choose; she cancels. Had she approved without reading the prompt, C-05's velocity rules and the payee-change limit (Chapter 45, API6) would cap the damage. The fixes that close the root cause are outside OAuth: a strict content security policy that does not allow the analytics origin to run in the banking app, subresource integrity for third-party scripts, and removing third-party script from authenticated pages.</p>
+<p><strong>Failure branch — the IdP end-session redirect fails.</strong> If C-03's end-session endpoint is unreachable at step 8, the BFF session and refresh token are already gone (the first two actions of step 8 happen server-side, before the redirect), so the application is logged out; only the IdP session survives, and the next visit will be a silent SSO. The BFF records the failure and retries the revocation event asynchronously.</p>
+<h3 id="4654-the-mobile-app-extending-fs-04">46.5.4 The mobile app: extending FS-04</h3>
+<p>Flagship scenario FS-04 (Chapter 14, Section 14.5.3) walks the mobile app's sign-in and API call. This chapter adds three steps around it. <strong>Before</strong> the first sign-in, the app generates its DPoP key in the keystore and obtains an App Attest attestation or Play Integrity verdict over a C-03 challenge; C-03 registers the key with the attestation result. <strong>During</strong> sign-in, the response returns through a verified Universal Link or App Link, so a malicious app registering the same path receives nothing. <strong>After</strong>, each high-value request carries a fresh assertion; a repackaged app fails it, and C-05 raises the risk score so that the payment needs step-up or is refused. The failure branch is the device without attestation support: it is allowed, with lower limits, because attestation is a signal, not a gate for basic access.</p>
+<h2 id="466-failure-modes">46.6 Failure modes</h2>
+<h3 id="4661-operational-failure-modes">46.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFF session store outage</td>
+<td>Store down or partitioned</td>
+<td>All users logged out</td>
+<td>Replicated store; graceful re-login with SSO</td>
+</tr>
+<tr>
+<td>Third-party cookie or storage changes</td>
+<td>Browser privacy changes</td>
+<td>Silent renew in iframes fails</td>
+<td>BFF (first-party cookie); no iframe-based renewal</td>
+</tr>
+<tr>
+<td>App link verification fails</td>
+<td><code>assetlinks.json</code> or AASA unreachable or wrong; Apple's CDN still serving a stale AASA (it refreshes within about a day; devices re-check about weekly)</td>
+<td>Redirect opens the browser instead of the app</td>
+<td>Monitor association files; change them well ahead of app releases; fallback page that hands off with the code still protected by PKCE</td>
+</tr>
+<tr>
+<td>Attestation service unavailable</td>
+<td>Apple or Google outage</td>
+<td>Registrations and risk signals fail</td>
+<td>Treat as "unevaluated"; do not block basic access</td>
+</tr>
+<tr>
+<td>Refresh token rotation races</td>
+<td>Parallel tabs or retries</td>
+<td>Reuse detection revokes the family</td>
+<td>BFF serialises refresh per session; grace window (Chapter 13)</td>
+</tr>
+<tr>
+<td>Logout revocation fails</td>
+<td>AS unreachable</td>
+<td>Token remains valid</td>
+<td>Revoke asynchronously with retry; short refresh-token idle limits</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.4 — Operational failure modes of client security.</em></p>
+<h3 id="4662-common-mistakes">46.6.2 Common mistakes</h3>
+<ul>
+<li>Storing refresh tokens in <code>localStorage</code> "because the access token is short".</li>
+<li>A BFF that returns the access token to the SPA "for convenience" (a token-mediating backend in disguise).</li>
+<li>Relying on <code>SameSite</code> alone for CSRF protection.</li>
+<li>Wildcard or prefix redirect URI matching; redirect proxies.</li>
+<li>Login in a WebView; custom URL schemes for apps that could use verified links.</li>
+<li>Treating a passing attestation verdict as proof of the user.</li>
+<li>Logout that only deletes local state.</li>
+</ul>
+<h2 id="467-trade-offs">46.7 Trade-offs</h2>
+<h3 id="4671-decisions">46.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPA architecture</td>
+<td>Browser client · token-mediating backend · BFF</td>
+<td>BFF for business, sensitive or personal-data apps (RFC 10017); browser client only for low-risk apps</td>
+<td>BFF: stateful server, extra hop</td>
+</tr>
+<tr>
+<td>Mobile redirect</td>
+<td>Claimed <code>https</code> · private-use scheme</td>
+<td>Claimed <code>https</code> with verified association</td>
+<td>Association file operations</td>
+</tr>
+<tr>
+<td>Token binding</td>
+<td>Bearer · DPoP</td>
+<td>DPoP with hardware key for mobile; DPoP for browser clients only as replay defence</td>
+<td>Key lifecycle; proof overhead</td>
+</tr>
+<tr>
+<td>Attestation use</td>
+<td>None · signal · gate</td>
+<td>Signal for sign-in risk; gate for key registration and high-value actions</td>
+<td>Platform dependency; unsupported devices</td>
+</tr>
+<tr>
+<td>Logout scope</td>
+<td>App · app + IdP · global</td>
+<td>App + revocation always; IdP logout for shared SSO; "all devices" on demand</td>
+<td>Users signed out of other apps</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.5 — Client security decisions.</em></p>
+<h3 id="4672-comparison-with-alternatives">46.7.2 Comparison with alternatives</h3>
+<p>Plain server-rendered applications remain the simplest secure web architecture and need no BFF; many "SPAs" could be server-rendered with progressive enhancement. Device-bound session credentials (DBSC, Chapter 10) bind the BFF's cookie to a TPM key and narrow infostealer replay. For native apps, platform passkeys plus a backend session issued after WebAuthn (no OAuth client in the app) is an alternative for first-party apps that do not need delegated API access; Enterprise One keeps OAuth because the app calls many APIs and needs step-up with RAR.</p>
+<h3 id="4673-when-not-to-use-it">46.7.3 When not to use it</h3>
+<ul>
+<li><strong>A BFF for a low-risk public SPA with no personal data.</strong> A browser-based public client with code + PKCE, short-lived access tokens and rotated refresh tokens (RFC 10017's third architecture) is adequate; a BFF adds state and latency for little gain.</li>
+<li><strong>A BFF in front of a server-rendered application.</strong> The server is already a confidential client; adding a BFF duplicates it.</li>
+<li><strong>App attestation as authentication.</strong> Use passkeys or other authenticators for the user; attestation only says the app build and device look genuine, and on supported platforms some genuine devices fail it.</li>
+<li><strong>Private-use URI schemes where verified <code>https</code> links are available.</strong> Use App Links or Universal Links; any app can register a scheme.</li>
+<li><strong>The device authorization grant for desktop or mobile apps with a browser.</strong> Use the system browser with a loopback or claimed redirect; device flow invites remote phishing (Chapter 13).</li>
+<li><strong>DPoP in a browser as an XSS defence.</strong> It prevents replay from elsewhere, not misuse from the page; use a BFF if XSS is the concern (Chapter 14).</li>
+</ul>
+<h2 id="468-production-reality">46.8 Production reality</h2>
+<h3 id="4681-architecture-at-enterprise-one">46.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Web banking:</strong> SPA plus BFF in each Region on the application's origin; Private Key JWT to C-03; PAR; session store replicated across zones; <code>__Host-</code> cookies with DBSC where browsers support it; strict CSP with no third-party script on authenticated pages; logout with revocation and RP-initiated logout.</li>
+<li><strong>Mobile app:</strong> system browser; Universal Links / App Links for the redirect; DPoP key in Secure Enclave / StrongBox where available; App Attest and Play Integrity at key registration and for payments; refresh tokens bound to the DPoP key, 30-day idle limit (illustrative).</li>
+<li><strong>Partner web portals:</strong> BFF pattern via the federation broker (Chapter 48).</li>
+<li><strong>Desktop tools for staff:</strong> loopback redirect, OS credential store, workforce IdP C-01.</li>
+</ul>
+<h3 id="4682-operations-and-monitoring">46.8.2 Operations and monitoring</h3>
+<p>Metrics: share of sessions with DPoP-bound tokens (mobile target 100%); attestation outcomes by app version and platform (spikes in <code>UNRECOGNIZED_VERSION</code> indicate repackaged apps); refresh reuse detections (Chapter 10); BFF CSRF refusals by origin; CSP violation reports; app-association file availability; logout revocation failures and retry backlog.</p>
+<h2 id="469-security">46.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Refresh and access tokens; session cookies; DPoP keys; redirect URIs and app associations</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Script injectors and compromised dependencies; malicious apps on the same device; infostealers; fraudsters with repackaged apps</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Page script; redirect URIs and deep links; local storage and backups; the API with stolen tokens</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-1 (authorization responses); TB-0 (API calls); the device itself</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Token exfiltration by XSS (Information disclosure); client hijacking (Elevation of privilege); redirect interception (Spoofing); WebView credential capture (Spoofing); repackaged app (Tampering); login CSRF (Spoofing); cosmetic logout (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>BFF; HttpOnly <code>__Host-</code> cookies; CSP and SRI; exact redirect matching; verified app links; system browser; PKCE, PAR, RFC 9207; DPoP with hardware keys; attestation for key registration; revocation on logout</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Refresh reuse; attestation failures; CSP reports; new-device sign-ins; CSRF refusals (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke token families and sessions; deregister DPoP keys; force app update; rotate compromised scripts (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 46.6 — Client security threat model.</em></p>
+<h2 id="4610-practice">46.10 Practice</h2>
+<h3 id="46101-practical-implementation-lab-48">46.10.1 Practical implementation: Lab 48</h3>
+<p>Lab 48 (<code>labs/lab-48-spa-bff/</code>) builds a BFF on Lab 05's authorization server (code, PKCE, RFC 9207, rotation) and Lab 09's cookie helper: login with login-CSRF protection, the API proxy with Origin and anti-CSRF checks, server-side refresh and logout that revokes the grant. It models a token-holding SPA and injected script, RFC 8252 redirect checks (loopback any port, <code>localhost</code> refused, reverse-domain schemes, claimed <code>https</code> with association) and a deliberately vulnerable redirect proxy. 13 tests. The browser is modelled. Run <code>make test</code>.</p>
+<h3 id="46102-exercises">46.10.2 Exercises</h3>
+<ol>
+<li>Make Lab 48's BFF check <code>Sec-Fetch-Site</code> and explain when it adds to the Origin check.</li>
+<li>Implement "log out of all devices" in Lab 48: revoke every refresh-token family for the user.</li>
+<li>Write the <code>assetlinks.json</code> and <code>apple-app-site-association</code> entries for Enterprise One's redirect path, and list who can change them.</li>
+<li>Design a server-side verifier for App Attest assertions (counter, challenge, key) and decide what to do on a counter regression.</li>
+<li>Classify three applications you know by Table 46.2 and choose an RFC 10017 architecture for each.</li>
+</ol>
+<h3 id="46103-investigation">46.10.3 Investigation</h3>
+<p>Salt Labs disclosed on 24 May 2023 a flaw in Expo's <code>expo-auth-session</code> proxy (<code>auth.expo.io</code>), CVE-2023-28131. The proxy accepted a <code>returnUrl</code> query parameter, stored it in a cookie and, after the identity provider (for example Facebook) redirected back with the user's credentials, forwarded them to the stored return URL. An attacker crafted a link with the return URL set to the attacker's domain (bypassing a filter with mixed-case "hTTps"), set the cookie before the victim saw the proxy's confirmation prompt, and then sent the victim through the provider's login, so that the provider's response was relayed to the attacker — account takeover on services using the proxy with Facebook, Google, Twitter or Apple sign-in. After Salt Labs' private report, Expo shipped a hotfix on 18 February 2023 and later deprecated the proxy service. Analyse: why exact redirect URI matching at the provider did not help (the registered URI was the proxy's); why PKCE would not have helped in a code flow that the attacker initiated (Lab 48, <code>test_pkce_does_not_save_an_open_redirect_proxy</code>); which RFC 8252 mechanism removes the need for such a proxy (claimed <code>https</code> links per app); and what an authorization server operator should refuse to register.</p>
+<h3 id="46104-architecture-challenge">46.10.4 Architecture challenge</h3>
+<p>Enterprise One will launch a desktop trading tool for business customers, a web portal for their accountants and a mobile approval app for their directors. Design the client architecture for each: client type, redirect mechanism, token storage and binding, attestation where applicable, step-up for approvals, session lifetimes, and a logout that works across all three when a director leaves the business customer.</p>
+<h3 id="46105-review-questions">46.10.5 Review questions</h3>
+<ol>
+<li>What can injected script do against a BFF, and what can it no longer do?</li>
+<li>Why does RFC 8252 forbid embedded user-agents for authorization?</li>
+<li>Which redirect option is strongest on mobile, and what makes it so?</li>
+<li>What does App Attest prove, and what does Apple say it cannot prove?</li>
+<li>Why did PKCE not save the Expo proxy?</li>
+<li>List the four steps of a complete logout.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Public clients cannot keep secrets; for sensitive SPAs, make the BFF the client (RFC 10017).</li>
+<li>A BFF stops token exfiltration but not hijacking while the page is open; CSP and step-up handle the rest.</li>
+<li>Native apps use the system browser, PKCE and verified <code>https</code> redirects (RFC 8252); keys in hardware, tokens bound with DPoP.</li>
+<li>App attestation is a risk signal and a key-registration gate, not user authentication.</li>
+<li>Redirect URIs are exact and owned; shared redirect proxies defeat PKCE.</li>
+<li>Logout revokes at the authorization server, not just in the client.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 10017, <em>OAuth 2.0 for Browser-Based Applications</em> — §6.1 BFF, §5.2.3 client hijacking.</li>
+<li>RFC 8252, <em>OAuth 2.0 for Native Apps</em> — §7 redirect options, §8.12 embedded user-agents.</li>
+<li>Apple, <em>Establishing your app's integrity</em> (App Attest); Google, <em>Integrity verdicts</em> (Play Integrity API).</li>
+<li>Salt Labs, <em>A new OAuth vulnerability that may impact hundreds of online services</em>, May 2023.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>RFC 10017, <em>OAuth 2.0 for Browser-Based Applications</em>, BCP 212, August 2026 [RFC10017].</li>
+<li>RFC 8252, <em>OAuth 2.0 for Native Apps</em>, BCP 212, October 2017 [RFC8252].</li>
+<li>Apple, <em>Establishing your app's integrity</em>, developer.apple.com DeviceCheck documentation, accessed 2026-11-23 [APPLE-APPATTEST].</li>
+<li>Google, <em>Integrity verdicts</em>, developer.android.com Play Integrity documentation, accessed 2026-11-23 [GOOGLE-PLAY-INTEGRITY].</li>
+<li>Google, <em>Verify App Links</em>, developer.android.com, accessed 2026-11-23 [ANDROID-APPLINKS].</li>
+<li>Salt Security, <em>A New OAuth Vulnerability That May Impact Hundreds of Online Services</em>, 24 May 2023 [SALT-EXPO-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch45.html">← Chapter 45</a><a href="ch47.html">Chapter 47 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#461-why">46.1 Why</a><a href="#462-foundations">46.2 Foundations</a><a href="#463-mental-models">46.3 Mental models</a><a href="#464-mechanics">46.4 Mechanics</a><a href="#465-end-to-end-flows">46.5 End-to-end flows</a><a href="#466-failure-modes">46.6 Failure modes</a><a href="#467-trade-offs">46.7 Trade-offs</a><a href="#468-production-reality">46.8 Production reality</a><a href="#469-security">46.9 Security</a><a href="#4610-practice">46.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

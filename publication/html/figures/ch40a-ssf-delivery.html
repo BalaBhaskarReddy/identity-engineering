@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch40a-ssf-delivery" aria-labelledby="fig-ch40a-ssf-delivery-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40A.2</div><div class="ifig-title" id="fig-ch40a-ssf-delivery-t">Delivering a CAEP event over SSF — push, poll, and five attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the delivery</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Push (RFC 8935)</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Poll (RFC 8936)</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Four columns: the event source, the transmitter, the receiver and the receiver&#x27;s session state. The push flow builds a signed session-revoked SET, posts it, validates it before acknowledging and ends the sessions. The poll flow fetches a batch, validates and acknowledges in the next request. The attack flow shows a forged SET, a wrong audience, an unauthenticated push, a redelivered SET and subject harvesting."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch40a-ssf-delivery .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch40a-ssf-delivery .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch40a-ssf-delivery .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch40a-ssf-delivery .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch40a-ssf-delivery .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["src", "Event source", "IdP C-01, IGA C-11"], ["tx", "Transmitter", "Shared Signals hub C-30"], ["rx", "Receiver", "access proxy C-19"], ["app", "Receiver state", "sessions, tokens"]], "modes": [[{"f": "src", "t": "tx", "l": "leaver: disable u-2001, revoke sessions", "k": "1 Cause", "d": "The leaver workflow of FS-08 disables the account in C-01; C-01 reports it to the hub."}, {"f": "tx", "t": "tx", "l": "build SET: session-revoked, sub_id email, txn", "k": "2 Build the SET", "d": "One SET per stream that requested the event and covers the subject. Signed ES256 with typ secevent+jwt; no exp, no sub.", "m": "{\"iss\":\"https://signals.enterprise-one.example\",\"jti\":\"6b1f...\",\"iat\":1795400000,\n \"aud\":\"https://iap.enterprise-one.example\",\"txn\":\"8c2e...\",\n \"sub_id\":{\"format\":\"email\",\"email\":\"u-2001@enterprise-one.example\"},\n \"events\":{\"https://schemas.openid.net/secevent/caep/event-type/session-revoked\":\n   {\"event_timestamp\":1795400000,\"initiating_entity\":\"policy\"}}}"}, {"f": "tx", "t": "rx", "l": "POST application/secevent+jwt (RFC 8935)", "k": "3 Push", "d": "To the endpoint_url the receiver registered, with the authorization header it supplied."}, {"f": "rx", "t": "rx", "l": "typ, alg, kid, signature, iss, aud, sub_id", "k": "4 Validate before acknowledging", "d": "RFC 8935: the recipient validates and persists the SET before it returns success. A SET it cannot validate gets 400 with an error code."}, {"f": "rx", "t": "tx", "l": "202 Accepted", "k": "5 Acknowledge"}, {"f": "rx", "t": "app", "l": "end every session of u-2001", "k": "6 Act", "d": "The proxy deletes the subject's sessions; the next request goes to sign-in, which fails because the account is disabled."}], [{"f": "tx", "t": "tx", "l": "queue SET for stream (poll)", "k": "1 Queue", "d": "Receivers that cannot expose an endpoint use poll delivery (RFC 8936); the transmitter supplied the poll URL when the stream was created."}, {"f": "rx", "t": "tx", "l": "POST {\"maxEvents\":10,\"returnImmediately\":true}", "k": "2 Poll"}, {"f": "tx", "t": "rx", "l": "{\"sets\":{jti: SET, ...},\"moreAvailable\":false}", "k": "3 Batch"}, {"f": "rx", "t": "rx", "l": "validate each SET", "k": "4 Validate", "d": "Same checks as push."}, {"f": "rx", "t": "tx", "l": "POST {\"ack\":[jti...],\"setErrs\":{...}}", "k": "5 Acknowledge in the next poll", "d": "Acknowledged SETs may be discarded by the transmitter; unacknowledged ones may be redelivered, so the receiver de-duplicates by jti."}, {"f": "rx", "t": "app", "l": "apply events in timestamp order", "k": "6 Act"}], [{"f": "tx", "t": "rx", "l": "forged session-revoked (attacker's key)", "k": "A1 Forged SET", "warn": true, "d": "Signature does not verify against the transmitter's JWKS: 400 invalid_key. Without this check, anyone could sign users out en masse."}, {"f": "tx", "t": "rx", "l": "SET for another receiver's audience", "k": "A2 Wrong audience", "warn": true, "d": "400 invalid_audience: a SET meant for one relying party must not act at another."}, {"f": "tx", "t": "rx", "l": "POST without the agreed Authorization header", "k": "A3 Unauthenticated push", "warn": true, "d": "400 authentication_failed. The push URL is not a secret; the header and the signature are the controls."}, {"f": "tx", "t": "rx", "l": "same jti delivered twice", "k": "A4 Redelivery", "d": "Acknowledged, not reprocessed. Redelivery is normal in poll mode, so idempotence is a requirement, not an optimisation."}, {"f": "rx", "t": "tx", "l": "add subject for an arbitrary user", "k": "A5 Harvesting", "warn": true, "d": "SSF warns that add-subject requests can be used to learn about users. The transmitter treats them as expressions of interest and checks it may share."}]], "play": "Play the delivery"};
+    var root = document.getElementById("fig-ch40a-ssf-delivery"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

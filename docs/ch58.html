@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 58 — Cloud Identity Architecture — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html" aria-current="page"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XI · Enterprise Implementation and Reference Architectures</div><h1>Chapter 58 — Cloud Identity Architecture</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Every cloud provider runs an identity system of its own: AWS IAM with its accounts, roles and policies; Microsoft Entra ID with its tenants, subscriptions and managed identities; Google Cloud IAM with its organisation, projects and service accounts. Each has its own principals, its own way of trusting outside identities, its own policy language and its own logs. An enterprise that uses more than one cloud — and Enterprise One uses all three, AWS for its platform and Azure and Google Cloud for specific workloads — must make the three behave as one estate: one human identity per person, no stored cloud keys for workloads, guardrails no account owner can remove, and one view of who can do what.</p>
+<p>This chapter designs that estate. It places cloud identity in Enterprise One's architecture, compares the three providers' models, sets the patterns for humans (federation from C-01, just-in-time privilege) and workloads (federation everywhere, no keys), designs cross-cloud trust, and shows it working with a reporting workload that reaches all three clouds without a single secret. Terraform from Lab 42 illustrates the trust configuration; it is illustrative, not production-ready.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Compare the identity models of AWS, Microsoft Azure and Google Cloud: principals, hierarchy, policy evaluation and federation.</li>
+<li>Design workforce access to multiple accounts, subscriptions and projects through one IdP and just-in-time elevation.</li>
+<li>Design keyless workload access within and across clouds using EKS Pod Identity, Microsoft Entra workload identity federation and Google Workload Identity Federation.</li>
+<li>Apply organisation-level guardrails (SCPs, RCPs and their equivalents) and explain what they cannot do.</li>
+<li>Monitor cloud identity and govern entitlements across providers (CIEM).</li>
+<li>Express cross-cloud trust in Terraform with exact conditions, and test it.</li>
+</ol>
+<h2 id="581-why">58.1 Why</h2>
+<h3 id="5811-the-problem-three-identity-systems-one-enterprise">58.1.1 The problem: three identity systems, one enterprise</h3>
+<p>A cloud account is a security boundary with its own identity system. Left alone, each account accumulates local users with passwords, access keys handed to scripts, roles trusted by anyone in the account, and administrators nobody remembers appointing. Multiply by hundreds of AWS accounts, dozens of Azure subscriptions and a handful of Google projects and the estate has thousands of identities outside the enterprise lifecycle. When an employee leaves (FS-08), their IdP account is disabled; their IAM user with access keys in account 222222222222 is not.</p>
+<p>The breaches of Part X show the cost of static cloud-adjacent credentials. Mandiant attributed the 2024 Snowflake customer-instance thefts to credentials stolen by infostealers — some dating from 2020 — that were still valid because they had not been rotated, on accounts without MFA and without network allow lists. CircleCI's 2023 advice to rotate every secret stored on its platform was advice about static keys. A cloud identity architecture exists to make such keys unnecessary.</p>
+<h3 id="5812-what-came-before-and-its-limits">58.1.2 What came before, and its limits</h3>
+<p><strong>Local users per account.</strong> IAM users with passwords and access keys, Azure accounts per subscription, Google service-account keys downloaded as JSON files. <em>Limit:</em> outside the lifecycle; long-lived; copied everywhere.</p>
+<p><strong>One federation per account.</strong> SAML federation from the IdP to each AWS account directly. <em>Limit:</em> hundreds of trust relationships to maintain, and no central view of who can reach which account.</p>
+<p><strong>Static keys for workloads and pipelines.</strong> Access keys in CI variables and Kubernetes secrets. <em>Limit:</em> every copy is a credential; rotation is manual; theft is silent.</p>
+<p>Today each provider supports federation for humans (from a central IdP) and for workloads (from OIDC issuers, other clouds or X.509), and organisation-level policy that bounds every account. The architecture's job is to use them consistently.</p>
+<h3 id="5813-problems-being-solved">58.1.3 Problems being solved</h3>
+<ol>
+<li>One human identity and lifecycle across every cloud (FS-01, FS-08).</li>
+<li>Privileged cloud access only just-in-time, approved and recorded (AF-07, AZ-08).</li>
+<li>No long-lived keys for workloads, pipelines or cross-cloud calls (AP-04).</li>
+<li>Guardrails that bound what any account, subscription or project can do.</li>
+<li>One view of effective permissions and their use (CIEM), and one stream of cloud identity telemetry.</li>
+</ol>
+<h2 id="582-foundations">58.2 Foundations</h2>
+<h3 id="5821-where-this-sits">58.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch58-where" aria-labelledby="fig-ch58-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 58.0</div><div class="ifig-title" id="fig-ch58-where-t">Where cloud identity sits in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where cloud identity sits in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: payments-api (workload); ledger (workload); EKS Pod Identity (C-23); SPIRE server (C-22); HSM / KMS (C-26); Secrets management (C-27); AWS APIs (AWS); AWS IAM / STS (C-10); IAM Roles Anywhere (C-24); Other clouds (Azure, Google Cloud); CI/CD pipeline (C-33); On-prem workload (TB-6)."><defs><marker id="ch58-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch58-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch58-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch58-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch58-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch58-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch58-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid hl" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch58-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid hl" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch58-where-a)"/></g><g class="gf-e solid hl" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch58-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid hl" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch58-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch58-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch58-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch58-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch58-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid hl" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch58-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid hl" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch58-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid hl" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch58-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch58-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted hl" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch58-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce hl" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine hl" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext hl" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine hl" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine hl" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret.</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Vouches for the pod and returns temporary AWS credentials for its role (AF-10).</td><td>→ WLB (credentials); → C-10</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Secrets management</td><td>C-27</td><td>For the secrets that cannot yet be eliminated: rotated, leased, audited.</td><td>→ WLB</td></tr><tr><td>AWS APIs</td><td>AWS</td><td>S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07).</td><td>← WLB</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Exchanges federated tokens and certificates for temporary role credentials. In this chapter: AWS IAM/STS: Pod Identity, web identity, Roles Anywhere; SCPs and RCPs bound every account (TB-5).</td><td>← C-23; ← C-33; ← C-24</td></tr><tr><td>IAM Roles Anywhere</td><td>C-24</td><td>X.509 from the private CA in exchange for temporary credentials (AF-11).</td><td>← ONPREM; → C-10</td></tr><tr><td>Other clouds</td><td>OCLOUD</td><td>Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58). In this chapter: Azure and Google Cloud: federated identity credentials and Workload Identity Federation accept the workload&#x27;s Kubernetes or AWS identity; no keys (Lab 42).</td><td>← WLB</td></tr><tr><td>CI/CD pipeline</td><td>C-33</td><td>Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: CI federation to every cloud with exact subject conditions.</td><td>→ C-10 (OIDC token)</td></tr><tr><td>On-prem workload</td><td>ONPREM</td><td>Server in the data centre with a private-PKI certificate.</td><td>→ C-24 (certificate)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch58-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials. In this chapter: AWS IAM/STS: Pod Identity, web identity, Roles Anywhere; SCPs and RCPs bound every account (TB-5)."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58). In this chapter: Azure and Google Cloud: federated identity credentials and Workload Identity Federation accept the workload's Kubernetes or AWS identity; no keys (Lab 42)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: CI federation to every cloud with exact subject conditions."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch58-where-a", "markerHl": "ch58-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 58.0 — Where cloud identity sits in the machine identity architecture (CD-6).</em></p>
+<p>In canonical diagram CD-6, workloads reach AWS through AWS IAM/STS (C-10): pods through EKS Pod Identity C-23 (AF-10), on-premises servers through IAM Roles Anywhere C-24 with private-PKI certificates (AF-11), and pipelines through the CI platform's OIDC tokens (C-33, AF-14); every AWS API call is then evaluated by IAM (AZ-07) inside the account boundary TB-5 (Chapter 33). This chapter adds the <strong>Other clouds</strong> node (OCLOUD, added to CD-6 for this chapter; Appendix A, §13): Microsoft Azure and Google Cloud accept the same workloads' Kubernetes service-account tokens or signed AWS identity in exchange for short-lived credentials. Humans are not drawn in CD-6: they reach AWS through IAM Identity Center C-09 federated from the workforce IdP C-01 (canonical diagram CD-4; Chapter 17), privileged roles only through the PAM platform C-13 (AF-07, AZ-08; Chapter 43), and their entitlements are governed by C-11 (Chapter 42). Cloud audit logs flow to C-38 and C-29 (Chapters 53, 55). What crosses each edge is a federated token or certificate in, and temporary cloud credentials out.</p>
+<h3 id="5822-before-you-read">58.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 33</strong> — cloud workload identity: STS web identity, EKS Pod Identity, IRSA, IAM Roles Anywhere, Entra and Google federation.</li>
+<li><strong>Chapter 29</strong> — non-human identity and CI federation.</li>
+<li><strong>Chapter 43</strong> — just-in-time privileged access.</li>
+<li><strong>Chapter 47</strong> — multi-cloud identity chaining.</li>
+</ul>
+<h3 id="5823-key-terms">58.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account / subscription / project</td>
+<td>The provider's primary resource and security container (AWS, Azure, Google Cloud).</td>
+</tr>
+<tr>
+<td>Organisation hierarchy</td>
+<td>AWS Organizations (OUs, accounts); Azure management groups and subscriptions under a tenant; Google organisation, folders, projects.</td>
+</tr>
+<tr>
+<td>SCP / RCP</td>
+<td>AWS service control policies (cap principals' permissions) and resource control policies (cap access to resources), applied by AWS Organizations.</td>
+</tr>
+<tr>
+<td>Managed identity</td>
+<td>An Azure identity for a resource, with credentials managed by the platform (system- or user-assigned).</td>
+</tr>
+<tr>
+<td>Federated identity credential (FIC)</td>
+<td>An Entra trust that lets a token from an external issuer authenticate as an application or user-assigned managed identity.</td>
+</tr>
+<tr>
+<td>Workload Identity Federation</td>
+<td>Google Cloud's exchange of external tokens (OIDC, SAML, AWS, Azure) for Google credentials through pools and providers.</td>
+</tr>
+<tr>
+<td>Workforce Identity Federation</td>
+<td>Google Cloud's federation of human users from an external IdP without Google accounts.</td>
+</tr>
+<tr>
+<td>CIEM</td>
+<td>Cloud infrastructure entitlement management: inventory and right-sizing of effective cloud permissions.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.1 — Cloud identity terms.</em></p>
+<h2 id="583-mental-models">58.3 Mental models</h2>
+<h3 id="5831-each-cloud-is-a-relying-party-of-your-idp">58.3.1 Each cloud is a relying party of your IdP</h3>
+<p>The enterprise IdP is the source of human identity; each cloud is a relying party that maps federated identities to its own roles. Local cloud users are exceptions with owners and expiry (break-glass, Chapter 60), not a parallel population.</p>
+<p><strong>Rule:</strong> humans authenticate at C-01 and nowhere else; clouds consume the assertion.</p>
+<h3 id="5832-a-workloads-identity-travels-as-a-token-never-as-a-key">58.3.2 A workload's identity travels as a token, never as a key</h3>
+<p>Within a cloud, the platform vouches for its workloads (instance roles, Pod Identity, managed identities). Across clouds, one provider's token becomes another provider's federation input. At no point does a long-lived key need to exist.</p>
+<p><strong>Rule:</strong> if a workload holds a cloud key, find the federation path that removes it.</p>
+<h3 id="5833-trust-policies-are-where-federation-goes-wrong">58.3.3 Trust policies are where federation goes wrong</h3>
+<p>Federation is only as narrow as its conditions: an AWS trust policy's <code>sub</code> condition, a Google provider's attribute condition, an Entra FIC's exact subject. A wildcard there trusts everything the issuer can mint. Lab 22 and Lab 42 test these conditions as code.</p>
+<p><strong>Rule:</strong> every federated trust names exactly one subject, or a pattern whose every match you would approve.</p>
+<h3 id="5834-guardrails-bound-they-do-not-grant">58.3.4 Guardrails bound, they do not grant</h3>
+<p>SCPs and RCPs never grant permissions; they set the maximum that account-level policies can grant. They are the controls account owners cannot remove — which is why they hold Enterprise One's non-negotiables (no IAM users with keys, no disabling CloudTrail, data perimeter).</p>
+<p><strong>Rule:</strong> put non-negotiables in organisation guardrails; put grants in accounts.</p>
+<h3 id="5835-effective-permissions-are-what-matter">58.3.5 Effective permissions are what matter</h3>
+<p>A principal's effective access is the intersection of identity policies, resource policies, boundaries, session policies and organisation guardrails — different in each cloud. Reviews of role names miss it; CIEM computes it and compares it with use.</p>
+<p><strong>Rule:</strong> review effective permissions and their use, not role names.</p>
+<h2 id="584-mechanics">58.4 Mechanics</h2>
+<h3 id="5841-the-three-identity-models">58.4.1 The three identity models</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>AWS</th>
+<th>Microsoft Azure</th>
+<th>Google Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directory of humans</td>
+<td>None by default; IAM Identity Center or federation</td>
+<td>Microsoft Entra ID tenant</td>
+<td>Cloud Identity / Google Workspace, or Workforce Identity Federation</td>
+</tr>
+<tr>
+<td>Hierarchy</td>
+<td>Organizations: root, OUs, accounts</td>
+<td>Tenant, management groups, subscriptions, resource groups</td>
+<td>Organisation, folders, projects</td>
+</tr>
+<tr>
+<td>Workload principal</td>
+<td>IAM role (assumed by services, pods, instances)</td>
+<td>Managed identity; app registration (service principal)</td>
+<td>Service account</td>
+</tr>
+<tr>
+<td>Policy model</td>
+<td>Identity, resource, boundary, session policies; SCPs, RCPs</td>
+<td>Azure RBAC role assignments at scope; Entra roles; Azure Policy</td>
+<td>IAM allow policies at resource hierarchy; deny policies; organisation policy</td>
+</tr>
+<tr>
+<td>Inbound workload federation</td>
+<td><code>AssumeRoleWithWebIdentity</code> (OIDC), Pod Identity, Roles Anywhere (X.509)</td>
+<td>Federated identity credentials on apps and user-assigned managed identities</td>
+<td>Workload Identity Federation: pools, providers (OIDC, SAML, AWS, Azure), attribute mapping and conditions</td>
+</tr>
+<tr>
+<td>Outbound tokens</td>
+<td>IAM outbound identity federation: <code>GetWebIdentityToken</code> returns short-lived JWTs (announced November 2025)</td>
+<td>Entra tokens for managed identities</td>
+<td>Google-signed ID tokens for service accounts</td>
+</tr>
+<tr>
+<td>Privileged elevation</td>
+<td>Identity Center permission sets via PAM</td>
+<td>Entra Privileged Identity Management</td>
+<td>IAM conditions, privileged access workflows</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>CloudTrail</td>
+<td>Entra logs, Azure activity log</td>
+<td>Cloud Audit Logs</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.2 — Identity models of AWS, Azure and Google Cloud (summary; Chapter 33 details the federation mechanics).</em></p>
+<h3 id="5842-aws-identity-architecture">58.4.2 AWS identity architecture</h3>
+<p>Enterprise One's AWS estate is an AWS Organization with OUs per environment and function (Appendix A, §10.1). Humans enter through IAM Identity Center (C-09), federated from C-01 with users and groups provisioned by SCIM; permission sets map C-11-governed groups to roles per account. Standing access is read-only; privileged permission sets are assigned just-in-time by C-13 (AZ-08) for a time window. Workloads use EKS Pod Identity (Chapter 33, ADR-003), IAM Roles Anywhere on premises and CI OIDC federation; IAM users with access keys are denied by SCP except in a documented break-glass account (Chapter 60).</p>
+<p>Guardrails are layered. SCPs cap what principals in member accounts can do (for example, no <code>iam:CreateAccessKey</code>, no CloudTrail changes, Regions limited to Region A and B). Resource control policies (introduced November 2024) cap what can be done <em>to</em> resources in the organisation regardless of who calls, which Enterprise One uses for a data perimeter: S3 buckets and KMS keys accept requests only from principals in the organisation. Permission boundaries cap roles that teams create for their own workloads.</p>
+<p>IAM outbound identity federation lets AWS workloads call external services with short-lived JWTs from STS instead of stored API keys; external services verify them against AWS's published keys, and IAM policies control audiences, lifetime and signing algorithm. Enterprise One uses it for the SaaS analytics integration that previously held a static key.</p>
+<h3 id="5843-microsoft-azure-identity-architecture">58.4.3 Microsoft Azure identity architecture</h3>
+<p>Azure's directory is Enterprise One's workforce IdP itself: C-01 is a Microsoft Entra tenant, so humans need no federation into Azure. Subscriptions sit under management groups; Azure RBAC role assignments at management-group scope are governed by C-11, and privileged roles are eligible-only, activated just-in-time through Privileged Identity Management with approval for production (equivalent to C-13's model; Chapter 43).</p>
+<p>Workloads in Azure use managed identities. Workloads outside Azure — EKS pods, CI pipelines — use federated identity credentials (Chapter 33): an Entra application or user-assigned managed identity trusts tokens from an external issuer when the token's issuer, subject and audience match the FIC exactly; Microsoft documents the match as case-sensitive, the audience for Microsoft Entra ID as <code>api://AzureADTokenExchange</code>, and a maximum of 20 federated identity credentials per application or user-assigned managed identity. Client secrets and certificates on app registrations are disallowed by policy except for vendor applications that cannot federate, which C-11 inventories with owners and expiry.</p>
+<h3 id="5844-google-cloud-identity-architecture">58.4.4 Google Cloud identity architecture</h3>
+<p>Google Cloud's organisation, folders and projects mirror Enterprise One's analytics usage. Humans federate from C-01 through Workforce Identity Federation, so no separate Google accounts exist for staff; IAM roles are granted to the federated groups. Workloads in Google Cloud use attached service accounts; workloads elsewhere use Workload Identity Federation (Chapter 33): a workload identity pool per environment, a provider per external issuer, attribute mappings in CEL from token claims to Google attributes, and an attribute condition that restricts which external identities may use the provider at all. For AWS, the workload presents a signed <code>GetCallerIdentity</code> request rather than a token; Google verifies it with AWS and maps the caller's ARN. Service-account key creation is disabled by organisation policy.</p>
+<h3 id="5845-multi-account-and-multi-subscription-identity">58.4.5 Multi-account and multi-subscription identity</h3>
+<p>Hundreds of accounts multiply roles. Enterprise One standardises: roles are created by account-vending pipelines from templates (Terraform, Lab 22, Lab 42), named by function, and tagged with owner and data class. Cross-account access uses role assumption with external conditions (<code>aws:PrincipalOrgID</code>, source account), never shared access keys; role chaining depth is limited because chained sessions shorten maximum duration and lose source context (Chapter 33).</p>
+<h3 id="5846-cloud-federation-for-humans">58.4.6 Cloud federation for humans</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cloud</th>
+<th>Human path</th>
+<th>Group source</th>
+<th>Privileged path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS</td>
+<td>C-01 → IAM Identity Center (SAML; SCIM provisioning) → permission set</td>
+<td>C-11 → C-01 groups</td>
+<td>C-13 assigns time-boxed permission set (AF-07)</td>
+</tr>
+<tr>
+<td>Azure</td>
+<td>C-01 native</td>
+<td>C-11 → Entra groups</td>
+<td>PIM activation with approval</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>C-01 → Workforce Identity Federation (OIDC)</td>
+<td>C-11 → C-01 groups mapped by attribute</td>
+<td>Time-bound IAM conditions granted through C-13 workflow</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.3 — Human access to each cloud.</em></p>
+<h3 id="5847-workload-identity-and-cross-cloud-trust">58.4.7 Workload identity and cross-cloud trust</h3>
+<p>The pattern is the same everywhere: the source platform vouches for the workload with a short-lived token; the target cloud has a narrow trust for exactly that identity; the exchange returns short-lived target credentials. Listing 58.1 shows Enterprise One's two cross-cloud trusts for the reporting job.</p>
+<p><em>Listing 58.1 — Cross-cloud trust for the reporting workload: Google Workload Identity Federation with an AWS provider and an Entra federated identity credential (excerpt of <code>labs/lab-42-cloud-native-reference/terraform/reference/cross_cloud.tf</code>; Terraform ≥ 1.9, providers pinned in <code>versions.tf</code>; illustrative, not production-ready).</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Cross-cloud workload federation (Chapter 58). Illustrative.</span>
+<span class="c1"># 1. Google Cloud trusts the AWS role of the reporting job: Workload Identity Federation with an AWS provider</span>
+<span class="c1">#    (the workload presents a signed GetCallerIdentity request).</span>
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"google_iam_workload_identity_pool"</span><span class="w"> </span><span class="nv">"aws_prod"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">project</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="nv">var.gcp_project</span>
+<span class="w">  </span><span class="na">workload_identity_pool_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"aws-prod"</span>
+<span class="w">  </span><span class="na">display_name</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s2">"Enterprise One AWS prod"</span>
+<span class="p">}</span>
+
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"google_iam_workload_identity_pool_provider"</span><span class="w"> </span><span class="nv">"aws_prod"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">project</span><span class="w">                            </span><span class="o">=</span><span class="w"> </span><span class="nv">var.gcp_project</span>
+<span class="w">  </span><span class="na">workload_identity_pool_id</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nv">google_iam_workload_identity_pool.aws_prod.workload_identity_pool_id</span>
+<span class="w">  </span><span class="na">workload_identity_pool_provider_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"aws-111111111111"</span>
+<span class="w">  </span><span class="nb">attribute_mapping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"google.subject"</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"assertion.arn"</span>
+<span class="w">    </span><span class="s2">"attribute.aws_role"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assertion.arn.extract('assumed-role/{role_name}/')"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="na">attribute_condition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assertion.arn.startsWith('arn:aws:sts::111111111111:assumed-role/prod-reporting-export/')"</span>
+<span class="w">  </span><span class="nb">aws</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">account_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.aws_account_id</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1"># 2. Microsoft Entra trusts the EKS service account token of the same workload: a federated identity credential</span>
+<span class="c1">#    on a user-assigned managed identity. Issuer, subject and audience must match the token exactly.</span>
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_user_assigned_identity"</span><span class="w"> </span><span class="nv">"reporting"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">name</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s2">"id-reporting-export"</span>
+<span class="w">  </span><span class="na">resource_group_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rg-identity-prod"</span>
+<span class="w">  </span><span class="na">location</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">"westeurope"</span>
+<span class="p">}</span>
+
+<span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_federated_identity_credential"</span><span class="w"> </span><span class="nv">"eks_reporting"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">name</span><span class="w">                      </span><span class="o">=</span><span class="w"> </span><span class="s2">"eks-prod-a-reporting"</span>
+<span class="w">  </span><span class="na">user_assigned_identity_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">azurerm_user_assigned_identity.reporting.id</span><span class="c1"> # azurerm 5.x; 4.x used parent_id + resource_group_name</span>
+<span class="w">  </span><span class="na">issuer</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="nv">var.eks_oidc_issuer</span>
+<span class="w">  </span><span class="na">subject</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="s2">"system:serviceaccount:reporting:reporting-export"</span>
+<span class="w">  </span><span class="na">audience</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"api://AzureADTokenExchange"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Three details carry the security. The Google provider's <code>attribute_condition</code> admits only the <code>prod-reporting-export</code> role's sessions from account 111111111111; without it, every principal in the AWS account could obtain Google credentials (Lab 42 finding RA-20). The FIC's subject names one Kubernetes service account; a wildcard is impossible in a FIC's exact match, but a second FIC with a broader subject would be (RA-21). And the audience is fixed, so a token minted for another audience cannot be replayed into Entra.</p>
+<h3 id="5848-cloud-authorization">58.4.8 Cloud authorization</h3>
+<p>Each provider evaluates its own policies (AZ-07); Enterprise One does not try to centralise cloud authorization in C-15. Instead it governs inputs: roles and permission sets are code, reviewed; C-11 owns who is in which group; guardrails bound everything; and CIEM compares granted permissions with CloudTrail, activity-log and audit-log use, proposing removals of unused permissions each quarter. Attribute-based patterns (session tags in AWS, Azure ABAC conditions, Google IAM conditions) are used where they reduce role count without hurting explainability (Chapter 23).</p>
+<h3 id="5849-cloud-security-monitoring">58.4.9 Cloud security monitoring</h3>
+<p>CloudTrail (organisation trail), Entra sign-in and audit logs plus Azure activity logs, and Google Cloud Audit Logs flow to C-38 and are normalised to OCSF (Chapter 55). Identity detections specific to clouds: access-key creation (should never happen outside break-glass), role trust-policy changes, new federation providers, SCP/RCP changes, privileged role activation without a C-13 ticket, cross-account role assumption from unknown accounts, workload federation from unexpected subjects, and GuardDuty-style anomaly findings as enrichment (Chapter 53).</p>
+<h2 id="585-end-to-end-flows">58.5 End-to-end flows</h2>
+<h3 id="5851-one-workload-three-clouds">58.5.1 One workload, three clouds</h3>
+<p>Figure 58.1 is interactive in the HTML edition.</p>
+<figure class="ifig" id="fig-ch58-crosscloud" aria-labelledby="fig-ch58-crosscloud-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 58.1</div><div class="ifig-title" id="fig-ch58-crosscloud-t">One workload, three clouds: federation instead of secrets, with two failure modes</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play federation</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Federated</button><button class="btn" type="button" data-mode="1" aria-pressed="false">No attribute condition</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Static key</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Six columns: a reporting pod on EKS, the cluster&#x27;s token issuer, AWS STS, Google Cloud&#x27;s security token service, Microsoft Entra ID and the target services. The first flow obtains AWS credentials through EKS Pod Identity, Google credentials by presenting a signed GetCallerIdentity request to Workload Identity Federation, and Azure credentials by presenting the projected service account token to a federated identity credential. The second shows a provider without an attribute condition; the third a static key."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch58-crosscloud .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch58-crosscloud .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch58-crosscloud .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch58-crosscloud .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch58-crosscloud .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["pod", "reporting-export pod", "EKS prod-a"], ["eks", "EKS", "SA token issuer"], ["aws", "AWS STS", "C-10"], ["gcp", "Google STS", "WIF pool aws-prod"], ["az", "Microsoft Entra", "FIC on managed identity"], ["svc", "Targets", "S3, BigQuery, Blob"]], "modes": [[{"f": "pod", "t": "aws", "l": "EKS Pod Identity: role prod-reporting-export (session tags ns, sa)", "k": "1 AWS credentials", "d": "AF-10; no secret in the pod."}, {"f": "pod", "t": "gcp", "l": "signed GetCallerIdentity request (AWS SigV4) as subject token", "k": "2 To Google", "d": "The AWS provider of the pool checks the account; attribute_condition admits only this role."}, {"f": "gcp", "t": "pod", "l": "federated token -> service account impersonation", "k": "3 Google token"}, {"f": "pod", "t": "eks", "l": "projected token, aud api://AzureADTokenExchange", "k": "4 Kubernetes token"}, {"f": "pod", "t": "az", "l": "client assertion = SA token; FIC issuer, subject, audience match exactly", "k": "5 To Entra"}, {"f": "az", "t": "pod", "l": "Entra access token for the managed identity", "k": "6 Azure token"}, {"f": "pod", "t": "svc", "l": "three short-lived credentials, no stored secret", "k": "7 Call targets"}], [{"f": "pod", "t": "gcp", "l": "any role in account 111111111111 presents GetCallerIdentity", "k": "1 Broad trust", "warn": true, "d": "Attack point: a provider without attribute_condition admits every principal in the AWS account (Lab 42 RA-20)."}, {"f": "gcp", "t": "svc", "l": "compromised CI role reads analytics data", "k": "2 Lateral move across clouds"}, {"f": "gcp", "t": "gcp", "l": "fix: attribute_condition on the exact role ARN", "k": "3 Narrow"}], [{"f": "pod", "t": "pod", "l": "SA key in a Secret", "k": "1 Static key", "warn": true, "d": "Attack point: a long-lived key copied anywhere works anywhere (AP-04 violated); Snowflake-style credential reuse."}, {"f": "pod", "t": "svc", "l": "key used from outside the cluster", "k": "2 Replay"}, {"f": "gcp", "t": "gcp", "l": "org policy: disable key creation; migrate to federation", "k": "3 Remove"}]], "play": "Play federation"};
+    var root = document.getElementById("fig-ch58-crosscloud"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 58.1 — One workload, three clouds: federation instead of secrets, with two failure modes. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Federated</th>
+<th>No attribute condition</th>
+<th>Static key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pod Identity → AWS role</td>
+<td>Any role in the account presents GetCallerIdentity</td>
+<td>Google key in a Kubernetes Secret</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Signed GetCallerIdentity → Google STS</td>
+<td>Compromised CI role reads analytics</td>
+<td>Key used from outside the cluster</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Google federated token</td>
+<td>Fix: condition on exact role ARN</td>
+<td>Disable key creation; federate</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Projected token, aud <code>api://AzureADTokenExchange</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FIC exact match → Entra token</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Three short-lived credentials</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5852-the-reporting-export-and-an-administrators-change-a-complete-walkthrough">58.5.2 The reporting export and an administrator's change: a complete walkthrough</h3>
+<p>This walkthrough extends flagship scenario FS-06 (a Kubernetes workload obtains identity and calls an external service; owner Chapter 33, Section 33.5.3) across three clouds, and adds the privileged human path (AF-07). The <code>reporting-export</code> job runs nightly on EKS cluster <code>prod-a</code>, writes settlement aggregates to S3, publishes them to BigQuery for the analytics team and to Azure Blob Storage for a regulator-facing reporting service.</p>
+<ol>
+<li><strong>Pod identity (C-20, C-23 → C-10).</strong> The job's pod runs as service account <code>reporting/reporting-export</code>. EKS Pod Identity returns credentials for role <code>prod-reporting-export</code> with session tags for namespace and service account (AF-10). The trust policy admits only that namespace and service account (Lab 42, <code>eks_identity.tf</code> pattern).</li>
+<li><strong>AWS write (C-10, AZ-07).</strong> <code>PutObject</code> to the reports bucket is evaluated: identity policy allows, the bucket policy allows the role, the RCP admits organisation principals only, the SCP does not deny. Logged in CloudTrail.</li>
+<li><strong>To Google (pod → Google STS).</strong> The job signs an STS <code>GetCallerIdentity</code> request with its AWS credentials and sends it, with the target pool provider, to Google's security token service. Google forwards the signed request to AWS, receives the caller ARN <code>arn:aws:sts::111111111111:assumed-role/prod-reporting-export/…</code>, applies the attribute mapping (<code>google.subject = assertion.arn</code>) and the attribute condition, and returns a federated token; the job exchanges it for a short-lived token of the <code>bq-loader</code> service account it is permitted to impersonate.</li>
+<li><strong>BigQuery load (Google IAM).</strong> The load job runs as <code>bq-loader</code>; Cloud Audit Logs record both the federated principal and the impersonated service account.</li>
+<li><strong>To Azure (pod → Entra).</strong> The job reads a projected service account token with audience <code>api://AzureADTokenExchange</code> (Chapter 59) and presents it as a client assertion for the user-assigned managed identity <code>id-reporting-export</code>. Entra matches issuer (the EKS cluster's OIDC issuer URL), subject (<code>system:serviceaccount:reporting:reporting-export</code>) and audience exactly, and issues an access token for Storage.</li>
+<li><strong>Blob write (Azure RBAC).</strong> The managed identity holds <code>Storage Blob Data Contributor</code> on one container only. Logged in Azure activity and storage logs.</li>
+<li><strong>Final state of the job.</strong> Three clouds written, three short-lived credentials (one hour or less), zero stored secrets. C-38 holds CloudTrail, Cloud Audit Logs and Entra sign-in records for one run, correlated by job identifier.</li>
+<li><strong>Administrator change (C-01 → C-13 → C-09).</strong> The next morning an SRE must change the reports bucket's lifecycle rule. She requests <code>prod-storage-admin</code> for 60 minutes in C-13 with a change ticket; a second engineer approves; C-13 assigns the permission set in IAM Identity Center for the window (AZ-08). She signs in at C-01 with her hardware key (AAL3, AF-07), selects the account in the Identity Center portal, and makes the change; CloudTrail records the role session with her identity as source.</li>
+<li><strong>Expiry.</strong> At the end of the window C-13 removes the assignment. Because Identity Center role sessions can outlive assignment removal, C-13 also applies a deny for sessions issued before the removal time (Chapter 43's finding), so the elevated session ends with the window.</li>
+<li><strong>Governance (C-11, CIEM).</strong> The quarterly CIEM report shows <code>prod-reporting-export</code> used <code>PutObject</code> and <code>GetCallerIdentity</code> only; the unused <code>s3:DeleteObject</code> granted at creation is proposed for removal and removed.</li>
+</ol>
+<p><strong>Failure branch — a broad federation condition.</strong> Suppose the Google provider had no attribute condition (Lab 42 RA-20). An attacker who compromised a CI role in account 111111111111 — the CI trust policy with a wildcard of Chapter 54 — signs <code>GetCallerIdentity</code> with that role and obtains Google credentials, and through the impersonation grant reaches BigQuery. The breach moves across clouds with no stolen key at all. Two controls catch it: the attribute condition on the exact role ARN (prevention), and a detection on workload federation from a principal never seen before for that provider (C-29).</p>
+<p><strong>Failure branch — a static key.</strong> Suppose the analytics team had created a Google service-account key and stored it in a Kubernetes secret "temporarily". The key works from anywhere, for years, and leaves no federation trace. Organisation policy that disables key creation prevents it; a detection on key creation catches attempts.</p>
+<h2 id="586-failure-modes">58.6 Failure modes</h2>
+<h3 id="5861-operational-failure-modes">58.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IdP outage</td>
+<td>C-01 unavailable</td>
+<td>No human access to any cloud</td>
+<td>Break-glass accounts per cloud (Chapter 60); Entra backup authentication for existing sessions</td>
+</tr>
+<tr>
+<td>Federation issuer key rotation</td>
+<td>EKS issuer or CI keys rotate</td>
+<td>Federation fails if the target caches stale keys</td>
+<td>Targets fetch JWKS; monitor federation failures</td>
+</tr>
+<tr>
+<td>Over-broad guardrail</td>
+<td>SCP denies a needed action</td>
+<td>Outage in member accounts</td>
+<td>Test guardrails in a staging OU; exceptions by tag with expiry</td>
+</tr>
+<tr>
+<td>Role sprawl</td>
+<td>Every team creates roles</td>
+<td>Unreviewable permissions</td>
+<td>Account vending templates; CIEM</td>
+</tr>
+<tr>
+<td>Session outlives removal</td>
+<td>Long role sessions</td>
+<td>Access after deprovisioning</td>
+<td>Short sessions; deny by token issue time</td>
+</tr>
+<tr>
+<td>FIC limit reached</td>
+<td>20 FICs per identity</td>
+<td>Cannot add new cluster</td>
+<td>One managed identity per workload family</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.4 — Cloud identity failure modes.</em></p>
+<h3 id="5862-common-mistakes">58.6.2 Common mistakes</h3>
+<ul>
+<li><strong>IAM users "just for this script".</strong> The script will outlive its author.</li>
+<li><strong>Trusting a whole issuer.</strong> A CI provider or a cluster issuer trusted without a subject condition trusts everyone who can run code there.</li>
+<li><strong>Assuming SCPs grant.</strong> They only bound.</li>
+<li><strong>Separate human accounts per cloud.</strong> Three lifecycles, three leaver processes.</li>
+</ul>
+<h2 id="587-trade-offs">58.7 Trade-offs</h2>
+<h3 id="5871-decisions">58.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS human access</td>
+<td>Identity Center; direct SAML per account</td>
+<td>Identity Center for many accounts (Enterprise One)</td>
+<td>Identity Center is a dependency; session behaviour on removal</td>
+</tr>
+<tr>
+<td>Google human access</td>
+<td>Cloud Identity accounts; Workforce Identity Federation</td>
+<td>Federation when Google is secondary (Enterprise One)</td>
+<td>Some Google products have feature gaps under workforce federation (check per product)</td>
+</tr>
+<tr>
+<td>Cross-cloud workload auth</td>
+<td>Federation; stored keys; a broker service</td>
+<td>Federation always where supported</td>
+<td>Per-cloud configuration and testing</td>
+</tr>
+<tr>
+<td>Guardrail depth</td>
+<td>Minimal; data perimeter; deny-by-default</td>
+<td>Data perimeter for regulated data</td>
+<td>Exceptions process; outage risk</td>
+</tr>
+<tr>
+<td>CIEM</td>
+<td>Product; native analysers; none</td>
+<td>Native analysers plus quarterly review; product above a few hundred accounts</td>
+<td>Licence vs effort</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.5 — Cloud identity decisions (ADR-010).</em></p>
+<h3 id="5872-comparison-with-alternatives">58.7.2 Comparison with alternatives</h3>
+<p>A central "credential broker" service that holds cloud keys and hands out short-lived ones was the pre-federation pattern; it concentrates risk in one service that must itself be trusted everywhere. Native federation removes it. Multi-cloud identity products offer one console over three clouds; they help with CIEM and monitoring but do not replace each cloud's own federation and policy.</p>
+<h3 id="5873-when-not-to-use-it">58.7.3 When not to use it</h3>
+<ul>
+<li><strong>Multi-cloud identity for a single-cloud estate.</strong> If everything runs in one cloud, use that cloud's native identity well; cross-cloud federation patterns add nothing.</li>
+<li><strong>Workforce Identity Federation where users need full Google Workspace features.</strong> If staff use Google Workspace, they need Google accounts; federate into Cloud Identity instead.</li>
+<li><strong>Resource control policies before an inventory of cross-organisation access.</strong> A data perimeter applied blind breaks legitimate partner and service integrations; inventory first (Access Analyzer-style findings), then enforce.</li>
+<li><strong>Outbound federation to services that cannot verify AWS's tokens.</strong> If the external service only accepts API keys, outbound federation does not help; keep the key in a secrets manager with rotation (Chapter 35) and push the vendor.</li>
+<li><strong>Federation for one-off human scripts.</strong> Humans run scripts with their own federated session; creating a workload identity for a person's script hides the person.</li>
+</ul>
+<h2 id="588-production-reality">58.8 Production reality</h2>
+<h3 id="5881-enterprise-ones-cloud-identity-estate">58.8.1 Enterprise One's cloud identity estate</h3>
+<p>AWS: one organisation, OUs for production, non-production, security, platform and sandbox; Identity Center with about 60 permission sets; SCPs and RCPs managed as code in the security account. Azure: subscriptions under three management groups; PIM for every privileged role. Google Cloud: one organisation with analytics projects; Workforce and Workload Identity Federation; no service-account keys. All human access from C-01; all privileged access through C-13; all logs to C-38.</p>
+<h3 id="5882-operations">58.8.2 Operations</h3>
+<p>Federation configurations are Terraform modules (Lab 42) with tests for conditions; changes to trust policies and providers require review by the identity platform team. New accounts are vended with baseline roles and guardrails. Break-glass accounts per cloud are tested quarterly (Chapter 60). CIEM reviews run quarterly per account owner.</p>
+<h2 id="589-security">58.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Cloud control planes; role trust policies; federation providers; guardrails; break-glass credentials</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers with stolen keys or tokens; compromised CI; malicious insiders; compromised workloads</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Static keys; over-broad trust conditions; federation providers; console sessions; vendor integrations</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-5 (accounts); cross-cloud federation edges; TB-6 (on-prem to cloud); TB-8 (privileged plane)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Leaked access key used from anywhere (Spoofing); wildcard trust lets another repository or role assume (Elevation of privilege; Lab 42); guardrail removed by compromised management account (Tampering); session persists after deprovisioning (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>SCPs denying key creation; exact federation conditions; RCP data perimeter; PAM for privileged access; management account locked down</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Key creation, trust-policy change, federation from new subjects, guardrail changes (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Deny sessions issued before a time; rotate federation provider keys; Chapter 56 playbooks</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 58.6 — Cloud identity threat model.</em></p>
+<h2 id="5810-practice">58.10 Practice</h2>
+<h3 id="58101-practical-implementation-lab-42s-terraform-and-lab-22">58.10.1 Practical implementation: Lab 42's Terraform and Lab 22</h3>
+<p>Run <code>make test</code> in <code>labs/lab-42-cloud-native-reference/</code>: the Terraform for EKS Pod Identity and the two cross-cloud trusts parses and passes RA-20…RA-24, and the regression test shows the findings when the attribute condition is removed, the FIC subject is widened and role sessions are lengthened. Lab 22's trust-policy evaluator tests AWS web-identity conditions (Chapter 33). Deviation (recorded): no terraform binary, so <code>terraform validate</code> does not run; resource arguments were checked against the provider documentation at aws v6.74.0, google v8.12.0 and azurerm v5.15.0 (independent review, 2026-11-24), which moved the federated identity credential from 4.x's <code>parent_id</code> and <code>resource_group_name</code> to 5.x's <code>user_assigned_identity_id</code>.</p>
+<h3 id="58102-exercises">58.10.2 Exercises</h3>
+<ol>
+<li>Write the SCP that denies <code>iam:CreateAccessKey</code> and <code>iam:CreateUser</code> everywhere except in the break-glass account, and state how you will test it before attaching it to production OUs.</li>
+<li>Extend <code>cross_cloud.tf</code> with a Google provider for the CI platform's OIDC tokens, with an attribute condition admitting one repository's main branch only, and add a Lab 42 test for it.</li>
+<li>Map Snowflake 2024's three factors (Chapter 54, exercise 4) to Enterprise One's cloud controls: which control removes each factor for Enterprise One's own SaaS data platforms?</li>
+<li>Design the CIEM report for an account owner: what it shows, what it proposes, and how the owner accepts or rejects proposals.</li>
+</ol>
+<h3 id="58103-investigation-the-snowflake-customer-instance-campaign-2024">58.10.3 Investigation: the Snowflake customer-instance campaign (2024)</h3>
+<p>Read Mandiant's "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion" (10 June 2024). Mandiant states that the actor used credentials stolen by infostealer malware, the earliest infection dating to November 2020; that the affected accounts lacked MFA; that credentials had not been rotated; that instances had no network allow lists; that about 165 organisations were potentially exposed; and that it found no evidence that the access stemmed from a breach of Snowflake's enterprise environment. Questions: (a) Which cloud identity pattern of this chapter would have removed the stolen credential's value? (b) Where does a SaaS data platform sit in CD-6 or CD-4, and how should Enterprise One's humans and workloads authenticate to it? (c) What does "shared responsibility" mean for MFA defaults, and which of Enterprise One's controls depend on a SaaS provider's settings?</p>
+<h3 id="58104-architecture-challenge">58.10.4 Architecture challenge</h3>
+<p>A business unit wants to adopt a fourth cloud for GPU capacity. Write the onboarding requirements as an ADR: how humans authenticate, how workloads from EKS reach it without keys (what must the provider support?), which guardrails must exist before production data arrives, how its logs reach C-38, and what you do if the provider supports none of the federation patterns in Table 58.2.</p>
+<h3 id="58105-review-questions">58.10.5 Review questions</h3>
+<ol>
+<li>How do AWS, Azure and Google Cloud each accept an external workload's identity?</li>
+<li>Why does a Google WIF provider need an attribute condition, and what happens without one?</li>
+<li>What do SCPs and RCPs each bound, and why do neither grant?</li>
+<li>Why must C-13 also deny old sessions when it removes an Identity Center assignment?</li>
+<li>What is the risk of a single "credential broker" that holds cloud keys?</li>
+<li>What does CIEM compare, and with what?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Each cloud is a relying party of C-01 for humans; local cloud users are break-glass exceptions.</li>
+<li>Workloads cross clouds as tokens, never as keys: Pod Identity, Entra FICs and Google WIF chain without secrets.</li>
+<li>Federation is only as narrow as its conditions; test them as code.</li>
+<li>Guardrails bound, accounts grant; put non-negotiables in SCPs and RCPs.</li>
+<li>Govern effective permissions and their use, across providers, with one telemetry stream.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>AWS, "Introducing resource control policies (RCPs)" (November 2024).</li>
+<li>AWS, "Federating AWS identities to external services" (IAM outbound identity federation).</li>
+<li>Microsoft, federated identity credentials overview (Microsoft Graph documentation).</li>
+<li>Google Cloud, "Configure Workload Identity Federation with AWS or Azure VMs".</li>
+<li>Chapter 33 for the mechanics; Chapter 47 for identity chaining across domains.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>AWS, What's New: "Introducing resource control policies (RCPs) to centrally restrict access to AWS resources" (Nov 2024) — https://aws.amazon.com/about-aws/whats-new/2024/11/resource-control-policies-restrict-access-aws-resources (accessed 2026-11-24).</li>
+<li>AWS IAM User Guide, "Federating AWS Identities to external services" — https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html (accessed 2026-11-24).</li>
+<li>Microsoft Graph, "Overview of federated identity credentials in Microsoft Entra ID" — https://learn.microsoft.com/graph/api/resources/federatedidentitycredentials-overview (accessed 2026-11-24).</li>
+<li>Google Cloud, "Configure Workload Identity Federation with AWS or Azure VMs" — https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds (accessed 2026-11-24).</li>
+<li>Google Cloud, Workload Identity Federation — https://docs.cloud.google.com/iam/docs/workload-identity-federation (accessed 2026-11-24).</li>
+<li>Mandiant, UNC5537 — as in Chapter 54.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch57.html">← Chapter 57</a><a href="ch59.html">Chapter 59 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#581-why">58.1 Why</a><a href="#582-foundations">58.2 Foundations</a><a href="#583-mental-models">58.3 Mental models</a><a href="#584-mechanics">58.4 Mechanics</a><a href="#585-end-to-end-flows">58.5 End-to-end flows</a><a href="#586-failure-modes">58.6 Failure modes</a><a href="#587-trade-offs">58.7 Trade-offs</a><a href="#588-production-reality">58.8 Production reality</a><a href="#589-security">58.9 Security</a><a href="#5810-practice">58.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

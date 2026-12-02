@@ -1,0 +1,13 @@
+# Illustrative extract of Enterprise One's service catalogue: workloads and the calls each may make (AZ-06).
+trust_domain: prod.enterprise-one.example
+services:
+  - {name: gateway, namespace: edge, service_account: gateway, port: 8443}
+  - {name: payments-api, namespace: payments, service_account: payments-api, port: 8080}
+  - {name: ledger, namespace: payments, service_account: ledger, port: 8080}
+  - {name: fraud-scoring, namespace: risk, service_account: fraud-scoring, port: 8080}
+  - {name: reporting, namespace: analytics, service_account: reporting, port: 8080}
+edges:
+  - {from: gateway, to: payments-api, methods: [POST], paths: [/payments]}
+  - {from: payments-api, to: fraud-scoring, methods: [POST], paths: [/score]}
+  - {from: payments-api, to: ledger, methods: [POST], paths: [/entries]}
+  - {from: reporting, to: ledger, methods: [GET], paths: [/balances]}

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch24-check" aria-labelledby="fig-ch24-check-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 24.2</div><div class="ifig-title" id="fig-ch24-check-t">Evaluating a relationship check by walking the graph</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Walk the graph</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Household member</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Adviser after expiry</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Four columns: the calling service, the check engine, the authorization model and the tuple store. In the first mode the engine follows the statement to its account, evaluates owner or delegate, finds Ravi through his household&#x27;s member userset and confirms he is not blocked. In the second mode the adviser&#x27;s delegation tuple carries an expiry condition that is false, so the check is denied."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch24-check .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch24-check .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch24-check .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch24-check .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch24-check .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["svc", "Service", "statements API"], ["chk", "Check engine", "C-16 OpenFGA"], ["model", "Model", "rewrite rules"], ["tup", "Tuple store", "relationships"]], "modes": [[{"f": "svc", "t": "chk", "l": "check(user:ravi, can_view, statement:s-2026-10)", "k": "1 The question", "d": "The statements service asks whether Ravi may view statement s-2026-10. It sends identifiers, not attributes."}, {"f": "chk", "t": "model", "l": "statement.can_view = can_view_statements from account", "k": "2 Rewrite: tuple-to-userset", "d": "The model says: you can view a statement if you can view statements on its account. The engine needs the statement's account."}, {"f": "chk", "t": "tup", "l": "read statement:s-2026-10#account", "k": "3 Follow the object link", "d": "One tuple: account:a-100 is the account of this statement.", "m": "statement:s-2026-10#account@account:a-100"}, {"f": "chk", "t": "model", "l": "account.viewer = (owner or delegate) but not blocked", "k": "4 Rewrite: union and exclusion", "d": "can_view_statements is viewer, which is the union of owner and delegate, minus anyone blocked. Branches are evaluated concurrently."}, {"f": "chk", "t": "tup", "l": "owner@user:ravi? none", "k": "5 Branch: owner", "d": "No owner tuple for Ravi. The union continues with delegate."}, {"f": "chk", "t": "tup", "l": "delegate: household:h-7#member", "k": "6 Branch: delegate is a userset", "d": "The delegate relation contains a userset: every member of household h-7. Is Ravi a member?", "m": "account:a-100#delegate@household:h-7#member\nhousehold:h-7#member@user:ravi"}, {"f": "chk", "t": "tup", "l": "blocked@user:ravi? none", "k": "7 Exclusion", "warn": true, "d": "Attack point: exclusion must prove a negative. Engines and models get this wrong more often than unions (CVE-2024-31452 affected models with exclusion or intersection)."}, {"f": "chk", "t": "svc", "l": "allowed: true", "k": "8 Permit by a path", "d": "Path: user:ravi -> member of household:h-7 -> delegate of account:a-100 -> account of statement:s-2026-10. Revoking means cutting this path."}], [{"f": "svc", "t": "chk", "l": "check(user:mei, can_view_statements, account:a-100, ctx)", "k": "1 The question with context", "d": "The service passes current_time in the request context, because the adviser's tuple carries a condition.", "m": "context: {\"current_time\": \"2026-12-02T00:00:00Z\"}"}, {"f": "chk", "t": "model", "l": "viewer = (owner or delegate) but not blocked", "k": "2 Rewrite", "d": "Same rule as before; now the delegate branch matters."}, {"f": "chk", "t": "tup", "l": "delegate@user:mei with not_expired", "k": "3 A conditional tuple", "d": "Asha shared the account with Mei for 30 days from 1 November 2026.", "m": "account:a-100#delegate@user:mei  condition not_expired {grant_time: 2026-11-01T00:00:00Z, grant_duration: 720h}"}, {"f": "chk", "t": "model", "l": "current_time < grant_time + grant_duration ?", "k": "4 Evaluate the condition", "warn": true, "d": "2 December is after 1 December: the condition is false, so this tuple contributes nothing. Nobody had to remember to delete it."}, {"f": "chk", "t": "svc", "l": "allowed: false", "k": "5 Deny: no path", "d": "No other path reaches Mei. Delegations with built-in expiry are the safest kind (Chapter 28)."}]], "play": "Walk the graph"};
+    var root = document.getElementById("fig-ch24-check"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

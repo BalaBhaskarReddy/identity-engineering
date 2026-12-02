@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch45-request" aria-labelledby="fig-ch45-request-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 45.1</div><div class="ifig-title" id="fig-ch45-request-t">An API request through gateway and service: permit, BOLA attempt and wrong-audience replay</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the request</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Permitted read</button><button class="btn" type="button" data-mode="1" aria-pressed="false">BOLA attempt</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Wrong-audience replay</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: mobile app, API gateway, accounts service, policy decision service and decision log. The first flow shows a permitted read: complete token validation at the gateway, a transaction token to the service, an object-level decision, a filtered response and a logged decision. The second shows a valid token used to probe another customer&#x27;s account: the gateway admits it, the policy denies it as BOLA, the service answers 404 and the pattern is detected. The third shows a token for another API refused at the gateway for its audience."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch45-request .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch45-request .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch45-request .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch45-request .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch45-request .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["app", "Mobile app", "client, DPoP key"], ["gw", "API gateway", "C-18, AZ-01"], ["svc", "Accounts service", "re-validates"], ["pdp", "Policy decision", "C-15, AZ-02"], ["log", "Decision log", "C-38"]], "modes": [[{"f": "app", "t": "gw", "l": "GET /accounts/acc-1 + DPoP-bound token", "k": "1 Request", "m": "Authorization: DPoP eyJ...   (illustrative value - not a real credential)\nDPoP: eyJ...{htm: GET, htu: .../accounts/acc-1, ath}"}, {"f": "gw", "t": "gw", "l": "typ, alg, sig, iss, aud, exp, cnf.jkt, scope", "k": "2 Admission", "d": "The gateway validates the token completely and checks the DPoP proof against cnf.jkt; scope accounts:read admits the route. It strips identity headers and forwards a transaction token."}, {"f": "gw", "t": "svc", "l": "request + Txn-Token (sub, client, context)", "k": "3 Forward"}, {"f": "svc", "t": "pdp", "l": "AuthZEN: cust-1 read account:acc-1 (owner cust-1)", "k": "4 Ask", "d": "Only the service has the object's owner and delegates. The gateway could not have made this decision."}, {"f": "pdp", "t": "svc", "l": "permit (policy rev 41)", "k": "5 Decide"}, {"f": "svc", "t": "app", "l": "200, filtered fields (no risk_score)", "k": "6 Respond", "d": "Response filtering is property-level authorization on the way out (API3)."}, {"f": "svc", "t": "log", "l": "jti, sub, client, route, permit, rev 41", "k": "7 Record", "d": "The decision is logged; the token is not."}], [{"f": "app", "t": "gw", "l": "GET /accounts/acc-2 (same valid token)", "k": "1 Probe", "d": "A scraper with a stolen but valid token for cust-1 tries someone else's account."}, {"f": "gw", "t": "svc", "l": "token valid, scope valid: admitted", "k": "2 Gateway passes", "warn": true, "d": "Attack point: everything the gateway can check is in order. Scopes do not name objects."}, {"f": "svc", "t": "pdp", "l": "cust-1 read account:acc-2 (owner cust-2)", "k": "3 Ask"}, {"f": "pdp", "t": "svc", "l": "deny: not owner, not delegate (BOLA)", "k": "4 Deny"}, {"f": "svc", "t": "app", "l": "404 (does not confirm acc-2 exists)", "k": "5 Respond"}, {"f": "svc", "t": "log", "l": "deny + reason; 5 in a row -> 429; C-29 alert", "k": "6 Detect", "d": "Sequential denies from one jti are the BOLA-probe signature; the client-and-route limit slows the walk."}], [{"f": "app", "t": "gw", "l": "token minted for the statements API", "k": "1 Replay", "d": "A token stolen from another API, or issued for it, is presented to the accounts API."}, {"f": "gw", "t": "gw", "l": "aud != https://api.../accounts", "k": "2 Audience check", "warn": true, "d": "Attack point closed: audience is the API's name tag (RFC 8707). Without this check every API accepts every token."}, {"f": "gw", "t": "app", "l": "401 invalid_token, resource_metadata=\"...\"", "k": "3 Refuse", "m": "WWW-Authenticate: Bearer resource_metadata=\"https://api.enterprise-one.example/.well-known/oauth-protected-resource/accounts\", error=\"invalid_token\""}, {"f": "gw", "t": "log", "l": "401 invalid_token logged with client_id", "k": "4 Record"}]], "play": "Play the request"};
+    var root = document.getElementById("fig-ch45-request"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

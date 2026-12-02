@@ -1,0 +1,74 @@
+<figure class="ifig" id="fig-ch64-roadmap" aria-labelledby="fig-ch64-roadmap-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 64.2</div><div class="ifig-title" id="fig-ch64-roadmap-t">The implementation roadmap by phase and maturity dimension</div></div>
+    <div class="controls"><span role="group" aria-label="Filter by dimension" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 64" role="img" aria-label="A board with six roadmap phases from Q1 2027 to 2035. Each entry is a work item with its exit criterion or the risk it reduces, tagged with the maturity dimensions of Table 62.4 it moves. Filter by dimension."></svg>
+    <div class="panel" aria-live="polite"></div>
+    <div class="board"></div>
+  </div>
+  <style>
+    #fig-ch64-roadmap .controls, #fig-ch64-roadmap .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch64-roadmap .panel { font-size: 14px; margin: 6px 0 8px; }
+    #fig-ch64-roadmap .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    #fig-ch64-roadmap .col { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 8px; min-width: 0; }
+    #fig-ch64-roadmap .col h4 { margin: 0 0 2px; font-size: 14px; }
+    #fig-ch64-roadmap .col .sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    #fig-ch64-roadmap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    #fig-ch64-roadmap li { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 6px 8px; font-size: 13px; overflow-wrap: anywhere; }
+    #fig-ch64-roadmap li b { display: block; font-weight: 600; }
+    #fig-ch64-roadmap li .st { display: block; color: var(--accent); font-size: 12px; }
+    #fig-ch64-roadmap li .nt { display: block; color: var(--muted); font-size: 12px; }
+    #fig-ch64-roadmap li .tg { display: inline-block; font-size: 11px; border: 1px solid var(--rule); border-radius: 9px; padding: 0 6px; margin-top: 3px; color: var(--muted); }
+    #fig-ch64-roadmap li[hidden] { display: none; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["p0", "Phase 0", "Q1 2027: record and govern"], ["p1", "Phase 1", "2027: workforce closure"], ["p2", "Phase 2", "2027: customers, regulation"], ["p3", "Phase 3", "2027-28: machines, authorization"], ["p4", "Phase 4", "2028: agents at scale"], ["p5", "Phase 5", "2028-35: cryptographic transition"]], "items": [{"c": "p0", "f": ["D10 Governance"], "t": "Write the 15 Planned ADRs", "s": "", "n": "Exit: decision debt 0"}, {"c": "p0", "f": ["D10 Governance", "D4 Lifecycle"], "t": "Debt register; ownership rules; KPI baselines", "s": "", "n": "Exit: every KPI owned, with counter-metric"}, {"c": "p1", "f": ["D1 Authentication", "D2 Federation"], "t": "Halden migration to C-01 and defederation", "s": "", "n": "Exit: phishing-resistant workforce sign-ins at least 99%"}, {"c": "p1", "f": ["D2 Federation"], "t": "Kerberos-only apps retired; SAML-to-OIDC waves", "s": "", "n": "R-05"}, {"c": "p1", "f": ["D5 Privileged"], "t": "Standing privilege to zero except break-glass", "s": "", "n": "Exit: standing privileged accounts 0"}, {"c": "p2", "f": ["D1 Authentication", "D2 Federation"], "t": "EUDI wallet verifier in production by Dec 2027", "s": "", "n": "R-02"}, {"c": "p2", "f": ["D1 Authentication"], "t": "Recovery hardening; injection-tested proofing", "s": "", "n": "Exit: recovery fraud within target"}, {"c": "p2", "f": ["D3 Authorization"], "t": "PSR readiness behind configuration", "s": "", "n": "Activate on the application date"}, {"c": "p2", "f": ["D6 Machine"], "t": "Hybrid key agreement at the edge (ADR-020 wave 1)", "s": "", "n": "R-03"}, {"c": "p3", "f": ["D6 Machine"], "t": "Replace remaining static workload secrets", "s": "", "n": "Exit: long-lived workload secrets 0 where an alternative exists"}, {"c": "p3", "f": ["D3 Authorization"], "t": "PDP coverage for internal applications", "s": "", "n": "R-09"}, {"c": "p3", "f": ["D8 Detection"], "t": "Detections for all 14 CD-9 entry points", "s": "", "n": "Exit: 14 of 14"}, {"c": "p3", "f": ["D6 Machine"], "t": "Mesh and internal mTLS hybrid-required (completing wave 1)", "s": "", "n": "ADR-020"}, {"c": "p4", "f": ["D7 Agents"], "t": "Agent gateway for every internal tool", "s": "", "n": "R-10"}, {"c": "p4", "f": ["D7 Agents", "D4 Lifecycle"], "t": "Agent governance to level 3; ID-JAG per indicators", "s": "", "n": "Exit: all delegations bounded; D7 level 3"}, {"c": "p4", "f": ["D8 Detection"], "t": "SSF receivers required of agent-facing vendors", "s": "", "n": "Section 64.5.2"}, {"c": "p5", "f": ["D6 Machine", "D9 Operations"], "t": "Parallel post-quantum trust anchors (ADR-020 wave 2)", "s": "", "n": "R-04"}, {"c": "p5", "f": ["D2 Federation", "D9 Operations"], "t": "Token signing migration as relying parties allow (wave 3)", "s": "", "n": "Exit: no quantum-vulnerable trust anchor after 2035"}], "facets": ["D1 Authentication", "D2 Federation", "D3 Authorization", "D4 Lifecycle", "D5 Privileged", "D6 Machine", "D7 Agents", "D8 Detection", "D9 Operations", "D10 Governance"], "noun": "work items"};
+    var root = document.getElementById("fig-ch64-roadmap"), B = window.Book, svg = root.querySelector("svg"), bar = root.querySelector(".opts"),
+        panel = root.querySelector(".panel"), board = root.querySelector(".board"), btns = [], lis = [], heads = {};
+    D.cols.forEach(function (c) {
+      var col = document.createElement("div"); col.className = "col";
+      var h = document.createElement("h4"); h.textContent = c[1]; col.appendChild(h); heads[c[0]] = h;
+      var s = document.createElement("div"); s.className = "sub"; s.textContent = c[2]; col.appendChild(s);
+      var ul = document.createElement("ul"); col.appendChild(ul); board.appendChild(col);
+      D.items.forEach(function (it) {
+        if (it.c !== c[0]) return;
+        var li = document.createElement("li");
+        li.innerHTML = "<b></b><span class='st'></span><span class='nt'></span>";
+        li.querySelector("b").textContent = it.t; li.querySelector(".st").textContent = it.s || ""; li.querySelector(".nt").textContent = it.n || "";
+        it.f.forEach(function (f) { var t = document.createElement("span"); t.className = "tg"; t.textContent = f; li.appendChild(t); li.appendChild(document.createTextNode(" ")); });
+        li._f = it.f; li._c = it.c; ul.appendChild(li); lis.push(li);
+      });
+    });
+    var g = B.svg("g", {}); svg.appendChild(g);
+    function draw(counts, total) {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var w = 860 / D.cols.length;
+      D.cols.forEach(function (c, i) {
+        var n = counts[c[0]] || 0, bw = total ? Math.max(2, (w - 16) * n / total) : 2;
+        g.appendChild(B.svg("rect", { x: 20 + w * i, y: 10, width: w - 16, height: 22, rx: 6, fill: "var(--paper)", stroke: "var(--rule)" }));
+        var r = B.svg("rect", { x: 20 + w * i, y: 10, width: bw, height: 22, rx: 6, fill: "var(--accent)", opacity: 0.8 }); g.appendChild(r);
+        g.appendChild(B.svg("text", { x: 20 + w * i + (w - 16) / 2, y: 50, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, c[1] + ": " + n));
+      });
+    }
+    function show(f) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b._f === f ? "true" : "false"); });
+      var counts = {}, shown = 0;
+      lis.forEach(function (li) {
+        var on = f === null || li._f.indexOf(f) >= 0; li.hidden = !on;
+        if (on) { shown++; counts[li._c] = (counts[li._c] || 0) + 1; }
+      });
+      D.cols.forEach(function (c) { heads[c[0]].textContent = c[1] + " (" + (counts[c[0]] || 0) + ")"; });
+      draw(counts, shown);
+      panel.textContent = "Showing " + shown + " of " + lis.length + " " + D.noun + (f === null ? " (all)." : " for " + f + ".");
+    }
+    [null].concat(D.facets).forEach(function (f) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = f === null ? "All" : f; b._f = f;
+      b.onclick = function () { show(f); }; bar.appendChild(b); btns.push(b);
+    });
+    show(null);
+  })();
+  </script>
+</figure>

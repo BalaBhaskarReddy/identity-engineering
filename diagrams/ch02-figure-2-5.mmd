@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant Emp as Employee (subject)
+    participant Agent as Expense agent (actor)
+    participant TX as Token exchange service
+    participant API as Expense API
+    Emp->>Agent: Delegates a task, presenting a token for the agent
+    Agent->>TX: Exchange: subject token (employee) + actor token (agent identity), narrow scope
+    TX-->>Agent: Token with sub = employee, act.sub = agent, short lifetime, one audience
+    Agent->>API: Request with delegated token
+    Note over API: Decide on subject AND actor - the agent may submit, never approve
+    API-->>Agent: 201 Created, audit records both principals

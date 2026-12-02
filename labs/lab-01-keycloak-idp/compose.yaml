@@ -1,0 +1,41 @@
+# Lab 01 — Keycloak with PostgreSQL (container path).
+# Values marked "lab" are illustrative and for a local workstation only.
+# Not executed in the authoring environment (no container runtime); the distribution path
+# (`make up-local`) was executed and validated. See README §10.
+name: e1-lab01
+services:
+  postgres:
+    image: postgres:17            # pin at build; confirm the versions your Keycloak release supports
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${E1_DB_PASSWORD:?run make init first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      retries: 20
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    # Run as the host user (group 0, as the image expects) so the owner-only (0600) realm files
+    # mounted below are readable. Not executed in the authoring environment - see README.
+    user: "${E1_UID:?run make init first}:0"
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${E1_DB_PASSWORD:?run make init first}
+      KC_BOOTSTRAP_ADMIN_USERNAME: lab-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${E1_ADMIN_PASSWORD:?run make init first}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"      # bound to loopback only
+    volumes:
+      - ./.generated/import:/opt/keycloak/data/import:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch31a-enrollment" aria-labelledby="fig-ch31a-enrollment-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31A.2</div><div class="ifig-title" id="fig-ch31a-enrollment-t">Attested enrollment of a TPM-backed device certificate, then EAP-TLS — and seven forgeries</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the enrollment</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal enrollment</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Forgeries</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Five columns: UEM, the device with its TPM, the verifier, the EST service with the device CA, and the RADIUS server. The normal flow registers the EK, activates a credential for the AK, appraises a quote and a key certification, enrolls over EST with a single-use code and joins the network with EAP-TLS. The attack flow shows seven forgeries and where each is refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch31a-enrollment .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch31a-enrollment .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch31a-enrollment .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch31a-enrollment .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch31a-enrollment .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["uem", "UEM", "registration"], ["dev", "Device", "software TPM"], ["ver", "Verifier", "appraisal"], ["est", "EST + CA", "device issuing CA"], ["rad", "RADIUS", "EAP-TLS"]], "modes": [[{"f": "uem", "t": "ver", "l": "register LAPTOP-0001 + EK public key", "k": "1 Registration", "d": "UEM records the device serial with its TPM endorsement key from procurement data. In production the EK certificate chain to the TPM manufacturer is validated first."}, {"f": "dev", "t": "ver", "l": "challenge request: serial, AK public area", "k": "2 Present the AK", "d": "The verifier checks the AK's attributes (restricted, fixedTPM, sign) and computes its name from the public area rather than trusting a name sent by the device."}, {"f": "ver", "t": "dev", "l": "credential blob (EK, AK name) + nonce", "k": "3 Challenge", "d": "tpm2_makecredential encrypts a secret to the registered EK, bound to the AK's name. Only the TPM holding that EK, with that AK, can recover it.", "m": "tpm2_makecredential -T none -u ek.pem -G ecc -s secret -n <AK name> -o cred"}, {"f": "dev", "t": "ver", "l": "secret + quote(PCR 0,7, nonce) + certify(device key)", "k": "4 Evidence", "d": "The TPM activates the credential, signs a quote over PCRs and the nonce with the AK, and certifies the TPM-resident device key with the AK."}, {"f": "ver", "t": "ver", "l": "appraise: secret, quote, PCR 7, certified name", "k": "5 Appraisal", "warn": true, "d": "Attack point: every check closes a forgery. Secret proves AK-EK binding; checkquote proves freshness and signature; PCR 7 equals the Secure Boot reference value; the certified name equals the device key's name and its attributes forbid export."}, {"f": "ver", "t": "dev", "l": "single-use enrollment code", "k": "6 Attestation result", "d": "The result is bound to the attested key and the serial. The device creates a CSR whose signature is made inside the TPM."}, {"f": "dev", "t": "est", "l": "POST /.well-known/est/simpleenroll (Basic serial:code)", "k": "7 EST enrollment", "d": "The service verifies the CSR's proof of possession with OpenSSL, checks the CSR key equals the attested key, and issues with names from the registration.", "m": "Content-Type: application/pkcs10\n(base64 DER CSR)"}, {"f": "est", "t": "dev", "l": "PKCS#7 certs-only: device certificate", "k": "8 Certificate", "d": "Subject serialNumber LAPTOP-0001, URI SAN urn:enterprise-one:device:LAPTOP-0001, EKU clientAuth, one year."}, {"f": "dev", "t": "rad", "l": "EAP-TLS with the device certificate", "k": "9 Network admission", "d": "FreeRADIUS validates the chain to the device CA only, checks the CRL, and requires the EAP identity to equal the certificate CN. Access-Accept opens the port."}], [{"f": "dev", "t": "ver", "l": "unregistered serial", "k": "A1 Unknown device", "warn": true, "d": "Refused before any challenge: device is not registered."}, {"f": "dev", "t": "ver", "l": "AK from a TPM the attacker controls", "k": "A2 Foreign AK", "warn": true, "d": "The credential is bound to the registered EK; the attacker's TPM cannot activate it, so no secret can be returned."}, {"f": "dev", "t": "ver", "l": "quote over an old nonce", "k": "A3 Replay", "warn": true, "d": "tpm2_checkquote with the session's nonce fails: quote verification failed."}, {"f": "dev", "t": "ver", "l": "Secure Boot disabled", "k": "A4 Wrong boot state", "warn": true, "d": "PCR 7 differs from the reference value: PCR 7 does not match the approved Secure Boot state."}, {"f": "dev", "t": "ver", "l": "certify one key, present another", "k": "A5 Key swap", "warn": true, "d": "The certified name does not match the presented key's name: AK certified a different key."}, {"f": "dev", "t": "est", "l": "CSR for a software key with a valid code", "k": "A6 Software key", "warn": true, "d": "CSR key is not the attested TPM-resident key: 400, no certificate."}, {"f": "dev", "t": "rad", "l": "revoked or foreign certificate", "k": "A7 Network refusal", "warn": true, "d": "CRL check or unknown CA: Access-Reject. Identity not matching the certificate CN: Access-Reject."}]], "play": "Play the enrollment"};
+    var root = document.getElementById("fig-ch31a-enrollment"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

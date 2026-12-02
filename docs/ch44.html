@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 44 — Directory Services and Enterprise Identity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html" aria-current="page"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VII · Enterprise Identity Management</div><h1>Chapter 44 — Directory Services and Enterprise Identity</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Directories are where enterprise identity lives: the accounts, groups, devices and attributes that every other system reads. Active Directory has been the centre of most enterprises for a quarter of a century, and it still authenticates Windows devices and legacy applications with Kerberos and LDAP; Microsoft Entra ID and other cloud directories now hold the identities that sign in to SaaS and cloud platforms; LDAP directories serve Unix systems and applications. Most organisations run several, synchronised, and attackers know that whoever controls the directory controls everything.</p>
+<p>This chapter explains Active Directory, Entra ID and LDAP directories as identity stores; directory synchronisation and hybrid identity; federation as the way to stop applications binding to directories; directory design and group management; directory security — tiering, the enterprise access model, hardening; the identity source of truth; and modernisation. Lab 49 — Chapter 18's Kerberos and LDAP lab — now runs a real OpenLDAP server with tiered access controls, TLS-only binds and injection tests. The investigation analyses Zerologon (CVE-2020-1472), a flaw that let an unauthenticated attacker on the network take over a domain controller.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe Active Directory, Entra ID and LDAP directories and what each is authoritative for.</li>
+<li>Design directory synchronisation and choose a hybrid authentication method.</li>
+<li>Design an OU and group structure for delegation, policy and lifecycle.</li>
+<li>Apply tiering and the enterprise access model to directory administration.</li>
+<li>Harden LDAP access: TLS, ACLs, filter escaping, unauthenticated binds.</li>
+<li>Plan the modernisation of a directory-centred estate.</li>
+</ol>
+<h2 id="441-why">44.1 Why</h2>
+<h3 id="4411-historical-background">44.1.1 Historical background</h3>
+<p>Each generation of directory answered the limits of the last. <strong>Per-system user lists</strong> — <code>/etc/passwd</code>, application user tables — meant one account per system per person and no way to remove someone everywhere. <strong>X.500</strong> directories offered a global, hierarchical model, but their access protocol was heavy; <strong>LDAP</strong> was the lightweight access protocol that outlived it, and its current specification, a set of documents from RFC 4510 (the road map) to RFC 4519 (schema for user applications), dates from June 2006. <strong>Active Directory</strong> combined an LDAP-accessible directory with Kerberos authentication, group policy and DNS integration, and became the workforce identity store for Windows enterprises: one account to sign in to the device, the file server and intranet applications (Chapter 18).</p>
+<p>Cloud services needed something AD could not provide on the internet: an identity provider speaking SAML and OpenID Connect to SaaS. <strong>Cloud directories</strong> filled that role, synchronised from AD; Microsoft announced on 11 July 2023 that Azure Active Directory was becoming <strong>Microsoft Entra ID</strong>. The result in most enterprises is hybrid: AD remains authoritative for what it serves — Windows devices, Kerberos and LDAP applications — while the cloud directory is the IdP for everything modern, and the two are kept consistent by synchronisation. The security story followed the same arc: AD's administrative model was flat enough that compromising one administrator often meant compromising the domain, which Microsoft's tier model and later its enterprise access model addressed (Section 44.4.8).</p>
+<h3 id="4412-problems-being-solved">44.1.2 Problems being solved</h3>
+<ul>
+<li><strong>One identity per person</strong> across devices, applications and clouds.</li>
+<li><strong>Consistent attributes and groups</strong> where many systems need them.</li>
+<li><strong>Authentication for legacy protocols</strong> (Kerberos, LDAP) alongside federation for modern ones.</li>
+<li><strong>Containing directory compromise</strong>, the shortest path to total compromise.</li>
+<li><strong>A path off legacy directories</strong> without breaking what still depends on them.</li>
+</ul>
+<h2 id="442-foundations">44.2 Foundations</h2>
+<h3 id="4421-where-this-sits">44.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch44-where" aria-labelledby="fig-ch44-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 44.0</div><div class="ifig-title" id="fig-ch44-where-t">Where directory services sit in the enterprise identity platform</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="Where directory services sit in the enterprise identity platform. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: Workforce (P-EMP); Applications (SVC); Workforce IdP (C-01); HR system (C-12); IGA / CIEM (C-11); SCIM services (C-37); PAM (C-13); Directory (AD) (C-02); Identity Center (C-09)."><defs><marker id="ch44-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch44-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g hl" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g hl" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch44-where-a)"/></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch44-where-a)"/></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch44-where-a)"/></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch44-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch44-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch44-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce hl" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp hl" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Workforce</td><td>P-EMP</td><td>10,000 employees and contractors.</td><td></td></tr><tr><td>Applications</td><td>SVC</td><td>Final, object-level enforcement.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO. In this chapter: Microsoft Entra ID: the workforce IdP; users synchronised from AD with password hash synchronisation; cloud-only administrators.</td><td></td></tr><tr><td>HR system</td><td>C-12</td><td>Source of truth for workers.</td><td>→ C-11</td></tr><tr><td>IGA / CIEM</td><td>C-11</td><td>Joiner-mover-leaver, certification. In this chapter: IGA is the source for joins and groups; the directories are targets, not the source of truth.</td><td>← C-12; → C-37</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Provisioning.</td><td>← C-11</td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation.</td><td></td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises directory and KDC. In this chapter: Active Directory: Kerberos and LDAP for legacy applications and Windows devices; a tier-0 system (Section 44.4.8).</td><td></td></tr><tr><td>Identity Center</td><td>C-09</td><td>Federation into AWS accounts.</td><td></td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch44-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO. In this chapter: Microsoft Entra ID: the workforce IdP; users synchronised from AD with password hash synchronisation; cloud-only administrators."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification. In this chapter: IGA is the source for joins and groups; the directories are targets, not the source of truth."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC. In this chapter: Active Directory: Kerberos and LDAP for legacy applications and Windows devices; a tier-0 system (Section 44.4.8)."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch44-where-a", "markerHl": "ch44-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 44.0 — Where directory services sit in the enterprise identity platform (CD-8).</em></p>
+<p>In canonical diagram CD-8, directories are the access layer's stores. Enterprise One's on-premises Active Directory C-02 authenticates Windows devices and legacy applications with Kerberos and LDAP (AF-03, Chapter 18) inside TB-6; Microsoft Entra ID is the workforce IdP C-01, signing employees in to modern applications with OIDC and SAML (AF-01, AF-02; Chapters 12 and 16) and federating to AWS through IAM Identity Center C-09 (Chapter 33). Users and groups flow from the HR system C-12 through IGA C-11 (Chapters 41 and 42) into C-02 — for the identities that need AD — and from C-02 into C-01 by synchronisation; cloud-only identities, including all cloud administrators, are created in C-01 directly. Applications that cannot federate receive accounts through SCIM services C-37 (Chapter 19), and Kerberos-only web applications are reached through the access proxy C-19 rather than the VPN (Chapter 39). Directory administration is the administration plane TB-8, through PAM C-13 (Chapter 43). Authentication and directory changes are logged to C-38 and analysed by C-29, where directory attacks are among the first things detected (Chapter 53). The directories are <strong>targets</strong> of the source of truth, not the source (Section 44.4.9).</p>
+<h3 id="4422-before-you-read">44.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 18</strong> — Kerberos, NTLM and LDAP mechanics, and Lab 49's teaching model.</li>
+<li><strong>Chapter 41</strong> — lifecycle and the source of truth.</li>
+<li><strong>Chapter 43</strong> — privileged access and the enterprise access model.</li>
+<li><strong>Chapter 16</strong> — OIDC sign-in at relying parties.</li>
+</ul>
+<h3 id="4423-key-terms">44.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directory</td>
+<td>A database of identities, groups and other objects optimised for lookups, with access control and replication.</td>
+</tr>
+<tr>
+<td>Active Directory Domain Services (AD DS)</td>
+<td>Microsoft's on-premises directory: domains, forests, domain controllers, Kerberos, LDAP, group policy.</td>
+</tr>
+<tr>
+<td>Domain controller (DC)</td>
+<td>A server holding a writable (or read-only) copy of an AD domain and running its authentication services.</td>
+</tr>
+<tr>
+<td>Microsoft Entra ID</td>
+<td>Microsoft's cloud directory and identity provider (formerly Azure Active Directory).</td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td>Lightweight Directory Access Protocol (RFC 4510–4519).</td>
+</tr>
+<tr>
+<td>Directory synchronisation</td>
+<td>Copying identities, groups and attributes from one directory to another.</td>
+</tr>
+<tr>
+<td>Hybrid identity</td>
+<td>Identities that exist in an on-premises directory and a cloud directory, kept consistent by synchronisation.</td>
+</tr>
+<tr>
+<td>Password hash synchronisation (PHS)</td>
+<td>Hybrid sign-in in which the cloud validates against a synchronised hash of the on-premises password.</td>
+</tr>
+<tr>
+<td>Pass-through authentication (PTA)</td>
+<td>Hybrid sign-in in which on-premises agents validate passwords against AD.</td>
+</tr>
+<tr>
+<td>Tier 0 / control plane</td>
+<td>Systems and accounts that control identity itself (DCs, sync, PAM, identity administrators).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 44.1 — Directory terms.</em></p>
+<h2 id="443-mental-models">44.3 Mental models</h2>
+<h3 id="4431-the-directory-is-a-database-of-trust">44.3.1 The directory is a database of trust</h3>
+<p>Every group membership, every attribute an application reads, every account's password is a decision about access. Whoever can write to the directory can change those decisions.</p>
+<p><strong>Rule:</strong> treat write access to any directory object that confers access as privileged, and log every such write.</p>
+<h3 id="4432-tier-0-is-anything-that-can-control-the-directory">44.3.2 Tier 0 is anything that can control the directory</h3>
+<p>Domain controllers, the accounts that administer them, the synchronisation server and its accounts, PAM, backup systems holding directory data, and the workstations used for administration all control the directory, directly or indirectly. Compromise of any one is compromise of all.</p>
+<p><strong>Rule:</strong> identify every system and account that can control the directory, protect it as tier 0, and never let a lower tier administer it.</p>
+<h3 id="4433-directories-are-targets-of-the-source-of-truth">44.3.3 Directories are targets of the source of truth</h3>
+<p>HR and IGA decide who exists and what they hold; directories store the result. Editing the directory by hand creates state nobody owns.</p>
+<p><strong>Rule:</strong> provision directories from IGA, and treat any directory change that IGA did not make as drift to explain.</p>
+<h3 id="4434-federate-instead-of-binding">44.3.4 Federate instead of binding</h3>
+<p>An application that binds to LDAP with the user's password sees the password, needs network access to the directory, and cannot use passkeys or conditional access. A federated application receives a signed assertion.</p>
+<p><strong>Rule:</strong> move applications from LDAP binds and Kerberos to federation (OIDC, SAML) or behind an identity-aware proxy; keep binds only where nothing else is possible.</p>
+<h3 id="4435-groups-are-policy">44.3.5 Groups are policy</h3>
+<p>A group that grants access to payments systems is an authorization policy written as a list of members. It deserves an owner, a purpose, a review and an expiry — like code.</p>
+<p><strong>Rule:</strong> give every access-granting group an owner and a purpose, keep nesting shallow, and manage membership through IGA.</p>
+<h2 id="444-mechanics">44.4 Mechanics</h2>
+<h3 id="4441-active-directory">44.4.1 Active Directory</h3>
+<p>AD DS organises objects into <strong>domains</strong> (replication and policy boundaries) inside a <strong>forest</strong> (the security boundary), served by <strong>domain controllers</strong> that hold the directory, run the Kerberos KDC and answer LDAP. Computers join the domain and authenticate with machine accounts; users sign in with Kerberos (NTLM where Kerberos cannot be used); <strong>group policy</strong> configures devices; <strong>trusts</strong> connect domains and forests. Chapter 18 explains the protocols. For identity engineering, four properties matter: everything authenticates against DCs, so DCs are tier 0; group membership drives access to files, applications and administration; service accounts with service principal names receive Kerberos tickets that any user can request, so weak service-account passwords can be cracked offline (Kerberoasting, Chapter 18); and accounts holding the domain's replication rights ("Replicating Directory Changes" and related extended rights — by default administrators and domain controllers) can imitate a domain controller's replication and retrieve password hashes, including the KRBTGT account's, from any DC (DCSync), so those rights are tier 0. Microsoft is phasing out NTLM (Chapter 18), and LDAP signing and channel binding protect LDAP against relay.</p>
+<h3 id="4442-microsoft-entra-id">44.4.2 Microsoft Entra ID</h3>
+<p>Entra ID is a cloud directory and identity provider: users, groups, devices, applications (app registrations and service principals), and the policy that governs sign-in — Conditional Access, continuous access evaluation (Chapter 40), Privileged Identity Management (Chapter 43), access reviews and entitlement management (Chapter 42). Applications integrate by federation (OIDC, SAML) rather than by reading the directory with user credentials; programmatic access uses Microsoft Graph with application or delegated permissions — itself an attack surface, as Chapter 41's investigation shows. In a hybrid estate, most users are synchronised from AD; identities that must not depend on AD — cloud administrators, break-glass accounts — are cloud-only.</p>
+<h3 id="4443-ldap-directories">44.4.3 LDAP directories</h3>
+<p>LDAP directories (OpenLDAP, 389 Directory Server and others) store entries in a tree, described by schemas (RFC 4512, RFC 4519), searched with filters (RFC 4515), and protected by authentication (RFC 4513) and server-specific access controls. Three details recur in incidents. <strong>Filter injection</strong>: filters built by string concatenation let input such as <code>*</code> change their meaning; RFC 4515 escaping prevents it (Chapter 18). <strong>Simple binds without TLS</strong> expose passwords; servers can require a protected connection. <strong>Unauthenticated binds</strong>: under RFC 4513, a bind with a name and an empty password is an unauthenticated bind that some servers accept, so applications that "authenticate" users by binding must reject empty passwords. Lab 49 demonstrates all three against a real OpenLDAP 2.6.10 server; Listing 44.1 is the part of its generated configuration that requires TLS for simple binds and keeps tier-0 passwords out of the help desk's reach.</p>
+<p><em>Listing 44.1 — OpenLDAP configuration generated by Lab 49: TLS required for simple binds; tier-0 passwords writable only by tier-0 administrators (excerpt of <code>labs/lab-49-legacy-kerberos-ldap/src/directory.py</code>; slapd 2.6.10; illustrative directory).</em></p>
+<div class="highlight"><pre><span></span><code>TLSProtocolMin 3.3
+security simple_bind=128
+...
+access to dn.subtree="ou=tier0,ou=people,{BASE}" attrs=userPassword
+  by self =xw
+  by group.exact="cn=tier0-admins,{G}" =w
+  by anonymous auth
+  by * none
+access to attrs=userPassword
+  by self =xw
+  by group.exact="cn=helpdesk,{G}" =w
+  by group.exact="cn=tier0-admins,{G}" =w
+  by anonymous auth
+  by * none
+</code></pre></div>
+<h3 id="4444-directory-synchronisation">44.4.4 Directory synchronisation</h3>
+<p>Synchronisation copies objects and attributes between directories. Between AD and Entra ID, Microsoft offers <strong>Microsoft Entra Connect Sync</strong>, a synchronisation server installed on premises, and <strong>Microsoft Entra Cloud Sync</strong>, in which provisioning runs in Microsoft's cloud and lightweight on-premises agents with outbound-only connections bridge to AD — configured in the cloud, with multiple agents for failover and support for disconnected forests. Whichever is used, three rules apply. The synchronisation identity and server (or agents) are <strong>tier 0</strong>, because they can read and write identity data in both directories. <strong>Scope</strong> is explicit: only the OUs and groups that the cloud needs are synchronised, and privileged on-premises accounts are not. <strong>Direction</strong> follows authority: attributes flow from their source (HR via IGA into AD, AD into Entra ID), with write-back limited to what is necessary and documented.</p>
+<h3 id="4445-identity-federation-and-hybrid-identity">44.4.5 Identity federation and hybrid identity</h3>
+<p>Hybrid sign-in has three methods. With <strong>password hash synchronisation</strong>, Entra ID validates sign-ins against a synchronised hash of the on-premises password and needs no additional on-premises infrastructure. With <strong>pass-through authentication</strong>, agents on premises validate passwords against AD. With <strong>federation</strong>, Entra ID redirects sign-in to another identity provider, such as AD FS. Microsoft recommends using or enabling password hash synchronisation with whichever method is chosen, as a backup when the primary method is unavailable and because its leaked-credential reporting requires it. Enterprise One uses passkeys for the workforce (Chapter 8), so passwords matter mainly for legacy paths; it uses password hash synchronisation and no on-premises federation server, removing a tier-0 server from the internet path. Federation between organisations (partners, Chapter 17) is a different matter from hybrid sign-in.</p>
+<h3 id="4446-enterprise-directory-design">44.4.6 Enterprise directory design</h3>
+<p>Directory structure should serve <strong>delegation and policy</strong>, not mirror the organisation chart, which changes monthly. Enterprise One's AD has top-level OUs by tier — tier-0 objects (DCs, tier-0 accounts and groups, sync and PAM servers), servers, workstations, users, service accounts, groups — so that delegation and group policy follow tiers; departments are attributes, not OUs. Every object carries the immutable identifier that links it to its source (employee number for people, catalogue identifier for services). Naming is consistent and meaningless to attackers (<code>adm-</code> prefixes identify administrator accounts to defenders, which attackers also see; Enterprise One accepts that trade-off for operational clarity). Forest design follows security boundaries: production and non-production identities live in separate forests or tenants — the reasoning AP-02 applies to populations, applied to environments.</p>
+<h3 id="4447-group-management">44.4.7 Group management</h3>
+<p>Groups come in kinds — security and distribution; in AD, scopes (domain local, global, universal); in Entra ID, assigned and dynamic membership. Enterprise One's rules: access-granting groups are created and populated only by IGA (Chapter 42), each with an owner, a purpose and a review cycle; <strong>dynamic groups</strong> compute birthright from attributes (department, job) and are owned by the IGA team because their rules are policy; nesting is at most one level, because deep nesting hides who has access; groups that grant tier-0 rights contain only tier-0 accounts and are monitored for any change. Groups are also the unit that crosses into the cloud: what is synchronised to Entra ID becomes claims in tokens (Chapter 16), so group sprawl becomes token bloat.</p>
+<h3 id="4448-directory-security">44.4.8 Directory security</h3>
+<p><strong>Tiering.</strong> Microsoft's AD tier model separated administration into Tier 0 (domain controllers and identity), Tier 1 (servers and applications) and Tier 2 (workstations and users), with the rule that higher-tier credentials never touch lower-tier systems. The <strong>enterprise access model</strong> generalises it: Tier 0 becomes the control plane, Tier 1 splits into management and data/workload planes, Tier 2 into user and application access, and lower planes must not be able to control higher ones. Lab 49's ACLs express the core of it: the help desk can reset staff passwords, not tier-0 administrators' passwords, and cannot change the tier-0 administrators group.</p>
+<p><strong>Hardening.</strong> Patch domain controllers quickly (Section 44.10.3); require LDAP signing and channel binding; phase out NTLM; use group managed service accounts with random, rotated passwords instead of human-chosen service-account passwords; restrict who can log on to DCs and tier-0 systems; administer only from privileged access workstations through PAM (Chapter 43); remove unused accounts and stale trusts; monitor for directory attack signatures — unusual Kerberos ticket requests, replication requests from non-DCs, changes to privileged groups and to the AdminSDHolder object, whose permissions the SDProp process copies every 60 minutes (by default) onto every protected account and group — so an access-control entry planted on AdminSDHolder reappears on all administrator accounts even after it is removed from them (Chapter 54).</p>
+<p><strong>Help-desk processes.</strong> Password and authenticator resets are a directory write performed by people under pressure. Resets for privileged accounts go through tier-0 administrators only, with identity verification that does not rely on knowledge an attacker can collect (Chapter 11).</p>
+<h3 id="4449-identity-source-of-truth">44.4.9 Identity source of truth</h3>
+<p>Every attribute has one authoritative source (Chapter 41, Section 41.3.2). At Enterprise One: HR (C-12) for employment, department, job, manager and start and end dates; IGA (C-11) for entitlements and access-granting group membership; device management (C-31) for devices; the service catalogue for workloads; the workforce IdP (C-01) for the e-mail address and authentication methods. AD and Entra ID are authoritative for nothing except their own technical attributes. This matters most during incidents: if a directory is compromised, it can be rebuilt from the sources, and drift found by reconciliation is an indicator of compromise as well as of process failure.</p>
+<h3 id="44410-enterprise-identity-modernisation">44.4.10 Enterprise identity modernisation</h3>
+<p>Modernisation shrinks the directory's attack surface without breaking what depends on it:</p>
+<ol>
+<li><strong>Cloud-first identity:</strong> new applications federate to C-01; cloud administrators are cloud-only with PIM; break-glass accounts do not depend on AD.</li>
+<li><strong>Application migration:</strong> LDAP-binding and Kerberos web applications move to federation or behind the identity-aware proxy (Chapter 39); each migration removes a reason for network access to DCs.</li>
+<li><strong>Protocol retirement:</strong> NTLM phased out; legacy authentication protocols disabled in the cloud.</li>
+<li><strong>Device management:</strong> devices joined to the cloud directory and managed by C-31, reducing dependence on group policy.</li>
+<li><strong>Shrinking AD:</strong> what remains is the authentication of Windows devices and a list of legacy applications with owners and dates.</li>
+</ol>
+<p>Few enterprises can remove AD entirely; the goal is that its compromise no longer means compromise of the cloud.</p>
+<h2 id="445-end-to-end-flows">44.5 End-to-end flows</h2>
+<h3 id="4451-hybrid-identity-at-enterprise-one">44.5.1 Hybrid identity at Enterprise One</h3>
+<p>Figure 44.1 shows how identities and sign-ins flow through Enterprise One's directories.</p>
+<figure class="ifig gf-fig" id="fig-ch44-mmd-1" aria-labelledby="fig-ch44-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 44.1</div><div class="ifig-title" id="fig-ch44-mmd-1-t">Hybrid identity at Enterprise One: IGA provisions AD only where AD is needed</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 544.7 527" style="max-width:566.5px;margin:0 auto" role="img" aria-label="Diagram: Hybrid identity at Enterprise One: IGA provisions AD only where AD is needed. Elements: HR system C-12; IGA C-11 source of entitlements; Active Directory C-02 Kerberos, LDAP, GPO; Entra ID C-01 workforce IdP; Legacy apps (AF-03); Modern apps and SaaS (AF-01, AF-02); IAM Identity Center C-09; PAM C-13 (tier 0)"><defs><marker id="ch44-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch44-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="HR" data-to="IGA" style="--d:110ms"><path d="M116.2,44 L116.2,47.7 C116.2,51.3 116.2,58.7 116.2,66 C116.2,73.3 116.2,80.7 116.2,88" marker-end="url(#ch44-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="IGA" data-to="AD" style="--d:220ms"><path d="M148.2,136 L156.5,142.2 C164.9,148.3 181.5,160.7 195.2,173 C208.9,185.3 219.5,197.7 230.2,210" marker-end="url(#ch44-mmd-1-a)"/><text x="198.2" y="170.5" text-anchor="middle">users and groups that</text><text x="198.2" y="183.5" text-anchor="middle">need AD</text></g><g class="gf-e solid" data-id="e2" data-from="IGA" data-to="EID" style="--d:330ms"><path d="M102.2,136 L98.4,142.2 C94.5,148.3 86.9,160.7 83,177 C79.2,193.3 79.2,213.7 79.2,236.2 C79.2,258.7 79.2,283.3 98.7,304 C118.2,324.7 157.2,341.3 196.2,358" marker-end="url(#ch44-mmd-1-a)"/><text x="79.2" y="231.5" text-anchor="middle">cloud-only identities and</text><text x="79.2" y="244.5" text-anchor="middle">admins</text></g><g class="gf-e solid" data-id="e3" data-from="AD" data-to="EID" style="--d:330ms"><path d="M252.2,258 L252.2,266.3 C252.2,274.7 252.2,291.3 252.2,308 C252.2,324.7 252.2,341.3 252.2,358" marker-end="url(#ch44-mmd-1-a)"/><text x="252.2" y="292.5" text-anchor="middle">Cloud Sync agents</text><text x="252.2" y="305.5" text-anchor="middle">(outbound)</text><text x="252.2" y="318.5" text-anchor="middle">scoped OUs, password</text><text x="252.2" y="331.5" text-anchor="middle">hash sync</text></g><g class="gf-e solid" data-id="e4" data-from="AD" data-to="LEG" style="--d:330ms"><path d="M319.2,258 L342.7,266.3 C366.2,274.7 413.2,291.3 436.7,309.3 C460.2,327.3 460.2,346.7 460.2,366" marker-end="url(#ch44-mmd-1-a)"/><text x="460.2" y="312" text-anchor="middle">Kerberos tickets</text></g><g class="gf-e solid" data-id="e5" data-from="EID" data-to="APPS" style="--d:440ms"><path d="M196.2,405 L183.4,410.3 C170.5,415.7 144.9,426.3 136,436.7 C127.2,447 135.2,457 143.2,467" marker-end="url(#ch44-mmd-1-a)"/><text x="119.2" y="441" text-anchor="middle">OIDC / SAML</text></g><g class="gf-e solid" data-id="e6" data-from="EID" data-to="AWS" style="--d:440ms"><path d="M298.2,406 L307.9,411.2 C317.5,416.3 336.9,426.7 346.5,438.2 C356.2,449.7 356.2,462.3 356.2,475" marker-end="url(#ch44-mmd-1-a)"/><text x="356.2" y="441" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="e7" data-from="EID" data-to="APPS" style="--d:440ms"><path d="M240.2,406 L237.7,411.2 C235.2,416.3 230.2,426.7 221.7,436.8 C213.2,447 201.2,457 189.2,467" marker-end="url(#ch44-mmd-1-a)"/><text x="225.2" y="441" text-anchor="middle">SCIM provisioning</text></g><g class="gf-e dotted" data-id="e8" data-from="PAM" data-to="AD" style="--d:220ms"><path d="M357.2,128 L348.7,135.5 C340.2,143 323.2,158 309.2,171.7 C295.2,185.3 284.2,197.7 273.2,210" marker-end="url(#ch44-mmd-1-a)"/><text x="306.2" y="177" text-anchor="middle">administers</text></g><g class="gf-e dotted" data-id="e9" data-from="PAM" data-to="EID" style="--d:330ms"><path d="M381.2,128 L384.2,135.5 C387.2,143 393.2,158 396.2,175.7 C399.2,193.3 399.2,213.7 399.2,236.2 C399.2,258.7 399.2,283.3 382.5,304 C365.9,324.7 332.5,341.3 299.2,358" marker-end="url(#ch44-mmd-1-a)"/><text x="399.2" y="238" text-anchor="middle">activates roles</text></g><g class="gf-n" data-id="HR" tabindex="0" role="button" aria-label="HR system C-12" style="--d:0ms"><rect class="gf-box" x="56.7" y="12" width="119" height="32" rx="8"/><text class="gf-t" x="116.2" y="31.8" text-anchor="middle">HR system C-12</text></g><g class="gf-n" data-id="IGA" tabindex="0" role="button" aria-label="IGA C-11 source of entitlements" style="--d:110ms"><rect class="gf-box" x="38.2" y="88" width="156" height="48" rx="8"/><text class="gf-t" x="116.2" y="108" text-anchor="middle">IGA C-11</text><text class="gf-t" x="116.2" y="123.5" text-anchor="middle">source of entitlements</text></g><g class="gf-n" data-id="AD" tabindex="0" role="button" aria-label="Active Directory C-02 Kerberos, LDAP, GPO" style="--d:220ms"><rect class="gf-box" x="177.2" y="210" width="150" height="48" rx="8"/><text class="gf-t" x="252.2" y="230" text-anchor="middle">Active Directory C-02</text><text class="gf-t" x="252.2" y="245.5" text-anchor="middle">Kerberos, LDAP, GPO</text></g><g class="gf-n" data-id="EID" tabindex="0" role="button" aria-label="Entra ID C-01 workforce IdP" style="--d:330ms"><rect class="gf-box" x="197.2" y="358" width="110" height="48" rx="8"/><text class="gf-t" x="252.2" y="378" text-anchor="middle">Entra ID C-01</text><text class="gf-t" x="252.2" y="393.5" text-anchor="middle">workforce IdP</text></g><g class="gf-n" data-id="LEG" tabindex="0" role="button" aria-label="Legacy apps (AF-03)" style="--d:330ms"><rect class="gf-box" x="387.7" y="366" width="145" height="32" rx="8"/><text class="gf-t" x="460.2" y="385.8" text-anchor="middle">Legacy apps (AF-03)</text></g><g class="gf-n" data-id="APPS" tabindex="0" role="button" aria-label="Modern apps and SaaS (AF-01, AF-02)" style="--d:440ms"><rect class="gf-box" x="82.7" y="467" width="157" height="48" rx="8"/><text class="gf-t" x="161.2" y="487" text-anchor="middle">Modern apps and SaaS</text><text class="gf-t" x="161.2" y="502.5" text-anchor="middle">(AF-01, AF-02)</text></g><g class="gf-n" data-id="AWS" tabindex="0" role="button" aria-label="IAM Identity Center C-09" style="--d:440ms"><rect class="gf-box" x="267.7" y="475" width="177" height="32" rx="8"/><text class="gf-t" x="356.2" y="494.8" text-anchor="middle">IAM Identity Center C-09</text></g><g class="gf-n" data-id="PAM" tabindex="0" role="button" aria-label="PAM C-13 (tier 0)" style="--d:110ms"><rect class="gf-box" x="312.7" y="96" width="125" height="32" rx="8"/><text class="gf-t" x="375.2" y="115.8" text-anchor="middle">PAM C-13 (tier 0)</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch44-mmd-1", {"nodes": {"HR": {"t": "HR system C-12", "s": "", "d": ""}, "IGA": {"t": "IGA C-11 source of entitlements", "s": "", "d": ""}, "AD": {"t": "Active Directory C-02 Kerberos, LDAP, GPO", "s": "", "d": ""}, "EID": {"t": "Entra ID C-01 workforce IdP", "s": "", "d": ""}, "LEG": {"t": "Legacy apps (AF-03)", "s": "", "d": ""}, "APPS": {"t": "Modern apps and SaaS (AF-01, AF-02)", "s": "", "d": ""}, "AWS": {"t": "IAM Identity Center C-09", "s": "", "d": ""}, "PAM": {"t": "PAM C-13 (tier 0)", "s": "", "d": ""}}, "edges": [["e0", "HR", "IGA", ""], ["e1", "IGA", "AD", "users and groups that need AD"], ["e2", "IGA", "EID", "cloud-only identities and admins"], ["e3", "AD", "EID", "Cloud Sync agents (outbound) scoped OUs, password hash sync"], ["e4", "AD", "LEG", "Kerberos tickets"], ["e5", "EID", "APPS", "OIDC / SAML"], ["e6", "EID", "AWS", "SAML"], ["e7", "EID", "APPS", "SCIM provisioning"], ["e8", "PAM", "AD", "administers"], ["e9", "PAM", "EID", "activates roles"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch44-mmd-1-a", "markerHl": "ch44-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 44.1 — Hybrid identity at Enterprise One: IGA provisions AD only where AD is needed; synchronisation flows one way into Entra ID, scoped and with password hash synchronisation; cloud administrators are cloud-only; PAM administers both.</em></p>
+<h3 id="4452-directory-designs-against-attack-paths">44.5.2 Directory designs against attack paths</h3>
+<p>Figure 44.2 is interactive in the HTML edition: three directory designs against six attack paths.</p>
+<figure class="ifig" id="fig-ch44-ad-paths" aria-labelledby="fig-ch44-ad-paths-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 44.2</div><div class="ifig-title" id="fig-ch44-ad-paths-t">Directory designs against six attack paths — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Directory design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six attack paths evaluated for three directory designs: a flat Active Directory with a single administration model, a tiered administration model with privileged access workstations, and tiering combined with cloud-first practices (cloud-only administrators, just-in-time roles, managed service accounts, synchronisation hardened as tier 0). Only the last contains the synchronisation and cloud-administrator paths."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch44-ad-paths .controls, #fig-ch44-ad-paths .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch44-ad-paths .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch44-ad-paths .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch44-ad-paths .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch44-ad-paths .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch44-ad-paths .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch44-ad-paths .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch44-ad-paths .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch44-ad-paths .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Help-desk account phished", "Service account with a human-chosen password (Kerberoasting)", "Domain controller unpatched for CVE-2020-1472 (Zerologon)", "Synchronisation server compromised", "Cloud global administrator synchronised from AD", "Application builds LDAP filters by concatenation"], "opts": [["Flat AD", [["bad", "Help desk can reset any password, including Domain Admins: phishing one help-desk account is domain compromise."], ["bad", "Any user requests a ticket for the SPN and cracks the weak password offline."], ["bad", "An unauthenticated attacker on the network resets the DC's machine password: domain compromise."], ["bad", "The server holds credentials to read and write both directories; compromise reaches the cloud."], ["bad", "A compromise on premises becomes a compromise of the cloud tenant."], ["bad", "Filter injection enumerates or bypasses accounts."]]], ["Tiered model + PAWs", [["good", "Help desk resets tier-2 accounts only; tier-0 resets need tier-0 administrators (Lab 49)."], ["part", "Still crackable if the password is weak; tiering limits what the account can reach."], ["bad", "Tiering does not help against an unauthenticated protocol flaw on the DC itself: patching does."], ["part", "Treated as tier 0 if the model covers it; often forgotten."], ["bad", "Still a cross-boundary path if cloud admins are synchronised accounts."], ["part", "Directory side unchanged; application code still the problem."]]], ["Tiering + cloud-first", [["good", "Same tier restriction, plus phishing-resistant sign-in for help-desk staff."], ["good", "Group managed service accounts with random, rotated passwords; AES-only Kerberos; detections on ticket requests."], ["part", "Patched within days and enforcement mode enabled; unauthenticated network access to DCs restricted — but only patching closes it."], ["good", "Synchronisation server treated and monitored as tier 0; least-privilege sync account; cloud sync agents where possible."], ["good", "Cloud administrators are cloud-only accounts with PIM; AD compromise does not grant tenant control."], ["good", "Applications use maintained libraries with escaping, or federate instead of binding to LDAP."]]]], "tags": {"bad": "compromise", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "compromise"]};
+    var root = document.getElementById("fig-ch44-ad-paths"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 44.2 — Directory designs against six attack paths. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack path</th>
+<th>Flat AD</th>
+<th>Tiered model + PAWs</th>
+<th>Tiering + cloud-first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Help-desk account phished</td>
+<td>Compromise</td>
+<td>Contained</td>
+<td>Contained</td>
+</tr>
+<tr>
+<td>Kerberoasting a weak service-account password</td>
+<td>Compromise</td>
+<td>Limited</td>
+<td>Contained</td>
+</tr>
+<tr>
+<td>Unpatched DC (Zerologon)</td>
+<td>Compromise</td>
+<td>Compromise</td>
+<td>Limited (only patching closes it)</td>
+</tr>
+<tr>
+<td>Synchronisation server compromised</td>
+<td>Compromise</td>
+<td>Limited</td>
+<td>Contained</td>
+</tr>
+<tr>
+<td>Cloud global administrator synchronised from AD</td>
+<td>Compromise</td>
+<td>Compromise</td>
+<td>Contained</td>
+</tr>
+<tr>
+<td>Application builds LDAP filters by concatenation</td>
+<td>Compromise</td>
+<td>Limited</td>
+<td>Contained</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4453-a-group-change-and-a-help-desk-call-a-complete-walkthrough">44.5.3 A group change and a help-desk call: a complete walkthrough</h3>
+<p>A payments analyst, <code>ana</code>, needs read access to the legacy settlement-reports application, which authorises by AD group and authenticates with Kerberos behind the access proxy; the same group also grants a SaaS reporting tool through Entra ID. Separately, the help desk takes a call.</p>
+<ol>
+<li><strong>Grant (C-11).</strong> Her manager requests the <code>settlement-reports-read</code> entitlement in C-11; the owner approves; SoD checks pass (Chapter 42).</li>
+<li><strong>Write to AD (C-11 → C-02).</strong> C-11's AD connector adds <code>ana</code> to the AD group <code>g-settlement-reports-read</code> (in the groups OU, owned by the reports team). The connector's account can modify that OU's groups and nothing in the tier-0 OU.</li>
+<li><strong>Synchronisation (C-02 → C-01).</strong> Within minutes, the Cloud Sync agents — outbound only, scoped to the users and groups OUs — synchronise the membership to Entra ID. Tier-0 accounts are outside the scope and never synchronised.</li>
+<li><strong>Legacy access (AF-03 via C-19).</strong> She opens the reports application through the identity-aware proxy C-19 (Chapter 39); after OIDC sign-in, the proxy obtains a Kerberos service ticket for her to the application (a product-specific delegation feature; Chapter 18), and the application reads her group from the ticket's authorization data. No LDAP bind with her password happens anywhere.</li>
+<li><strong>Modern access (AF-01).</strong> The SaaS reporting tool receives her group in the token from C-01 at her next sign-in, and its SCIM provisioning from C-01 creates her account there.</li>
+<li><strong>Records.</strong> C-11 records the grant; C-02's security log records the group change by the connector account; C-01 records the synchronisation and sign-ins; C-29 checks that the AD change has a matching IGA grant — it does.</li>
+<li><strong>The help-desk call (C-02, help desk).</strong> At 16:30 a caller claiming to be the infrastructure lead, <code>adm-tier0-1</code>, asks the help desk to reset his password and MFA because he is "locked out before a change window". The help-desk operator's directory rights allow password resets for staff accounts only; the reset of a tier-0 account is refused by the directory itself (<code>insufficientAccessRights</code>, the behaviour Lab 49 tests on a real OpenLDAP server). The procedure routes tier-0 resets to tier-0 administrators with in-person or video verification against the HR photo (Chapter 11).</li>
+<li><strong>Detection (C-29).</strong> The refused attempt on a tier-0 account raises an alert; the security team calls the real <code>adm-tier0-1</code> on his known number. He is not locked out.</li>
+</ol>
+<p><strong>Failure branch — the paths that tiering does not close.</strong> Three things would have defeated this design. (a) <em>A help-desk role with too many rights</em>: had the help desk group held reset rights on the whole directory, step 7 would have succeeded, and the caller would have had a tier-0 account within minutes — the reason directory ACLs, not help-desk training alone, carry the control. (b) <em>A synchronised cloud administrator</em>: if the infrastructure lead's cloud administrator role were assigned to a synchronised account, a compromise of AD would grant control of the cloud tenant; cloud administrators are therefore cloud-only, with PIM (Chapter 43). (c) <em>A protocol flaw on the DC itself</em>: no ACL or tier helps when a domain controller can be taken over by an unauthenticated network request — Zerologon (Section 44.10.3) — which only patching closes. Defence in depth for the directory is ACLs and tiering for people and processes, cloud-only separation for the cloud control plane, and patch speed for the servers.</p>
+<h2 id="446-failure-modes">44.6 Failure modes</h2>
+<h3 id="4461-operational-failure-modes">44.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synchronisation outage</td>
+<td>Agent or server down, credential expiry</td>
+<td>New joiners and changes not in the cloud</td>
+<td>Multiple agents; monitoring of sync age; password hash sync as backup sign-in</td>
+</tr>
+<tr>
+<td>Over-broad sync scope</td>
+<td>All OUs synchronised</td>
+<td>Privileged and stale accounts in the cloud</td>
+<td>Scoped OUs; exclusion of tier-0; review of scope changes</td>
+</tr>
+<tr>
+<td>DC replication failure</td>
+<td>Network, lingering objects</td>
+<td>Inconsistent authentication</td>
+<td>Replication monitoring; health checks</td>
+</tr>
+<tr>
+<td>Group sprawl</td>
+<td>Groups created ad hoc</td>
+<td>Unknown access; token bloat</td>
+<td>IGA-created groups only; owners; expiry</td>
+</tr>
+<tr>
+<td>Hard-coded LDAP binds</td>
+<td>Applications with service-account passwords</td>
+<td>Credential exposure; outages at rotation</td>
+<td>Federation; managed service accounts; inventory</td>
+</tr>
+<tr>
+<td>Certificate expiry for LDAPS</td>
+<td>Server certificate not renewed</td>
+<td>Applications fail or fall back to plaintext</td>
+<td>Automated renewal (Chapter 35); refuse plaintext</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 44.2 — Operational failure modes of directory services.</em></p>
+<h3 id="4462-common-mistakes">44.6.2 Common mistakes</h3>
+<ul>
+<li>Synchronising privileged on-premises accounts into the cloud and assigning them cloud administrator roles.</li>
+<li>Treating the synchronisation server as an ordinary server.</li>
+<li>OU structures that mirror the organisation chart.</li>
+<li>Applications authenticating users by LDAP bind over plaintext, or accepting empty passwords.</li>
+<li>Help-desk rights over all accounts.</li>
+<li>Delaying domain-controller patches for change windows.</li>
+</ul>
+<h2 id="447-trade-offs">44.7 Trade-offs</h2>
+<h3 id="4471-decisions">44.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sync engine</td>
+<td>Connect Sync server · Cloud Sync agents</td>
+<td>Cloud Sync where its features suffice (lighter on-premises footprint, outbound only); Connect Sync where required features are only there</td>
+<td>Feature differences to verify per estate</td>
+</tr>
+<tr>
+<td>Hybrid sign-in</td>
+<td>PHS · PTA · federation</td>
+<td>PHS (with passkeys) unless policy forbids hashes in the cloud</td>
+<td>PTA/federation add on-premises tier-0 components</td>
+</tr>
+<tr>
+<td>Cloud administrators</td>
+<td>Synchronised · cloud-only</td>
+<td>Cloud-only, always</td>
+<td>Separate accounts to manage</td>
+</tr>
+<tr>
+<td>Application integration</td>
+<td>LDAP bind · Kerberos · federation · proxy</td>
+<td>Federation; proxy for legacy web; bind only where nothing else works</td>
+<td>Migration effort</td>
+</tr>
+<tr>
+<td>AD structure</td>
+<td>OU by organisation · OU by tier and object type</td>
+<td>By tier and object type</td>
+<td>Departments as attributes</td>
+</tr>
+<tr>
+<td>Help-desk rights</td>
+<td>Directory-wide · tier-scoped</td>
+<td>Tier-scoped, enforced by ACLs</td>
+<td>Escalation path for tier-0</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 44.3 — Directory decisions.</em></p>
+<h3 id="4472-comparison-with-alternatives">44.7.2 Comparison with alternatives</h3>
+<p>Cloud-only directories avoid on-premises tier 0 entirely but cannot serve Kerberos devices and legacy applications without additional services. LDAP directories are simpler than AD and well suited to Unix estates and applications, but lack AD's device management. A meta-directory or virtual directory can present one view over several stores, at the cost of another component to secure. For most enterprises, hybrid with a shrinking AD is the practical path.</p>
+<h3 id="4473-when-not-to-use-it">44.7.3 When not to use it</h3>
+<ul>
+<li><strong>A directory as the application's authorization database.</strong> Applications that encode fine-grained permissions as hundreds of directory groups make the directory a policy engine it is not; use roles for coarse access and a PDP for decisions (Chapters 22–27).</li>
+<li><strong>LDAP bind as an authentication method for new applications.</strong> It exposes passwords and excludes passkeys and conditional access; use OIDC or SAML federation.</li>
+<li><strong>Active Directory for customers or partners.</strong> AD is a workforce directory; use CIAM (C-03) for customers and federation through the partner broker C-06 for partners (AF-06; Chapters 11, 17, 48) — not guest accounts in the workforce directory, which Chapter 17 (Section 17.7.3) rules out.</li>
+<li><strong>Synchronising everything.</strong> Synchronise only what the cloud needs; keep tier-0 and service accounts on premises.</li>
+<li><strong>A new on-premises federation server for hybrid sign-in.</strong> It adds an internet-facing tier-0 system; prefer password hash synchronisation (or PTA where hashes cannot leave premises).</li>
+<li><strong>The directory as source of truth.</strong> It is a target; use HR and IGA as sources, so that a compromised directory can be rebuilt.</li>
+</ul>
+<h2 id="448-production-reality">44.8 Production reality</h2>
+<h3 id="4481-architecture-at-enterprise-one">44.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>AD (C-02):</strong> one production forest, DCs in two data centres and an AWS Region (TB-6); tier-structured OUs; LDAP signing and channel binding required; NTLM auditing towards disablement; group managed service accounts.</li>
+<li><strong>Entra ID (C-01):</strong> synchronised users and groups from scoped OUs via Cloud Sync agents; password hash synchronisation; cloud-only administrators with PIM; break-glass accounts cloud-only.</li>
+<li><strong>Provisioning:</strong> IGA connectors write AD groups in delegated OUs; SCIM for SaaS; no manual group edits outside break-glass.</li>
+<li><strong>Administration:</strong> PAM sessions from PAWs only; tier-0 resets by tier-0 administrators.</li>
+<li><strong>Modernisation:</strong> 31 applications still bind to LDAP or require Kerberos (illustrative), each with an owner and a migration date.</li>
+</ul>
+<h3 id="4482-operations-and-monitoring">44.8.2 Operations and monitoring</h3>
+<p>Monitor DC patch age; replication health; sync age and errors; changes to tier-0 groups, sync scope and ACLs; Kerberos service-ticket requests with weak encryption types; LDAP simple binds without TLS (should be zero); help-desk resets by tier; directory changes without IGA records.</p>
+<h2 id="449-security">44.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Directory data and password material; DCs; synchronisation identities; tier-0 groups; group policy</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers seeking domain control; insiders with help-desk or delegated rights; social engineers targeting the help desk</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>DC network services; help desk; synchronisation server/agents; LDAP-binding applications; group policy; trusts</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-6 on-premises ↔ cloud; TB-8 administration plane; forest boundaries; tier boundaries</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Help-desk social engineering for a privileged reset (Spoofing); Kerberoasting (Elevation of privilege); replication-rights abuse (Information disclosure); DC protocol flaw (Elevation, total); sync compromise to reach the cloud (Elevation); LDAP filter injection (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Tiering by ACL; cloud-only admins; scoped sync; gMSAs; LDAP TLS, signing and channel binding; patching; federation instead of binds</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Privileged group changes; unusual ticket requests; replication from non-DCs; changes without IGA records</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Directory recovery from backups and rebuild from sources; credential resets (CISA's Ivanti directive required domain account passwords to be reset twice, Section 39.10.3); trust re-establishment (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 44.4 — Directory threat model.</em></p>
+<h2 id="4410-practice">44.10 Practice</h2>
+<h3 id="44101-practical-implementation-lab-49-extended">44.10.1 Practical implementation: Lab 49 (extended)</h3>
+<p>Lab 49 (<code>labs/lab-49-legacy-kerberos-ldap/</code>), built in Chapter 18 as a Kerberos and LDAP teaching model, now also starts a real <strong>OpenLDAP slapd 2.6.10</strong> with generated certificates, random passwords and an illustrative tree, and tests against it with ldap3 and <code>ldapwhoami</code>: simple binds refused without TLS (<code>confidentialityRequired</code>); anonymous searches return nothing; password hashes never readable; filter injection with <code>*</code> enumerates accounts while RFC 4515 escaping does not; the help desk can reset staff but not tier-0 passwords and cannot join the tier-0 group; unauthenticated binds refused; a service account cannot write. 8 new tests (20 in the lab). The directory is OpenLDAP rather than Samba AD or AD, so tiering is expressed as OpenLDAP ACLs. Run <code>make tools</code> (installs slapd and ldap-utils if missing) and <code>make test</code>.</p>
+<h3 id="44102-exercises">44.10.2 Exercises</h3>
+<ol>
+<li>Add a delegated OU for the reports team to Lab 49 and an ACL that lets its group owner manage membership of the team's groups only.</li>
+<li>Enable the <code>memberof</code> overlay in Lab 49's slapd and use it to answer "which groups is <code>ana</code> in?" efficiently.</li>
+<li>Write the synchronisation scope for Enterprise One: which OUs and groups go to Entra ID, which never do, and why.</li>
+<li>Inventory ten applications by how they authenticate (bind, Kerberos, federation) and write the migration order.</li>
+<li>Write the help-desk procedure for privileged account recovery, including how identity is verified without knowledge-based questions.</li>
+</ol>
+<h3 id="44103-investigation">44.10.3 Investigation</h3>
+<p>Secura's Tom Tervoort disclosed Zerologon (CVE-2020-1472, CVSS 10.0) in September 2020: a flaw in a cryptographic authentication scheme of the Netlogon Remote Protocol that let an attacker with a network connection to a domain controller forge authentication for certain Netlogon functions, set the domain controller's computer password to a known value and take over the domain. Microsoft addressed it in two phases — an initial deployment phase with the updates of 11 August 2020, and an enforcement phase with the updates of 9 February 2021, after which domain controllers reject vulnerable Netlogon secure-channel connections unless a device account is on an explicit allow-list; administrators could enable enforcement earlier with the <code>FullSecureChannelProtection</code> registry value. CISA issued Emergency Directive 20-04 on 18 September 2020, requiring federal agencies to apply the August update to all Windows Servers with the domain controller role by Monday, 21 September. Analyse: why no tiering, ACL or MFA control mitigates a flaw like this (Section 44.5.3, failure branch c); what "network connection to a domain controller" means for an architecture in which DCs are reachable from every workstation; why a two-phase fix with an enforcement date exists, and what the allow-list for non-compliant devices costs; what detection would show exploitation; and how directory recovery and rebuilding from sources of truth (Section 44.4.9) fit the response.</p>
+<h3 id="44104-architecture-challenge">44.10.4 Architecture challenge</h3>
+<p>Enterprise One wants its Entra ID tenant to survive a complete compromise of its Active Directory forest. Design the separation: which identities are cloud-only, which synchronised; synchronisation engine, scope and the protection of its identities; how administrators of each side are separated; how devices and legacy applications keep working during an AD rebuild; how break-glass works for each side; and what monitoring detects an AD compromise attempting to reach the cloud.</p>
+<h3 id="44105-review-questions">44.10.5 Review questions</h3>
+<ol>
+<li>What is each of AD, Entra ID and an LDAP directory authoritative for at Enterprise One?</li>
+<li>Name the three hybrid sign-in methods and Microsoft's recommendation about password hash synchronisation.</li>
+<li>Why is the synchronisation server or agent tier 0?</li>
+<li>How does the enterprise access model generalise the AD tier model?</li>
+<li>Name three LDAP security problems Lab 49 demonstrates and their fixes.</li>
+<li>Why are directories targets, not sources of truth?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Directories are databases of trust: whoever writes them controls access, so every access-granting write is privileged.</li>
+<li>Tier 0 is everything that can control the directory — DCs, synchronisation, PAM, administrators and their workstations.</li>
+<li>Synchronise one way, scoped; keep cloud administrators cloud-only; prefer password hash synchronisation to new federation servers.</li>
+<li>Federate applications instead of binding to LDAP; where binds remain, require TLS, escape filters and refuse empty passwords.</li>
+<li>Directories are targets of HR and IGA; modernisation shrinks AD until its compromise no longer reaches the cloud.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 4510–4519, the LDAP technical specification, June 2006.</li>
+<li>Microsoft Learn, <em>Enterprise access model</em>; <em>Choose the right authentication method for your Microsoft Entra hybrid identity solution</em>; <em>What is Microsoft Entra Cloud Sync?</em></li>
+<li>Secura, "Zerologon" whitepaper and blog, September 2020.</li>
+<li>Chapter 18 of this book for Kerberos, NTLM and LDAP mechanics.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF RFC 4510, <em>LDAP: Technical Specification Road Map</em>, Proposed Standard, June 2006 (with RFC 4511–4519) [RFC4510].</li>
+<li>Microsoft, <em>Enterprise access model</em>, Microsoft Learn, accessed 2026-11-23 [MS-EAM].</li>
+<li>Microsoft, <em>What is Microsoft Entra Cloud Sync?</em>, Microsoft Learn, accessed 2026-11-23 [MS-CLOUD-SYNC].</li>
+<li>Microsoft, <em>Choose the right authentication method for your Microsoft Entra hybrid identity solution</em>, Microsoft Learn, accessed 2026-11-23 [MS-HYBRID-AUTHN].</li>
+<li>Microsoft, <em>How to manage the changes in Netlogon secure channel connections associated with CVE-2020-1472</em>, accessed 2026-11-23 [MS-CVE-2020-1472].</li>
+<li>CISA, <em>Emergency Directive 20-04</em>, 18 September 2020 [CISA-ED-20-04].</li>
+<li>Secura, <em>Zerologon</em>, 11 September 2020 [SECURA-ZEROLOGON].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch43.html">← Chapter 43</a><a href="ch45.html">Chapter 45 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#441-why">44.1 Why</a><a href="#442-foundations">44.2 Foundations</a><a href="#443-mental-models">44.3 Mental models</a><a href="#444-mechanics">44.4 Mechanics</a><a href="#445-end-to-end-flows">44.5 End-to-end flows</a><a href="#446-failure-modes">44.6 Failure modes</a><a href="#447-trade-offs">44.7 Trade-offs</a><a href="#448-production-reality">44.8 Production reality</a><a href="#449-security">44.9 Security</a><a href="#4410-practice">44.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

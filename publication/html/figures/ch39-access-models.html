@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch39-access-models" aria-labelledby="fig-ch39-access-models-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 39.2</div><div class="ifig-title" id="fig-ch39-access-models-t">Four network access architectures against six situations — choose an architecture</div></div>
+    <div class="controls"><span role="group" aria-label="Architecture" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six situations evaluated for four architectures: a VPN onto a flat network, a VPN with network segmentation, zero trust network access through an identity-aware proxy, and the proxy combined with identity-based microsegmentation inside. Later architectures contain more situations, but none of them removes the need for edge DDoS protection."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch39-access-models .controls, #fig-ch39-access-models .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch39-access-models .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch39-access-models .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch39-access-models .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch39-access-models .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch39-access-models .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch39-access-models .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch39-access-models .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch39-access-models .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Stolen password and MFA fatigue (Uber, 2022)", "Exploited remote-access appliance (Ivanti, 2024)", "Malware on a managed laptop scans internal hosts", "Contractor needs one application", "Compromised service inside a cluster calls the ledger", "Volumetric DDoS against public endpoints"], "opts": [["VPN, flat network", [["bad", "Once the push is accepted the attacker is on the network and can reach every internal host it can find."], ["bad", "The appliance is the perimeter: its compromise exposes credentials and the network behind it."], ["bad", "Every host and port is reachable; scanning succeeds."], ["bad", "The contractor gets the whole network to use one application."], ["bad", "Anything in the cluster can call the ledger."], ["part", "Edge DDoS protection still works - it is independent of the access model."]]], ["VPN + segmentation", [["part", "The attacker reaches the user's segment; other segments need a second foothold."], ["bad", "The appliance still terminates trust; segments reachable from the VPN pool are exposed."], ["part", "Scanning is limited to the segment, which is still large."], ["part", "A contractor segment helps, if someone maintains it."], ["part", "Network policy narrows reachability but cannot tell a compromised ledger client from the real one."], ["part", "Unchanged: the edge still needs DDoS protection."]]], ["ZTNA / identity-aware proxy", [["part", "Device certificate and posture are required too: a password plus an approved push from an unmanaged machine is not enough; on a managed one, per-app policy limits it."], ["part", "No inbound VPN appliance; the proxy is itself an internet-facing system that must be patched and monitored."], ["good", "Applications are not network-reachable from the laptop; only the proxy is."], ["good", "Per-application policy: the contractor sees one application."], ["bad", "The proxy governs users, not service-to-service calls inside the cluster."], ["part", "Unchanged: the proxy's own endpoints need DDoS protection at the edge."]]], ["Proxy + identity microsegmentation", [["good", "Per-app, per-session decisions with device posture; the session is revocable by signal (Chapter 40)."], ["part", "Smaller blast radius, but any internet-facing component still needs patching within days (Section 39.10.3)."], ["good", "Nothing reachable except through a PEP; scans find nothing to talk to."], ["good", "One application, one policy, one review."], ["good", "Mesh policy admits only payments-api's SPIFFE ID for POST /entries (Lab 30)."], ["part", "Unchanged: Zero Trust does not replace DDoS protection or edge filtering."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch39-access-models"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

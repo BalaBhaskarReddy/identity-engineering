@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 36 — Service Mesh Identity and Security — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html" aria-current="page"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 36 — Service Mesh Identity and Security</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>A service mesh moves service-to-service security out of application code and into infrastructure: proxies beside or beneath every workload terminate mutual TLS with workload certificates, enforce authorization policies, validate JWTs, and report telemetry, all configured centrally by a control plane. Done well, it gives every call in a cluster an authenticated peer identity and a policy decision without a line of application code. Done carelessly, it gives a false sense of security — permissive modes left on, policies that allow by exclusion, path rules that a different parser reads differently.</p>
+<p>This chapter explains mesh architecture (control plane and data plane; Istio's sidecar and ambient modes; Envoy and its Secret Discovery Service), workload identity and certificate issuance in the mesh, peer authentication, request authentication, authorization policies and their evaluation order, trust-domain migration, certificate rotation, multi-cluster identity, and the mesh's place in Zero Trust (NIST SP 800-207A). Lab 24 validates Istio manifests and evaluates requests against a teaching model of Istio's documented semantics, including the bug class of a November 2026 Istio security bulletin.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe mesh control and data planes, and Istio's sidecar and ambient data planes.</li>
+<li>Explain how mesh workloads obtain identities (istiod CA or SPIRE via SDS) and how they rotate.</li>
+<li>Configure PeerAuthentication modes and precedence, including port-level settings.</li>
+<li>Write AuthorizationPolicies that default-deny and allow by identity, and explain CUSTOM/DENY/ALLOW evaluation.</li>
+<li>Combine RequestAuthentication with authorization to require end-user tokens.</li>
+<li>Plan trust-domain migration and multi-cluster identity.</li>
+</ol>
+<h2 id="361-why">36.1 Why</h2>
+<h3 id="3611-historical-background">36.1.1 Historical background</h3>
+<p>Large platforms built service-to-service security into shared libraries; meshes generalised the idea with sidecar proxies. Envoy (open-sourced by Lyft in September 2016) became the common data plane, configured dynamically through its xDS APIs — including the Secret Discovery Service (SDS), which delivers certificates and keys to the proxy at run time. Istio (announced with release 0.1 in May 2017 by Google, IBM and Lyft) added a control plane that issues SPIFFE-format workload identities, distributes them over SDS, and translates high-level security resources into Envoy configuration. Linkerd and Cilium offer alternative meshes with their own identity mechanisms.</p>
+<p>Sidecars cost resources and complicate operations, so Istio introduced <strong>ambient mode</strong>: a per-node proxy (ztunnel) provides mTLS and layer-4 policy, and optional per-namespace or per-service <strong>waypoint</strong> proxies provide layer-7 policy; traffic between them uses an HTTP-CONNECT-based tunnel (HBONE). Ambient mode reached general availability in Istio 1.24 in November 2024, and ambient multi-network multicluster reached beta in 2026. Istio's supported releases on 23 November 2026 are 1.32 (9 November 2026), 1.31 (27 August 2026) and 1.30 (14 May 2026). NIST SP 800-207A (September 2023) describes service-mesh-based access control as a Zero Trust model for cloud-native applications. The security bulletins are the other part of the history: the mesh is a policy engine parsing requests, and parsing differences — paths, fragments, method case, internal addresses — have repeatedly produced bypasses (Chapter 27; Section 36.10.3).</p>
+<h3 id="3612-problems-being-solved">36.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Uniform mTLS</strong> between workloads without application changes.</li>
+<li><strong>Identity-based authorization</strong> at every hop (AZ-06), default deny.</li>
+<li><strong>Certificate distribution and rotation</strong> to thousands of short-lived pods.</li>
+<li><strong>End-user token validation</strong> close to the workload.</li>
+<li><strong>Consistent policy</strong> across clusters and teams, managed as code.</li>
+</ul>
+<h2 id="362-foundations">36.2 Foundations</h2>
+<h3 id="3621-where-this-sits">36.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch36-where" aria-labelledby="fig-ch36-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 36.0</div><div class="ifig-title" id="fig-ch36-where-t">Where service mesh identity and security sit in the authorization architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where service mesh identity and security sit in the authorization architecture. Canonical diagram CD-5 (Authorization decision and enforcement architecture) with these components highlighted: API gateway (C-18); Service mesh (C-21); Service (resource server); Policy administration (C-14); Policy decision (C-15); Decision log (C-38); SIEM / ITDR (C-29)."><defs><marker id="ch36-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch36-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PEPS"><rect x="208" y="16.8" width="154" height="406.5" rx="12"/><text x="220" y="33.8"><tspan x="220" dy="0">Policy</tspan><tspan x="220" dy="13">enforcement</tspan><tspan x="220" dy="13">points</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="410" y="22" width="160" height="251.2" rx="12"/><text x="422" y="39"><tspan x="422" dy="0">Authorization</tspan><tspan x="422" dy="13">platform</tspan></text></g><g class="gf-g" data-id="PIPS"><rect x="624" y="36.8" width="152" height="346.5" rx="12"/><text x="636" y="53.8"><tspan x="636" dy="0">Policy</tspan><tspan x="636" dy="13">information</tspan><tspan x="636" dy="13">points</tspan></text></g><g class="gf-e solid" data-id="C-03&gt;P-CALLER" data-from="C-03" data-to="P-CALLER" style="--d:210ms"><path d="M90,119 L90,218.8" marker-end="url(#ch36-where-a)"/><text x="90" y="169" text-anchor="middle">access token</text></g><g class="gf-e solid" data-id="P-CALLER&gt;C-18" data-from="P-CALLER" data-to="C-18" style="--d:210ms"><path d="M155,232 L177,232 Q185,232 185,224 L185,173 Q185,165 193,165 L220,165" marker-end="url(#ch36-where-a)"/><text x="185" y="204" text-anchor="middle">request + token</text></g><g class="gf-e solid" data-id="C-17&gt;P-CALLER" data-from="C-17" data-to="P-CALLER" style="--d:420ms"><path d="M90,361 L90,261.2" marker-end="url(#ch36-where-a)"/><text x="90" y="319" text-anchor="middle">narrowed token</text></g><g class="gf-e solid" data-id="C-19&gt;C-15" data-from="C-19" data-to="C-15" style="--d:280ms"><path d="M350,90 L376,90 Q384,90 384,98 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid hl" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:280ms"><path d="M350,165 L376,165 Q384,165 384,173 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid hl" data-id="C-21&gt;C-15" data-from="C-21" data-to="C-15" style="--d:280ms"><path d="M350,240 L384,240 L384,240 L422,240" marker-end="url(#ch36-where-a)"/><text x="402" y="234" text-anchor="middle">AuthZEN</text></g><g class="gf-e solid hl" data-id="SVC&gt;C-15" data-from="SVC" data-to="C-15" style="--d:350ms"><path d="M350,315 L376,315 Q384,315 384,307 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;C-15" data-from="C-34" data-to="C-15" style="--d:455ms"><path d="M350,390 L376,390 Q384,390 384,382 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:280ms"><path d="M490,119 L490,218.8" marker-end="url(#ch36-where-a)"/><text x="490" y="169" text-anchor="middle">signed bundles</text></g><g class="gf-e solid" data-id="C-11&gt;C-15" data-from="C-11" data-to="C-15" style="--d:280ms"><path d="M636,110 L608,110 Q600,110 600,118 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid" data-id="C-16&gt;C-15" data-from="C-16" data-to="C-15" style="--d:280ms"><path d="M636,190 L608,190 Q600,190 600,198 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid" data-id="C-05&gt;C-15" data-from="C-05" data-to="C-15" style="--d:315ms"><path d="M636,270 L608,270 Q600,270 600,262 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch36-where-a)"/><text x="600" y="304" text-anchor="middle">attributes</text></g><g class="gf-e solid" data-id="SOR&gt;C-15" data-from="SOR" data-to="C-15" style="--d:385ms"><path d="M636,350 L608,350 Q600,350 600,342 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch36-where-a)"/></g><g class="gf-e solid hl" data-id="C-15&gt;C-38" data-from="C-15" data-to="C-38" style="--d:490ms"><path d="M490,261.2 L490,378.8" marker-end="url(#ch36-where-a)"/><text x="490" y="334" text-anchor="middle">decisions</text></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:525ms"><path d="M490,421.2 L490,458.8" marker-end="url(#ch36-where-a)"/></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Authorization server (C-03 · C-07): Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)." style="--d:0ms"><rect class="gf-box" x="25" y="61" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="79.5" text-anchor="middle">Authorization</text><text class="gf-t" x="90" y="95" text-anchor="middle">server</text><text class="gf-id" x="90" y="111" text-anchor="middle">C-03 · C-07</text></g><g class="gf-n L-principal" data-id="P-CALLER" tabindex="0" role="button" aria-label="Caller (principal): A user&#x27;s client, a workload or an agent presenting a token." style="--d:210ms"><rect class="gf-box" x="25" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="237.2" text-anchor="middle">Caller</text><text class="gf-id" x="90" y="253.2" text-anchor="middle">principal</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange / TTS (C-17): Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)." style="--d:420ms"><rect class="gf-box" x="25" y="361" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="362" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="379.5" text-anchor="middle">Token exchange /</text><text class="gf-t" x="90" y="395" text-anchor="middle">TTS</text><text class="gf-id" x="90" y="411" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Workforce PEP for web applications (AZ-04, AZ-13)." style="--d:35ms"><rect class="gf-box" x="220" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="87.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="285" y="103.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse admission: token, audience, scope, client (AZ-01). Fails closed." style="--d:140ms"><rect class="gf-box" x="220" y="143.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="162.2" text-anchor="middle">API gateway</text><text class="gf-id" x="285" y="178.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce hl" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Service-to-service policy on SPIFFE IDs (AZ-06)." style="--d:245ms"><rect class="gf-box" x="220" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="237.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="285" y="253.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="SVC" tabindex="0" role="button" aria-label="Service (resource server): Object-level business authorization (AZ-02) and data filtering." style="--d:350ms"><rect class="gf-box" x="220" y="293.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="294.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="312.2" text-anchor="middle">Service</text><text class="gf-id" x="285" y="328.2" text-anchor="middle">resource server</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool invocation (AZ-09); human approval for high-risk actions." style="--d:455ms"><rect class="gf-box" x="220" y="368.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="369.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="387.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="285" y="403.2" text-anchor="middle">C-34</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Policy administration (C-14): PAP: policy repository, review, tests and signed bundles (Ch 25)." style="--d:70ms"><rect class="gf-box" x="422" y="61" width="136" height="58" rx="8"/><rect class="gf-bar" x="423" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="490" y="79.5" text-anchor="middle">Policy</text><text class="gf-t" x="490" y="95" text-anchor="middle">administration</text><text class="gf-id" x="490" y="111" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations." style="--d:280ms"><rect class="gf-box" x="422" y="218.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="237.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="490" y="253.2" text-anchor="middle">C-15</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Roles, groups and entitlements (PIP)." style="--d:105ms"><rect class="gf-box" x="636" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="107.2" text-anchor="middle">IGA</text><text class="gf-id" x="700" y="123.2" text-anchor="middle">C-11</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)." style="--d:175ms"><rect class="gf-box" x="636" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="187.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="700" y="203.2" text-anchor="middle">C-16</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Session and transaction risk (PIP)." style="--d:315ms"><rect class="gf-box" x="636" y="248.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="249.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="267.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="700" y="283.2" text-anchor="middle">C-05</text></g><g class="gf-n L-enforce" data-id="SOR" tabindex="0" role="button" aria-label="Systems of record (PIP): Account ownership, classification, amounts (PIP)." style="--d:385ms"><rect class="gf-box" x="636" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="347.2" text-anchor="middle">Systems of record</text><text class="gf-id" x="700" y="363.2" text-anchor="middle">PIP</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Decision log (C-38): Logging pipeline: every decision with inputs and policy version." style="--d:490ms"><rect class="gf-box" x="422" y="378.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="397.2" text-anchor="middle">Decision log</text><text class="gf-id" x="490" y="413.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects denial spikes, unusual permits and policy drift." style="--d:525ms"><rect class="gf-box" x="422" y="458.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="459.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="477.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="490" y="493.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>API gateway</td><td>C-18</td><td>Coarse admission: token, audience, scope, client (AZ-01). Fails closed.</td><td>← P-CALLER; → C-15</td></tr><tr><td>Service mesh</td><td>C-21</td><td>Service-to-service policy on SPIFFE IDs (AZ-06). In this chapter: Istio: STRICT mTLS with SPIRE-issued SVIDs over SDS; AuthorizationPolicies by SPIFFE ID at the receiving proxy (AZ-06); sidecars for payments, ambient elsewhere.</td><td>→ C-15 (AuthZEN)</td></tr><tr><td>Service</td><td>SVC</td><td>Object-level business authorization (AZ-02) and data filtering. In this chapter: Still authorizes the transaction from the Txn-Token: the mesh decides who may call, not what the caller may do.</td><td>→ C-15</td></tr><tr><td>Policy administration</td><td>C-14</td><td>PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Policy repository generated from the service catalogue; Lab 24-style checks in CI before istiod pushes configuration.</td><td>→ C-15 (signed bundles)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations.</td><td>← C-19; ← C-18; ← C-21; ← SVC; ← C-34; ← C-14; ← C-11; ← C-16; ← C-05; ← SOR; → C-38 (decisions)</td></tr><tr><td>Decision log</td><td>C-38</td><td>Logging pipeline: every decision with inputs and policy version.</td><td>← C-15; → C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detects denial spikes, unusual permits and policy drift.</td><td>← C-38</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch36-where", {"nodes": {"C-03": {"t": "Authorization server", "s": "C-03 · C-07", "d": "Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)."}, "P-CALLER": {"t": "Caller", "s": "principal", "d": "A user's client, a workload or an agent presenting a token."}, "C-17": {"t": "Token exchange / TTS", "s": "C-17", "d": "Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Workforce PEP for web applications (AZ-04, AZ-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse admission: token, audience, scope, client (AZ-01). Fails closed."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Service-to-service policy on SPIFFE IDs (AZ-06). In this chapter: Istio: STRICT mTLS with SPIRE-issued SVIDs over SDS; AuthorizationPolicies by SPIFFE ID at the receiving proxy (AZ-06); sidecars for payments, ambient elsewhere."}, "SVC": {"t": "Service", "s": "resource server", "d": "Object-level business authorization (AZ-02) and data filtering. In this chapter: Still authorizes the transaction from the Txn-Token: the mesh decides who may call, not what the caller may do."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool invocation (AZ-09); human approval for high-risk actions."}, "C-14": {"t": "Policy administration", "s": "C-14", "d": "PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Policy repository generated from the service catalogue; Lab 24-style checks in CI before istiod pushes configuration."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Roles, groups and entitlements (PIP)."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Session and transaction risk (PIP)."}, "SOR": {"t": "Systems of record", "s": "PIP", "d": "Account ownership, classification, amounts (PIP)."}, "C-38": {"t": "Decision log", "s": "C-38", "d": "Logging pipeline: every decision with inputs and policy version."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects denial spikes, unusual permits and policy drift."}}, "edges": [["C-03>P-CALLER", "C-03", "P-CALLER", "access token"], ["P-CALLER>C-18", "P-CALLER", "C-18", "request + token"], ["C-17>P-CALLER", "C-17", "P-CALLER", "narrowed token"], ["C-19>C-15", "C-19", "C-15", ""], ["C-18>C-15", "C-18", "C-15", ""], ["C-21>C-15", "C-21", "C-15", "AuthZEN"], ["SVC>C-15", "SVC", "C-15", ""], ["C-34>C-15", "C-34", "C-15", ""], ["C-14>C-15", "C-14", "C-15", "signed bundles"], ["C-11>C-15", "C-11", "C-15", ""], ["C-16>C-15", "C-16", "C-15", ""], ["C-05>C-15", "C-05", "C-15", "attributes"], ["SOR>C-15", "SOR", "C-15", ""], ["C-15>C-38", "C-15", "C-38", "decisions"], ["C-38>C-29", "C-38", "C-29", ""]], "intro": "<strong>CD-5 · Authorization decision and enforcement architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch36-where-a", "markerHl": "ch36-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 36.0 — Where service mesh identity and security sit in the authorization architecture (CD-5).</em></p>
+<p>Figure 36.0 places the service mesh C-21 where it acts: as an enforcement point of the authorization architecture, beside the API gateway C-18 at the edge and the services themselves. The mesh's policies are authored as code in the policy repository — Enterprise One generates them from the service catalogue and checks them in CI (C-14; Chapter 25) — and istiod turns them into Envoy configuration; each receiving proxy then decides on the peer's SPIFFE ID, method and path (AZ-06), and, for the few policies that need business context, asks the policy decision service C-15 through a CUSTOM ext_authz call (Chapter 27). Behind it, the service still makes the transaction decision from the Txn-Token (AZ-02; Chapter 30). Decisions and denials go to C-38 and C-29. The mesh's <em>identity</em> comes from the machine identity architecture (CD-6, Figure 32.0): SPIRE agents deliver X.509-SVIDs to Envoy over SDS under the production trust domain TB-4 (AF-09; Chapter 32), anchored in the private PKI (Chapter 31). The customer's access token, validated at C-18 (AZ-01), can be validated again by RequestAuthentication at edge-facing services, but it is never the identity of a hop. This chapter extends flagship scenario FS-05 (Section 30.5.3) at the proxies in Section 36.5.3, and argues in Section 36.7.3 that a service mesh is not always required.</p>
+<h3 id="3622-before-you-read">36.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 30</strong> — service-to-service authentication and authorization; the two questions at every hop.</li>
+<li><strong>Chapter 32</strong> — SPIFFE IDs, SVIDs, SDS from the SPIRE agent.</li>
+<li><strong>Chapter 27</strong> — layered enforcement; parser differentials.</li>
+<li><strong>Chapter 31</strong> — mutual TLS.</li>
+</ul>
+<h3 id="3623-key-terms">36.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control plane</td>
+<td>Components that configure the proxies and issue identities (istiod).</td>
+</tr>
+<tr>
+<td>Data plane</td>
+<td>Proxies that carry and enforce traffic: Envoy sidecars, or ztunnel and waypoints in ambient mode.</td>
+</tr>
+<tr>
+<td>SDS</td>
+<td>Envoy's Secret Discovery Service: certificates and keys delivered dynamically to the proxy.</td>
+</tr>
+<tr>
+<td>PeerAuthentication</td>
+<td>Istio resource setting the mTLS mode (STRICT, PERMISSIVE, DISABLE, UNSET) for the mesh, a namespace, a workload or a port.</td>
+</tr>
+<tr>
+<td>RequestAuthentication</td>
+<td>Istio resource defining JWT validation rules for end-user tokens.</td>
+</tr>
+<tr>
+<td>AuthorizationPolicy</td>
+<td>Istio resource with an action (ALLOW, DENY, AUDIT, CUSTOM) and rules over source, operation and conditions.</td>
+</tr>
+<tr>
+<td><code>source.principal</code></td>
+<td>The peer's identity from mTLS, written without the <code>spiffe://</code> prefix: <code>prod.enterprise-one.example/ns/payments/sa/payments-api</code>.</td>
+</tr>
+<tr>
+<td><code>request.auth.principal</code></td>
+<td>The end-user identity from a validated JWT (issuer/subject).</td>
+</tr>
+<tr>
+<td>Trust domain alias</td>
+<td>A previous trust domain that policies treat as equivalent during migration.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 36.1 — Service mesh security terms.</em></p>
+<h2 id="363-mental-models">36.3 Mental models</h2>
+<h3 id="3631-the-proxy-is-the-pep-the-mesh-is-the-pap">36.3.1 The proxy is the PEP; the mesh is the PAP</h3>
+<p>Every request passes a proxy that terminates mTLS, knows the peer's identity, and evaluates policy pushed from the control plane. The proxy is a policy enforcement point in exactly Chapter 27's sense, and the mesh's configuration repository is a policy administration point: changes to it are changes to authorization, to be reviewed, tested (Lab 24) and audited.</p>
+<p><strong>Rule:</strong> manage mesh security resources as policy code, with tests and review, generated where possible from the service catalogue.</p>
+<h3 id="3632-permissive-is-a-migration-state-not-a-configuration">36.3.2 PERMISSIVE is a migration state, not a configuration</h3>
+<p>PERMISSIVE accepts both mTLS and plaintext. Plaintext requests carry no peer identity, so principal-based policies deny them — but policies that do not mention principals (allow by path, by namespace absence, or no policy at all) admit them. A namespace left PERMISSIVE after migration is an unauthenticated side door.</p>
+<p><strong>Rule:</strong> run STRICT mesh-wide, use PERMISSIVE only for a bounded migration with a removal date, and alert on plaintext traffic.</p>
+<h3 id="3633-default-deny-allow-by-identity">36.3.3 Default deny, allow by identity</h3>
+<p>With no AuthorizationPolicy, Istio allows every request. With at least one ALLOW policy selecting a workload, requests must match one; DENY policies are evaluated before ALLOW and win. The safe pattern is a namespace-wide <code>allow-nothing</code> (an ALLOW policy with an empty spec) plus narrow ALLOW policies naming principals, methods and paths.</p>
+<p><strong>Rule:</strong> start every namespace with <code>allow-nothing</code>, allow by <code>principals</code> and operation, and never allow by exclusion (<code>notPrincipals</code>, <code>notPaths</code>).</p>
+<h3 id="3634-the-mesh-authenticates-the-hop-not-the-user">36.3.4 The mesh authenticates the hop, not the user</h3>
+<p>mTLS tells the proxy which <em>workload</em> is calling. The end user, if any, must arrive in a token validated by RequestAuthentication — which, by design, accepts requests that carry no token at all. Requiring a user is a separate authorization rule.</p>
+<p><strong>Rule:</strong> pair every RequestAuthentication with an AuthorizationPolicy that requires a request principal where a user is expected.</p>
+<h2 id="364-mechanics">36.4 Mechanics</h2>
+<h3 id="3641-architecture-control-plane-and-data-plane">36.4.1 Architecture: control plane and data plane</h3>
+<p>Figure 36.1 shows Enterprise One's mesh.</p>
+<figure class="ifig gf-fig" id="fig-ch36-mmd-1" aria-labelledby="fig-ch36-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 36.1</div><div class="ifig-title" id="fig-ch36-mmd-1-t">Enterprise One&#x27;s Istio mesh (C-21)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 993.6 611" style="max-width:1033.3px;margin:0 auto" role="img" aria-label="Diagram: Enterprise One&#x27;s Istio mesh (C-21). Elements: istiod config translation, xDS; Policy repository generated from service catalogue; SPIRE Agent Workload API and SDS; Envoy sidecar payments-api; Envoy sidecar ledger; ztunnel (ambient) L4 mTLS for ambient namespaces; waypoint proxy L7 policy for ambient services; SIEM C-29"><defs><marker id="ch36-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch36-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="CP"><rect x="773" y="12" width="191" height="254" rx="12"/><text x="785" y="29"><tspan x="785" dy="0">Control plane</tspan></text></g><g class="gf-g" data-id="N1"><rect x="26" y="164" width="552" height="413" rx="12"/><text x="38" y="181"><tspan x="38" dy="0">Node</tspan></text></g><g class="gf-g" data-id="TB4"><rect x="12" y="142" width="747" height="457" rx="12"/><text x="24" y="159"><tspan x="24" dy="0">TB-4 trust domain prod.enterprise-one.example</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="REPO" data-to="ISTIOD" style="--d:110ms"><path d="M868,108 L868,111.7 C868,115.3 868,122.7 868,130 C868,137.3 868,144.7 868,152 C868,159.3 868,166.7 868,174 C868,181.3 868,188.7 868,196" marker-end="url(#ch36-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="ISTIOD" data-to="E1" style="--d:220ms"><path d="M847,244 L843.7,247.7 C840.3,251.3 833.7,258.7 733.7,268.5 C633.7,278.3 440.3,290.7 336.2,304.3 C232,318 217,333 202,348" marker-end="url(#ch36-mmd-1-a)"/><text x="247" y="300.5" text-anchor="middle">listeners, routes, RBAC</text><text x="247" y="313.5" text-anchor="middle">filters</text></g><g class="gf-e solid" data-id="e2" data-from="ISTIOD" data-to="E2" style="--d:330ms"><path d="M854,244 L851.8,247.7 C849.7,251.3 845.3,258.7 765.8,268.5 C686.3,278.3 531.7,290.7 454.3,308.3 C377,326 377,349 377,373.2 C377,397.3 377,422.7 371.3,443.8 C365.7,465 354.3,482 343,499" marker-end="url(#ch36-mmd-1-a)"/><text x="377" y="376" text-anchor="middle">config</text></g><g class="gf-e solid" data-id="e3" data-from="ISTIOD" data-to="ZT" style="--d:220ms"><path d="M886,244 L888.7,247.7 C891.3,251.3 896.7,258.7 830.2,268.5 C763.7,278.3 625.3,290.7 556.2,303 C487,315.3 487,327.7 487,340" marker-end="url(#ch36-mmd-1-a)"/><text x="487" y="307" text-anchor="middle">config</text></g><g class="gf-e solid" data-id="e4" data-from="SA" data-to="E1" style="--d:220ms"><path d="M163,244 L154.2,247.7 C145.3,251.3 127.7,258.7 118.8,268.5 C110,278.3 110,290.7 117.5,304.3 C125,318 140,333 155,348" marker-end="url(#ch36-mmd-1-a)"/><text x="110" y="300.5" text-anchor="middle">SDS X.509-SVID and</text><text x="110" y="313.5" text-anchor="middle">bundle</text></g><g class="gf-e solid" data-id="e5" data-from="SA" data-to="E2" style="--d:330ms"><path d="M277,244 L285.5,247.7 C294,251.3 311,258.7 319.5,268.5 C328,278.3 328,290.7 328,308.3 C328,326 328,349 328,373.2 C328,397.3 328,422.7 328,443.8 C328,465 328,482 328,499" marker-end="url(#ch36-mmd-1-a)"/><text x="328" y="376" text-anchor="middle">SDS</text></g><g class="gf-e solid" data-id="e6" data-from="E1" data-to="E2" style="--d:330ms"><path d="M178,396 L178,404.7 C178,413.3 178,430.7 195,447.8 C212,465 246,482 280,499" marker-end="url(#ch36-mmd-1-a)"/><text x="178" y="439" text-anchor="middle">mTLS with SVIDs,</text><text x="178" y="452" text-anchor="middle">AuthorizationPolicy at</text><text x="178" y="465" text-anchor="middle">ledger</text></g><g class="gf-e solid" data-id="e7" data-from="ZT" data-to="WP" style="--d:330ms"><path d="M487,404 L487,411.3 C487,418.7 487,433.3 504.8,448 C522.7,462.7 558.3,477.3 594,492" marker-end="url(#ch36-mmd-1-a)"/><text x="487" y="452" text-anchor="middle">HBONE mTLS</text></g><g class="gf-e dotted" data-id="e8" data-from="ISTIOD" data-to="SIEM" style="--d:220ms"><path d="M893,244 L896.8,247.7 C900.7,251.3 908.3,258.7 912.2,268.5 C916,278.3 916,290.7 916,305.7 C916,320.7 916,338.3 916,356" marker-end="url(#ch36-mmd-1-a)"/><text x="916" y="307" text-anchor="middle">telemetry and decisions</text></g><g class="gf-n" data-id="ISTIOD" tabindex="0" role="button" aria-label="istiod config translation, xDS" style="--d:110ms"><rect class="gf-box" x="789" y="196" width="158" height="48" rx="8"/><text class="gf-t" x="868" y="216" text-anchor="middle">istiod</text><text class="gf-t" x="868" y="231.5" text-anchor="middle">config translation, xDS</text></g><g class="gf-n" data-id="REPO" tabindex="0" role="button" aria-label="Policy repository generated from service catalogue" style="--d:0ms"><rect class="gf-box" x="788.5" y="44" width="159" height="64" rx="8"/><text class="gf-t" x="868" y="64.2" text-anchor="middle">Policy repository</text><text class="gf-t" x="868" y="79.8" text-anchor="middle">generated from service</text><text class="gf-t" x="868" y="95.2" text-anchor="middle">catalogue</text></g><g class="gf-n" data-id="SA" tabindex="0" role="button" aria-label="SPIRE Agent Workload API and SDS" style="--d:110ms"><rect class="gf-box" x="141.5" y="196" width="159" height="48" rx="8"/><text class="gf-t" x="221" y="216" text-anchor="middle">SPIRE Agent</text><text class="gf-t" x="221" y="231.5" text-anchor="middle">Workload API and SDS</text></g><g class="gf-n" data-id="E1" tabindex="0" role="button" aria-label="Envoy sidecar payments-api" style="--d:220ms"><rect class="gf-box" x="125" y="348" width="106" height="48" rx="8"/><text class="gf-t" x="178" y="368" text-anchor="middle">Envoy sidecar</text><text class="gf-t" x="178" y="383.5" text-anchor="middle">payments-api</text></g><g class="gf-n" data-id="E2" tabindex="0" role="button" aria-label="Envoy sidecar ledger" style="--d:330ms"><rect class="gf-box" x="275" y="499" width="106" height="48" rx="8"/><text class="gf-t" x="328" y="519" text-anchor="middle">Envoy sidecar</text><text class="gf-t" x="328" y="534.5" text-anchor="middle">ledger</text></g><g class="gf-n" data-id="ZT" tabindex="0" role="button" aria-label="ztunnel (ambient) L4 mTLS for ambient namespaces" style="--d:220ms"><rect class="gf-box" x="412.5" y="340" width="149" height="64" rx="8"/><text class="gf-t" x="487" y="360.2" text-anchor="middle">ztunnel (ambient)</text><text class="gf-t" x="487" y="375.8" text-anchor="middle">L4 mTLS for ambient</text><text class="gf-t" x="487" y="391.2" text-anchor="middle">namespaces</text></g><g class="gf-n" data-id="WP" tabindex="0" role="button" aria-label="waypoint proxy L7 policy for ambient services" style="--d:330ms"><rect class="gf-box" x="593.5" y="491" width="149" height="64" rx="8"/><text class="gf-t" x="668" y="511.2" text-anchor="middle">waypoint proxy</text><text class="gf-t" x="668" y="526.8" text-anchor="middle">L7 policy for ambient</text><text class="gf-t" x="668" y="542.2" text-anchor="middle">services</text></g><g class="gf-n" data-id="SIEM" tabindex="0" role="button" aria-label="SIEM C-29" style="--d:220ms"><rect class="gf-box" x="870.5" y="356" width="91" height="32" rx="8"/><text class="gf-t" x="916" y="375.8" text-anchor="middle">SIEM C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch36-mmd-1", {"nodes": {"ISTIOD": {"t": "istiod config translation, xDS", "s": "", "d": ""}, "REPO": {"t": "Policy repository generated from service catalogue", "s": "", "d": ""}, "SA": {"t": "SPIRE Agent Workload API and SDS", "s": "", "d": ""}, "E1": {"t": "Envoy sidecar payments-api", "s": "", "d": ""}, "E2": {"t": "Envoy sidecar ledger", "s": "", "d": ""}, "ZT": {"t": "ztunnel (ambient) L4 mTLS for ambient namespaces", "s": "", "d": ""}, "WP": {"t": "waypoint proxy L7 policy for ambient services", "s": "", "d": ""}, "SIEM": {"t": "SIEM C-29", "s": "", "d": ""}}, "edges": [["e0", "REPO", "ISTIOD", ""], ["e1", "ISTIOD", "E1", "listeners, routes, RBAC filters"], ["e2", "ISTIOD", "E2", "config"], ["e3", "ISTIOD", "ZT", "config"], ["e4", "SA", "E1", "SDS X.509-SVID and bundle"], ["e5", "SA", "E2", "SDS"], ["e6", "E1", "E2", "mTLS with SVIDs, AuthorizationPolicy at ledger"], ["e7", "ZT", "WP", "HBONE mTLS"], ["e8", "ISTIOD", "SIEM", "telemetry and decisions"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch36-mmd-1-a", "markerHl": "ch36-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 36.1 — Enterprise One's Istio mesh (C-21): istiod configures sidecars, ztunnel and waypoints from the policy repository; SPIRE agents deliver X.509-SVIDs over SDS (ADR-003); every hop is mTLS with authorization at the receiving proxy (AZ-06, TB-4).</em></p>
+<p><strong>istiod</strong> watches Kubernetes and Istio resources and pushes Envoy configuration over xDS. In <strong>sidecar mode</strong>, each pod's Envoy enforces both layer-4 and layer-7 policy. In <strong>ambient mode</strong>, ztunnel on each node carries mTLS and layer-4 authorization, and waypoints apply layer-7 policy (methods, paths, JWT claims) for services that need it; policies that need layer-7 attributes must be attached to a waypoint.</p>
+<h3 id="3642-workload-identity-and-certificates">36.4.2 Workload identity and certificates</h3>
+<p>By default, istiod acts as a CA: the Istio agent in each pod generates a private key and a CSR, sends the CSR with the pod's credentials to istiod, istiod validates and signs it, and the agent delivers the certificate and key to Envoy over SDS, monitoring expiry and repeating the process for rotation. Identities are SPIFFE IDs derived from the Kubernetes service account, <code>spiffe://&lt;trust-domain&gt;/ns/&lt;namespace&gt;/sa/&lt;service-account&gt;</code>. Enterprise One instead configures the mesh to obtain identities from SPIRE: the SPIRE agent serves SDS on its Workload API socket and Envoy processes are attested as workloads, so meshed and non-meshed workloads share one identity namespace (ADR-003). Istio's CA can also chain to an enterprise intermediate; the key point either way is that the issuing key is part of TB-9.</p>
+<h3 id="3643-peer-authentication">36.4.3 Peer authentication</h3>
+<p>PeerAuthentication sets the mTLS mode: <strong>STRICT</strong> (mTLS only), <strong>PERMISSIVE</strong> (mTLS or plaintext), <strong>DISABLE</strong>, or <strong>UNSET</strong> (inherit; a mesh-wide policy with UNSET means PERMISSIVE). The narrowest policy applies — workload-specific, then namespace, then mesh (the policy named <code>default</code> in the root namespace, <code>istio-system</code>); workload policies can set different modes per port (<code>portLevelMtls</code>) for ports the workload declares; only one mesh-wide and one namespace-wide policy is honoured, and among several matching workload policies the oldest is used. Enterprise One's mesh-wide policy:</p>
+<p><em>Listing 36.1 — Mesh-wide STRICT mTLS (<code>labs/lab-24-istio-mtls/manifests/good/peer-authentication.yaml</code>; Istio security API v1; validated by Lab 24's checker, not applied).</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Mesh-wide STRICT mTLS: a PeerAuthentication named default in the root namespace applies to every workload.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">security.istio.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PeerAuthentication</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio-system</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mtls</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STRICT</span>
+</code></pre></div>
+<h3 id="3644-request-authentication">36.4.4 Request authentication</h3>
+<p>RequestAuthentication defines JWT rules — issuer, JWKS location, audiences — for a workload. Requests with an invalid token are rejected; requests <strong>without</strong> a token are accepted; the validated identity appears as <code>request.auth.principal</code> and claims as <code>request.auth.claims[...]</code> for authorization. Lab 24's payments API therefore pairs it with a DENY policy whose rule matches <code>notRequestPrincipals: ["*"]</code> — any request without a valid token — and a test shows that removing the DENY policy admits token-less requests.</p>
+<h3 id="3645-authorization-policies">36.4.5 Authorization policies</h3>
+<p>An AuthorizationPolicy selects workloads (or, in ambient mode, targets a waypoint or service), has an action, and lists rules of <code>from</code> (source: <code>principals</code>, <code>requestPrincipals</code>, <code>namespaces</code>, IP blocks, and their <code>not</code> forms), <code>to</code> (operation: hosts, ports, methods, paths, and their <code>not</code> forms) and <code>when</code> (conditions on attributes such as JWT claims). Evaluation is <strong>CUSTOM</strong>, then <strong>DENY</strong>, then <strong>ALLOW</strong>: a matching CUSTOM or DENY denies; if any ALLOW policy selects the workload, the request must match one; with no policies the request is allowed; AUDIT only logs. Listing 36.2 is Lab 24's teaching model of that evaluation.</p>
+<p><em>Listing 36.2 — Teaching model of PeerAuthentication and AuthorizationPolicy evaluation (excerpt of <code>labs/lab-24-istio-mtls/src/mesh_policy.py</code>; Python 3.13; teaching model, not Envoy)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">docs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">req</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span> <span class="n">trust_domain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"prod.enterprise-one.example"</span><span class="p">,</span>
+           <span class="n">aliases</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="n">mtls_mode</span><span class="p">(</span><span class="n">docs</span><span class="p">,</span> <span class="n">req</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"STRICT"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">req</span><span class="o">.</span><span class="n">mtls</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"connection rejected: STRICT mTLS and the client sent plaintext"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">req</span><span class="o">.</span><span class="n">mtls</span><span class="p">:</span>
+        <span class="n">req</span><span class="o">.</span><span class="n">peer</span> <span class="o">=</span> <span class="kc">None</span>                                                  <span class="c1"># no peer identity without mTLS</span>
+    <span class="k">if</span> <span class="n">req</span><span class="o">.</span><span class="n">jwt</span> <span class="o">==</span> <span class="s2">"invalid"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"401: invalid JWT rejected by RequestAuthentication"</span>
+    <span class="n">alias_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="p">:</span> <span class="n">trust_domain</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">aliases</span><span class="p">}</span>
+    <span class="n">policies</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"AuthorizationPolicy"</span> <span class="ow">and</span> <span class="n">_selected</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">req</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">policies</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"spec"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"action"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"DENY"</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">_rule_matches</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">alias_map</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"spec"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rules"</span><span class="p">,</span> <span class="p">[])):</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"denied by DENY policy </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'metadata'</span><span class="p">][</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">allows</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">policies</span> <span class="k">if</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"spec"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"action"</span><span class="p">,</span> <span class="s2">"ALLOW"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ALLOW"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">allows</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"allowed: no ALLOW policy selects this workload"</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">allows</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">_rule_matches</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">alias_map</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"spec"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rules"</span><span class="p">,</span> <span class="p">[])):</span>
+            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"allowed by </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'metadata'</span><span class="p">][</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"denied: no ALLOW policy matched"</span>
+</code></pre></div>
+<p>Lab 24's checker flags the patterns the bulletins and Section 36.3 warn against: ALLOW by <code>notPrincipals</code>, path-based DENY (fragile to normalisation differences, Chapter 27), <code>principals: ["*"]</code> in ALLOW, principals from untrusted domains, unknown fields (a misspelt <code>method</code> silently matches nothing), and missing mesh-wide STRICT or namespace default deny.</p>
+<h3 id="3646-trust-domain-migration-and-multi-cluster-identity">36.4.6 Trust-domain migration and multi-cluster identity</h3>
+<p>Changing a mesh's trust domain — for example from the default <code>cluster.local</code> to <code>prod.enterprise-one.example</code> — changes every principal string. Istio's mesh configuration lets operators list <strong>trust domain aliases</strong>: identities in the trust domain and in each alias "will be treated the same in the Istio mesh", so policies naming either domain match peers presenting either (Istio MeshConfig reference and trust-domain migration task); Istio's task also recommends writing policy principals with <code>cluster.local</code> as a pointer to the current trust domain; the migration is: add the new trust domain with the old one as alias, reissue workload certificates under the new domain, update policies, then remove the alias. Lab 24 shows an old-domain principal denied without the alias and allowed with it. For <strong>multi-cluster</strong> meshes, clusters must share a root of trust (a common root CA, or a common SPIRE trust domain with nested servers as in Chapter 32) so that workloads in different clusters can validate each other; cross-network traffic passes through east-west gateways, which must not become a way around workload identity (Section 36.10.3).</p>
+<h3 id="3647-certificate-rotation">36.4.7 Certificate rotation</h3>
+<p>Workload certificates are short-lived and rotated by the agent (Istio agent or SPIRE agent) before expiry and pushed over SDS without restarting Envoy. Root and intermediate rotation is a trust-bundle rollover (Chapter 35): distribute the new root to all proxies, switch issuance, remove the old root. Istio's bulletin ISTIO-SECURITY-2026-008 (21 October 2026) responded to the disclosure, on 20 October 2026, that the private keys of eight eMudhra intermediate CA certificates (including Sectigo cross-signs) were compromised: fixed releases (1.31.3, 1.30.7 and an exceptional 1.29.10) update the CA bundles the proxies use, and the bulletin notes that Envoy, Go and ztunnel do not enforce Certificate Transparency. The proxies' trust stores for outbound TLS are therefore part of the mesh's security configuration and need the same governance as its policies.</p>
+<h2 id="365-end-to-end-flows">36.5 End-to-end flows</h2>
+<h3 id="3651-a-call-from-payments-api-to-ledger-af-12">36.5.1 A call from payments-api to ledger (AF-12)</h3>
+<p>Figure 36.2 is interactive in the HTML edition and follows one request through the mesh, then five ways the mesh is bypassed or misconfigured.</p>
+<figure class="ifig" id="fig-ch36-mesh-path" aria-labelledby="fig-ch36-mesh-path-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 36.2</div><div class="ifig-title" id="fig-ch36-mesh-path-t">A request through sidecars with STRICT mTLS and authorization — and five misconfigurations</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the request</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal request</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Misconfigurations</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: the calling application, its sidecar, the receiving sidecar, the ledger application and the control plane with SPIRE. The normal flow shows identity delivery over SDS, mutual TLS, peer authentication, DENY then ALLOW evaluation and the inner application check. The second flow shows a pod outside the mesh, a PERMISSIVE namespace, allow by exclusion, a misspelt field and the port-level precedence bug of ISTIO-SECURITY-2026-009."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch36-mesh-path .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch36-mesh-path .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch36-mesh-path .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch36-mesh-path .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch36-mesh-path .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["app", "payments-api", "application"], ["sc1", "Sidecar", "payments-api Envoy"], ["sc2", "Sidecar", "ledger Envoy"], ["led", "ledger", "application"], ["cp", "istiod + SPIRE", "config and SVIDs"]], "modes": [[{"f": "cp", "t": "sc1", "l": "SDS: X.509-SVID .../sa/payments-api", "k": "0 Identity", "d": "The SPIRE agent attests the Envoy process and delivers the SVID and trust bundle over SDS; istiod pushes listeners and RBAC filters generated from the policy repository."}, {"f": "app", "t": "sc1", "l": "POST /entries (plaintext to localhost)", "k": "1 Intercept", "d": "The application speaks plain HTTP to its own sidecar; the sidecar originates mTLS."}, {"f": "sc1", "t": "sc2", "l": "mTLS: presents payments-api SVID", "k": "2 Mutual TLS", "d": "The ledger sidecar validates the chain against the bundle; source.principal = prod.enterprise-one.example/ns/payments/sa/payments-api."}, {"f": "sc2", "t": "sc2", "l": "PeerAuthentication: STRICT (mesh-wide)", "k": "3 Peer authentication", "d": "The narrowest policy applies: port, workload, namespace, mesh. Here the mesh-wide default is STRICT, so plaintext would have been refused at connection time."}, {"f": "sc2", "t": "sc2", "l": "DENY: analytics namespace? no", "k": "4 DENY first", "d": "CUSTOM, then DENY, then ALLOW. Deny by identity, not by path."}, {"f": "sc2", "t": "sc2", "l": "ALLOW: ledger-post-entries matches", "k": "5 ALLOW", "d": "allow-nothing plus a narrow ALLOW: principal payments-api, method POST, path /entries. Anything else matches no ALLOW policy and is denied."}, {"f": "sc2", "t": "led", "l": "request forwarded", "k": "6 Inner check", "d": "The ledger still verifies the Txn-Token and its own limits (Chapter 30): the mesh decided which workload may call, not which transaction may run."}], [{"f": "app", "t": "sc2", "l": "pod without sidecar sends plaintext", "k": "M1 Outside the mesh", "warn": true, "d": "Under STRICT the connection is rejected. Under PERMISSIVE it is accepted with no principal."}, {"f": "sc2", "t": "sc2", "l": "namespace left PERMISSIVE", "k": "M2 Side door", "warn": true, "d": "Plaintext accepted; principal-based ALLOW rules deny it, but any policy that does not mention principals — or no policy — lets it through."}, {"f": "sc2", "t": "sc2", "l": "ALLOW with notPrincipals", "k": "M3 Allow by exclusion", "warn": true, "d": "Every identity not listed is allowed, including services deployed next month. Lab 24's checker flags it."}, {"f": "sc2", "t": "sc2", "l": "rule with misspelt field 'method'", "k": "M4 Silent mismatch", "warn": true, "d": "Unknown fields are a validation failure in the checker; a rule that means something other than intended is worse than none."}, {"f": "sc1", "t": "sc2", "l": "port-level STRICT on a PERMISSIVE workload skipped", "k": "M5 Bulletin 2026-009", "warn": true, "d": "In ambient mode in Istio 1.30.0–1.30.7 and 1.31.0–1.31.3 an operator-precedence error skipped port-level STRICT, letting plaintext reach the port. Lab 24 tests that the port-level setting wins."}]], "play": "Play the request"};
+    var root = document.getElementById("fig-ch36-mesh-path"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 36.2 — A request through sidecar proxies with STRICT mTLS and authorization, and five misconfigurations. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal request</th>
+<th>Misconfiguration and outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>payments-api sends POST /entries to ledger; its sidecar intercepts</td>
+<td>Pod without a sidecar sends plaintext → STRICT rejects the connection</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sidecar presents payments-api's SVID; ledger's sidecar validates it against the bundle</td>
+<td>Namespace left PERMISSIVE → plaintext accepted, no principal; only principal-based rules protect it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DENY policies: analytics namespace? no</td>
+<td>ALLOW with <code>notPrincipals</code> → every other identity allowed, including new ones</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ALLOW policies: <code>ledger-post-entries</code> matches principal, method, path</td>
+<td>Misspelt <code>method</code> field → rule matches nothing (Lab 24 checker: unknown field)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Request reaches ledger, which still checks the Txn-Token (Chapter 30)</td>
+<td>Port-level STRICT ignored for a PERMISSIVE workload (ISTIO-SECURITY-2026-009) → plaintext on a protected port</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3652-adopting-strict-in-a-namespace">36.5.2 Adopting STRICT in a namespace</h3>
+<p>The platform team inventories plaintext traffic into <code>payments</code> from mesh telemetry, moves the remaining clients into the mesh, sets the namespace PERMISSIVE with an expiry date only where necessary, adds <code>allow-nothing</code> and catalogue-generated ALLOW policies in audit-first fashion (AUDIT action or shadow evaluation), then switches to STRICT and removes the PERMISSIVE policy. Lab 24's checker runs on every change and fails the pipeline if a production namespace contains PERMISSIVE.</p>
+<h3 id="3653-fs-05-at-the-proxies-from-catalogue-edge-to-enforced-decision-a-complete-walkthrough">36.5.3 FS-05 at the proxies — from catalogue edge to enforced decision: a complete walkthrough</h3>
+<p>Section 30.5.3 (FS-05) states that <code>ledger</code>'s sidecar allows only <code>payments-api</code> for <code>post-entry</code>. This walkthrough follows that rule from the service catalogue to the decision, using Lab 24's manifests.</p>
+<ol>
+<li><strong>Catalogue edge (service catalogue → C-14).</strong> The catalogue records that <code>payments-api</code> may call <code>ledger</code> with <code>POST /entries</code>. The policy generator in the repository turns the edge into the AuthorizationPolicy <code>ledger-post-entries</code> (ALLOW, principal <code>prod.enterprise-one.example/ns/payments/sa/payments-api</code>, method <code>POST</code>, path <code>/entries</code>); the namespace already carries <code>allow-nothing</code>, and <code>ledger-deny-analytics</code> denies the analytics namespace by identity.</li>
+<li><strong>Checks in CI (Lab 24 checker).</strong> The change is rejected if any production namespace is PERMISSIVE, if an ALLOW uses <code>notPrincipals</code> or <code>principals: ["*"]</code>, if a principal names an untrusted domain, or if a field is unknown — a misspelt <code>method</code> would otherwise match nothing and silently deny or, in a DENY, silently allow. A reviewer from the owning team approves.</li>
+<li><strong>Rollout (istiod → proxies).</strong> After merge, istiod translates the policies into Envoy RBAC filter configuration and pushes it over xDS to <code>ledger</code>'s sidecar; new policies are first applied with the AUDIT action or in shadow, then enforced (Section 36.5.2). Configuration-sync status per proxy is monitored.</li>
+<li><strong>Identity at both ends (AF-09).</strong> Both sidecars hold X.509-SVIDs delivered by the SPIRE agent over SDS (Section 32.5.3); the mesh-wide PeerAuthentication <code>default</code> is STRICT.</li>
+<li><strong>Connection.</strong> <code>payments-api</code>'s sidecar opens mutual TLS to <code>ledger</code>'s; <code>ledger</code>'s proxy validates the client SVID against the bundle and extracts the principal. A plaintext connection would be refused here, before any policy runs.</li>
+<li><strong>Evaluation at <code>ledger</code>'s proxy (AZ-06).</strong> CUSTOM policies first (none for this route), then DENY (<code>ledger-deny-analytics</code> does not match), then ALLOW: because <code>ledger-post-entries</code> selects the workload, the request must match one ALLOW rule — principal, method and path all match. The request is forwarded to <code>ledger</code> with the peer identity.</li>
+<li><strong>In-service decision.</strong> <code>ledger</code> re-checks the peer and authorizes the transaction from the Txn-Token and its own limit (Section 30.5.3, step 7). The mesh never saw the amount.</li>
+<li><strong>Records (C-38 → C-29).</strong> The proxy's access log records source and destination principals, method, path, response code and the matching policy; denials are counted per principal pair; C-29 alerts on any plaintext connection, on new principal-to-service edges and on denial spikes.</li>
+</ol>
+<p><strong>Failure branch — a protection that is configured but not applied.</strong> Three cases show why every step above is checked rather than assumed. (a) <em>A namespace left PERMISSIVE</em> after a migration: a pod outside the mesh sends plaintext; there is no principal, so principal-based ALLOW rules do not match and <code>allow-nothing</code> still denies — but any rule written on namespaces, IP blocks or paths alone would have admitted it. Step 2's checker exists to keep PERMISSIVE out of production. (b) <em>A product bug</em>: in ISTIO-SECURITY-2026-009, a port-level STRICT setting was skipped in ambient mode for workloads whose own mode was PERMISSIVE or DISABLE, so plaintext reached a port the configuration protected (Section 36.10.3). Configuration review could not catch it; telemetry (step 8's plaintext alert), patching within the supported window, and <code>ledger</code>'s own checks in step 7 limited it. (c) <em>An ambient service with layer-7 rules but no waypoint</em>: ztunnel enforces only layer 4, so a method-and-path rule is not enforced as written; the checker flags layer-7 rules on ambient services without a waypoint (Table 36.2). In every case the defence that held was a second, independent layer — which is why the mesh is never the only authorization for payments.</p>
+<h2 id="366-failure-modes">36.6 Failure modes</h2>
+<h3 id="3661-operational-failure-modes">36.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificate issuance outage</td>
+<td>istiod or SPIRE unavailable</td>
+<td>New pods cannot start serving; rotations fail</td>
+<td>HA control plane; certificate lifetimes above outage budget</td>
+</tr>
+<tr>
+<td>Policy push lag</td>
+<td>Large configuration, slow xDS</td>
+<td>Stale policy at some proxies</td>
+<td>Monitor config sync; staged rollout</td>
+</tr>
+<tr>
+<td>Default deny breaks traffic</td>
+<td>Missing ALLOW for a real dependency</td>
+<td>Outages after rollout</td>
+<td>Generate policies from the catalogue; AUDIT first</td>
+</tr>
+<tr>
+<td>Trust-domain migration mismatch</td>
+<td>Policies updated before certificates, or alias removed early</td>
+<td>Denials across services</td>
+<td>Alias during migration; telemetry gates</td>
+</tr>
+<tr>
+<td>Sidecar not injected</td>
+<td>Namespace label missing</td>
+<td>Pod outside the mesh</td>
+<td>Admission policy requiring injection or ambient enrolment</td>
+</tr>
+<tr>
+<td>Ambient L7 policy without waypoint</td>
+<td>Policy uses methods/paths on ztunnel-only service</td>
+<td>Policy not enforced as intended</td>
+<td>Checker for L7 rules on ambient services; attach waypoints</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 36.2 — Operational failure modes of mesh security.</em></p>
+<h3 id="3662-common-mistakes">36.6.2 Common mistakes</h3>
+<ul>
+<li>Leaving PERMISSIVE on after migration.</li>
+<li>Relying on RequestAuthentication to "require a JWT".</li>
+<li>ALLOW policies by exclusion (<code>notPrincipals</code>, <code>notPaths</code>), or DENY lists over paths.</li>
+<li>Trusting identity headers (<code>X-Forwarded-Client-Cert</code>) set by applications rather than by the proxy.</li>
+<li>Treating mesh authorization as sufficient for payments; the service must still check transaction context (Chapter 30).</li>
+<li>One trust domain shared by production and non-production clusters.</li>
+</ul>
+<h2 id="367-trade-offs">36.7 Trade-offs</h2>
+<h3 id="3671-decisions">36.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data plane</td>
+<td>Sidecar · ambient</td>
+<td>Ambient for new namespaces with L4-dominant policy; sidecar where per-pod L7 policy and mature tooling matter (Enterprise One's choice: ambient for channels and analytics, sidecar for payments in 2027)</td>
+<td>Ambient: waypoint design; sidecar: resources</td>
+</tr>
+<tr>
+<td>Identity source</td>
+<td>istiod CA · istiod CA chained to enterprise PKI · SPIRE via SDS</td>
+<td>SPIRE where non-mesh workloads need the same identities (ADR-003)</td>
+<td>Integration and operations</td>
+</tr>
+<tr>
+<td>Authorization location</td>
+<td>Mesh only · mesh + service</td>
+<td>Mesh for workload authorization; service for transaction authorization</td>
+<td>Two policy layers</td>
+</tr>
+<tr>
+<td>Policy authoring</td>
+<td>Hand-written · generated from catalogue</td>
+<td>Generated, reviewed, tested</td>
+<td>Generator maintenance</td>
+</tr>
+<tr>
+<td>External authorization</td>
+<td>Mesh RBAC · CUSTOM with ext_authz to the PDP</td>
+<td>CUSTOM for policies needing PDP context (Chapter 27)</td>
+<td>Latency; PDP availability</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 36.3 — Service mesh security decisions.</em></p>
+<h3 id="3672-comparison-with-alternatives">36.7.2 Comparison with alternatives</h3>
+<p>Library-based mTLS (go-spiffe, java-spiffe) gives the same identity without proxies but requires every team to integrate and keep libraries current. Network policies (Kubernetes NetworkPolicy, Cilium) enforce L3/L4 reachability, not workload identity. Linkerd offers a simpler mesh with automatic mTLS; Cilium can provide identity-aware policy in the kernel; Istio offers the broadest policy model. A mesh does not replace application authorization: it answers "may this workload call this endpoint?", not "may this customer move this money?".</p>
+<h3 id="3673-when-not-to-use-it">36.7.3 When not to use it</h3>
+<p>A service mesh is not always required. A mesh is one way to deliver workload identity, mTLS and per-hop policy; the identity and the policy are the requirements, not the proxies.</p>
+<ul>
+<li><strong>A small estate or a single team.</strong> For a handful of services, library mTLS with SPIFFE (go-spiffe, java-spiffe) or with cert-manager certificates, plus authorization in the services, gives the same guarantees without a control plane, sidecars or waypoints to operate and patch. A mesh pays off when many teams, languages and services need uniform policy.</li>
+<li><strong>North-south traffic only.</strong> If the requirement is to authenticate and authorize callers at the edge, an API gateway (C-18; Chapter 45) is the enforcement point; a mesh adds nothing for traffic that never goes east-west.</li>
+<li><strong>Workloads that cannot be meshed.</strong> Batch jobs on VMs, databases, managed cloud services and third-party appliances sit outside the mesh. Give them SPIFFE identities through SPIRE agents (Chapter 32) or platform identity (Chapter 33); do not stretch the mesh with PERMISSIVE exceptions to reach them.</li>
+<li><strong>The mesh as the transaction or business authorization layer.</strong> Mesh policies see principals, methods, paths and token claims; they do not see amounts, account ownership or relationships. Use the service and the PDP for those decisions (Chapters 27 and 30) — mTLS and peer policy do not solve authorization of the request itself (Chapter 31).</li>
+<li><strong>Network policy as a substitute.</strong> Kubernetes NetworkPolicy and similar L3/L4 controls narrow reachability, but cannot tell two workloads on the same address range apart; keep them as an outer layer under identity-based policy, not as the identity layer.</li>
+<li><strong>Ambient mode where layer-7 policy is needed everywhere.</strong> If most services need method, path or claim rules, ambient mode requires a waypoint for each of them, and the saving over sidecars shrinks while the design gains a failure mode (layer-7 rules silently unenforced without a waypoint). Use sidecars there, as Enterprise One does for payments.</li>
+</ul>
+<h2 id="368-production-reality">36.8 Production reality</h2>
+<h3 id="3681-architecture-at-enterprise-one">36.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Mesh (C-21):</strong> Istio on all production clusters; STRICT mesh-wide; <code>allow-nothing</code> in every namespace; ALLOW policies generated from the service catalogue; DENY policies by identity for known-bad sources.</li>
+<li><strong>Identity:</strong> SPIRE via SDS (C-22), trust domain <code>prod.enterprise-one.example</code>; non-production in its own domain; aliases only during migrations.</li>
+<li><strong>Users:</strong> RequestAuthentication for customer tokens at edge-facing services, with DENY for missing tokens; Txn-Tokens inside (Chapter 30).</li>
+<li><strong>PDP integration:</strong> CUSTOM ext_authz to the PDP (C-15) for the few policies needing business context, with fail-closed for payments (AP-07).</li>
+<li><strong>Change control:</strong> Lab 24-style checks in CI; staged rollout; AUDIT before enforce.</li>
+</ul>
+<h3 id="3682-operations-monitoring-and-performance">36.8.2 Operations, monitoring and performance</h3>
+<p>Monitor plaintext connections (should be zero under STRICT), RBAC denials by source and destination principal, policy sync status, certificate expiry and rotation errors at proxies, and new principal-to-service edges. Sidecars add per-hop latency and memory; ambient reduces per-pod overhead, with waypoints adding a hop only for services that need L7 policy. Track Istio security bulletins and patch within the supported release window.</p>
+<h2 id="369-security">36.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Workload keys and certificates; mesh CA or SPIRE keys; policy repository; istiod; proxies</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker in a pod; attacker with namespace-level Kubernetes rights; insider changing policies; external attacker exploiting proxy parsing bugs</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Pods outside the mesh; PERMISSIVE ports; gateways; policy repository; istiod APIs</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 (trust domain), namespace boundaries, control plane ↔ data plane</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Plaintext through PERMISSIVE (Spoofing); parser differential bypass of path rules (Elevation of privilege); allow-by-exclusion admits new workloads (Elevation); gateway routing bypasses authorization (Elevation — Section 36.10.3); policy tampering (Tampering)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>STRICT; default deny; allow by principal; checker in CI; patched releases; separate trust domains</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Plaintext and denial telemetry; new edges; policy change audit (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revert policy; rotate CA; isolate namespaces (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 36.4 — Service mesh threat model.</em></p>
+<h2 id="3610-practice">36.10 Practice</h2>
+<h3 id="36101-practical-implementation-lab-24">36.10.1 Practical implementation: Lab 24</h3>
+<p>Lab 24 (<code>labs/lab-24-istio-mtls/</code>) provides Istio manifests — mesh-wide STRICT, namespace <code>allow-nothing</code>, ledger ALLOW by principal and operation, DENY by namespace, RequestAuthentication with a DENY for missing tokens, mesh config with a trust-domain alias — and a deliberately vulnerable set. A checker validates them; a teaching model evaluates a request matrix. 12 tests. The manifests are validated and modelled by default; <code>make kind-mesh</code> applies them to Istio 1.32 on a local kind cluster. Run <code>make test</code>.</p>
+<h3 id="36102-exercises">36.10.2 Exercises</h3>
+<ol>
+<li>Add an ambient-mode variant: attach the ledger's L7 policy to a waypoint (<code>targetRefs</code>) and extend the checker to flag L7 rules on services without one.</li>
+<li>Model <code>when</code> conditions on <code>request.auth.claims[acr]</code> and require <code>aal2</code> for <code>POST /payments</code>.</li>
+<li>Write the generator from a service-catalogue YAML of allowed edges to AuthorizationPolicies, with a test that every catalogue edge is allowed and nothing else.</li>
+<li>Add a CUSTOM policy calling the PDP via ext_authz in the model, with fail-closed behaviour when the PDP is down.</li>
+<li>Plan the trust-domain migration from <code>cluster.local</code> to <code>prod.enterprise-one.example</code> for a cluster of 60 services, with telemetry gates for each phase.</li>
+</ol>
+<h3 id="36103-investigation">36.10.3 Investigation</h3>
+<p>Istio's bulletin ISTIO-SECURITY-2026-009 (6 November 2026, CVSS 8.2) fixed ambient-mode bypasses in Istio 1.30.0–1.30.7 and 1.31.0–1.31.3 (fixed in 1.30.8 and 1.31.4): an operator-precedence error caused a port-level STRICT PeerAuthentication to be skipped, so plaintext traffic could reach a port that required mTLS, in meshes with a mesh-wide STRICT policy and a workload mode of PERMISSIVE or DISABLE; a second issue made <code>ipBlocks</code>, <code>notIpBlocks</code> and <code>source.ip</code> match the Envoy internal listener address instead of the client for waypoints and HBONE-receiving sidecars, so DENY rules on those fields could fail open (workaround: <code>remoteIpBlocks</code> and <code>remote.ip</code>). For comparison, ISTIO-SECURITY-2021-006 (11 May 2021, CVE-2021-31921, CVSS 10) allowed external clients to reach unexpected services, bypassing authorization, through gateways using <code>AUTO_PASSTHROUGH</code> routing. Analyse: why the safe configuration (mesh-wide STRICT) did not protect the port in the 2026 case; why Lab 24 tests the precedence explicitly and what a test matrix for every PeerAuthentication combination would look like; why identity-based rules (<code>principals</code>) were not affected by the IP-matching flaw while IP-based DENY rules were; why gateways are part of the authorization surface; and how the in-service checks of Chapter 30 limit the impact of any mesh-level bypass.</p>
+<h3 id="36104-architecture-challenge">36.10.4 Architecture challenge</h3>
+<p>Enterprise One will connect its two production clusters in different regions into one multi-cluster mesh with ambient mode for most namespaces and sidecars for payments. Design identity and security for it: the shared trust domain and SPIRE topology, east-west gateways and their authorization, which policies run on ztunnel and which on waypoints, how a single policy repository targets both data planes, how to test policy equivalence across clusters, and how to roll out a CA rotation without downtime.</p>
+<h3 id="36105-review-questions">36.10.5 Review questions</h3>
+<ol>
+<li>What are the four PeerAuthentication modes and how is the applicable policy chosen?</li>
+<li>Why does a PERMISSIVE namespace remain dangerous even with principal-based ALLOW policies elsewhere?</li>
+<li>In what order are AuthorizationPolicy actions evaluated, and what happens when no policy selects a workload?</li>
+<li>Why does RequestAuthentication not require a token, and how do you require one?</li>
+<li>How do trust domain aliases support migration?</li>
+<li>What changes between sidecar and ambient mode for where L7 policy is enforced?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The mesh proxy is a PEP and the mesh configuration a PAP: manage it as tested policy code.</li>
+<li>STRICT mesh-wide; PERMISSIVE only for bounded migrations.</li>
+<li>Default deny per namespace; allow by principal and operation; never by exclusion.</li>
+<li>RequestAuthentication validates tokens but does not require them; add a DENY for missing principals.</li>
+<li>Meshes authenticate workloads; services still authorize transactions — and bulletins show why both layers matter.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Istio documentation — <em>Security</em> concepts, PeerAuthentication, RequestAuthentication, AuthorizationPolicy and trust domain migration.</li>
+<li>Istio security bulletins — read 2021-006, 2021-008 and 2026-009 together.</li>
+<li>NIST SP 800-207A — Zero Trust access control for cloud-native applications with service meshes.</li>
+<li>SPIRE documentation — SDS integration for Envoy.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Istio, <em>Security</em> (concepts), accessed 2026-11-23 [ISTIO-SECURITY-CONCEPTS].</li>
+<li>Istio, <em>Supported Releases</em>, accessed 2026-11-23 [ISTIO-RELEASES].</li>
+<li>Istio, <em>Fast, Secure, and Simple: Istio's Ambient Mode Reaches General Availability in v1.24</em>, November 2024 [ISTIO-AMBIENT-GA].</li>
+<li>Istio, <em>ISTIO-SECURITY-2026-009</em>, 6 November 2026; <em>ISTIO-SECURITY-2021-006</em> (CVE-2021-31921), 11 May 2021 [ISTIO-2026-009], [ISTIO-2021-006].</li>
+<li>NIST SP 800-207A, <em>A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Location Environments</em>, NIST Final, September 2023 [NIST-SP-800-207A].</li>
+<li>SPIRE, <em>Configuring SPIRE Agent</em> (SDS), accessed 2026-11-23 [SPIRE-DOCS].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch35.html">← Chapter 35</a><a href="ch37.html">Chapter 37 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#361-why">36.1 Why</a><a href="#362-foundations">36.2 Foundations</a><a href="#363-mental-models">36.3 Mental models</a><a href="#364-mechanics">36.4 Mechanics</a><a href="#365-end-to-end-flows">36.5 End-to-end flows</a><a href="#366-failure-modes">36.6 Failure modes</a><a href="#367-trade-offs">36.7 Trade-offs</a><a href="#368-production-reality">36.8 Production reality</a><a href="#369-security">36.9 Security</a><a href="#3610-practice">36.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

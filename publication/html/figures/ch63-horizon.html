@@ -1,0 +1,74 @@
+<figure class="ifig" id="fig-ch63-horizon" aria-labelledby="fig-ch63-horizon-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 63.1</div><div class="ifig-title" id="fig-ch63-horizon-t">The horizon board: what is standardised, drafted or speculative, by topic (November 2026)</div></div>
+    <div class="controls"><span role="group" aria-label="Filter by topic" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 64" role="img" aria-label="A board in three columns — standardised, drafted, speculative — for eleven identity topics. Standardised and drafted entries give a dated status; speculative entries are the author&#x27;s forecasts, each with the evidence that would change it. Filter by topic."></svg>
+    <div class="panel" aria-live="polite"></div>
+    <div class="board"></div>
+  </div>
+  <style>
+    #fig-ch63-horizon .controls, #fig-ch63-horizon .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch63-horizon .panel { font-size: 14px; margin: 6px 0 8px; }
+    #fig-ch63-horizon .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    #fig-ch63-horizon .col { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 8px; min-width: 0; }
+    #fig-ch63-horizon .col h4 { margin: 0 0 2px; font-size: 14px; }
+    #fig-ch63-horizon .col .sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    #fig-ch63-horizon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    #fig-ch63-horizon li { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 6px 8px; font-size: 13px; overflow-wrap: anywhere; }
+    #fig-ch63-horizon li b { display: block; font-weight: 600; }
+    #fig-ch63-horizon li .st { display: block; color: var(--accent); font-size: 12px; }
+    #fig-ch63-horizon li .nt { display: block; color: var(--muted); font-size: 12px; }
+    #fig-ch63-horizon li .tg { display: inline-block; font-size: 11px; border: 1px solid var(--rule); border-radius: 9px; padding: 0 6px; margin-top: 3px; color: var(--muted); }
+    #fig-ch63-horizon li[hidden] { display: none; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["std", "Standardised", "final standard, stable release or law in force"], ["drf", "Drafted", "drafts, pending law, chartered work"], ["spec", "Speculative", "forecast: the author's opinion"]], "items": [{"c": "std", "f": ["Passkeys"], "t": "WebAuthn Level 3", "s": "W3C Recommendation, 25 Aug 2026", "n": ""}, {"c": "std", "f": ["Passkeys"], "t": "CTAP 2.2, 2.3; CXF 1.0", "s": "FIDO Proposed Standards", "n": ""}, {"c": "std", "f": ["Passkeys"], "t": "SP 800-63B-4: syncable at AAL2, not AAL3", "s": "NIST Final", "n": ""}, {"c": "drf", "f": ["Passkeys"], "t": "Credential Exchange Protocol", "s": "FIDO Working Draft", "n": ""}, {"c": "drf", "f": ["Passkeys"], "t": "WebAuthn Level 4", "s": "Chartered; no FPWD", "n": ""}, {"c": "spec", "f": ["Passkeys"], "t": "Default first sign-in at most large consumer services by 2030", "s": "", "n": "Changes if: platforms drop password fallback by default"}, {"c": "std", "f": ["Recovery"], "t": "SP 800-63B-4 recovery rules; FIDO recovery guidance", "s": "NIST Final; FIDO white paper, Sep 2025", "n": ""}, {"c": "spec", "f": ["Recovery"], "t": "Most takeovers via recovery and help desk", "s": "", "n": "Changes if: session theft overtakes recovery abuse"}, {"c": "std", "f": ["Proofing"], "t": "CEN/TS 18099; ETSI TS 119 461; SP 800-63A-4", "s": "Published", "n": ""}, {"c": "drf", "f": ["Proofing"], "t": "FIDO biometric requirements v5.0", "s": "Review draft, Sep 2026", "n": ""}, {"c": "spec", "f": ["Proofing"], "t": "Image-only proofing insufficient for high value", "s": "", "n": "Changes if: independent tests show detectors keep pace"}, {"c": "std", "f": ["Wallets"], "t": "VCDM 2.0; SD-JWT (RFC 9901); OpenID4VCI/VP; HAIP", "s": "W3C Rec; RFC; OpenID Final", "n": ""}, {"c": "std", "f": ["Wallets"], "t": "eIDAS 2.0 deadlines", "s": "Wallets end 2026; acceptance Dec 2027", "n": ""}, {"c": "drf", "f": ["Wallets"], "t": "SD-JWT VC; Token Status List; DC API; DID 1.1; SPICE", "s": "IESG eval.; RFC Editor queue; WD; CR; WG drafts", "n": ""}, {"c": "spec", "f": ["Wallets"], "t": "EU acceptance near-universal by 2028; usage lags", "s": "", "n": "Changes if: majority usage in year one"}, {"c": "std", "f": ["Agents"], "t": "RFC 8693; RFC 9728", "s": "Proposed Standards", "n": ""}, {"c": "std", "f": ["Agents"], "t": "MCP 2026-07-28; A2A 1.0", "s": "Stable project releases, not standards-body specifications", "n": ""}, {"c": "drf", "f": ["Agents"], "t": "ID-JAG -06; Transaction Tokens -11", "s": "IETF WG drafts", "n": ""}, {"c": "drf", "f": ["Agents"], "t": "NCCoE agent identity concept paper; SCIM agent drafts", "s": "Concept paper; individual drafts", "n": ""}, {"c": "spec", "f": ["Agents"], "t": "Convergence on exchange + gateway; intent binding is the gap", "s": "", "n": "Changes if: ID-JAG RFC and intent binding adopted"}, {"c": "std", "f": ["Workloads"], "t": "SPIFFE; Kubernetes pod certificates", "s": "CNCF Graduated project; Kubernetes feature, GA in 1.37", "n": ""}, {"c": "drf", "f": ["Workloads"], "t": "WIMSE architecture -09 and credential drafts; WIT-SVID", "s": "WG drafts; incubating", "n": ""}, {"c": "spec", "f": ["Workloads"], "t": "WIMSE for cross-boundary use; SVIDs stay in-cluster", "s": "", "n": "Changes if: WIMSE RFC with two meshes"}, {"c": "std", "f": ["Continuous authorization"], "t": "SSF, CAEP, RISC; RFC 9967", "s": "OpenID Final; Proposed Standard", "n": ""}, {"c": "drf", "f": ["Continuous authorization"], "t": "IPSIE", "s": "WG drafts only", "n": ""}, {"c": "spec", "f": ["Continuous authorization"], "t": "Contract-driven SaaS adoption", "s": "", "n": "Changes if: IPSIE Implementer's Draft with certification"}, {"c": "std", "f": ["Externalised authorization"], "t": "AuthZEN Authorization API 1.0", "s": "OpenID Final, Jan 2026", "n": ""}, {"c": "spec", "f": ["Externalised authorization"], "t": "AuthZEN as default PEP-PDP interface", "s": "", "n": "Changes if: gateways ship it by default (or fragment)"}, {"c": "std", "f": ["Post-quantum"], "t": "FIPS 203-205; IR 8547; RFC 10024, 9964, 10073; EO 14412 dates", "s": "Final", "n": ""}, {"c": "drf", "f": ["Post-quantum"], "t": "ML-DSA in TLS; FIPS 206", "s": "WG draft; no draft found", "n": ""}, {"c": "spec", "f": ["Post-quantum"], "t": "Hybrid KEM default before 2030; token signatures lag", "s": "", "n": "Changes if: cryptanalytic progress or ML-DSA weakness"}, {"c": "std", "f": ["Federation"], "t": "OpenID Federation 1.1; FAPI 2.0; RFC 9700, 10017", "s": "Final", "n": ""}, {"c": "drf", "f": ["Federation"], "t": "OAuth 2.1 -17; Identity Chaining", "s": "WG draft; RFC Editor queue", "n": ""}, {"c": "spec", "f": ["Federation"], "t": "Trust frameworks where a central authority exists", "s": "", "n": "Changes if: a payment scheme adopts OpenID Federation"}, {"c": "std", "f": ["Privacy"], "t": "SD-JWT; mdoc; pairwise identifiers", "s": "Final", "n": ""}, {"c": "drf", "f": ["Privacy"], "t": "BBS signatures (draft-irtf-cfrg-bbs-signatures-12)", "s": "IRTF CFRG research-group draft, Sep 2026", "n": ""}, {"c": "spec", "f": ["Privacy"], "t": "Unlinkability driven by regulation and wallets", "s": "", "n": "Changes if: unlinkable credentials in a major wallet's defaults"}], "facets": ["Passkeys", "Recovery", "Proofing", "Wallets", "Agents", "Workloads", "Continuous authorization", "Externalised authorization", "Post-quantum", "Federation", "Privacy"], "noun": "entries"};
+    var root = document.getElementById("fig-ch63-horizon"), B = window.Book, svg = root.querySelector("svg"), bar = root.querySelector(".opts"),
+        panel = root.querySelector(".panel"), board = root.querySelector(".board"), btns = [], lis = [], heads = {};
+    D.cols.forEach(function (c) {
+      var col = document.createElement("div"); col.className = "col";
+      var h = document.createElement("h4"); h.textContent = c[1]; col.appendChild(h); heads[c[0]] = h;
+      var s = document.createElement("div"); s.className = "sub"; s.textContent = c[2]; col.appendChild(s);
+      var ul = document.createElement("ul"); col.appendChild(ul); board.appendChild(col);
+      D.items.forEach(function (it) {
+        if (it.c !== c[0]) return;
+        var li = document.createElement("li");
+        li.innerHTML = "<b></b><span class='st'></span><span class='nt'></span>";
+        li.querySelector("b").textContent = it.t; li.querySelector(".st").textContent = it.s || ""; li.querySelector(".nt").textContent = it.n || "";
+        it.f.forEach(function (f) { var t = document.createElement("span"); t.className = "tg"; t.textContent = f; li.appendChild(t); li.appendChild(document.createTextNode(" ")); });
+        li._f = it.f; li._c = it.c; ul.appendChild(li); lis.push(li);
+      });
+    });
+    var g = B.svg("g", {}); svg.appendChild(g);
+    function draw(counts, total) {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var w = 860 / D.cols.length;
+      D.cols.forEach(function (c, i) {
+        var n = counts[c[0]] || 0, bw = total ? Math.max(2, (w - 16) * n / total) : 2;
+        g.appendChild(B.svg("rect", { x: 20 + w * i, y: 10, width: w - 16, height: 22, rx: 6, fill: "var(--paper)", stroke: "var(--rule)" }));
+        var r = B.svg("rect", { x: 20 + w * i, y: 10, width: bw, height: 22, rx: 6, fill: "var(--accent)", opacity: 0.8 }); g.appendChild(r);
+        g.appendChild(B.svg("text", { x: 20 + w * i + (w - 16) / 2, y: 50, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, c[1] + ": " + n));
+      });
+    }
+    function show(f) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b._f === f ? "true" : "false"); });
+      var counts = {}, shown = 0;
+      lis.forEach(function (li) {
+        var on = f === null || li._f.indexOf(f) >= 0; li.hidden = !on;
+        if (on) { shown++; counts[li._c] = (counts[li._c] || 0) + 1; }
+      });
+      D.cols.forEach(function (c) { heads[c[0]].textContent = c[1] + " (" + (counts[c[0]] || 0) + ")"; });
+      draw(counts, shown);
+      panel.textContent = "Showing " + shown + " of " + lis.length + " " + D.noun + (f === null ? " (all)." : " for " + f + ".");
+    }
+    [null].concat(D.facets).forEach(function (f) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = f === null ? "All" : f; b._f = f;
+      b.onclick = function () { show(f); }; bar.appendChild(b); btns.push(b);
+    });
+    show(null);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch32-spire-flow" aria-labelledby="fig-ch32-spire-flow-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 32.2</div><div class="ifig-title" id="fig-ch32-spire-flow-t">From node attestation to a rotated SVID and a federated bundle — and five attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the flow</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal flow</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Five columns: the service catalogue, the SPIRE server, the SPIRE agent, the workload and a partner trust domain. The normal flow shows node attestation, registration, workload attestation by kernel credentials, issuance, delivery, rotation and federation. The attack flow shows a reused join token, a process with the wrong uid, a request without the security header, a cross-node issuance attempt and a foreign-domain entry, each refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch32-spire-flow .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch32-spire-flow .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch32-spire-flow .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch32-spire-flow .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch32-spire-flow .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["cat", "Catalogue", "registration"], ["srv", "SPIRE Server", "keys, entries"], ["agt", "SPIRE Agent", "node"], ["wl", "Workload", "ledger process"], ["fed", "Partner domain", "bundle endpoint"]], "modes": [[{"f": "agt", "t": "srv", "l": "node attestation: join token + agent CSR", "k": "1 Node attestation", "d": "The server accepts a single-use join token (default TTL 600 s) and issues the agent SVID spiffe://prod.enterprise-one.example/spire/agent/join_token/<token>. On EKS the k8s_psat attestor plays this role."}, {"f": "cat", "t": "srv", "l": "create entry: .../ns/payments/sa/ledger", "k": "2 Registration", "d": "The catalogue pipeline creates the entry: SPIFFE ID, parent = this agent, selectors (here unix:uid; on Kubernetes namespace, service account, image), TTLs, federates_with."}, {"f": "srv", "t": "agt", "l": "authorized entries for this agent", "k": "3 Synchronisation", "d": "The agent receives only the entries whose parent it is. This set is the node's blast radius."}, {"f": "wl", "t": "agt", "l": "FetchX509SVID on the Unix socket + workload.spiffe.io: true", "k": "4 Ask without a secret", "d": "The workload presents no credential. The mandatory header blocks requests that did not come from a SPIFFE client."}, {"f": "agt", "t": "agt", "l": "SO_PEERCRED: pid, uid, gid; /proc/pid/exe", "k": "5 Workload attestation", "warn": true, "d": "Attack point: the kernel, not the caller, says who is calling. Selectors are matched against the entries. A selector shared by many workloads would give all of them this identity."}, {"f": "agt", "t": "srv", "l": "CSR for a new key; sign for entry", "k": "6 Issuance", "d": "The server checks the agent is the entry's parent (the check behind CVE-2021-27098) and signs with the entry's SPIFFE ID, ignoring names in the CSR."}, {"f": "agt", "t": "wl", "l": "X.509-SVID + key + trust bundle", "k": "7 Delivery", "d": "One URI SAN, cA false, digitalSignature; default TTL one hour. py-spiffe validates it in Lab 21."}, {"f": "agt", "t": "wl", "l": "rotation at half TTL, new key", "k": "8 Rotation", "d": "SPIRE's default rotates at half of the lifetime; the stream delivers the new SVID without a restart."}, {"f": "fed", "t": "srv", "l": "bundle (https_spiffe), refresh hint", "k": "9 Federation", "d": "The partner bundle is stored under its own trust domain name and delivered only to entries that federate with it. Bundles are never merged."}], [{"f": "agt", "t": "srv", "l": "reuse a join token", "k": "A1 Replayed bootstrap", "warn": true, "d": "Join tokens are single use and expire: refused."}, {"f": "wl", "t": "agt", "l": "process as uid 65534 asks", "k": "A2 Wrong workload", "warn": true, "d": "The kernel reports a uid that matches no entry: PermissionDenied, no identity issued."}, {"f": "wl", "t": "agt", "l": "request without the header (SSRF)", "k": "A3 Forged request", "warn": true, "d": "InvalidArgument: requests without workload.spiffe.io: true are rejected and should not be retried."}, {"f": "agt", "t": "srv", "l": "other agent asks for the ledger entry", "k": "A4 Cross-node issuance", "warn": true, "d": "The server refuses: the agent is not the entry's parent. In SPIRE before the 2021 fixes, crafted legacy Node API requests could bypass this check."}, {"f": "cat", "t": "srv", "l": "entry for spiffe://partner.example/...", "k": "A5 Foreign name", "warn": true, "d": "A server may only issue identities in its own trust domain: refused."}]], "play": "Play the flow"};
+    var root = document.getElementById("fig-ch32-spire-flow"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

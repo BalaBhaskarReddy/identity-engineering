@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix A — Enterprise One reference architecture — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html" aria-current="page"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter matter"><header class="chapter-head"><div class="eyebrow">Appendices</div><h1>Appendix A — Enterprise One reference architecture</h1></header><p>The complete enterprise architecture used throughout the book: the organization, its principles, components, identity categories, trust boundaries, the authentication, authorization and lifecycle flow catalogues, deployment, risks and the record of how the architecture was refined chapter by chapter. Chapters refer to its identifiers (C-, AP-, AF-, AZ-, LF-, TB-, R-); the nine canonical views are in <a href="canonical.html">Appendix B</a>. Values such as counts, account numbers and names are illustrative.</p>
+<p>Enterprise One is the fictional but realistic organization used throughout the book. This appendix is the baseline; chapters refine it, and every refinement is recorded in §13. Chapter <a href="ch64.html">64</a> assembles the complete architecture.</p>
+<p>A conceptual diagram of the organisation is the starting point. It is <strong>conceptual, not prescriptive</strong>: this document separates <em>logical roles</em> from <em>deployable services</em>, adds trust boundaries, and names the identity flows that later chapters specify in detail.</p>
+<hr />
+<h2 id="1-organization-profile">1. Organization profile</h2>
+<h3 id="11-given">1.1 Given</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employees</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>External customers</td>
+<td>2,000,000</td>
+</tr>
+<tr>
+<td>Business partners (organizations)</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Internal applications</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Externally exposed APIs</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Cloud</td>
+<td>Multiple AWS accounts; multiple Amazon EKS clusters</td>
+</tr>
+<tr>
+<td>On-premises</td>
+<td>Hybrid infrastructure; Active Directory</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Cloud identity; centralized identity governance; privileged administrators</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>CI/CD automation; third-party integrations</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AI agents accessing enterprise services</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-assumptions">1.2 Assumptions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Assumption</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1-A1</td>
+<td><strong>Accepted (decision D2, 2026-11-12):</strong> Enterprise One is a regulated financial-services organization offering retail payments and lending, with card data in scope of PCI DSS and with obligations under strong-customer-authentication and operational-resilience regulation.</td>
+<td>Makes FAPI 2.0 (Ch <a href="ch20.html">20</a>), SCA and step-up (Ch <a href="ch07.html">7</a>), audit evidence (Ch <a href="ch42.html">42</a>, <a href="ch55.html">55</a>) and regulatory mapping (Ch <a href="ch61.html">61</a>) concrete. If not approved, Enterprise One becomes a generic multinational and these chapters use a payments partner as the regulated example.</td>
+</tr>
+<tr>
+<td>E1-A2</td>
+<td>Two AWS Regions are used: <strong>Region A</strong> (primary) and <strong>Region B</strong> (secondary/DR). Labs take the Region as a variable.</td>
+<td>Multi-region identity (Ch <a href="ch47.html">47</a>, <a href="ch60.html">60</a>).</td>
+</tr>
+<tr>
+<td>E1-A3</td>
+<td>Two on-premises data centres host the AD forest, legacy applications, mainframe-adjacent systems and an HSM pair. Connectivity to AWS is via dedicated links with an encrypted VPN backup.</td>
+<td>Hybrid identity (Ch <a href="ch18.html">18</a>, <a href="ch44.html">44</a>); key custody (Ch <a href="ch35.html">35</a>).</td>
+</tr>
+<tr>
+<td>E1-A4</td>
+<td>A cloud HR system is the authoritative source for workforce identities.</td>
+<td>Joiner-mover-leaver (Ch <a href="ch41.html">41</a>).</td>
+</tr>
+<tr>
+<td>E1-A5</td>
+<td>Workforce endpoints: about 11,000 managed laptops and 6,000 managed mobile devices, enrolled in a UEM platform.</td>
+<td>Device identity (Ch <a href="ch31a.html">31A</a>), device posture (Ch <a href="ch40.html">40</a>).</td>
+</tr>
+<tr>
+<td>E1-A6</td>
+<td>About 300 privileged administrators across directory, cloud, platform, database, network and security functions.</td>
+<td>PAM sizing (Ch <a href="ch43.html">43</a>).</td>
+</tr>
+<tr>
+<td>E1-A7</td>
+<td>AI agents: (a) internal employee assistants calling enterprise tools; (b) a customer-facing support agent that can act on a customer's account with consent; (c) partner-operated agents calling Enterprise One APIs.</td>
+<td>Agent identity cases (Ch <a href="ch52.html">52</a>, <a href="ch52a.html">52A</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-planning-capacity-assumptions-illustrative-for-chapter-60">1.3 Planning-capacity assumptions (illustrative, for Chapter <a href="ch60.html">60</a>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer daily active users</td>
+<td>~20% of customers (~400,000/day)</td>
+</tr>
+<tr>
+<td>Peak customer authentications</td>
+<td>~60 per second (sustained peak hour), ~250 per second burst</td>
+</tr>
+<tr>
+<td>Peak external API requests</td>
+<td>~8,000 per second across 100 APIs</td>
+</tr>
+<tr>
+<td>Workforce authentications</td>
+<td>~40,000 per day (including SSO renewals)</td>
+</tr>
+<tr>
+<td>Workload credentials</td>
+<td>200 services × replicas (~2,000 pods in production); X.509-SVIDs rotated well before expiry (SPIRE rotates at half-life by default)</td>
+</tr>
+<tr>
+<td>Machine-to-machine token issuance</td>
+<td>~300 per second peak</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-architecture-principles">2. Architecture principles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Principle</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AP-01</td>
+<td><strong>Identity is the control plane.</strong> Every access path, human or non-human, is authenticated and authorized explicitly.</td>
+<td>No network-location-based trust (Part VI).</td>
+</tr>
+<tr>
+<td>AP-02</td>
+<td><strong>Separate identity planes for separate populations.</strong> Workforce, customer and partner identities are managed in separate administrative domains with separate failure and breach domains.</td>
+<td>CIAM is not the workforce IdP; partners federate through a broker.</td>
+</tr>
+<tr>
+<td>AP-03</td>
+<td><strong>Phishing-resistant authentication by default</strong> for the workforce and mandatory for privileged access; passkeys offered to customers with risk-based step-up.</td>
+<td>WebAuthn/passkeys (Ch <a href="ch08.html">8</a>); AAL targets (§5).</td>
+</tr>
+<tr>
+<td>AP-04</td>
+<td><strong>No long-lived credentials for workloads</strong> where a platform-attested, short-lived alternative exists.</td>
+<td>SPIFFE/SPIRE, EKS Pod Identity, IAM Roles Anywhere, workload federation for CI/CD (Part V).</td>
+</tr>
+<tr>
+<td>AP-05</td>
+<td><strong>Sender-constrained tokens</strong> for high-value APIs and all partner M2M access.</td>
+<td>DPoP or mTLS-bound tokens (Ch <a href="ch14.html">14</a>).</td>
+</tr>
+<tr>
+<td>AP-06</td>
+<td><strong>Central policy, distributed enforcement.</strong> Policies are authored and governed centrally and evaluated close to the resource.</td>
+<td>PDP replicas/sidecars with policy bundles (Ch <a href="ch26.html">26</a>–<a href="ch27.html">27</a>).</td>
+</tr>
+<tr>
+<td>AP-07</td>
+<td><strong>Explicit fail modes.</strong> Every enforcement point documents fail-open or fail-closed behaviour; privileged and payment paths fail closed.</td>
+<td>Ch <a href="ch27.html">27</a>, Ch 60.</td>
+</tr>
+<tr>
+<td>AP-08</td>
+<td><strong>Everything emits identity telemetry</strong> in a common schema to the SIEM/ITDR platform, and shares relevant events via SSF.</td>
+<td>Ch <a href="ch40a.html">40A</a>, 55.</td>
+</tr>
+<tr>
+<td>AP-09</td>
+<td><strong>Key custody is a separate trust boundary.</strong> Signing keys and CA keys live in HSM/KMS with dual control for roots.</td>
+<td>Ch <a href="ch31.html">31</a>, <a href="ch35.html">35</a>, 56.</td>
+</tr>
+<tr>
+<td>AP-10</td>
+<td><strong>Crypto-agile by design.</strong> Algorithms are configuration, not code; an inventory of keys and algorithms is maintained.</td>
+<td>Ch <a href="ch04a.html">4A</a>, <a href="ch60.html">60</a>A.</td>
+</tr>
+<tr>
+<td>AP-11</td>
+<td><strong>Agents are principals, never proxies of unlimited user power.</strong> An agent acts with its own identity plus a bounded, auditable delegation from a human or organization.</td>
+<td>Ch <a href="ch52.html">52</a>, <a href="ch52.html">52</a>A.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-logical-architecture">3. Logical architecture</h2>
+<h3 id="31-refined-logical-view">3.1 Refined logical view</h3>
+<p>Figure A.1 refines that conceptual diagram. Nodes are <strong>logical roles</strong>; §4 maps them to deployable services. Subgraphs are trust boundaries (§6).</p>
+<p>For an overview, read canonical diagram <a href="canonical.html#cd-1-enterprise-identity-ecosystem">CD-1 in Appendix B</a> first: it draws this architecture in the book's figure style. Figure A.1 is the detailed baseline with every logical role; hover over, tap or tab to a box to trace its connections.</p>
+<figure class="ifig gf-fig" id="fig-appa-mmd-1" aria-labelledby="fig-appa-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure A.1</div><div class="ifig-title" id="fig-appa-mmd-1-t">Enterprise One logical architecture (baseline)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 2675 1110" style="max-width:2782px;margin:0 auto" role="img" aria-label="Diagram: Enterprise One logical architecture (baseline). Elements: Employees and contractors; Customers; Partner users and partner systems; Partner-operated AI agents; CDN, WAF and DDoS protection; API gateway - PEP coarse; Identity-aware access proxy - workforce; Workforce IdP and OP; Phishing-resistant MFA and passkeys; Directory: AD and cloud directory; Identity governance - IGA and CIEM; Customer IdP, OP and AS; Passkeys, OTP and risk engine; Customer identity store; Federation broker; M2M authorization server; PAM: vault, JIT elevation, session recording; Break-glass procedure; Policy administration and policy repo; Policy decision service - PDP; Relationship store - ReBAC; Token exchange and transaction token service; Service mesh data plane - PEP fine; Microservices; SPIRE server and agents; Enterprise AI agents and MCP gateway; Legacy applications - Kerberos, LDAP, SAML; On-premi"><defs><marker id="appa-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="appa-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="EXT"><rect x="930" y="110" width="1418" height="102" rx="12"/><text x="942" y="127"><tspan x="942" dy="0">External principals</tspan></text></g><g class="gf-g" data-id="TB0"><rect x="20" y="246" width="803" height="238" rx="12"/><text x="32" y="263"><tspan x="32" dy="0">TB-0 Internet edge</tspan></text></g><g class="gf-g" data-id="TB2W"><rect x="1797" y="382" width="446" height="390" rx="12"/><text x="1809" y="399"><tspan x="1809" dy="0">TB-2W Workforce identity plane</tspan></text></g><g class="gf-g" data-id="TB2C"><rect x="12" y="920" width="2601" height="178" rx="12"/><text x="24" y="937"><tspan x="24" dy="0">TB-2C Customer identity plane</tspan></text></g><g class="gf-g" data-id="TB7"><rect x="1673" y="246" width="488" height="102" rx="12"/><text x="1685" y="263"><tspan x="1685" dy="0">TB-7 Partner federation</tspan></text></g><g class="gf-g" data-id="TB8"><rect x="2257" y="518" width="406" height="102" rx="12"/><text x="2269" y="535"><tspan x="2269" dy="0">TB-8 Privileged administration plane</tspan></text></g><g class="gf-g" data-id="AUTHZ"><rect x="94" y="518" width="632" height="254" rx="12"/><text x="106" y="535"><tspan x="106" dy="0">Authorization platform</tspan></text></g><g class="gf-g" data-id="TB4"><rect x="844" y="246" width="466" height="374" rx="12"/><text x="856" y="263"><tspan x="856" dy="0">TB-4 Runtime trust domains - EKS and mesh</tspan></text></g><g class="gf-g" data-id="TB6"><rect x="1324" y="518" width="391" height="102" rx="12"/><text x="1336" y="535"><tspan x="1336" dy="0">TB-6 On-premises</tspan></text></g><g class="gf-g" data-id="TB9"><rect x="415" y="12" width="436" height="200" rx="12"/><text x="427" y="29"><tspan x="427" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="SECOPS"><rect x="2328" y="654" width="304" height="232" rx="12"/><text x="2340" y="671"><tspan x="2340" dy="0">Security operations</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="EMP" data-to="IAP" style="--d:330ms"><path d="M1375,182 L1354,187 C1333,192 1291,202 1182.3,210.7 C1073.7,219.3 898.3,226.7 810.7,234 C723,241.3 723,248.7 723,260 C723,271.3 723,286.7 723,302 C723,317.3 723,332.7 723,344 C723,355.3 723,362.7 723,370 C723,377.3 723,384.7 723,392 C723,399.3 723,406.7 723,414" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="EMP" data-to="WIDP" style="--d:440ms"><path d="M1533,172 L1640,178.7 C1747,185.3 1961,198.7 2068,209 C2175,219.3 2175,226.7 2175,234 C2175,241.3 2175,248.7 2175,260 C2175,271.3 2175,286.7 2175,302 C2175,317.3 2175,332.7 2144,344 C2113,355.3 2051,362.7 2020,370 C1989,377.3 1989,384.7 1989,396 C1989,407.3 1989,422.7 1989,438 C1989,453.3 1989,468.7 1989,480 C1989,491.3 1989,498.7 1989,506 C1989,513.3 1989,520.7 1990.7,529.3 C1992.3,538 1995.7,548 1999,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="CUST" data-to="EDGE" style="--d:220ms"><path d="M995,182 L995,187 C995,192 995,202 885.8,210.7 C776.7,219.3 558.3,226.7 449.2,234 C340,241.3 340,248.7 340,256 C340,263.3 340,270.7 340,278" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="EDGE" data-to="CIAM" style="--d:770ms"><path d="M268,315 L236.7,320.5 C205.3,326 142.7,337 111.3,346.2 C80,355.3 80,362.7 80,370 C80,377.3 80,384.7 80,396 C80,407.3 80,422.7 80,438 C80,453.3 80,468.7 80,480 C80,491.3 80,498.7 80,506 C80,513.3 80,520.7 80,532 C80,543.3 80,558.7 80,574 C80,589.3 80,604.7 80,616 C80,627.3 80,634.7 80,642 C80,649.3 80,656.7 80,669.3 C80,682 80,700 80,718 C80,736 80,754 80,766.7 C80,779.3 80,786.7 80,798 C80,809.3 80,824.7 80,840 C80,855.3 80,870.7 80,882 C80,893.3 80,900.7 80,908 C80,915.3 80,922.7 423.7,932.3 C767.3,942 1454.7,954 2142,966" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="PART" data-to="BROKER" style="--d:220ms"><path d="M1239,172 L1339,178.7 C1439,185.3 1639,198.7 1739,209 C1839,219.3 1839,226.7 1839,234 C1839,241.3 1839,248.7 1839,257.3 C1839,266 1839,276 1839,286" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="PAGT" data-to="M2MAS" style="--d:220ms"><path d="M2164,182 L2145.5,187 C2127,192 2090,202 2071.5,210.7 C2053,219.3 2053,226.7 2053,234 C2053,241.3 2053,248.7 2053,257.3 C2053,266 2053,276 2053,286" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e6" data-from="BROKER" data-to="WIDP" style="--d:440ms"><path d="M1899,318 L1917.7,323 C1936.3,328 1973.7,338 1992.3,346.7 C2011,355.3 2011,362.7 2011,370 C2011,377.3 2011,384.7 2011,396 C2011,407.3 2011,422.7 2011,438 C2011,453.3 2011,468.7 2011,480 C2011,491.3 2011,498.7 2011,506 C2011,513.3 2011,520.7 2010.2,529.3 C2009.3,538 2007.7,548 2006,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e7" data-from="BROKER" data-to="CIAM" style="--d:770ms"><path d="M1801,318 L1789,323 C1777,328 1753,338 1741,346.7 C1729,355.3 1729,362.7 1729,370 C1729,377.3 1729,384.7 1729,396 C1729,407.3 1729,422.7 1729,438 C1729,453.3 1729,468.7 1729,480 C1729,491.3 1729,498.7 1729,506 C1729,513.3 1729,520.7 1729,532 C1729,543.3 1729,558.7 1729,574 C1729,589.3 1729,604.7 1729,616 C1729,627.3 1729,634.7 1729,642 C1729,649.3 1729,656.7 1729,669.3 C1729,682 1729,700 1729,718 C1729,736 1729,754 1729,766.7 C1729,779.3 1729,786.7 1729,798 C1729,809.3 1729,824.7 1729,840 C1729,855.3 1729,870.7 1729,882 C1729,893.3 1729,900.7 1729,908 C1729,915.3 1729,922.7 1797.8,931.5 C1866.7,940.3 2004.3,950.7 2142,961" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e8" data-from="WIDP" data-to="WMFA" style="--d:550ms"><path d="M1972,590 L1961.8,595 C1951.7,600 1931.3,610 1921.2,618.7 C1911,627.3 1911,634.7 1911,642 C1911,649.3 1911,656.7 1911,665.3 C1911,674 1911,684 1911,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e9" data-from="WIDP" data-to="DIR" style="--d:550ms"><path d="M2004,590 L2004,595 C2004,600 2004,610 2004,618.7 C2004,627.3 2004,634.7 2004,642 C2004,649.3 2004,656.7 2014.2,665.3 C2024.3,674 2044.7,684 2065,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e10" data-from="IGA" data-to="DIR" style="--d:550ms"><path d="M2137,462 L2139.2,465.7 C2141.3,469.3 2145.7,476.7 2147.8,484 C2150,491.3 2150,498.7 2150,506 C2150,513.3 2150,520.7 2150,532 C2150,543.3 2150,558.7 2150,574 C2150,589.3 2150,604.7 2150,616 C2150,627.3 2150,634.7 2150,642 C2150,649.3 2150,656.7 2146.5,665.3 C2143,674 2136,684 2129,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e11" data-from="IGA" data-to="WIDP" style="--d:440ms"><path d="M2097,462 L2093.2,465.7 C2089.3,469.3 2081.7,476.7 2077.8,484 C2074,491.3 2074,498.7 2074,506 C2074,513.3 2074,520.7 2066.3,529.3 C2058.7,538 2043.3,548 2028,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e12" data-from="CIAM" data-to="CMFA" style="--d:880ms"><path d="M2142,970 L1804.7,976 C1467.3,982 792.7,994 455.3,1003.7 C118,1013.3 118,1020.7 118,1028" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e13" data-from="CIAM" data-to="CSTORE" style="--d:880ms"><path d="M2318,981 L2347.7,985.2 C2377.3,989.3 2436.7,997.7 2466.3,1006.8 C2496,1016 2496,1026 2496,1036" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e14" data-from="EDGE" data-to="APIGW" style="--d:330ms"><path d="M411,320 L429.8,324.7 C448.7,329.3 486.3,338.7 505.2,347 C524,355.3 524,362.7 524,370 C524,377.3 524,384.7 524,393.3 C524,402 524,412 524,422" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e15" data-from="APIGW" data-to="PDP" style="--d:440ms"><path d="M522,454 L521.2,459 C520.3,464 518.7,474 517.8,482.7 C517,491.3 517,498.7 517,506 C517,513.3 517,520.7 517,528 C517,535.3 517,542.7 517,550" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e16" data-from="APIGW" data-to="SVC" style="--d:440ms"><path d="M556,454 L566.2,459 C576.3,464 596.7,474 677.8,482.7 C759,491.3 901,498.7 972,506 C1043,513.3 1043,520.7 1053.2,529.3 C1063.3,538 1083.7,548 1104,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e17" data-from="IAP" data-to="LEGACY" style="--d:440ms"><path d="M745,462 L748.5,465.7 C752,469.3 759,476.7 872.3,484 C985.7,491.3 1205.3,498.7 1315.2,506 C1425,513.3 1425,520.7 1425,528 C1425,535.3 1425,542.7 1425,550" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e18" data-from="IAP" data-to="SVC" style="--d:440ms"><path d="M675,462 L667.7,465.7 C660.3,469.3 645.7,476.7 711,484 C776.3,491.3 921.7,498.7 994.3,506 C1067,513.3 1067,520.7 1074.5,529.3 C1082,538 1097,548 1112,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e19" data-from="MESH" data-to="SVC" style="--d:440ms"><path d="M1061,462 L1068.7,465.7 C1076.3,469.3 1091.7,476.7 1099.3,484 C1107,491.3 1107,498.7 1107,506 C1107,513.3 1107,520.7 1110.2,529.3 C1113.3,538 1119.7,548 1126,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e20" data-from="MESH" data-to="PDP" style="--d:440ms"><path d="M956,462 L947.7,465.7 C939.3,469.3 922.7,476.7 914.3,484 C906,491.3 906,498.7 906,506 C906,513.3 906,520.7 855.2,530.3 C804.3,540 702.7,552 601,564" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e21" data-from="PDP" data-to="PAP" style="--d:550ms"><path d="M433,586 L394.5,591.7 C356,597.3 279,608.7 240.5,618 C202,627.3 202,634.7 202,642 C202,649.3 202,656.7 202,665.3 C202,674 202,684 202,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e22" data-from="PDP" data-to="REBAC" style="--d:550ms"><path d="M460,598 L451.3,601.7 C442.7,605.3 425.3,612.7 416.7,620 C408,627.3 408,634.7 408,642 C408,649.3 408,656.7 408,666.7 C408,676.7 408,689.3 408,702" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e23" data-from="SVC" data-to="TXS" style="--d:550ms"><path d="M1136,590 L1136,595 C1136,600 1136,610 1032.8,618.7 C929.7,627.3 723.3,634.7 620.2,642 C517,649.3 517,656.7 525.8,665.3 C534.7,674 552.3,684 570,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e24" data-from="AGT" data-to="TXS" style="--d:550ms"><path d="M1224,326 L1233.7,329.7 C1243.3,333.3 1262.7,340.7 1272.3,348 C1282,355.3 1282,362.7 1282,370 C1282,377.3 1282,384.7 1282,396 C1282,407.3 1282,422.7 1282,438 C1282,453.3 1282,468.7 1282,480 C1282,491.3 1282,498.7 1282,506 C1282,513.3 1282,520.7 1282,532 C1282,543.3 1282,558.7 1282,574 C1282,589.3 1282,604.7 1177.2,616 C1072.3,627.3 862.7,634.7 757.8,642 C653,649.3 653,656.7 649.3,665.3 C645.7,674 638.3,684 631,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e25" data-from="AGT" data-to="MESH" style="--d:330ms"><path d="M1075,321 L1055.3,325.5 C1035.7,330 996.3,339 976.7,347.2 C957,355.3 957,362.7 957,370 C957,377.3 957,384.7 961.3,392 C965.7,399.3 974.3,406.7 983,414" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e26" data-from="SPIRE" data-to="MESH" style="--d:330ms"><path d="M978,318 L983.5,323 C989,328 1000,338 1005.5,346.7 C1011,355.3 1011,362.7 1011,370 C1011,377.3 1011,384.7 1011,392 C1011,399.3 1011,406.7 1011,414" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e27" data-from="PKI" data-to="SPIRE" style="--d:220ms"><path d="M513,190 L513,193.7 C513,197.3 513,204.7 587.5,212 C662,219.3 811,226.7 885.5,234 C960,241.3 960,248.7 960,257.3 C960,266 960,276 960,286" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e28" data-from="HSM" data-to="PKI" style="--d:110ms"><path d="M513,76 L513,79.7 C513,83.3 513,90.7 513,98 C513,105.3 513,112.7 513,120 C513,127.3 513,134.7 513,142" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e29" data-from="SECRETS" data-to="SVC" style="--d:440ms"><path d="M756,182 L756,187 C756,192 756,202 841.3,210.7 C926.7,219.3 1097.3,226.7 1182.7,234 C1268,241.3 1268,248.7 1268,260 C1268,271.3 1268,286.7 1268,302 C1268,317.3 1268,332.7 1268,344 C1268,355.3 1268,362.7 1268,370 C1268,377.3 1268,384.7 1268,396 C1268,407.3 1268,422.7 1268,438 C1268,453.3 1268,468.7 1268,480 C1268,491.3 1268,498.7 1268,506 C1268,513.3 1268,520.7 1253.7,529.3 C1239.3,538 1210.7,548 1182,558" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e30" data-from="ONPREMWL" data-to="AWSIAM" style="--d:550ms"><path d="M1614,590 L1614,595 C1614,600 1614,610 1574.3,618.7 C1534.7,627.3 1455.3,634.7 1415.7,642 C1376,649.3 1376,656.7 1381.5,664 C1387,671.3 1398,678.7 1409,686" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e31" data-from="SVC" data-to="AWSIAM" style="--d:550ms"><path d="M1189,589 L1206.8,594.2 C1224.7,599.3 1260.3,609.7 1302.8,618.5 C1345.3,627.3 1394.7,634.7 1419.3,642 C1444,649.3 1444,656.7 1444.8,664 C1445.7,671.3 1447.3,678.7 1449,686" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e32" data-from="WIDP" data-to="AWSIAM" style="--d:550ms"><path d="M1937,590 L1916,595 C1895,600 1853,610 1832,618.7 C1811,627.3 1811,634.7 1811,642 C1811,649.3 1811,656.7 1766.3,667.2 C1721.7,677.7 1632.3,691.3 1543,705" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e33" data-from="PAM" data-to="AWSIAM" style="--d:550ms"><path d="M2343,598 L2339,601.7 C2335,605.3 2327,612.7 2204.3,620 C2081.7,627.3 1844.3,634.7 1725.7,642 C1607,649.3 1607,656.7 1596.3,664.2 C1585.7,671.7 1564.3,679.3 1543,687" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e34" data-from="PAM" data-to="DIR" style="--d:550ms"><path d="M2368,598 L2368,601.7 C2368,605.3 2368,612.7 2334,620 C2300,627.3 2232,634.7 2198,642 C2164,649.3 2164,656.7 2159.3,665.3 C2154.7,674 2145.3,684 2136,694" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e35" data-from="WIDP" data-to="SIEM" style="--d:550ms"><path d="M2082,590 L2106.5,595 C2131,600 2180,610 2204.5,618.7 C2229,627.3 2229,634.7 2229,642 C2229,649.3 2229,656.7 2272.7,667.7 C2316.3,678.7 2403.7,693.3 2491,708" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e36" data-from="CIAM" data-to="SIEM" style="--d:770ms"><path d="M2318,958 L2356.8,953.3 C2395.7,948.7 2473.3,939.3 2512.2,931 C2551,922.7 2551,915.3 2551,908 C2551,900.7 2551,893.3 2551,882 C2551,870.7 2551,855.3 2551,840 C2551,824.7 2551,809.3 2551,798 C2551,786.7 2551,779.3 2551,769.3 C2551,759.3 2551,746.7 2551,734" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e37" data-from="PDP" data-to="SIEM" style="--d:550ms"><path d="M595,598 L607,601.7 C619,605.3 643,612.7 655,620 C667,627.3 667,634.7 667,642 C667,649.3 667,656.7 971,669 C1275,681.3 1883,698.7 2491,716" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e38" data-from="PAM" data-to="SIEM" style="--d:550ms"><path d="M2417,598 L2424.3,601.7 C2431.7,605.3 2446.3,612.7 2453.7,620 C2461,627.3 2461,634.7 2461,642 C2461,649.3 2461,656.7 2471.7,666.7 C2482.3,676.7 2503.7,689.3 2525,702" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e39" data-from="SSF" data-to="WIDP" style="--d:660ms"><path d="M2453,816 L2455.2,812.3 C2457.3,808.7 2461.7,801.3 2422,794 C2382.3,786.7 2298.7,779.3 2256.8,766.7 C2215,754 2215,736 2215,718 C2215,700 2215,682 2215,669.3 C2215,656.7 2215,649.3 2215,642 C2215,634.7 2215,627.3 2192,618.7 C2169,610 2123,600 2077,590" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e40" data-from="SSF" data-to="CIAM" style="--d:770ms"><path d="M2440,864 L2440,867.7 C2440,871.3 2440,878.7 2440,886 C2440,893.3 2440,900.7 2440,908 C2440,915.3 2440,922.7 2419.7,930 C2399.3,937.3 2358.7,944.7 2318,952" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-e solid" data-id="e41" data-from="SIEM" data-to="SSF" style="--d:660ms"><path d="M2497,734 L2475.5,740.3 C2454,746.7 2411,759.3 2389.5,769.3 C2368,779.3 2368,786.7 2373.7,794 C2379.3,801.3 2390.7,808.7 2402,816" marker-end="url(#appa-mmd-1-a)"/></g><g class="gf-n" data-id="EMP" tabindex="0" role="button" aria-label="Employees and contractors" style="--d:110ms"><rect class="gf-box" x="1350.5" y="150" width="183" height="32" rx="8"/><text class="gf-t" x="1442" y="169.8" text-anchor="middle">Employees and contractors</text></g><g class="gf-n" data-id="CUST" tabindex="0" role="button" aria-label="Customers" style="--d:110ms"><rect class="gf-box" x="951.5" y="150" width="87" height="32" rx="8"/><text class="gf-t" x="995" y="169.8" text-anchor="middle">Customers</text></g><g class="gf-n" data-id="PART" tabindex="0" role="button" aria-label="Partner users and partner systems" style="--d:110ms"><rect class="gf-box" x="1066.5" y="142" width="173" height="48" rx="8"/><text class="gf-t" x="1153" y="162" text-anchor="middle">Partner users and partner</text><text class="gf-t" x="1153" y="177.5" text-anchor="middle">systems</text></g><g class="gf-n" data-id="PAGT" tabindex="0" role="button" aria-label="Partner-operated AI agents" style="--d:110ms"><rect class="gf-box" x="2131" y="150" width="186" height="32" rx="8"/><text class="gf-t" x="2224" y="169.8" text-anchor="middle">Partner-operated AI agents</text></g><g class="gf-n" data-id="EDGE" tabindex="0" role="button" aria-label="CDN, WAF and DDoS protection" style="--d:220ms"><rect class="gf-box" x="268.5" y="278" width="143" height="48" rx="8"/><text class="gf-t" x="340" y="298" text-anchor="middle">CDN, WAF and DDoS</text><text class="gf-t" x="340" y="313.5" text-anchor="middle">protection</text></g><g class="gf-n" data-id="APIGW" tabindex="0" role="button" aria-label="API gateway - PEP coarse" style="--d:330ms"><rect class="gf-box" x="433" y="422" width="182" height="32" rx="8"/><text class="gf-t" x="524" y="441.8" text-anchor="middle">API gateway - PEP coarse</text></g><g class="gf-n" data-id="IAP" tabindex="0" role="button" aria-label="Identity-aware access proxy - workforce" style="--d:330ms"><rect class="gf-box" x="643.5" y="414" width="159" height="48" rx="8"/><text class="gf-t" x="723" y="434" text-anchor="middle">Identity-aware access</text><text class="gf-t" x="723" y="449.5" text-anchor="middle">proxy - workforce</text></g><g class="gf-n" data-id="WIDP" tabindex="0" role="button" aria-label="Workforce IdP and OP" style="--d:440ms"><rect class="gf-box" x="1926.5" y="558" width="155" height="32" rx="8"/><text class="gf-t" x="2004" y="577.8" text-anchor="middle">Workforce IdP and OP</text></g><g class="gf-n" data-id="WMFA" tabindex="0" role="button" aria-label="Phishing-resistant MFA and passkeys" style="--d:550ms"><rect class="gf-box" x="1817.5" y="694" width="187" height="48" rx="8"/><text class="gf-t" x="1911" y="714" text-anchor="middle">Phishing-resistant MFA and</text><text class="gf-t" x="1911" y="729.5" text-anchor="middle">passkeys</text></g><g class="gf-n" data-id="DIR" tabindex="0" role="button" aria-label="Directory: AD and cloud directory" style="--d:550ms"><rect class="gf-box" x="2032.5" y="694" width="161" height="48" rx="8"/><text class="gf-t" x="2113" y="714" text-anchor="middle">Directory: AD and cloud</text><text class="gf-t" x="2113" y="729.5" text-anchor="middle">directory</text></g><g class="gf-n" data-id="IGA" tabindex="0" role="button" aria-label="Identity governance - IGA and CIEM" style="--d:330ms"><rect class="gf-box" x="2032" y="414" width="180" height="48" rx="8"/><text class="gf-t" x="2122" y="434" text-anchor="middle">Identity governance - IGA</text><text class="gf-t" x="2122" y="449.5" text-anchor="middle">and CIEM</text></g><g class="gf-n" data-id="CIAM" tabindex="0" role="button" aria-label="Customer IdP, OP and AS" style="--d:770ms"><rect class="gf-box" x="2142" y="952" width="176" height="32" rx="8"/><text class="gf-t" x="2230" y="971.8" text-anchor="middle">Customer IdP, OP and AS</text></g><g class="gf-n" data-id="CMFA" tabindex="0" role="button" aria-label="Passkeys, OTP and risk engine" style="--d:880ms"><rect class="gf-box" x="36.5" y="1028" width="163" height="48" rx="8"/><text class="gf-t" x="118" y="1048" text-anchor="middle">Passkeys, OTP and risk</text><text class="gf-t" x="118" y="1063.5" text-anchor="middle">engine</text></g><g class="gf-n" data-id="CSTORE" tabindex="0" role="button" aria-label="Customer identity store" style="--d:880ms"><rect class="gf-box" x="2415" y="1036" width="162" height="32" rx="8"/><text class="gf-t" x="2496" y="1055.8" text-anchor="middle">Customer identity store</text></g><g class="gf-n" data-id="BROKER" tabindex="0" role="button" aria-label="Federation broker" style="--d:220ms"><rect class="gf-box" x="1775.5" y="286" width="127" height="32" rx="8"/><text class="gf-t" x="1839" y="305.8" text-anchor="middle">Federation broker</text></g><g class="gf-n" data-id="M2MAS" tabindex="0" role="button" aria-label="M2M authorization server" style="--d:220ms"><rect class="gf-box" x="1966" y="286" width="174" height="32" rx="8"/><text class="gf-t" x="2053" y="305.8" text-anchor="middle">M2M authorization server</text></g><g class="gf-n" data-id="PAM" tabindex="0" role="button" aria-label="PAM: vault, JIT elevation, session recording" style="--d:440ms"><rect class="gf-box" x="2277.5" y="550" width="181" height="48" rx="8"/><text class="gf-t" x="2368" y="570" text-anchor="middle">PAM: vault, JIT elevation,</text><text class="gf-t" x="2368" y="585.5" text-anchor="middle">session recording</text></g><g class="gf-n" data-id="BG" tabindex="0" role="button" aria-label="Break-glass procedure" style="--d:440ms"><rect class="gf-box" x="2486.5" y="558" width="155" height="32" rx="8"/><text class="gf-t" x="2564" y="577.8" text-anchor="middle">Break-glass procedure</text></g><g class="gf-n" data-id="PAP" tabindex="0" role="button" aria-label="Policy administration and policy repo" style="--d:550ms"><rect class="gf-box" x="115.5" y="694" width="173" height="48" rx="8"/><text class="gf-t" x="202" y="714" text-anchor="middle">Policy administration and</text><text class="gf-t" x="202" y="729.5" text-anchor="middle">policy repo</text></g><g class="gf-n" data-id="PDP" tabindex="0" role="button" aria-label="Policy decision service - PDP" style="--d:440ms"><rect class="gf-box" x="433" y="550" width="168" height="48" rx="8"/><text class="gf-t" x="517" y="570" text-anchor="middle">Policy decision service -</text><text class="gf-t" x="517" y="585.5" text-anchor="middle">PDP</text></g><g class="gf-n" data-id="REBAC" tabindex="0" role="button" aria-label="Relationship store - ReBAC" style="--d:550ms"><rect class="gf-box" x="317" y="702" width="182" height="32" rx="8"/><text class="gf-t" x="408" y="721.8" text-anchor="middle">Relationship store - ReBAC</text></g><g class="gf-n" data-id="TXS" tabindex="0" role="button" aria-label="Token exchange and transaction token service" style="--d:550ms"><rect class="gf-box" x="526.5" y="694" width="173" height="48" rx="8"/><text class="gf-t" x="613" y="714" text-anchor="middle">Token exchange and</text><text class="gf-t" x="613" y="729.5" text-anchor="middle">transaction token service</text></g><g class="gf-n" data-id="MESH" tabindex="0" role="button" aria-label="Service mesh data plane - PEP fine" style="--d:330ms"><rect class="gf-box" x="923" y="414" width="176" height="48" rx="8"/><text class="gf-t" x="1011" y="434" text-anchor="middle">Service mesh data plane -</text><text class="gf-t" x="1011" y="449.5" text-anchor="middle">PEP fine</text></g><g class="gf-n" data-id="SVC" tabindex="0" role="button" aria-label="Microservices" style="--d:440ms"><rect class="gf-box" x="1082.5" y="558" width="107" height="32" rx="8"/><text class="gf-t" x="1136" y="577.8" text-anchor="middle">Microservices</text></g><g class="gf-n" data-id="SPIRE" tabindex="0" role="button" aria-label="SPIRE server and agents" style="--d:220ms"><rect class="gf-box" x="873.5" y="286" width="173" height="32" rx="8"/><text class="gf-t" x="960" y="305.8" text-anchor="middle">SPIRE server and agents</text></g><g class="gf-n" data-id="AGT" tabindex="0" role="button" aria-label="Enterprise AI agents and MCP gateway" style="--d:220ms"><rect class="gf-box" x="1075" y="278" width="172" height="48" rx="8"/><text class="gf-t" x="1161" y="298" text-anchor="middle">Enterprise AI agents and</text><text class="gf-t" x="1161" y="313.5" text-anchor="middle">MCP gateway</text></g><g class="gf-n" data-id="LEGACY" tabindex="0" role="button" aria-label="Legacy applications - Kerberos, LDAP, SAML" style="--d:440ms"><rect class="gf-box" x="1345" y="550" width="160" height="48" rx="8"/><text class="gf-t" x="1425" y="570" text-anchor="middle">Legacy applications -</text><text class="gf-t" x="1425" y="585.5" text-anchor="middle">Kerberos, LDAP, SAML</text></g><g class="gf-n" data-id="ONPREMWL" tabindex="0" role="button" aria-label="On-premises workloads" style="--d:440ms"><rect class="gf-box" x="1533" y="558" width="162" height="32" rx="8"/><text class="gf-t" x="1614" y="577.8" text-anchor="middle">On-premises workloads</text></g><g class="gf-n" data-id="HSM" tabindex="0" role="button" aria-label="HSM and cloud KMS" style="--d:0ms"><rect class="gf-box" x="442" y="44" width="142" height="32" rx="8"/><text class="gf-t" x="513" y="63.8" text-anchor="middle">HSM and cloud KMS</text></g><g class="gf-n" data-id="PKI" tabindex="0" role="button" aria-label="Private PKI - root and issuing CAs" style="--d:110ms"><rect class="gf-box" x="435.5" y="142" width="155" height="48" rx="8"/><text class="gf-t" x="513" y="162" text-anchor="middle">Private PKI - root and</text><text class="gf-t" x="513" y="177.5" text-anchor="middle">issuing CAs</text></g><g class="gf-n" data-id="SECRETS" tabindex="0" role="button" aria-label="Secrets management" style="--d:110ms"><rect class="gf-box" x="682.5" y="150" width="147" height="32" rx="8"/><text class="gf-t" x="756" y="169.8" text-anchor="middle">Secrets management</text></g><g class="gf-n" data-id="SIEM" tabindex="0" role="button" aria-label="SIEM and ITDR" style="--d:550ms"><rect class="gf-box" x="2490.5" y="702" width="121" height="32" rx="8"/><text class="gf-t" x="2551" y="721.8" text-anchor="middle">SIEM and ITDR</text></g><g class="gf-n" data-id="SSF" tabindex="0" role="button" aria-label="Shared Signals transmitter and receiver" style="--d:660ms"><rect class="gf-box" x="2349.5" y="816" width="181" height="48" rx="8"/><text class="gf-t" x="2440" y="836" text-anchor="middle">Shared Signals transmitter</text><text class="gf-t" x="2440" y="851.5" text-anchor="middle">and receiver</text></g><g class="gf-n" data-id="AWSIAM" tabindex="0" role="button" aria-label="AWS IAM, STS and IAM Identity Center - per-account TB-5" style="--d:550ms"><rect class="gf-box" x="1373" y="686" width="170" height="64" rx="8"/><text class="gf-t" x="1458" y="706.2" text-anchor="middle">AWS IAM, STS and IAM</text><text class="gf-t" x="1458" y="721.8" text-anchor="middle">Identity Center -</text><text class="gf-t" x="1458" y="737.2" text-anchor="middle">per-account TB-5</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-appa-mmd-1", {"nodes": {"EMP": {"t": "Employees and contractors", "s": "", "d": ""}, "CUST": {"t": "Customers", "s": "", "d": ""}, "PART": {"t": "Partner users and partner systems", "s": "", "d": ""}, "PAGT": {"t": "Partner-operated AI agents", "s": "", "d": ""}, "EDGE": {"t": "CDN, WAF and DDoS protection", "s": "", "d": ""}, "APIGW": {"t": "API gateway - PEP coarse", "s": "", "d": ""}, "IAP": {"t": "Identity-aware access proxy - workforce", "s": "", "d": ""}, "WIDP": {"t": "Workforce IdP and OP", "s": "", "d": ""}, "WMFA": {"t": "Phishing-resistant MFA and passkeys", "s": "", "d": ""}, "DIR": {"t": "Directory: AD and cloud directory", "s": "", "d": ""}, "IGA": {"t": "Identity governance - IGA and CIEM", "s": "", "d": ""}, "CIAM": {"t": "Customer IdP, OP and AS", "s": "", "d": ""}, "CMFA": {"t": "Passkeys, OTP and risk engine", "s": "", "d": ""}, "CSTORE": {"t": "Customer identity store", "s": "", "d": ""}, "BROKER": {"t": "Federation broker", "s": "", "d": ""}, "M2MAS": {"t": "M2M authorization server", "s": "", "d": ""}, "PAM": {"t": "PAM: vault, JIT elevation, session recording", "s": "", "d": ""}, "BG": {"t": "Break-glass procedure", "s": "", "d": ""}, "PAP": {"t": "Policy administration and policy repo", "s": "", "d": ""}, "PDP": {"t": "Policy decision service - PDP", "s": "", "d": ""}, "REBAC": {"t": "Relationship store - ReBAC", "s": "", "d": ""}, "TXS": {"t": "Token exchange and transaction token service", "s": "", "d": ""}, "MESH": {"t": "Service mesh data plane - PEP fine", "s": "", "d": ""}, "SVC": {"t": "Microservices", "s": "", "d": ""}, "SPIRE": {"t": "SPIRE server and agents", "s": "", "d": ""}, "AGT": {"t": "Enterprise AI agents and MCP gateway", "s": "", "d": ""}, "LEGACY": {"t": "Legacy applications - Kerberos, LDAP, SAML", "s": "", "d": ""}, "ONPREMWL": {"t": "On-premises workloads", "s": "", "d": ""}, "HSM": {"t": "HSM and cloud KMS", "s": "", "d": ""}, "PKI": {"t": "Private PKI - root and issuing CAs", "s": "", "d": ""}, "SECRETS": {"t": "Secrets management", "s": "", "d": ""}, "SIEM": {"t": "SIEM and ITDR", "s": "", "d": ""}, "SSF": {"t": "Shared Signals transmitter and receiver", "s": "", "d": ""}, "AWSIAM": {"t": "AWS IAM, STS and IAM Identity Center - per-account TB-5", "s": "", "d": ""}}, "edges": [["e0", "EMP", "IAP", ""], ["e1", "EMP", "WIDP", ""], ["e2", "CUST", "EDGE", ""], ["e3", "EDGE", "CIAM", ""], ["e4", "PART", "BROKER", ""], ["e5", "PAGT", "M2MAS", ""], ["e6", "BROKER", "WIDP", ""], ["e7", "BROKER", "CIAM", ""], ["e8", "WIDP", "WMFA", ""], ["e9", "WIDP", "DIR", ""], ["e10", "IGA", "DIR", ""], ["e11", "IGA", "WIDP", ""], ["e12", "CIAM", "CMFA", ""], ["e13", "CIAM", "CSTORE", ""], ["e14", "EDGE", "APIGW", ""], ["e15", "APIGW", "PDP", ""], ["e16", "APIGW", "SVC", ""], ["e17", "IAP", "LEGACY", ""], ["e18", "IAP", "SVC", ""], ["e19", "MESH", "SVC", ""], ["e20", "MESH", "PDP", ""], ["e21", "PDP", "PAP", ""], ["e22", "PDP", "REBAC", ""], ["e23", "SVC", "TXS", ""], ["e24", "AGT", "TXS", ""], ["e25", "AGT", "MESH", ""], ["e26", "SPIRE", "MESH", ""], ["e27", "PKI", "SPIRE", ""], ["e28", "HSM", "PKI", ""], ["e29", "SECRETS", "SVC", ""], ["e30", "ONPREMWL", "AWSIAM", ""], ["e31", "SVC", "AWSIAM", ""], ["e32", "WIDP", "AWSIAM", ""], ["e33", "PAM", "AWSIAM", ""], ["e34", "PAM", "DIR", ""], ["e35", "WIDP", "SIEM", ""], ["e36", "CIAM", "SIEM", ""], ["e37", "PDP", "SIEM", ""], ["e38", "PAM", "SIEM", ""], ["e39", "SSF", "WIDP", ""], ["e40", "SSF", "CIAM", ""], ["e41", "SIEM", "SSF", ""]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "appa-mmd-1-a", "markerHl": "appa-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure A.1 — Enterprise One logical architecture (baseline). Nodes are logical roles; subgraphs are trust boundaries. Not all edges are shown; the flow catalogues in §7 and §8 are authoritative.</em></p>
+<h3 id="32-changes-from-the-conceptual-diagram-and-why">3.2 Changes from the conceptual diagram, and why</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single "Identity Provider" split into <strong>workforce IdP</strong> and <strong>customer IdP (CIAM)</strong></td>
+<td>AP-02: separate breach domains, different assurance, scale and privacy requirements.</td>
+</tr>
+<tr>
+<td><strong>Federation broker</strong> connects partners to <em>both</em> planes</td>
+<td>Partners include partner employees (workforce-like access to B2B portals) and partner systems; brokering isolates 500 heterogeneous IdPs from internal applications (Ch <a href="ch17.html">17</a>).</td>
+</tr>
+<tr>
+<td><strong>M2M authorization server</strong> added</td>
+<td>Partner systems and partner agents use client credentials with strong client authentication, not user federation (Ch <a href="ch34.html">34</a>).</td>
+</tr>
+<tr>
+<td>PEP shown in <strong>two places</strong>: API gateway (coarse) and service mesh/service (fine)</td>
+<td>Gateways cannot see resource-level context; fine-grained decisions happen near the data (Ch <a href="ch27.html">27</a>, <a href="ch45.html">45</a>).</td>
+</tr>
+<tr>
+<td><strong>Token exchange and transaction token service</strong> added</td>
+<td>Identity propagation through call chains and for agents (Ch <a href="ch15.html">15</a>, <a href="ch30.html">30</a>, <a href="ch52.html">52</a>).</td>
+</tr>
+<tr>
+<td><strong>SPIRE</strong> issues workload identities; <strong>PKI</strong> is upstream of SPIRE</td>
+<td>The conceptual "Machines → PKI" edge is refined: workloads obtain SVIDs by attestation, not by requesting certificates directly (Ch <a href="ch32.html">32</a>).</td>
+</tr>
+<tr>
+<td><strong>AWS IAM/STS</strong> shown as a per-account trust boundary</td>
+<td>AWS authorization is evaluated by AWS in each account; Enterprise One federates into it (Ch <a href="ch33.html">33</a>, <a href="ch58.html">58</a>).</td>
+</tr>
+<tr>
+<td><strong>Shared Signals</strong> added to security operations</td>
+<td>Session revocation and risk events flow between IdPs, SaaS and ITDR (Ch <a href="ch40a.html">40A</a>).</td>
+</tr>
+<tr>
+<td><strong>Identity-aware access proxy</strong> added for workforce access to legacy and internal web apps</td>
+<td>Zero Trust access without VPN-based network trust (Ch <a href="ch39.html">39</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-component-inventory">4. Component inventory</h2>
+<p>Logical role → reference deployable service. The <strong>reference choice</strong> is what the book's labs and reference implementation use; it is not a product recommendation, and alternatives are evaluated in the owning chapter. "L/D" indicates whether the component is a <strong>L</strong>ogical role only, a separately <strong>D</strong>eployable service, or both.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Component</th>
+<th>L/D</th>
+<th>Logical role(s)</th>
+<th>Reference choice (labs/reference impl.)</th>
+<th>Realistic alternatives</th>
+<th>Zone</th>
+<th>Owner chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Workforce IdP / OP</td>
+<td>D</td>
+<td>IdP, OP, SAML IdP</td>
+<td>Microsoft Entra ID (workforce); Keycloak in local labs</td>
+<td>Okta, Ping, Google Workspace</td>
+<td>TB-2W</td>
+<td>16, 17, 44</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>On-premises directory</td>
+<td>D</td>
+<td>Directory, KDC</td>
+<td>Active Directory (Samba AD DC in labs)</td>
+<td>—</td>
+<td>TB-6</td>
+<td>18, 44</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>Customer IdP / OP / AS (CIAM)</td>
+<td>D</td>
+<td>IdP, OP, AS</td>
+<td>Keycloak on EKS</td>
+<td>Commercial CIAM services</td>
+<td>TB-2C</td>
+<td>13–16</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>Customer identity store</td>
+<td>D</td>
+<td>Credential store, profile store</td>
+<td>PostgreSQL (Keycloak backing store)</td>
+<td>Managed CIAM store</td>
+<td>TB-2C</td>
+<td>6, 60</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Risk engine</td>
+<td>D/L</td>
+<td>PIP for authentication</td>
+<td>Rules + signals service (lab), IdP built-in risk</td>
+<td>Vendor fraud platforms</td>
+<td>TB-2C</td>
+<td>7, 40</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Federation broker</td>
+<td>D</td>
+<td>RP to partner IdPs, IdP to internal apps</td>
+<td>Keycloak broker realm</td>
+<td>Entra External ID, commercial brokers</td>
+<td>TB-7</td>
+<td>17</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td>M2M authorization server</td>
+<td>D/L</td>
+<td>AS for client credentials</td>
+<td>Keycloak (dedicated realm)</td>
+<td>Cloud provider AS</td>
+<td>TB-7</td>
+<td>34</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td>MFA and passkey services</td>
+<td>L</td>
+<td>Authenticator verification</td>
+<td>IdP-native WebAuthn and OTP</td>
+<td>—</td>
+<td>TB-2W / TB-2C</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td>AWS IAM Identity Center</td>
+<td>D</td>
+<td>Federation into AWS accounts</td>
+<td>AWS IAM Identity Center federated from C-01</td>
+<td>Direct SAML/OIDC federation per account</td>
+<td>TB-5</td>
+<td>33, 58</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>AWS IAM / STS</td>
+<td>D</td>
+<td>AS-like credential issuer; PDP for AWS APIs</td>
+<td>AWS IAM, STS</td>
+<td>—</td>
+<td>TB-5</td>
+<td>33</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>IGA platform</td>
+<td>D</td>
+<td>Governance, certification, CIEM</td>
+<td>Modelled in labs (SCIM + workflow); product-neutral</td>
+<td>Commercial IGA</td>
+<td>TB-2W</td>
+<td>41, 42</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>HR system</td>
+<td>D</td>
+<td>Authoritative source</td>
+<td>Simulated HRIS (labs)</td>
+<td>—</td>
+<td>External SaaS</td>
+<td>41</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td>PAM platform</td>
+<td>D</td>
+<td>Vault, JIT elevation, session recording</td>
+<td>Lab: Vault + JIT workflow; product-neutral</td>
+<td>Commercial PAM</td>
+<td>TB-8</td>
+<td>43</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td>Policy administration</td>
+<td>D</td>
+<td>PAP</td>
+<td>Git repository + CI policy pipeline</td>
+<td>Vendor PAP</td>
+<td>AUTHZ</td>
+<td>25</td>
+</tr>
+<tr>
+<td>C-15</td>
+<td>Policy decision service</td>
+<td>D</td>
+<td>PDP (AuthZEN interface)</td>
+<td>OPA (Rego) and Cedar</td>
+<td>Commercial PDPs</td>
+<td>AUTHZ</td>
+<td>26, 27</td>
+</tr>
+<tr>
+<td>C-16</td>
+<td>Relationship store</td>
+<td>D</td>
+<td>ReBAC PDP/PIP</td>
+<td>OpenFGA</td>
+<td>SpiceDB</td>
+<td>AUTHZ</td>
+<td>24</td>
+</tr>
+<tr>
+<td>C-17</td>
+<td>Token exchange / Txn-Token service</td>
+<td>D</td>
+<td>AS (token exchange), TTS</td>
+<td>Keycloak token exchange; custom TTS (lab)</td>
+<td>—</td>
+<td>AUTHZ</td>
+<td>15, 30</td>
+</tr>
+<tr>
+<td>C-18</td>
+<td>API gateway</td>
+<td>D</td>
+<td>PEP (coarse), token validation</td>
+<td>Envoy-based gateway</td>
+<td>AWS API Gateway, commercial gateways</td>
+<td>TB-0</td>
+<td>45</td>
+</tr>
+<tr>
+<td>C-19</td>
+<td>Identity-aware access proxy</td>
+<td>D</td>
+<td>PEP for workforce web access; SSH/TCP gateway for managed devices to unprivileged accounts (§13)</td>
+<td>Envoy + OIDC filter / oauth2-proxy (labs)</td>
+<td>Commercial ZTNA</td>
+<td>TB-0</td>
+<td>38, 39</td>
+</tr>
+<tr>
+<td>C-20</td>
+<td>EKS clusters</td>
+<td>D</td>
+<td>Runtime platform</td>
+<td>Amazon EKS (prod A, prod B, non-prod, platform)</td>
+<td>—</td>
+<td>TB-4</td>
+<td>59</td>
+</tr>
+<tr>
+<td>C-21</td>
+<td>Service mesh</td>
+<td>D</td>
+<td>PEP (fine), mTLS</td>
+<td>Istio (sidecar and ambient evaluated)</td>
+<td>Linkerd, Cilium</td>
+<td>TB-4</td>
+<td>36</td>
+</tr>
+<tr>
+<td>C-22</td>
+<td>SPIRE</td>
+<td>D</td>
+<td>Workload identity issuer</td>
+<td>SPIRE server (HA) + agents</td>
+<td>Istio CA, cloud-native only</td>
+<td>TB-4</td>
+<td>32</td>
+</tr>
+<tr>
+<td>C-23</td>
+<td>EKS Pod Identity / IRSA</td>
+<td>D</td>
+<td>Workload → AWS federation</td>
+<td>EKS Pod Identity (IRSA where required)</td>
+<td>—</td>
+<td>TB-4/TB-5</td>
+<td>33</td>
+</tr>
+<tr>
+<td>C-24</td>
+<td>IAM Roles Anywhere</td>
+<td>D</td>
+<td>On-prem workload → AWS</td>
+<td>IAM Roles Anywhere with private CA trust anchor</td>
+<td>—</td>
+<td>TB-6/TB-5</td>
+<td>33</td>
+</tr>
+<tr>
+<td>C-25</td>
+<td>Private PKI</td>
+<td>D</td>
+<td>Root CA (offline), issuing CAs</td>
+<td>Offline root in HSM; AWS Private CA and/or step-ca for issuing (labs)</td>
+<td>Vault PKI</td>
+<td>TB-9</td>
+<td>31</td>
+</tr>
+<tr>
+<td>C-26</td>
+<td>HSM / KMS</td>
+<td>D</td>
+<td>Key custody</td>
+<td>On-prem HSM pair; AWS KMS (and CloudHSM where required)</td>
+<td>—</td>
+<td>TB-9</td>
+<td>35</td>
+</tr>
+<tr>
+<td>C-27</td>
+<td>Secrets management</td>
+<td>D</td>
+<td>Secret store, dynamic secrets</td>
+<td>AWS Secrets Manager; Vault in labs; External Secrets Operator</td>
+<td>OpenBao</td>
+<td>TB-9</td>
+<td>35</td>
+</tr>
+<tr>
+<td>C-28</td>
+<td>cert-manager</td>
+<td>D</td>
+<td>Certificate automation in clusters</td>
+<td>cert-manager</td>
+<td>—</td>
+<td>TB-4</td>
+<td>31, 59</td>
+</tr>
+<tr>
+<td>C-29</td>
+<td>SIEM / ITDR</td>
+<td>D</td>
+<td>Detection, correlation</td>
+<td>Product-neutral; labs use OpenTelemetry → open-source search/analytics stack</td>
+<td>Commercial SIEM</td>
+<td>SECOPS</td>
+<td>53, 55</td>
+</tr>
+<tr>
+<td>C-30</td>
+<td>Shared Signals hub</td>
+<td>D</td>
+<td>SSF transmitter/receiver</td>
+<td>Lab implementation</td>
+<td>IdP-native SSF</td>
+<td>SECOPS</td>
+<td>40A</td>
+</tr>
+<tr>
+<td>C-31</td>
+<td>UEM / device management</td>
+<td>D</td>
+<td>Device identity issuance, posture</td>
+<td>Product-neutral</td>
+<td>—</td>
+<td>Devices</td>
+<td>31A</td>
+</tr>
+<tr>
+<td>C-32</td>
+<td>Network access control</td>
+<td>D</td>
+<td>802.1X authenticator / RADIUS</td>
+<td>RADIUS server (labs)</td>
+<td>—</td>
+<td>TB-6</td>
+<td>31A</td>
+</tr>
+<tr>
+<td>C-33</td>
+<td>CI/CD platform</td>
+<td>D</td>
+<td>Workload IdP for pipelines (OIDC tokens)</td>
+<td>GitHub Actions-style OIDC tokens federated to AWS</td>
+<td>GitLab, Jenkins with OIDC</td>
+<td>TB-5</td>
+<td>29</td>
+</tr>
+<tr>
+<td>C-34</td>
+<td>MCP gateway</td>
+<td>D</td>
+<td>PEP for agent tool calls; RS for MCP</td>
+<td>Lab implementation</td>
+<td>—</td>
+<td>TB-10</td>
+<td>52A</td>
+</tr>
+<tr>
+<td>C-35</td>
+<td>Agent runtime</td>
+<td>D</td>
+<td>Agent principals</td>
+<td>Lab agents (Python)</td>
+<td>—</td>
+<td>TB-10</td>
+<td>52</td>
+</tr>
+<tr>
+<td>C-36</td>
+<td>Verifiable credential issuer / verifier</td>
+<td>D</td>
+<td>Issuer, verifier</td>
+<td>Lab (OpenID4VCI / OpenID4VP)</td>
+<td>—</td>
+<td>TB-2C</td>
+<td>50</td>
+</tr>
+<tr>
+<td>C-37</td>
+<td>SCIM services</td>
+<td>D</td>
+<td>Provisioning endpoints</td>
+<td>SCIM 2.0 services (labs)</td>
+<td>—</td>
+<td>TB-2W</td>
+<td>19</td>
+</tr>
+<tr>
+<td>C-38</td>
+<td>Logging pipeline</td>
+<td>D</td>
+<td>Telemetry collection</td>
+<td>OpenTelemetry Collector; CloudTrail</td>
+<td>—</td>
+<td>SECOPS</td>
+<td>55</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-identity-categories">5. Identity categories</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Population</th>
+<th>Authoritative source</th>
+<th>Primary credential(s)</th>
+<th>Assurance target</th>
+<th>Identity plane / issuer</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employees</td>
+<td>10,000</td>
+<td>HR system (C-12)</td>
+<td>Device-bound passkeys on managed devices; hardware security keys for privileged roles</td>
+<td>AAL2 baseline; AAL3 for privileged</td>
+<td>Workforce (C-01, C-02)</td>
+<td>5, 8, 41, 44</td>
+</tr>
+<tr>
+<td>Contractors</td>
+<td>Subset of workforce (assume 1,500)</td>
+<td>Vendor management + sponsor</td>
+<td>Passkeys; time-bound accounts</td>
+<td>AAL2</td>
+<td>Workforce</td>
+<td>41, 42</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>2,000,000</td>
+<td>Self-registration with proofing for regulated products</td>
+<td>Passkeys (synced) preferred; password + OTP fallback; step-up for payments</td>
+<td>AAL1 browsing; AAL2 for payments and profile changes; IAL per product</td>
+<td>Customer (C-03)</td>
+<td>6–8, 11, 20</td>
+</tr>
+<tr>
+<td>Partner users</td>
+<td>Employees of 500 partners</td>
+<td>Partner IdPs</td>
+<td>Partner IdP credentials (federated); local fallback accounts discouraged</td>
+<td>FAL2 target for sensitive portals</td>
+<td>Broker (C-06)</td>
+<td>17, 48</td>
+</tr>
+<tr>
+<td>Privileged administrators</td>
+<td>~300</td>
+<td>HR + IGA role assignment</td>
+<td>Hardware security keys; PAM JIT elevation</td>
+<td>AAL3</td>
+<td>Workforce + PAM (C-13)</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Applications (OAuth/SAML clients)</td>
+<td>300 internal apps + external clients</td>
+<td>Application registry (CMDB) with owners</td>
+<td>Private Key JWT or mTLS client authentication; SAML metadata keys</td>
+<td>—</td>
+<td>Workforce IdP and CIAM</td>
+<td>13, 14, 29</td>
+</tr>
+<tr>
+<td>External APIs (resource servers)</td>
+<td>100</td>
+<td>API catalogue</td>
+<td>Resource server identifiers; protected resource metadata</td>
+<td>—</td>
+<td>CIAM/M2M AS</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>200</td>
+<td>Service catalogue + deployment manifests</td>
+<td>X.509-SVIDs and JWT-SVIDs (SPIRE)</td>
+<td>Attestation-based</td>
+<td>SPIRE (C-22)</td>
+<td>30, 32, 36</td>
+</tr>
+<tr>
+<td>Cloud workloads (AWS access)</td>
+<td>All EKS and non-EKS compute</td>
+<td>Infrastructure as code</td>
+<td>STS session credentials via EKS Pod Identity, IRSA, instance roles, IAM Roles Anywhere</td>
+<td>—</td>
+<td>AWS (C-10)</td>
+<td>33</td>
+</tr>
+<tr>
+<td>On-premises servers and workloads</td>
+<td>Assume ~2,000</td>
+<td>CMDB</td>
+<td>Machine certificates from private PKI; Kerberos service principals for legacy</td>
+<td>—</td>
+<td>PKI, AD</td>
+<td>18, 31</td>
+</tr>
+<tr>
+<td>Devices</td>
+<td>~17,000 managed</td>
+<td>UEM</td>
+<td>TPM-/secure-enclave-backed device certificates</td>
+<td>Attested</td>
+<td>UEM + PKI</td>
+<td>31A</td>
+</tr>
+<tr>
+<td>CI/CD identities</td>
+<td>Pipelines per repository</td>
+<td>Source control</td>
+<td>Platform-issued OIDC tokens federated to AWS (no stored cloud keys)</td>
+<td>—</td>
+<td>CI platform (C-33)</td>
+<td>29, 35</td>
+</tr>
+<tr>
+<td>Third-party integrations</td>
+<td>Several hundred clients</td>
+<td>Partner onboarding</td>
+<td>Client credentials with Private Key JWT or mTLS; sender-constrained tokens</td>
+<td>—</td>
+<td>M2M AS (C-07)</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Enterprise AI agents</td>
+<td>Tens of agent types, many instances</td>
+<td>Agent registry</td>
+<td>Workload identity (SVID) + delegated tokens via token exchange</td>
+<td>Delegation bounded by policy</td>
+<td>SPIRE + C-17</td>
+<td>52, 52A</td>
+</tr>
+<tr>
+<td>Customer-facing agent</td>
+<td>1 service, many sessions</td>
+<td>Agent registry</td>
+<td>Workload identity + customer-consented delegated token</td>
+<td>Customer step-up for sensitive actions</td>
+<td>CIAM + C-17</td>
+<td>52</td>
+</tr>
+<tr>
+<td>Partner-operated agents</td>
+<td>Per partner</td>
+<td>Partner onboarding</td>
+<td>Client credentials (partner organization identity) + agent identifier claims</td>
+<td>—</td>
+<td>M2M AS</td>
+<td>52A</td>
+</tr>
+<tr>
+<td>Verifiable credentials (holder-held)</td>
+<td>Optional customer onboarding path</td>
+<td>Issuers (government, banks)</td>
+<td>Wallet-held credentials (SD-JWT VC, mdoc)</td>
+<td>Per HAIP</td>
+<td>Verifier (C-36)</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-trust-boundaries">6. Trust boundaries</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Boundary</th>
+<th>What crosses it</th>
+<th>Primary controls</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TB-0</td>
+<td>Internet ↔ Enterprise One edge</td>
+<td>Browser and app traffic, API calls, federation redirects</td>
+<td>TLS 1.3, WAF, DDoS protection, token validation at gateway, rate limiting</td>
+<td>31, 45</td>
+</tr>
+<tr>
+<td>TB-1</td>
+<td>Edge ↔ identity endpoints</td>
+<td>Authorization requests, token requests, WebAuthn ceremonies</td>
+<td>PAR, PKCE, strict redirect URI matching, client authentication, bot defence</td>
+<td>13, 14</td>
+</tr>
+<tr>
+<td>TB-2W / TB-2C</td>
+<td>Workforce identity plane / customer identity plane</td>
+<td>Nothing directly; only via broker for specific partner cases</td>
+<td>Separate tenants, admins, keys and logs; no shared credentials</td>
+<td>4, 57</td>
+</tr>
+<tr>
+<td>TB-3</td>
+<td>Identity plane ↔ runtime plane</td>
+<td>Tokens and assertions issued to clients and resource servers</td>
+<td>Audience restriction, sender-constraining, short lifetimes, signing-key management</td>
+<td>12A, 14, 45</td>
+</tr>
+<tr>
+<td>TB-4</td>
+<td>Runtime trust domains (per environment: <code>prod.enterprise-one.example</code>, <code>nonprod.enterprise-one.example</code>)</td>
+<td>Service-to-service calls</td>
+<td>mTLS with SVIDs, mesh authorization policies, transaction tokens</td>
+<td>30, 32, 36</td>
+</tr>
+<tr>
+<td>TB-5</td>
+<td>AWS account boundaries</td>
+<td>Cross-account role assumption, federation into accounts</td>
+<td>IAM trust policies with conditions, SCPs, permission boundaries, IAM Identity Center</td>
+<td>33, 58</td>
+</tr>
+<tr>
+<td>TB-6</td>
+<td>On-premises ↔ cloud</td>
+<td>Directory synchronization, Kerberos-backed apps, on-prem workloads calling AWS</td>
+<td>Private connectivity, sync service hardening, IAM Roles Anywhere with private CA</td>
+<td>18, 33, 44</td>
+</tr>
+<tr>
+<td>TB-7</td>
+<td>Partner organizations ↔ Enterprise One</td>
+<td>Federated assertions, partner M2M calls, partner agent calls</td>
+<td>Federation metadata management, OpenID Federation for scaled trust (optional), mTLS/Private Key JWT, sender-constrained tokens</td>
+<td>17, 20, 34</td>
+</tr>
+<tr>
+<td>TB-8</td>
+<td>Privileged administration plane</td>
+<td>Administrative sessions to directories, cloud control planes, clusters</td>
+<td>Hardware-key AAL3, JIT elevation, session recording, privileged access workstations</td>
+<td>43</td>
+</tr>
+<tr>
+<td>TB-9</td>
+<td>Key custody</td>
+<td>Signing requests, CA issuance, KMS operations</td>
+<td>HSM/KMS, dual control for roots, separated key administrators, key usage logging</td>
+<td>31, 35</td>
+</tr>
+<tr>
+<td>TB-10</td>
+<td>AI agent sandbox ↔ tools and data</td>
+<td>Tool invocations, MCP requests, delegated tokens</td>
+<td>MCP gateway PEP, token audience binding, capability-scoped tokens, human approval for high-risk actions</td>
+<td>52, 52A</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="ifig gf-fig" id="fig-appa-mmd-2" aria-labelledby="fig-appa-mmd-2-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure A.2</div><div class="ifig-title" id="fig-appa-mmd-2-t">Simplified view of the principal trust boundaries on a single request path</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 1483 247" style="max-width:1542.3px;margin:0 auto" role="img" aria-label="Diagram: Simplified view of the principal trust boundaries on a single request path. Elements: Users, partners, agents; IdPs and authorization servers; Gateway PEP; Service A; Service B; AWS APIs; HSM and KMS"><defs><marker id="appa-mmd-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="appa-mmd-2-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="TB0z"><rect x="12" y="31" width="216" height="201" rx="12"/><text x="24" y="48"><tspan x="24" dy="0">TB-0 Internet</tspan></text></g><g class="gf-g" data-id="TB1z"><rect x="357" y="128" width="215" height="107" rx="12"/><text x="369" y="145"><tspan x="369" dy="0">TB-1 Identity endpoints</tspan></text></g><g class="gf-g" data-id="TB4z"><rect x="756" y="26" width="398" height="84" rx="12"/><text x="768" y="43"><tspan x="768" dy="0">TB-4 Trust domain prod.enterprise-one.example</tspan></text></g><g class="gf-g" data-id="TB3z"><rect x="357" y="12" width="825" height="112" rx="12"/><text x="369" y="29"><tspan x="369" dy="0">TB-3 Runtime plane</tspan></text></g><g class="gf-g" data-id="TB5z"><rect x="1328" y="13" width="143" height="97" rx="12"/><text x="1340" y="30"><tspan x="1340" dy="0">TB-5 AWS</tspan><tspan x="1340" dy="13">accounts</tspan></text></g><g class="gf-g" data-id="TB9z"><rect x="728" y="143" width="191" height="84" rx="12"/><text x="740" y="160"><tspan x="740" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="U" data-to="IDP" style="--d:110ms"><path d="M200,175 L204.7,175 C209.3,175 218.7,175 234,175 C249.3,175 270.7,175 292.2,175 C313.7,175 335.3,175 350.8,175.7 C366.3,176.3 375.7,177.7 385,179" marker-end="url(#appa-mmd-2-a)"/><text x="292" y="179" text-anchor="middle">authenticate</text></g><g class="gf-e solid" data-id="e1" data-from="IDP" data-to="U" style="--d:110ms"><path d="M385,201 L380.3,201.8 C375.7,202.7 366.3,204.3 350.8,205.2 C335.3,206 313.7,206 292.2,206 C270.7,206 249.3,206 230,203.5 C210.7,201 193.3,196 176,191" marker-end="url(#appa-mmd-2-a)"/><text x="292" y="210" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="e2" data-from="U" data-to="GW" style="--d:110ms"><path d="M137,159 L152.2,144.7 C167.3,130.3 197.7,101.7 223.5,87.3 C249.3,73 270.7,73 292.2,73 C313.7,73 335.3,73 355.3,73 C375.3,73 393.7,73 412,73" marker-end="url(#appa-mmd-2-a)"/><text x="292" y="77" text-anchor="middle">token</text></g><g class="gf-e solid" data-id="e3" data-from="GW" data-to="S1" style="--d:220ms"><path d="M516,73 L525.3,73 C534.7,73 553.3,73 575.7,73 C598,73 624,73 650,73 C676,73 702,73 719.7,73 C737.3,73 746.7,73 758.2,73 C769.7,73 783.3,73 797,73" marker-end="url(#appa-mmd-2-a)"/><text x="650" y="77" text-anchor="middle">mTLS + txn token</text></g><g class="gf-e solid" data-id="e4" data-from="S1" data-to="S2" style="--d:330ms"><path d="M877,73 L883.8,73 C890.7,73 904.3,73 921.8,73 C939.3,73 960.7,73 982,73 C1003.3,73 1024.7,73 1046,73" marker-end="url(#appa-mmd-2-a)"/><text x="982" y="77" text-anchor="middle">mTLS SVID</text></g><g class="gf-e solid" data-id="e5" data-from="S2" data-to="AWS" style="--d:440ms"><path d="M1126,73 L1130.7,73 C1135.3,73 1144.7,73 1154,73 C1163.3,73 1172.7,73 1189.5,73 C1206.3,73 1230.7,73 1255,73 C1279.3,73 1303.7,73 1320.5,73 C1337.3,73 1346.7,73 1356,73" marker-end="url(#appa-mmd-2-a)"/><text x="1255" y="77" text-anchor="middle">STS credentials</text></g><g class="gf-e dotted" data-id="e6" data-from="IDP" data-to="K" style="--d:220ms"><path d="M544,190 L548.7,190 C553.3,190 562.7,190 580.3,190 C598,190 624,190 650,190 C676,190 702,190 719.7,190 C737.3,190 746.7,190 756,190 C765.3,190 774.7,190 784,190" marker-end="url(#appa-mmd-2-a)"/><text x="650" y="194" text-anchor="middle">sign</text></g><g class="gf-n" data-id="U" tabindex="0" role="button" aria-label="Users, partners, agents" style="--d:0ms"><rect class="gf-box" x="40" y="159" width="160" height="32" rx="8"/><text class="gf-t" x="120" y="178.8" text-anchor="middle">Users, partners, agents</text></g><g class="gf-n" data-id="IDP" tabindex="0" role="button" aria-label="IdPs and authorization servers" style="--d:110ms"><rect class="gf-box" x="384.5" y="166" width="159" height="48" rx="8"/><text class="gf-t" x="464" y="186" text-anchor="middle">IdPs and authorization</text><text class="gf-t" x="464" y="201.5" text-anchor="middle">servers</text></g><g class="gf-n" data-id="GW" tabindex="0" role="button" aria-label="Gateway PEP" style="--d:110ms"><rect class="gf-box" x="412" y="57" width="104" height="32" rx="8"/><text class="gf-t" x="464" y="76.8" text-anchor="middle">Gateway PEP</text></g><g class="gf-n" data-id="S1" tabindex="0" role="button" aria-label="Service A" style="--d:220ms"><rect class="gf-box" x="797" y="57" width="80" height="32" rx="8"/><text class="gf-t" x="837" y="76.8" text-anchor="middle">Service A</text></g><g class="gf-n" data-id="S2" tabindex="0" role="button" aria-label="Service B" style="--d:330ms"><rect class="gf-box" x="1046" y="57" width="80" height="32" rx="8"/><text class="gf-t" x="1086" y="76.8" text-anchor="middle">Service B</text></g><g class="gf-n" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs" style="--d:440ms"><rect class="gf-box" x="1356.5" y="57" width="87" height="32" rx="8"/><text class="gf-t" x="1400" y="76.8" text-anchor="middle">AWS APIs</text></g><g class="gf-n" data-id="K" tabindex="0" role="button" aria-label="HSM and KMS" style="--d:220ms"><rect class="gf-box" x="783.5" y="174" width="107" height="32" rx="8"/><text class="gf-t" x="837" y="193.8" text-anchor="middle">HSM and KMS</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-appa-mmd-2", {"nodes": {"U": {"t": "Users, partners, agents", "s": "", "d": ""}, "IDP": {"t": "IdPs and authorization servers", "s": "", "d": ""}, "GW": {"t": "Gateway PEP", "s": "", "d": ""}, "S1": {"t": "Service A", "s": "", "d": ""}, "S2": {"t": "Service B", "s": "", "d": ""}, "AWS": {"t": "AWS APIs", "s": "", "d": ""}, "K": {"t": "HSM and KMS", "s": "", "d": ""}}, "edges": [["e0", "U", "IDP", "authenticate"], ["e1", "IDP", "U", "tokens"], ["e2", "U", "GW", "token"], ["e3", "GW", "S1", "mTLS + txn token"], ["e4", "S1", "S2", "mTLS SVID"], ["e5", "S2", "AWS", "STS credentials"], ["e6", "IDP", "K", "sign"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "appa-mmd-2-a", "markerHl": "appa-mmd-2-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure A.2 — Simplified view of the principal trust boundaries on a single request path.</em></p>
+<hr />
+<h2 id="7-authentication-flow-catalogue-baseline">7. Authentication flow catalogue (baseline)</h2>
+<p>Each flow is specified at message level in its owning chapter. Assurance targets refer to NIST SP 800-63-4 levels.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Flow</th>
+<th>Principal → verifier</th>
+<th>Protocol(s)</th>
+<th>Credential / proof</th>
+<th>Assurance</th>
+<th>Owner ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF-01</td>
+<td>Workforce browser SSO to modern apps</td>
+<td>Employee → C-01</td>
+<td>OIDC authorization code + PKCE</td>
+<td>Device-bound passkey</td>
+<td>AAL2</td>
+<td>16, 17</td>
+</tr>
+<tr>
+<td>AF-02</td>
+<td>Workforce SSO to SAML applications</td>
+<td>Employee → C-01</td>
+<td>SAML 2.0 Web Browser SSO (SP-initiated)</td>
+<td>Device-bound passkey at IdP</td>
+<td>AAL2</td>
+<td>12</td>
+</tr>
+<tr>
+<td>AF-03</td>
+<td>Workforce access to Kerberos/LDAP legacy apps</td>
+<td>Employee → C-02</td>
+<td>Kerberos (with modernization path via IAP)</td>
+<td>Windows sign-in / smart card / passkey</td>
+<td>AAL2</td>
+<td>18, 39</td>
+</tr>
+<tr>
+<td>AF-04</td>
+<td>Customer web and app sign-in</td>
+<td>Customer → C-03</td>
+<td>OIDC code + PKCE; PAR; DPoP-bound tokens for the mobile app</td>
+<td>Synced passkey; password + OTP fallback</td>
+<td>AAL1/AAL2</td>
+<td>8, 14, 16, 46</td>
+</tr>
+<tr>
+<td>AF-05</td>
+<td>Customer step-up for payment authorization</td>
+<td>Customer → C-03</td>
+<td>RFC 9470 challenge; RAR for transaction details; CIBA for decoupled approval</td>
+<td>Passkey user verification</td>
+<td>AAL2 + transaction binding</td>
+<td>7, 15, 20</td>
+</tr>
+<tr>
+<td>AF-06</td>
+<td>Partner user federated sign-in</td>
+<td>Partner user → partner IdP → C-06 → app</td>
+<td>SAML or OIDC upstream; OIDC downstream</td>
+<td>Partner credential</td>
+<td>FAL2 target</td>
+<td>17, 48</td>
+</tr>
+<tr>
+<td>AF-07</td>
+<td>Privileged administrator elevation</td>
+<td>Admin → C-01 → C-13</td>
+<td>OIDC + PAM JIT; AWS via IAM Identity Center</td>
+<td>Hardware security key</td>
+<td>AAL3</td>
+<td>43</td>
+</tr>
+<tr>
+<td>AF-08</td>
+<td>Device network access</td>
+<td>Device → C-32</td>
+<td>IEEE 802.1X / EAP-TLS</td>
+<td>TPM-backed device certificate</td>
+<td>Attested</td>
+<td>31A</td>
+</tr>
+<tr>
+<td>AF-09</td>
+<td>Workload identity issuance</td>
+<td>Workload → C-22</td>
+<td>SPIFFE Workload API; node and workload attestation</td>
+<td>Platform attestation</td>
+<td>—</td>
+<td>32</td>
+</tr>
+<tr>
+<td>AF-10</td>
+<td>EKS workload → AWS APIs</td>
+<td>Pod → C-10</td>
+<td>EKS Pod Identity (or IRSA: projected token → STS AssumeRoleWithWebIdentity)</td>
+<td>Projected service account token</td>
+<td>—</td>
+<td>33</td>
+</tr>
+<tr>
+<td>AF-11</td>
+<td>On-prem workload → AWS APIs</td>
+<td>Server → C-10</td>
+<td>IAM Roles Anywhere (X.509 → temporary credentials)</td>
+<td>Private-PKI certificate</td>
+<td>—</td>
+<td>33</td>
+</tr>
+<tr>
+<td>AF-12</td>
+<td>Service-to-service call</td>
+<td>Service A → Service B</td>
+<td>mTLS with X.509-SVIDs; JWT-SVID or Txn-Token for request context</td>
+<td>SVID</td>
+<td>—</td>
+<td>30, 36</td>
+</tr>
+<tr>
+<td>AF-13</td>
+<td>Partner system → Enterprise One API</td>
+<td>Partner client → C-07 → API</td>
+<td>OAuth client credentials; Private Key JWT or mTLS client auth; mTLS- or DPoP-bound access token</td>
+<td>Client key</td>
+<td>—</td>
+<td>34, 45</td>
+</tr>
+<tr>
+<td>AF-14</td>
+<td>CI/CD pipeline → AWS</td>
+<td>Pipeline → C-10</td>
+<td>OIDC token from CI platform → STS AssumeRoleWithWebIdentity</td>
+<td>CI-issued OIDC token</td>
+<td>—</td>
+<td>29, 33</td>
+</tr>
+<tr>
+<td>AF-15</td>
+<td>Enterprise agent acting for an employee</td>
+<td>Agent → C-17 → tool/API</td>
+<td>Agent SVID + token exchange (subject = employee, actor = agent)</td>
+<td>SVID + employee's delegated token</td>
+<td>Bounded delegation</td>
+<td>52</td>
+</tr>
+<tr>
+<td>AF-16</td>
+<td>Customer-facing agent acting for a customer</td>
+<td>Agent → C-03/C-17 → API</td>
+<td>Customer consent (OAuth) + token exchange; step-up for sensitive actions</td>
+<td>Customer-delegated token</td>
+<td>AAL2 for sensitive actions</td>
+<td>52</td>
+</tr>
+<tr>
+<td>AF-17</td>
+<td>MCP client → MCP server</td>
+<td>Agent host → C-34</td>
+<td>MCP authorization (OAuth 2.1 profile, RFC 9728 discovery, resource indicators)</td>
+<td>Audience-bound access token</td>
+<td>—</td>
+<td>52A</td>
+</tr>
+<tr>
+<td>AF-18</td>
+<td>Customer onboarding with a wallet credential</td>
+<td>Customer wallet → C-36</td>
+<td>OpenID4VP with SD-JWT VC or mdoc (HAIP)</td>
+<td>Holder key binding</td>
+<td>Per HAIP / IAL target</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="71-representative-sequence-af-04-customer-mobile-sign-in-with-dpop">7.1 Representative sequence — AF-04 customer mobile sign-in with DPoP</h3>
+<figure class="ifig gf-fig" id="fig-appa-mmd-3" aria-labelledby="fig-appa-mmd-3-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure A.3</div><div class="ifig-title" id="fig-appa-mmd-3-t">Baseline for AF-04 (specified fully in Chapters [8](ch08.html), [14](ch14.html) and [46](ch46.html))</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 910" role="img" aria-label="Sequence diagram: Baseline for AF-04 (specified fully in Chapters [8](ch08.html), [14](ch14.html) and [46](ch46.html)). Participants: Mobile app (public client), System browser, CIAM AS/OP (C-03), Payments API (RS)."><defs><marker id="appa-mmd-3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="appa-mmd-3-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="904"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="904"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="904"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="904"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="30.5" text-anchor="middle">Mobile app</text><text class="sq-hs" x="124.5" y="46" text-anchor="middle">public client</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="37.2" text-anchor="middle">System browser</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="30.5" text-anchor="middle">CIAM AS/OP</text><text class="sq-hs" x="558.5" y="46" text-anchor="middle">C-03</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">Payments API</text><text class="sq-hs" x="775.5" y="46" text-anchor="middle">RS</text></g><g class="sq-i sq-n" data-step="0" data-y="98.5"><rect x="16" y="81" width="258.5" height="39" rx="6"/><text class="sq-l" x="145.2" y="96.5" text-anchor="middle">Generate PKCE verifier and DPoP key pair</text><text class="sq-l" x="145.2" y="110" text-anchor="middle">(non-exportable)</text></g><g class="sq-i sq-m" data-step="1" data-x1="124.5" data-x2="558.5" data-y="155.5"><text class="sq-l" x="341.5" y="146" text-anchor="middle">POST /par (client_id, redirect_uri, scope, code_challenge, dpop_jkt)</text><line x1="134.5" y1="155.5" x2="557" y2="155.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="124.5" cy="155.5" r="9"/><text class="sq-nt" x="124.5" y="159.1" text-anchor="middle">1</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="558.5" data-x2="124.5" data-y="193"><text class="sq-l" x="341.5" y="183.5" text-anchor="middle">201 request_uri, expires_in</text><line x1="548.5" y1="193" x2="126" y2="193" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="558.5" cy="193" r="9"/><text class="sq-nt" x="558.5" y="196.6" text-anchor="middle">2</text></g><g class="sq-i sq-m" data-step="3" data-x1="124.5" data-x2="341.5" data-y="244"><text class="sq-l" x="233" y="221" text-anchor="middle">Open</text><text class="sq-l" x="233" y="234.5" text-anchor="middle">/authorize?client_id=...&amp;request_uri=...</text><line x1="134.5" y1="244" x2="340" y2="244" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="124.5" cy="244" r="9"/><text class="sq-nt" x="124.5" y="247.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="4" data-x1="341.5" data-x2="558.5" data-y="281.5"><text class="sq-l" x="450" y="272" text-anchor="middle">GET /authorize</text><line x1="351.5" y1="281.5" x2="557" y2="281.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="341.5" cy="281.5" r="9"/><text class="sq-nt" x="341.5" y="285.1" text-anchor="middle">4</text></g><g class="sq-i sq-m" data-step="5" data-x1="558.5" data-x2="341.5" data-y="332.5"><text class="sq-l" x="450" y="309.5" text-anchor="middle">WebAuthn get() challenge (RP ID</text><text class="sq-l" x="450" y="323" text-anchor="middle">enterprise-one.example)</text><line x1="548.5" y1="332.5" x2="343" y2="332.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="558.5" cy="332.5" r="9"/><text class="sq-nt" x="558.5" y="336.1" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="6" data-x1="341.5" data-x2="558.5" data-y="383.5"><text class="sq-l" x="450" y="360.5" text-anchor="middle">Assertion (signed challenge,</text><text class="sq-l" x="450" y="374" text-anchor="middle">authenticator data)</text><line x1="351.5" y1="383.5" x2="557" y2="383.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="341.5" cy="383.5" r="9"/><text class="sq-nt" x="341.5" y="387.1" text-anchor="middle">6</text></g><g class="sq-i sq-n" data-step="7" data-y="417"><rect x="408.5" y="399.5" width="300" height="39" rx="6"/><text class="sq-l" x="558.5" y="415" text-anchor="middle">Verify signature, origin, RP ID hash, UV flag, sign</text><text class="sq-l" x="558.5" y="428.5" text-anchor="middle">count policy</text></g><g class="sq-i sq-m dotted" data-step="8" data-x1="558.5" data-x2="341.5" data-y="487.5"><text class="sq-l" x="450" y="464.5" text-anchor="middle">302 to app redirect_uri with code,</text><text class="sq-l" x="450" y="478" text-anchor="middle">state, iss</text><line x1="548.5" y1="487.5" x2="343" y2="487.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="558.5" cy="487.5" r="9"/><text class="sq-nt" x="558.5" y="491.1" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="9" data-x1="341.5" data-x2="124.5" data-y="525"><text class="sq-l" x="233" y="515.5" text-anchor="middle">code, state, iss</text><line x1="331.5" y1="525" x2="126" y2="525" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="341.5" cy="525" r="9"/><text class="sq-nt" x="341.5" y="528.6" text-anchor="middle">8</text></g><g class="sq-i sq-n" data-step="10" data-y="551.8"><rect x="16" y="541" width="258.5" height="25.5" rx="6"/><text class="sq-l" x="145.2" y="556.5" text-anchor="middle">Validate state and iss (RFC 9207)</text></g><g class="sq-i sq-m" data-step="11" data-x1="124.5" data-x2="558.5" data-y="602"><text class="sq-l" x="341.5" y="592.5" text-anchor="middle">POST /token (code, code_verifier) + DPoP proof header</text><line x1="134.5" y1="602" x2="557" y2="602" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="124.5" cy="602" r="9"/><text class="sq-nt" x="124.5" y="605.6" text-anchor="middle">9</text></g><g class="sq-i sq-n" data-step="12" data-y="628.8"><rect x="408.5" y="618" width="300" height="25.5" rx="6"/><text class="sq-l" x="558.5" y="633.5" text-anchor="middle">Verify PKCE, DPoP proof signature, htm, htu, iat, jti</text></g><g class="sq-i sq-m dotted" data-step="13" data-x1="558.5" data-x2="124.5" data-y="679"><text class="sq-l" x="341.5" y="669.5" text-anchor="middle">access_token (cnf.jkt), refresh_token (DPoP-bound), id_token</text><line x1="548.5" y1="679" x2="126" y2="679" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="558.5" cy="679" r="9"/><text class="sq-nt" x="558.5" y="682.6" text-anchor="middle">10</text></g><g class="sq-i sq-m" data-step="14" data-x1="124.5" data-x2="775.5" data-y="716.5"><text class="sq-l" x="450" y="707" text-anchor="middle">GET /accounts + Authorization DPoP token + DPoP proof (ath)</text><line x1="134.5" y1="716.5" x2="774" y2="716.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="124.5" cy="716.5" r="9"/><text class="sq-nt" x="124.5" y="720.1" text-anchor="middle">11</text></g><g class="sq-i sq-n" data-step="15" data-y="750"><rect x="625.5" y="732.5" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="748" text-anchor="middle">Validate token signature, iss, aud, exp,</text><text class="sq-l" x="754.8" y="761.5" text-anchor="middle">scope, cnf.jkt matches proof key</text></g><g class="sq-i sq-m dotted" data-step="16" data-x1="775.5" data-x2="124.5" data-y="807"><text class="sq-l" x="450" y="797.5" text-anchor="middle">200 accounts</text><line x1="765.5" y1="807" x2="126" y2="807" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="775.5" cy="807" r="9"/><text class="sq-nt" x="775.5" y="810.6" text-anchor="middle">12</text></g><g class="sq-i sq-m warn" data-step="17" data-x1="124.5" data-x2="775.5" data-y="844.5"><text class="sq-l" x="450" y="835" text-anchor="middle">Replayed proof (same jti)</text><line x1="134.5" y1="844.5" x2="774" y2="844.5" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="124.5" cy="844.5" r="9"/><text class="sq-nt" x="124.5" y="848.1" text-anchor="middle">13</text></g><g class="sq-i sq-m warn dotted" data-step="18" data-x1="775.5" data-x2="124.5" data-y="882"><text class="sq-l" x="450" y="872.5" text-anchor="middle">401 invalid_dpop_proof</text><line x1="765.5" y1="882" x2="126" y2="882" marker-end="url(#appa-mmd-3-a)"/><circle class="sq-num" cx="775.5" cy="882" r="9"/><text class="sq-nt" x="775.5" y="885.6" text-anchor="middle">14</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-appa-mmd-3", {"steps": [{"k": "Note", "d": "Over Mobile app: Generate PKCE verifier and DPoP key pair (non-exportable)", "w": false}, {"k": "Step 1", "d": "Mobile app → CIAM AS/OP: POST /par (client_id, redirect_uri, scope, code_challenge, dpop_jkt)", "w": false}, {"k": "Step 2", "d": "CIAM AS/OP → Mobile app: 201 request_uri, expires_in", "w": false}, {"k": "Step 3", "d": "Mobile app → System browser: Open /authorize?client_id=...&request_uri=...", "w": false}, {"k": "Step 4", "d": "System browser → CIAM AS/OP: GET /authorize", "w": false}, {"k": "Step 5", "d": "CIAM AS/OP → System browser: WebAuthn get() challenge (RP ID enterprise-one.example)", "w": false}, {"k": "Step 6", "d": "System browser → CIAM AS/OP: Assertion (signed challenge, authenticator data)", "w": false}, {"k": "Note", "d": "Over CIAM AS/OP: Verify signature, origin, RP ID hash, UV flag, sign count policy", "w": false}, {"k": "Step 7", "d": "CIAM AS/OP → System browser: 302 to app redirect_uri with code, state, iss", "w": false}, {"k": "Step 8", "d": "System browser → Mobile app: code, state, iss", "w": false}, {"k": "Note", "d": "Over Mobile app: Validate state and iss (RFC 9207)", "w": false}, {"k": "Step 9", "d": "Mobile app → CIAM AS/OP: POST /token (code, code_verifier) + DPoP proof header", "w": false}, {"k": "Note", "d": "Over CIAM AS/OP: Verify PKCE, DPoP proof signature, htm, htu, iat, jti", "w": false}, {"k": "Step 10", "d": "CIAM AS/OP → Mobile app: access_token (cnf.jkt), refresh_token (DPoP-bound), id_token", "w": false}, {"k": "Step 11", "d": "Mobile app → Payments API: GET /accounts + Authorization DPoP token + DPoP proof (ath)", "w": false}, {"k": "Note", "d": "Over Payments API: Validate token signature, iss, aud, exp, scope, cnf.jkt matches proof key", "w": false}, {"k": "Step 12", "d": "Payments API → Mobile app: 200 accounts", "w": false}, {"k": "Step 13", "d": "Mobile app → Payments API: Replayed proof (same jti)", "w": true}, {"k": "Step 14", "d": "Payments API → Mobile app: 401 invalid_dpop_proof", "w": true}], "intro": "14 steps between 4 participants, with 5 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure A.3 — Baseline for AF-04 (specified fully in Chapters <a href="ch08.html">8</a>, <a href="ch14.html">14</a> and <a href="ch46.html">46</a>). Message details are indicative until the owning chapters are completed.</em></p>
+<h3 id="72-representative-sequence-af-09af-10-workload-identity-to-aws">7.2 Representative sequence — AF-09/AF-10 workload identity to AWS</h3>
+<figure class="ifig gf-fig" id="fig-appa-mmd-4" aria-labelledby="fig-appa-mmd-4-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure A.4</div><div class="ifig-title" id="fig-appa-mmd-4-t">Workload identity is established once by attestation and then used for two different purposes</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 688" role="img" aria-label="Sequence diagram: Workload identity is established once by attestation and then used for two different purposes. Participants: Workload pod, SPIRE Agent (node), SPIRE Server, EKS Pod Identity agent, EKS Auth API and IAM."><defs><marker id="appa-mmd-4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="appa-mmd-4-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="102.8" y1="59" x2="102.8" y2="682"/><line class="sq-life" x1="276.4" y1="59" x2="276.4" y2="682"/><line class="sq-life" x1="450" y1="59" x2="450" y2="682"/><line class="sq-life" x1="623.6" y1="59" x2="623.6" y2="682"/><line class="sq-life" x1="797.2" y1="59" x2="797.2" y2="682"/><g class="sq-head"><rect x="22" y="10" width="161.6" height="49" rx="9"/><text class="sq-hn" x="102.8" y="38.2" text-anchor="middle">Workload pod</text></g><g class="sq-head"><rect x="195.6" y="10" width="161.6" height="49" rx="9"/><text class="sq-hn" x="276.4" y="31.5" text-anchor="middle">SPIRE Agent</text><text class="sq-hs" x="276.4" y="47" text-anchor="middle">node</text></g><g class="sq-head"><rect x="369.2" y="10" width="161.6" height="49" rx="9"/><text class="sq-hn" x="450" y="38.2" text-anchor="middle">SPIRE Server</text></g><g class="sq-head"><rect x="542.8" y="10" width="161.6" height="49" rx="9"/><text class="sq-hn" x="623.6" y="30.5" text-anchor="middle">EKS Pod Identity</text><text class="sq-hn" x="623.6" y="46" text-anchor="middle">agent</text></g><g class="sq-head"><rect x="716.4" y="10" width="161.6" height="49" rx="9"/><text class="sq-hn" x="797.2" y="38.2" text-anchor="middle">EKS Auth API and IAM</text></g><g class="sq-i sq-n" data-step="0" data-y="93.8"><rect x="206.4" y="83" width="313.6" height="25.5" rx="6"/><text class="sq-l" x="363.2" y="98.5" text-anchor="middle">Node attestation (platform evidence) at agent start</text></g><g class="sq-i sq-m" data-step="1" data-x1="276.4" data-x2="450" data-y="157.5"><text class="sq-l" x="363.2" y="134.5" text-anchor="middle">Attest node, request authorized</text><text class="sq-l" x="363.2" y="148" text-anchor="middle">entries</text><line x1="286.4" y1="157.5" x2="448.5" y2="157.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="276.4" cy="157.5" r="9"/><text class="sq-nt" x="276.4" y="161.1" text-anchor="middle">1</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="450" data-x2="276.4" data-y="208.5"><text class="sq-l" x="363.2" y="185.5" text-anchor="middle">Agent SVID + registration entries</text><text class="sq-l" x="363.2" y="199" text-anchor="middle">for this node</text><line x1="440" y1="208.5" x2="277.9" y2="208.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="450" cy="208.5" r="9"/><text class="sq-nt" x="450" y="212.1" text-anchor="middle">2</text></g><g class="sq-i sq-m" data-step="3" data-x1="102.8" data-x2="276.4" data-y="259.5"><text class="sq-l" x="189.6" y="236.5" text-anchor="middle">Workload API FetchX509SVID</text><text class="sq-l" x="189.6" y="250" text-anchor="middle">(Unix domain socket)</text><line x1="112.8" y1="259.5" x2="274.9" y2="259.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="102.8" cy="259.5" r="9"/><text class="sq-nt" x="102.8" y="263.1" text-anchor="middle">3</text></g><g class="sq-i sq-n" data-step="4" data-y="293"><rect x="146.2" y="275.5" width="260.4" height="39" rx="6"/><text class="sq-l" x="276.4" y="291" text-anchor="middle">Workload attestation via kernel and</text><text class="sq-l" x="276.4" y="304.5" text-anchor="middle">Kubernetes selectors</text></g><g class="sq-i sq-m dotted" data-step="5" data-x1="276.4" data-x2="102.8" data-y="377"><text class="sq-l" x="189.6" y="340.5" text-anchor="middle">X.509-SVID</text><text class="sq-l" x="189.6" y="354" text-anchor="middle">spiffe://prod.enterprise-one.example/ns/payments/sa/ledger</text><text class="sq-l" x="189.6" y="367.5" text-anchor="middle">+ trust bundle</text><line x1="266.4" y1="377" x2="104.3" y2="377" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="276.4" cy="377" r="9"/><text class="sq-nt" x="276.4" y="380.6" text-anchor="middle">4</text></g><g class="sq-i sq-m" data-step="6" data-x1="102.8" data-x2="623.6" data-y="414.5"><text class="sq-l" x="363.2" y="405" text-anchor="middle">Credential request with projected service account token (SDK credential provider)</text><line x1="112.8" y1="414.5" x2="622.1" y2="414.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="102.8" cy="414.5" r="9"/><text class="sq-nt" x="102.8" y="418.1" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="7" data-x1="623.6" data-x2="797.2" data-y="465.5"><text class="sq-l" x="710.4" y="442.5" text-anchor="middle">AssumeRoleForPodIdentity</text><text class="sq-l" x="710.4" y="456" text-anchor="middle">(token, cluster)</text><line x1="633.6" y1="465.5" x2="795.7" y2="465.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="623.6" cy="465.5" r="9"/><text class="sq-nt" x="623.6" y="469.1" text-anchor="middle">6</text></g><g class="sq-i sq-n" data-step="8" data-y="499"><rect x="667" y="481.5" width="217" height="39" rx="6"/><text class="sq-l" x="775.5" y="497" text-anchor="middle">Validate token, look up pod identity</text><text class="sq-l" x="775.5" y="510.5" text-anchor="middle">association, assume mapped role</text></g><g class="sq-i sq-m dotted" data-step="9" data-x1="797.2" data-x2="623.6" data-y="583"><text class="sq-l" x="710.4" y="546.5" text-anchor="middle">Temporary credentials (session</text><text class="sq-l" x="710.4" y="560" text-anchor="middle">tagged with cluster, namespace,</text><text class="sq-l" x="710.4" y="573.5" text-anchor="middle">service account)</text><line x1="787.2" y1="583" x2="625.1" y2="583" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="797.2" cy="583" r="9"/><text class="sq-nt" x="797.2" y="586.6" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="10" data-x1="623.6" data-x2="102.8" data-y="620.5"><text class="sq-l" x="363.2" y="611" text-anchor="middle">Temporary credentials</text><line x1="613.6" y1="620.5" x2="104.3" y2="620.5" marker-end="url(#appa-mmd-4-a)"/><circle class="sq-num" cx="623.6" cy="620.5" r="9"/><text class="sq-nt" x="623.6" y="624.1" text-anchor="middle">8</text></g><g class="sq-i sq-n" data-step="11" data-y="647.2"><rect x="32.8" y="636.5" width="834.4" height="25.5" rx="6"/><text class="sq-l" x="450" y="652" text-anchor="middle">SVID authenticates service-to-service calls, STS credentials authorize AWS API calls</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-appa-mmd-4", {"steps": [{"k": "Note", "d": "Over SPIRE Agent and SPIRE Server: Node attestation (platform evidence) at agent start", "w": false}, {"k": "Step 1", "d": "SPIRE Agent → SPIRE Server: Attest node, request authorized entries", "w": false}, {"k": "Step 2", "d": "SPIRE Server → SPIRE Agent: Agent SVID + registration entries for this node", "w": false}, {"k": "Step 3", "d": "Workload pod → SPIRE Agent: Workload API FetchX509SVID (Unix domain socket)", "w": false}, {"k": "Note", "d": "Over SPIRE Agent: Workload attestation via kernel and Kubernetes selectors", "w": false}, {"k": "Step 4", "d": "SPIRE Agent → Workload pod: X.509-SVID spiffe://prod.enterprise-one.example/ns/payments/sa/ledger + trust bundle", "w": false}, {"k": "Step 5", "d": "Workload pod → EKS Pod Identity agent: Credential request with projected service account token (SDK credential provider)", "w": false}, {"k": "Step 6", "d": "EKS Pod Identity agent → EKS Auth API and IAM: AssumeRoleForPodIdentity (token, cluster)", "w": false}, {"k": "Note", "d": "Over EKS Auth API and IAM: Validate token, look up pod identity association, assume mapped role", "w": false}, {"k": "Step 7", "d": "EKS Auth API and IAM → EKS Pod Identity agent: Temporary credentials (session tagged with cluster, namespace, service account)", "w": false}, {"k": "Step 8", "d": "EKS Pod Identity agent → Workload pod: Temporary credentials", "w": false}, {"k": "Note", "d": "Over Workload pod and EKS Auth API and IAM: SVID authenticates service-to-service calls, STS credentials authorize AWS API calls", "w": false}], "intro": "8 steps between 5 participants, with 4 notes. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure A.4 — Workload identity is established once by attestation and then used for two different purposes: authentication to peers (SVID) and authorization to AWS (STS credentials). Specified in Chapters <a href="ch32.html">32</a> and 33.</em></p>
+<h3 id="73-representative-sequence-af-15-agent-acting-for-an-employee">7.3 Representative sequence — AF-15 agent acting for an employee</h3>
+<figure class="ifig gf-fig" id="fig-appa-mmd-5" aria-labelledby="fig-appa-mmd-5-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure A.5</div><div class="ifig-title" id="fig-appa-mmd-5-t">Agents never receive the employee&#x27;s original token for downstream use</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 661" role="img" aria-label="Sequence diagram: Agents never receive the employee&#x27;s original token for downstream use. Participants: Employee (browser), Enterprise agent, Token exchange service (C-17), PDP (C-15), Expense API (RS)."><defs><marker id="appa-mmd-5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="appa-mmd-5-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="102.8" y1="72.5" x2="102.8" y2="655"/><line class="sq-life" x1="276.4" y1="72.5" x2="276.4" y2="655"/><line class="sq-life" x1="450" y1="72.5" x2="450" y2="655"/><line class="sq-life" x1="623.6" y1="72.5" x2="623.6" y2="655"/><line class="sq-life" x1="797.2" y1="72.5" x2="797.2" y2="655"/><g class="sq-head"><rect x="22" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="102.8" y="38.2" text-anchor="middle">Employee</text><text class="sq-hs" x="102.8" y="53.8" text-anchor="middle">browser</text></g><g class="sq-head"><rect x="195.6" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="276.4" y="45" text-anchor="middle">Enterprise agent</text></g><g class="sq-head"><rect x="369.2" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="450" y="30.5" text-anchor="middle">Token exchange</text><text class="sq-hn" x="450" y="46" text-anchor="middle">service</text><text class="sq-hs" x="450" y="61.5" text-anchor="middle">C-17</text></g><g class="sq-head"><rect x="542.8" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="623.6" y="38.2" text-anchor="middle">PDP</text><text class="sq-hs" x="623.6" y="53.8" text-anchor="middle">C-15</text></g><g class="sq-head"><rect x="716.4" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="797.2" y="38.2" text-anchor="middle">Expense API</text><text class="sq-hs" x="797.2" y="53.8" text-anchor="middle">RS</text></g><g class="sq-i sq-m" data-step="0" data-x1="102.8" data-x2="276.4" data-y="131.5"><text class="sq-l" x="189.6" y="108.5" text-anchor="middle">Request task, with employee</text><text class="sq-l" x="189.6" y="122" text-anchor="middle">access token (aud=agent)</text><line x1="112.8" y1="131.5" x2="274.9" y2="131.5" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="102.8" cy="131.5" r="9"/><text class="sq-nt" x="102.8" y="135.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="276.4" data-x2="450" data-y="236.5"><text class="sq-l" x="363.2" y="159.5" text-anchor="middle">POST /token</text><text class="sq-l" x="363.2" y="173" text-anchor="middle">grant_type=token-exchange</text><text class="sq-l" x="363.2" y="186.5" text-anchor="middle">subject_token=employee token</text><text class="sq-l" x="363.2" y="200" text-anchor="middle">actor_token=agent JWT-SVID</text><text class="sq-l" x="363.2" y="213.5" text-anchor="middle">resource=expense-api</text><text class="sq-l" x="363.2" y="227" text-anchor="middle">scope=expenses.submit</text><line x1="286.4" y1="236.5" x2="448.5" y2="236.5" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="276.4" cy="236.5" r="9"/><text class="sq-nt" x="276.4" y="240.1" text-anchor="middle">2</text></g><g class="sq-i sq-m" data-step="2" data-x1="450" data-x2="623.6" data-y="301"><text class="sq-l" x="536.8" y="264.5" text-anchor="middle">May agent act for employee on</text><text class="sq-l" x="536.8" y="278" text-anchor="middle">expense-api with</text><text class="sq-l" x="536.8" y="291.5" text-anchor="middle">expenses.submit?</text><line x1="460" y1="301" x2="622.1" y2="301" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="450" cy="301" r="9"/><text class="sq-nt" x="450" y="304.6" text-anchor="middle">3</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="623.6" data-x2="450" data-y="352"><text class="sq-l" x="536.8" y="329" text-anchor="middle">Permit, constraints max_amount</text><text class="sq-l" x="536.8" y="342.5" text-anchor="middle">and ttl</text><line x1="613.6" y1="352" x2="451.5" y2="352" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="623.6" cy="352" r="9"/><text class="sq-nt" x="623.6" y="355.6" text-anchor="middle">4</text></g><g class="sq-i sq-m dotted" data-step="4" data-x1="450" data-x2="276.4" data-y="416.5"><text class="sq-l" x="363.2" y="380" text-anchor="middle">Access token sub=employee,</text><text class="sq-l" x="363.2" y="393.5" text-anchor="middle">act.sub=agent SPIFFE ID,</text><text class="sq-l" x="363.2" y="407" text-anchor="middle">aud=expense-api, short exp</text><line x1="440" y1="416.5" x2="277.9" y2="416.5" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="450" cy="416.5" r="9"/><text class="sq-nt" x="450" y="420.1" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="5" data-x1="276.4" data-x2="797.2" data-y="454"><text class="sq-l" x="536.8" y="444.5" text-anchor="middle">POST /expenses with delegated token</text><line x1="286.4" y1="454" x2="795.7" y2="454" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="276.4" cy="454" r="9"/><text class="sq-nt" x="276.4" y="457.6" text-anchor="middle">6</text></g><g class="sq-i sq-n" data-step="6" data-y="494.2"><rect x="667" y="470" width="217" height="52.5" rx="6"/><text class="sq-l" x="775.5" y="485.5" text-anchor="middle">Validate aud, act claim, scope,</text><text class="sq-l" x="775.5" y="499" text-anchor="middle">constraints, then enforce</text><text class="sq-l" x="775.5" y="512.5" text-anchor="middle">per-resource policy</text></g><g class="sq-i sq-m dotted" data-step="7" data-x1="797.2" data-x2="276.4" data-y="558"><text class="sq-l" x="536.8" y="548.5" text-anchor="middle">201 Created</text><line x1="787.2" y1="558" x2="277.9" y2="558" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="797.2" cy="558" r="9"/><text class="sq-nt" x="797.2" y="561.6" text-anchor="middle">7</text></g><g class="sq-i sq-m" data-step="8" data-x1="276.4" data-x2="797.2" data-y="595.5"><text class="sq-l" x="536.8" y="586" text-anchor="middle">Attempt expenses.approve with same token</text><line x1="286.4" y1="595.5" x2="795.7" y2="595.5" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="276.4" cy="595.5" r="9"/><text class="sq-nt" x="276.4" y="599.1" text-anchor="middle">8</text></g><g class="sq-i sq-m warn dotted" data-step="9" data-x1="797.2" data-x2="276.4" data-y="633"><text class="sq-l" x="536.8" y="623.5" text-anchor="middle">403 insufficient_scope</text><line x1="787.2" y1="633" x2="277.9" y2="633" marker-end="url(#appa-mmd-5-a)"/><circle class="sq-num" cx="797.2" cy="633" r="9"/><text class="sq-nt" x="797.2" y="636.6" text-anchor="middle">9</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-appa-mmd-5", {"steps": [{"k": "Step 1", "d": "Employee → Enterprise agent: Request task, with employee access token (aud=agent)", "w": false}, {"k": "Step 2", "d": "Enterprise agent → Token exchange service: POST /token grant_type=token-exchange subject_token=employee token actor_token=agent JWT-SVID resource=expense-api scope=expenses.submit", "w": false}, {"k": "Step 3", "d": "Token exchange service → PDP: May agent act for employee on expense-api with expenses.submit?", "w": false}, {"k": "Step 4", "d": "PDP → Token exchange service: Permit, constraints max_amount and ttl", "w": false}, {"k": "Step 5", "d": "Token exchange service → Enterprise agent: Access token sub=employee, act.sub=agent SPIFFE ID, aud=expense-api, short exp", "w": false}, {"k": "Step 6", "d": "Enterprise agent → Expense API: POST /expenses with delegated token", "w": false}, {"k": "Note", "d": "Over Expense API: Validate aud, act claim, scope, constraints, then enforce per-resource policy", "w": false}, {"k": "Step 7", "d": "Expense API → Enterprise agent: 201 Created", "w": false}, {"k": "Step 8", "d": "Enterprise agent → Expense API: Attempt expenses.approve with same token", "w": false}, {"k": "Step 9", "d": "Expense API → Enterprise agent: 403 insufficient_scope", "w": true}], "intro": "9 steps between 5 participants, with 1 note. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure A.5 — Agents never receive the employee's original token for downstream use; they obtain a narrowed, audience-bound token in which both principals are visible. Specified in Chapters <a href="ch15.html">15</a> and 52.</em></p>
+<hr />
+<h2 id="8-authorization-flow-catalogue-baseline">8. Authorization flow catalogue (baseline)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>PEP</th>
+<th>PDP / policy model</th>
+<th>Inputs</th>
+<th>Fail mode</th>
+<th>Owner ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AZ-01</td>
+<td>Coarse API admission (token valid, audience, scope, client)</td>
+<td>API gateway (C-18)</td>
+<td>Gateway policy</td>
+<td>Token claims, client identity</td>
+<td>Closed</td>
+<td>45</td>
+</tr>
+<tr>
+<td>AZ-02</td>
+<td>Fine-grained business authorization for customer APIs</td>
+<td>Service / sidecar</td>
+<td>C-15 (OPA/Cedar) via AuthZEN</td>
+<td>Subject, resource, action, context, account ownership</td>
+<td>Closed for writes; configurable for reads</td>
+<td>26, 27</td>
+</tr>
+<tr>
+<td>AZ-03</td>
+<td>Document and account sharing (customer delegates access to a family member or adviser)</td>
+<td>Service</td>
+<td>C-16 ReBAC</td>
+<td>Relationship tuples</td>
+<td>Closed</td>
+<td>24, 28</td>
+</tr>
+<tr>
+<td>AZ-04</td>
+<td>Workforce application entitlements</td>
+<td>Application / IdP</td>
+<td>RBAC from IGA-governed groups</td>
+<td>Group membership, role assignments</td>
+<td>Closed</td>
+<td>22, 42</td>
+</tr>
+<tr>
+<td>AZ-05</td>
+<td>Data classification-based access</td>
+<td>Service / data layer</td>
+<td>ABAC</td>
+<td>Subject clearance, data classification, purpose</td>
+<td>Closed</td>
+<td>23</td>
+</tr>
+<tr>
+<td>AZ-06</td>
+<td>Service-to-service authorization</td>
+<td>Mesh (C-21)</td>
+<td>Mesh authorization policies (SPIFFE ID based) + Txn-Token context</td>
+<td>Peer SPIFFE ID, method, path, txn context</td>
+<td>Closed</td>
+<td>30, 36</td>
+</tr>
+<tr>
+<td>AZ-07</td>
+<td>AWS API authorization</td>
+<td>AWS</td>
+<td>IAM policies, SCPs, permission boundaries, session tags</td>
+<td>Role session, tags, resource policies</td>
+<td>AWS-evaluated</td>
+<td>33, 58</td>
+</tr>
+<tr>
+<td>AZ-08</td>
+<td>Privileged elevation</td>
+<td>PAM (C-13)</td>
+<td>Approval workflow + JIT policy</td>
+<td>Request, approver, ticket, time window</td>
+<td>Closed</td>
+<td>43</td>
+</tr>
+<tr>
+<td>AZ-09</td>
+<td>Agent tool invocation</td>
+<td>MCP gateway (C-34)</td>
+<td>C-15 + capability scopes</td>
+<td>Agent identity, delegated subject, tool, parameters, risk</td>
+<td>Closed; human approval for high-risk</td>
+<td>52, 52A</td>
+</tr>
+<tr>
+<td>AZ-10</td>
+<td>Partner delegated administration</td>
+<td>Partner portal</td>
+<td>Tenant-scoped RBAC/ReBAC</td>
+<td>Partner tenant, admin role</td>
+<td>Closed</td>
+<td>48</td>
+</tr>
+<tr>
+<td>AZ-11</td>
+<td>Payment authorization (transaction-bound)</td>
+<td>Payments service</td>
+<td>RAR-based policy + step-up result</td>
+<td><code>authorization_details</code>, AAL, risk</td>
+<td>Closed</td>
+<td>15, 20</td>
+</tr>
+<tr>
+<td>AZ-12</td>
+<td>Continuous session re-evaluation</td>
+<td>IdPs, apps</td>
+<td>CAEP events + risk policy</td>
+<td>Session revoked, credential change, device compliance</td>
+<td>Revoke on signal</td>
+<td>40, 40A</td>
+</tr>
+<tr>
+<td>AZ-13</td>
+<td>Workforce payment approval (operations console)</td>
+<td>Payments service behind C-19</td>
+<td>C-15 policy: approver role, separation of duties, AAL3 at or above 25,000 EUR (illustrative threshold); approval never delegable to agents</td>
+<td>Approver roles, initiator and amount from the payment record, AAL, actor</td>
+<td>Closed</td>
+<td>2, 22, 27</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-identity-lifecycle-flow-catalogue-baseline">9. Identity lifecycle flow catalogue (baseline)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Lifecycle flow</th>
+<th>Trigger</th>
+<th>Systems</th>
+<th>Owner ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LF-01</td>
+<td>Employee joiner</td>
+<td>HR hire event</td>
+<td>HR → IGA → directory/IdP → SCIM to apps</td>
+<td>41</td>
+</tr>
+<tr>
+<td>LF-02</td>
+<td>Employee mover</td>
+<td>HR role change</td>
+<td>HR → IGA (recertify, remove old entitlements)</td>
+<td>41, 42</td>
+</tr>
+<tr>
+<td>LF-03</td>
+<td>Employee leaver</td>
+<td>HR termination</td>
+<td>HR → IGA → disable, revoke sessions (CAEP), revoke tokens, recover devices</td>
+<td>41, 40A</td>
+</tr>
+<tr>
+<td>LF-04</td>
+<td>Customer registration and proofing</td>
+<td>Self-service</td>
+<td>CIAM → proofing service → passkey enrollment</td>
+<td>11</td>
+</tr>
+<tr>
+<td>LF-05</td>
+<td>Customer account recovery</td>
+<td>User request</td>
+<td>CIAM recovery flow with risk checks</td>
+<td>11</td>
+</tr>
+<tr>
+<td>LF-06</td>
+<td>Workload onboarding</td>
+<td>New service deployment</td>
+<td>Service catalogue → SPIRE registration entry → mesh policy → IAM role</td>
+<td>29, 32</td>
+</tr>
+<tr>
+<td>LF-07</td>
+<td>Client application registration</td>
+<td>App onboarding</td>
+<td>App registry → IdP client → key registration (JWKS)</td>
+<td>13, 29</td>
+</tr>
+<tr>
+<td>LF-08</td>
+<td>Partner onboarding and offboarding</td>
+<td>Contract</td>
+<td>Broker federation trust, M2M client, SCIM, termination</td>
+<td>17, 48</td>
+</tr>
+<tr>
+<td>LF-09</td>
+<td>Signing-key rotation</td>
+<td>Schedule / compromise</td>
+<td>KMS/HSM → IdP → JWKS publication → RP cache expiry</td>
+<td>12A, 60</td>
+</tr>
+<tr>
+<td>LF-10</td>
+<td>Agent registration and retirement</td>
+<td>Agent release</td>
+<td>Agent registry → workload identity → delegation policy</td>
+<td>52</td>
+</tr>
+<tr>
+<td>LF-11</td>
+<td>Device enrollment and retirement</td>
+<td>Device provisioning</td>
+<td>UEM → device certificate → NAC</td>
+<td>31A</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-deployment-assumptions">10. Deployment assumptions</h2>
+<h3 id="101-aws-organization-layout">10.1 AWS organization layout</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Organizational unit</th>
+<th>Accounts (illustrative)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Root / management</td>
+<td>Management</td>
+<td>AWS Organizations, SCPs; no workloads</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Security tooling, Log archive</td>
+<td>Delegated administration for security services; immutable log storage</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Identity</td>
+<td>Keycloak CIAM and broker on dedicated EKS cluster; IAM Identity Center delegated administration</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>Network, Shared services</td>
+<td>Transit networking, private connectivity, DNS; private CA, shared registries</td>
+</tr>
+<tr>
+<td>Workloads</td>
+<td>Payments-prod, Lending-prod, Channels-prod, Payments-nonprod, …</td>
+<td>Business workloads on EKS prod A/B and non-prod</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>Per-team sandboxes</td>
+<td>Labs and experimentation (book labs run here)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-clusters-and-trust-domains">10.2 Clusters and trust domains</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th>Region</th>
+<th>SPIFFE trust domain</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>platform</code></td>
+<td>A</td>
+<td><code>prod.enterprise-one.example</code></td>
+<td>Identity and shared platform services</td>
+</tr>
+<tr>
+<td><code>prod-a</code></td>
+<td>A</td>
+<td><code>prod.enterprise-one.example</code></td>
+<td>Production workloads</td>
+</tr>
+<tr>
+<td><code>prod-b</code></td>
+<td>B</td>
+<td><code>prod.enterprise-one.example</code></td>
+<td>Production workloads (active-active or warm standby decided in Ch <a href="ch60.html">60</a>)</td>
+</tr>
+<tr>
+<td><code>nonprod</code></td>
+<td>A</td>
+<td><code>nonprod.enterprise-one.example</code></td>
+<td>Separate trust domain; never trusted by production</td>
+</tr>
+</tbody>
+</table></div>
+<p>One trust domain spanning production clusters with nested SPIRE servers is the baseline; the alternative (per-cluster trust domains with federation) is evaluated in Chapter <a href="ch32.html">32</a> (ADR-003).</p>
+<h3 id="103-on-premises">10.3 On-premises</h3>
+<p>Single AD forest with a workforce domain; tiered administration (Ch <a href="ch44.html">44</a>); directory synchronization to the workforce cloud directory; legacy Kerberos and SAML applications reached through the identity-aware proxy; on-prem HSM pair holding the offline root CA key (TB-9).</p>
+<h3 id="104-technology-baseline">10.4 Technology baseline</h3>
+<p>Reference choices are listed in §4. Version pins for laboratories are in the companion repository's <code>labs/requirements.txt</code>. Architecture decisions are recorded in Appendix C.</p>
+<hr />
+<h2 id="11-initial-identity-risk-register-baseline">11. Initial identity risk register (baseline)</h2>
+<p>The complete threat model is produced in Chapter <a href="ch64.html">64</a> (Table 64.8, 2026-11-24). The baseline risks below drive early chapter emphasis.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Affected</th>
+<th>Primary mitigations (owning chapters)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>Adversary-in-the-middle phishing of workforce credentials and session cookies</td>
+<td>AF-01, AF-02</td>
+<td>Passkeys (8), token/session binding (10, 14), ITDR (53)</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Customer account takeover via credential stuffing or recovery abuse</td>
+<td>AF-04, LF-05</td>
+<td>Passkeys, breached-password screening (6), recovery design (11), risk engine (7)</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Token theft and replay against APIs</td>
+<td>AF-04, AF-13</td>
+<td>DPoP/mTLS (14), short lifetimes, audience binding (45)</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>IdP signing-key compromise</td>
+<td>All federated flows</td>
+<td>HSM/KMS custody (35), rotation and emergency revocation (56, 60)</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Federation trust abuse (Golden SAML, rogue partner IdP)</td>
+<td>AF-02, AF-06</td>
+<td>Key custody, broker validation, monitoring (12, 17, 54)</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Long-lived workload or CI secrets leaked</td>
+<td>AF-10, AF-14</td>
+<td>Workload identity federation (29, 33), secret scanning (35)</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Lateral movement between services</td>
+<td>AF-12</td>
+<td>mTLS + mesh authorization (36), transaction tokens (30)</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>Privileged access misuse or compromise</td>
+<td>AF-07</td>
+<td>PAM JIT, AAL3, session recording (43)</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Broken object-level authorization in APIs</td>
+<td>AZ-02</td>
+<td>Central PDP with resource context (27, 45)</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>AI agent privilege escalation or confused deputy</td>
+<td>AF-15–AF-17, AZ-09</td>
+<td>Token exchange with actor claims, capability scoping, MCP gateway (52, 52A)</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>Incomplete deprovisioning of leavers, partners and workloads</td>
+<td>LF-03, LF-08, LF-06</td>
+<td>JML automation (41), CAEP (40A), NHI inventory (29)</td>
+</tr>
+<tr>
+<td>R-12</td>
+<td>Certificate expiry outages as public validity shrinks</td>
+<td>TB-0, TB-4</td>
+<td>Automation, ARI, monitoring (31, 35, 60)</td>
+</tr>
+<tr>
+<td>R-13</td>
+<td>Governance decay: decisions, ownership and exceptions unrecorded (added in Chapter <a href="ch64.html">64</a>)</td>
+<td>All; ADR register, LF-06, LF-10</td>
+<td>ARB triggers, ADRs, debt register, KPIs with counter-metrics (62, 64)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-design-questions-and-where-they-were-decided">12. Design questions and where they were decided</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Decided in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active-active vs active-passive for CIAM across Regions</td>
+<td>60 — decided 2026-11-24: active-active with Region-local published signing keys (ADR-019)</td>
+</tr>
+<tr>
+<td>Single vs per-cluster SPIFFE trust domains (ADR-003)</td>
+<td>32 — decided: one production trust domain (<code>prod.enterprise-one.example</code>) with nested SPIRE servers; non-production in its own trust domain, never trusted by production (ADR-003, accepted 2026-11-23)</td>
+</tr>
+<tr>
+<td>Sidecar vs ambient mesh data plane</td>
+<td>36 — decided in Table 36.3: ambient for channels and analytics, sidecar for payments (ADR-012, recorded 2026-11-24)</td>
+</tr>
+<tr>
+<td>OpenID Federation for partner trust at scale vs bilateral metadata</td>
+<td>20</td>
+</tr>
+<tr>
+<td>JWT vs opaque access tokens per API class</td>
+<td>12A, 45 — decided 2026-11-23 (Table 45.5)</td>
+</tr>
+<tr>
+<td>Workforce IdP as single OP vs broker in front of it</td>
+<td>17, 57 — decided 2026-11-24: single OP; broker for partners only (ADR-004)</td>
+</tr>
+<tr>
+<td>Product selection for IGA, PAM, SIEM (product-neutral evaluation criteria)</td>
+<td>42, 43, 55, 57 — decided 2026-11-24: buy against product-neutral criteria; detections built as code (Table 57.3)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="13-refinement-log">13. Refinement log</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Chapter</th>
+<th>Change</th>
+<th>IDs affected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-12</td>
+<td>Phase 1</td>
+<td>Baseline created</td>
+<td>All</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>38, 39</td>
+<td>C-19 also provides an SSH/TCP gateway for managed devices (SP 800-207 device-agent/gateway model) in front of the on-premises reporting enclave; session credentials are short-lived SSH user certificates from an enclave SSH CA whose key is held in KMS</td>
+<td>C-19, C-26, TB-6</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>38, 43 (independent review)</td>
+<td>Boundary stated: C-19's SSH gateway serves unprivileged operations accounts only; root and administrative sessions to the same hosts go through C-13's session gateway (AF-07, AZ-08). Inventory row C-19 and the CD-1 description of C-19 updated to match</td>
+<td>C-19, C-13</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>45</td>
+<td>JWT vs opaque per API class decided (Table 45.5): JWT DPoP-bound for customer reads; JWT + RAR + introspection on execute for payments; opaque mTLS-bound for partner APIs; Txn-Tokens internally; exchanged audience-bound JWTs for agents</td>
+<td>§12, AZ-01, AZ-02</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>49, 50</td>
+<td>Canonical diagram CD-4 gains the wallet branch: external issuers (EXTISS), customer wallet (WALLET), VC issuer/verifier C-36 and trust lists (TLIST), with edges issue, present (OpenID4VP), issuer keys and verified claims to C-03 (AF-18). Trust lists are governance, not a DID method (Ch <a href="ch49.html">49</a> belief correction)</td>
+<td>CD-4, C-36, AF-18</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>53–56</td>
+<td>Scenario element for Part X: <strong>Halden Payments</strong>, a fictional subsidiary acquired in 2026, federates its AD FS (with a push-MFA adapter) into C-06 as a partner IdP (AF-06, TB-7) until its workforce migrates to C-01 (Chapter <a href="ch60.html">60</a>). Halden users hold partner roles (AZ-10). Requirement added: subsidiaries and partners with privileged roles connect issuer logs to C-38 on day one and share them for issuance correlation</td>
+<td>C-06, C-38, TB-7, AF-06, AZ-10</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>56</td>
+<td>Relying parties of C-01, C-03 and C-07 cache JWKS for at most one hour, refetch on unknown <code>kid</code> (rate-limited), and high-value relying parties subscribe to an Enterprise One-defined key-revoked event on the SSF stream (not a CAEP event type); emergency rotation unpublishes the compromised key with no overlap</td>
+<td>C-01, C-03, C-07, C-30, LF-09</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>58</td>
+<td>Canonical diagram CD-6 gains node OCLOUD ("Other clouds": Azure, Google Cloud) with edge ledger → OCLOUD "federated token": Entra federated identity credentials and Google Workload Identity Federation accept Enterprise One workloads' Kubernetes or AWS identity; no stored keys (ADR-010). Appendix text updated</td>
+<td>CD-6, OCLOUD, AP-04</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>57, 60</td>
+<td>§12 items decided: single workforce OP with broker for partners only (ADR-004); IGA/PAM/SIEM bought against product-neutral criteria (Table 57.3); C-03 active-active with Region-local published signing keys and asynchronous session replication (ADR-019)</td>
+<td>C-01, C-03, C-06, C-11, C-13, C-29</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>61–64</td>
+<td>Part XII: risk R-13 (governance decay) added to §11; consolidated threat model in Chapter <a href="ch64.html">64</a>, Table 64.8. Chapter <a href="ch61.html">61</a> records, from Chapter <a href="ch11.html">11</a>, that customers are onboarded in the EU, India and the US. No new component, boundary or flow; no canonical diagram changed (where() variants ch61–ch64 only)</td>
+<td>§11, R-13</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>8, 14, 17, 20, 26, 27, 31, 34, 35, 36, 40A, 43, 45, 46, 52, 52A, 56, 60 (ADRs)</td>
+<td>The fifteen Planned ADRs written as records of decisions already made in these chapters: ADR-005…009, 011…018, 021 and 022 (Appendix C). §12 item "sidecar vs ambient" marked decided (ADR-012). Still open: OpenID Federation for the bilaterally onboarded partners (ADR-011's Proposed part, §12) and the custody of the Keycloak issuers' (C-03, C-07) signing keys, on which Chapter <a href="ch04a.html">4A</a> and Chapters <a href="ch34.html">34</a>, <a href="ch35.html">35</a>, <a href="ch56.html">56</a> and <a href="ch60.html">60</a> disagree (ADR-022's Proposed part). No component, boundary, flow or canonical diagram changed</td>
+<td>§12, C-03, C-06, C-07, C-21, C-26</td>
+</tr>
+</tbody>
+</table></div><nav class="chapnav" aria-label="Page navigation"><a href="subject-index.html">← Subject index</a><a href="canonical.html">Canonical diagrams →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#11-given">1.1 Given</a><a href="#12-assumptions">1.2 Assumptions</a><a href="#13-planning-capacity-assumptions-illustrative-for-chapter-60">1.3 Planning-capacity assumptions (illustrative, for Chapter 60)</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23 — Attribute-Based Access Control — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html" aria-current="page"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IV · Authorization Engineering</div><h1>Chapter 23 — Attribute-Based Access Control</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Attribute-based access control (ABAC) decides by evaluating rules over <strong>attributes</strong> of the subject, the resource, the action and the environment. Where RBAC asks "does the subject hold a role that grants this permission?", ABAC asks "do the facts about this subject, this resource, this operation and this moment satisfy the policy?". That makes it the natural model for data classification, ownership, amounts and thresholds, device posture, time and risk — everything Chapter 22 showed RBAC cannot see.</p>
+<p>The price is that the policy is only as good as its attributes. An ABAC system is a distributed system of attribute authorities, and whoever can change an attribute can change access. This chapter covers ABAC's architecture as NIST describes it, the four attribute categories, policy evaluation and context-aware decisions, attribute authorities and attribute quality, and how to implement ABAC so that missing or stale attributes deny. Lab 11 implements two Enterprise One policies in Rego with the real Open Policy Agent engine.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the ABAC architecture (PEP, PDP, PIP, PAP, attribute repositories) and how a decision is made.</li>
+<li>Classify attributes into subject, resource, action and environment, and name the authoritative source for each.</li>
+<li>Write ABAC rules that deny on missing attributes and return obligations for context-dependent requirements such as step-up.</li>
+<li>Assess attribute quality — accuracy, freshness, provenance, integrity — and design freshness limits by risk.</li>
+<li>Explain context-aware authorization and why decisions become time-dependent.</li>
+<li>Compare ABAC with RBAC and ReBAC and combine them.</li>
+</ol>
+<h2 id="231-why">23.1 Why</h2>
+<h3 id="2311-historical-background">23.1.1 Historical background</h3>
+<p>Rule-based access control over labels is old: mandatory access control compared subject clearances with object classifications decades before the term ABAC. The modern form came from two directions. OASIS standardised XACML (1.0 in 2003, 2.0 in 2005, 3.0 in 2013) as a general policy language over subject, resource, action and environment attributes, with the PEP/PDP/PIP/PAP architecture. NIST then defined ABAC as a model in SP 800-162, <em>Guide to Attribute Based Access Control (ABAC) Definition and Considerations</em> (January 2014, updated August 2019), followed by SP 800-178 (October 2016) comparing XACML with NIST's Next Generation Access Control and SP 800-205, <em>Attribute Considerations for Access Control Systems</em> (June 2019), which concentrates on the quality and management of attributes.</p>
+<p>ABAC then moved into everyday platforms. Cloud IAM policies evaluate conditions on principal, resource and request attributes (in AWS, tags and condition keys such as <code>aws:PrincipalTag</code> and <code>aws:ResourceTag</code>), and general-purpose policy engines such as Open Policy Agent and Cedar (Chapter 26) made attribute rules ordinary code with tests.</p>
+<h3 id="2312-problems-being-solved">23.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Fine-grained, context-aware decisions</strong> — amount thresholds, ownership, classification, device posture, time, risk — without a role for every combination.</li>
+<li><strong>Avoiding role explosion</strong> — scope (branch, tenant, region) as an attribute rather than in role names.</li>
+<li><strong>Data-centric control</strong> — access follows the data's classification and permitted purposes, as data-protection law and internal policy require.</li>
+<li><strong>Dynamic populations</strong> — partners, contractors, customers and workloads whose attributes come from many sources.</li>
+<li><strong>Policies that read like the requirement</strong> — "payments of 25,000 EUR or more need AAL3" is one rule, not a set of roles.</li>
+</ul>
+<h2 id="232-foundations">23.2 Foundations</h2>
+<h3 id="2321-where-this-sits">23.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch23-where" aria-labelledby="fig-ch23-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 23.0</div><div class="ifig-title" id="fig-ch23-where-t">Where attribute-based access control sits in the authorization architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where attribute-based access control sits in the authorization architecture. Canonical diagram CD-5 (Authorization decision and enforcement architecture) with these components highlighted: Access proxy (C-19); Service (resource server); Policy administration (C-14); Policy decision (C-15); IGA (C-11); Risk engine (C-05); Systems of record (PIP); Decision log (C-38)."><defs><marker id="ch23-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch23-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PEPS"><rect x="208" y="16.8" width="154" height="406.5" rx="12"/><text x="220" y="33.8"><tspan x="220" dy="0">Policy</tspan><tspan x="220" dy="13">enforcement</tspan><tspan x="220" dy="13">points</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="410" y="22" width="160" height="251.2" rx="12"/><text x="422" y="39"><tspan x="422" dy="0">Authorization</tspan><tspan x="422" dy="13">platform</tspan></text></g><g class="gf-g hl" data-id="PIPS"><rect x="624" y="36.8" width="152" height="346.5" rx="12"/><text x="636" y="53.8"><tspan x="636" dy="0">Policy</tspan><tspan x="636" dy="13">information</tspan><tspan x="636" dy="13">points</tspan></text></g><g class="gf-e solid" data-id="C-03&gt;P-CALLER" data-from="C-03" data-to="P-CALLER" style="--d:210ms"><path d="M90,119 L90,218.8" marker-end="url(#ch23-where-a)"/><text x="90" y="169" text-anchor="middle">access token</text></g><g class="gf-e solid" data-id="P-CALLER&gt;C-18" data-from="P-CALLER" data-to="C-18" style="--d:210ms"><path d="M155,232 L177,232 Q185,232 185,224 L185,173 Q185,165 193,165 L220,165" marker-end="url(#ch23-where-a)"/><text x="185" y="204" text-anchor="middle">request + token</text></g><g class="gf-e solid" data-id="C-17&gt;P-CALLER" data-from="C-17" data-to="P-CALLER" style="--d:420ms"><path d="M90,361 L90,261.2" marker-end="url(#ch23-where-a)"/><text x="90" y="319" text-anchor="middle">narrowed token</text></g><g class="gf-e solid hl" data-id="C-19&gt;C-15" data-from="C-19" data-to="C-15" style="--d:280ms"><path d="M350,90 L376,90 Q384,90 384,98 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:280ms"><path d="M350,165 L376,165 Q384,165 384,173 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;C-15" data-from="C-21" data-to="C-15" style="--d:280ms"><path d="M350,240 L384,240 L384,240 L422,240" marker-end="url(#ch23-where-a)"/><text x="402" y="234" text-anchor="middle">AuthZEN</text></g><g class="gf-e solid hl" data-id="SVC&gt;C-15" data-from="SVC" data-to="C-15" style="--d:350ms"><path d="M350,315 L376,315 Q384,315 384,307 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;C-15" data-from="C-34" data-to="C-15" style="--d:455ms"><path d="M350,390 L376,390 Q384,390 384,382 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:280ms"><path d="M490,119 L490,218.8" marker-end="url(#ch23-where-a)"/><text x="490" y="169" text-anchor="middle">signed bundles</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-15" data-from="C-11" data-to="C-15" style="--d:280ms"><path d="M636,110 L608,110 Q600,110 600,118 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid" data-id="C-16&gt;C-15" data-from="C-16" data-to="C-15" style="--d:280ms"><path d="M636,190 L608,190 Q600,190 600,198 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid hl" data-id="C-05&gt;C-15" data-from="C-05" data-to="C-15" style="--d:315ms"><path d="M636,270 L608,270 Q600,270 600,262 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch23-where-a)"/><text x="600" y="304" text-anchor="middle">attributes</text></g><g class="gf-e solid hl" data-id="SOR&gt;C-15" data-from="SOR" data-to="C-15" style="--d:385ms"><path d="M636,350 L608,350 Q600,350 600,342 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch23-where-a)"/></g><g class="gf-e solid hl" data-id="C-15&gt;C-38" data-from="C-15" data-to="C-38" style="--d:490ms"><path d="M490,261.2 L490,378.8" marker-end="url(#ch23-where-a)"/><text x="490" y="334" text-anchor="middle">decisions</text></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:525ms"><path d="M490,421.2 L490,458.8" marker-end="url(#ch23-where-a)"/></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Authorization server (C-03 · C-07): Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)." style="--d:0ms"><rect class="gf-box" x="25" y="61" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="79.5" text-anchor="middle">Authorization</text><text class="gf-t" x="90" y="95" text-anchor="middle">server</text><text class="gf-id" x="90" y="111" text-anchor="middle">C-03 · C-07</text></g><g class="gf-n L-principal" data-id="P-CALLER" tabindex="0" role="button" aria-label="Caller (principal): A user&#x27;s client, a workload or an agent presenting a token." style="--d:210ms"><rect class="gf-box" x="25" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="237.2" text-anchor="middle">Caller</text><text class="gf-id" x="90" y="253.2" text-anchor="middle">principal</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange / TTS (C-17): Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)." style="--d:420ms"><rect class="gf-box" x="25" y="361" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="362" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="379.5" text-anchor="middle">Token exchange /</text><text class="gf-t" x="90" y="395" text-anchor="middle">TTS</text><text class="gf-id" x="90" y="411" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Workforce PEP for web applications (AZ-04, AZ-13)." style="--d:35ms"><rect class="gf-box" x="220" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="87.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="285" y="103.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse admission: token, audience, scope, client (AZ-01). Fails closed." style="--d:140ms"><rect class="gf-box" x="220" y="143.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="162.2" text-anchor="middle">API gateway</text><text class="gf-id" x="285" y="178.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Service-to-service policy on SPIFFE IDs (AZ-06)." style="--d:245ms"><rect class="gf-box" x="220" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="237.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="285" y="253.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="SVC" tabindex="0" role="button" aria-label="Service (resource server): Object-level business authorization (AZ-02) and data filtering." style="--d:350ms"><rect class="gf-box" x="220" y="293.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="294.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="312.2" text-anchor="middle">Service</text><text class="gf-id" x="285" y="328.2" text-anchor="middle">resource server</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool invocation (AZ-09); human approval for high-risk actions." style="--d:455ms"><rect class="gf-box" x="220" y="368.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="369.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="387.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="285" y="403.2" text-anchor="middle">C-34</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Policy administration (C-14): PAP: policy repository, review, tests and signed bundles (Ch 25)." style="--d:70ms"><rect class="gf-box" x="422" y="61" width="136" height="58" rx="8"/><rect class="gf-bar" x="423" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="490" y="79.5" text-anchor="middle">Policy</text><text class="gf-t" x="490" y="95" text-anchor="middle">administration</text><text class="gf-id" x="490" y="111" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations." style="--d:280ms"><rect class="gf-box" x="422" y="218.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="237.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="490" y="253.2" text-anchor="middle">C-15</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Roles, groups and entitlements (PIP)." style="--d:105ms"><rect class="gf-box" x="636" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="107.2" text-anchor="middle">IGA</text><text class="gf-id" x="700" y="123.2" text-anchor="middle">C-11</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)." style="--d:175ms"><rect class="gf-box" x="636" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="187.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="700" y="203.2" text-anchor="middle">C-16</text></g><g class="gf-n L-idp hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Session and transaction risk (PIP)." style="--d:315ms"><rect class="gf-box" x="636" y="248.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="249.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="267.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="700" y="283.2" text-anchor="middle">C-05</text></g><g class="gf-n L-enforce hl" data-id="SOR" tabindex="0" role="button" aria-label="Systems of record (PIP): Account ownership, classification, amounts (PIP)." style="--d:385ms"><rect class="gf-box" x="636" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="347.2" text-anchor="middle">Systems of record</text><text class="gf-id" x="700" y="363.2" text-anchor="middle">PIP</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Decision log (C-38): Logging pipeline: every decision with inputs and policy version." style="--d:490ms"><rect class="gf-box" x="422" y="378.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="397.2" text-anchor="middle">Decision log</text><text class="gf-id" x="490" y="413.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects denial spikes, unusual permits and policy drift." style="--d:525ms"><rect class="gf-box" x="422" y="458.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="459.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="477.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="490" y="493.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Access proxy</td><td>C-19</td><td>Workforce PEP for web applications (AZ-04, AZ-13).</td><td>→ C-15</td></tr><tr><td>Service</td><td>SVC</td><td>Object-level business authorization (AZ-02) and data filtering.</td><td>→ C-15</td></tr><tr><td>Policy administration</td><td>C-14</td><td>PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Attribute catalogue enforced by a CI check: policies may reference only catalogued attributes.</td><td>→ C-15 (signed bundles)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations. In this chapter: Evaluates ABAC policy (OPA/Rego in Lab 11) over subject, resource, action and environment attributes.</td><td>← C-19; ← C-18; ← C-21; ← SVC; ← C-34; ← C-14; ← C-11; ← C-16; ← C-05; ← SOR; → C-38 (decisions)</td></tr><tr><td>IGA</td><td>C-11</td><td>Roles, groups and entitlements (PIP).</td><td>→ C-15</td></tr><tr><td>Risk engine</td><td>C-05</td><td>Session and transaction risk (PIP).</td><td>→ C-15 (attributes)</td></tr><tr><td>Systems of record</td><td>SOR</td><td>Account ownership, classification, amounts (PIP). In this chapter: Resource attributes (classification, amount, initiator) from the data catalogue and systems of record.</td><td>→ C-15</td></tr><tr><td>Decision log</td><td>C-38</td><td>Logging pipeline: every decision with inputs and policy version.</td><td>← C-15; → C-29</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch23-where", {"nodes": {"C-03": {"t": "Authorization server", "s": "C-03 · C-07", "d": "Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)."}, "P-CALLER": {"t": "Caller", "s": "principal", "d": "A user's client, a workload or an agent presenting a token."}, "C-17": {"t": "Token exchange / TTS", "s": "C-17", "d": "Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Workforce PEP for web applications (AZ-04, AZ-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse admission: token, audience, scope, client (AZ-01). Fails closed."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Service-to-service policy on SPIFFE IDs (AZ-06)."}, "SVC": {"t": "Service", "s": "resource server", "d": "Object-level business authorization (AZ-02) and data filtering."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool invocation (AZ-09); human approval for high-risk actions."}, "C-14": {"t": "Policy administration", "s": "C-14", "d": "PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Attribute catalogue enforced by a CI check: policies may reference only catalogued attributes."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations. In this chapter: Evaluates ABAC policy (OPA/Rego in Lab 11) over subject, resource, action and environment attributes."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Roles, groups and entitlements (PIP)."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Session and transaction risk (PIP)."}, "SOR": {"t": "Systems of record", "s": "PIP", "d": "Account ownership, classification, amounts (PIP). In this chapter: Resource attributes (classification, amount, initiator) from the data catalogue and systems of record."}, "C-38": {"t": "Decision log", "s": "C-38", "d": "Logging pipeline: every decision with inputs and policy version."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects denial spikes, unusual permits and policy drift."}}, "edges": [["C-03>P-CALLER", "C-03", "P-CALLER", "access token"], ["P-CALLER>C-18", "P-CALLER", "C-18", "request + token"], ["C-17>P-CALLER", "C-17", "P-CALLER", "narrowed token"], ["C-19>C-15", "C-19", "C-15", ""], ["C-18>C-15", "C-18", "C-15", ""], ["C-21>C-15", "C-21", "C-15", "AuthZEN"], ["SVC>C-15", "SVC", "C-15", ""], ["C-34>C-15", "C-34", "C-15", ""], ["C-14>C-15", "C-14", "C-15", "signed bundles"], ["C-11>C-15", "C-11", "C-15", ""], ["C-16>C-15", "C-16", "C-15", ""], ["C-05>C-15", "C-05", "C-15", "attributes"], ["SOR>C-15", "SOR", "C-15", ""], ["C-15>C-38", "C-15", "C-38", "decisions"], ["C-38>C-29", "C-38", "C-29", ""]], "intro": "<strong>CD-5 · Authorization decision and enforcement architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch23-where-a", "markerHl": "ch23-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 23.0 — Where attribute-based access control sits in the authorization architecture (CD-5).</em></p>
+<p>Figure 23.0 highlights the attribute sources around the policy decision point. The PDP C-15 evaluates ABAC rules over four kinds of attribute, each with its own authority: <strong>subject</strong> attributes — clearance, department and employment status from the HR system C-12 through IGA C-11, roles and <code>acr</code> from the workforce token issued by C-01 (Chapters 16, 22); <strong>resource</strong> attributes — classification, owner, amount, initiator — from the data catalogue and the systems of record, never from the request; <strong>environment</strong> attributes — device posture from device management C-31 (Chapter 31A), session risk from the risk engine C-05 (Chapter 7), network zone and time; and the <strong>action</strong>. Enforcement points — the services and data layers, behind the access proxy C-19 for workforce access — gather or forward these attributes and enforce decisions with their obligations (Chapter 27). Policies are authored in C-14 against an attribute catalogue (Chapter 25), and decisions are logged with attribute ages to C-38. In AWS, the same idea appears as IAM conditions on principal and resource tags (AZ-07, Chapters 33, 58). Relationships, which ABAC can only approximate by copying them into attributes, are Chapter 24's subject.</p>
+<h3 id="2322-before-you-read">23.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 21</strong> — the four-input request and PEP/PDP/PIP/PAP.</li>
+<li><strong>Chapter 22</strong> — what roles can and cannot express; roles become one subject attribute here.</li>
+<li><strong>Chapters 5 and 7</strong> — assurance levels and step-up; <code>acr</code> is an attribute of the subject's authentication.</li>
+</ul>
+<h3 id="2323-key-terms">23.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject attribute</td>
+<td>A property of the requester: identifier, roles, department, clearance, employment status, authentication context</td>
+</tr>
+<tr>
+<td>Resource (object) attribute</td>
+<td>A property of the thing acted on: classification, owner, tenant, amount, state</td>
+</tr>
+<tr>
+<td>Action attribute</td>
+<td>A property of the operation: read or write, bulk export, sensitivity</td>
+</tr>
+<tr>
+<td>Environment attribute (condition)</td>
+<td>A property of the request's circumstances: time, network zone, device posture, risk score</td>
+</tr>
+<tr>
+<td>Attribute authority</td>
+<td>The system authoritative for an attribute (HR for employment status, the catalogue for classification)</td>
+</tr>
+<tr>
+<td>Attribute assurance</td>
+<td>Confidence that an attribute value is accurate, current, and from its authority</td>
+</tr>
+<tr>
+<td>Rule / policy</td>
+<td>A condition over attributes with an effect (permit or deny); policies group rules</td>
+</tr>
+<tr>
+<td>Combining algorithm</td>
+<td>How conflicting rule results are resolved (deny-overrides, permit-overrides, first-applicable)</td>
+</tr>
+<tr>
+<td>Obligation</td>
+<td>An action the PEP must perform with the decision (Chapter 21)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 23.1 — ABAC terms.</em></p>
+<h2 id="233-mental-models">23.3 Mental models</h2>
+<h3 id="2331-whoever-writes-an-attribute-writes-policy">23.3.1 Whoever writes an attribute writes policy</h3>
+<p>A rule "permit read if subject.department == resource.department" delegates part of the policy to whoever can change departments and resource labels. In cloud ABAC, a principal allowed to tag resources may be able to tag its way into access.</p>
+<p><strong>Rule:</strong> treat every writer of a policy-relevant attribute as a policy administrator — control, review and log attribute changes accordingly.</p>
+<h3 id="2332-every-attribute-has-one-authority">23.3.2 Every attribute has one authority</h3>
+<p>The employment status in a token, in a cache and in the HR system may differ; only one is authoritative. Attributes asserted by the requester (a request body, a self-service profile field) are claims, not facts.</p>
+<p><strong>Rule:</strong> take each attribute from its authority, or from a signed assertion of that authority, never from the request being authorized.</p>
+<h3 id="2333-missing-is-not-false">23.3.3 Missing is not false</h3>
+<p>Engines treat an absent attribute differently: in Rego a reference to it is <em>undefined</em>, and <code>not</code> over an undefined expression is <em>true</em> (with one observed exception: when the undefined reference is the argument of a function call, as in <code>not is_boolean(input.x)</code>, the whole rule body is undefined — Chapter 26, Lab 13); Cedar raises an evaluation error (the policy is skipped); XACML yields an empty bag, or <em>Indeterminate</em> when the attribute is marked as required. In every case, a negated condition is where absence turns into a permit. "Deny if high value" written as "permit if not high value" permits when the amount is missing.</p>
+<p><strong>Rule:</strong> write permits positively over attributes that must be present; treat any missing or malformed attribute as deny.</p>
+<h3 id="2334-freshness-is-a-security-property">23.3.4 Freshness is a security property</h3>
+<p>An attribute's value is a claim about the past. Employment status cached for a day keeps a leaver working for a day; device compliance cached for an hour lets a compromised laptop through for an hour.</p>
+<p><strong>Rule:</strong> give every attribute a maximum age derived from the risk of the decisions that use it, and deny when it is exceeded.</p>
+<h3 id="2335-context-makes-decisions-perishable">23.3.5 Context makes decisions perishable</h3>
+<p>When a decision depends on time, location, device or risk, the permit is valid only while the context holds. A permit cached or embedded in a long-lived session outlives its conditions.</p>
+<p><strong>Rule:</strong> bind context-dependent permits to short lifetimes or re-evaluate them on change events.</p>
+<h2 id="234-mechanics">23.4 Mechanics</h2>
+<h3 id="2341-abac-architecture">23.4.1 ABAC architecture</h3>
+<p>NIST SP 800-162 describes the ABAC functional flow: a subject requests an operation on an object; the PEP intercepts it and asks the PDP; the PDP evaluates the applicable policies (authored and managed through the PAP) using subject attributes, object attributes and environment conditions, retrieved from attribute repositories through PIPs; the PEP enforces the result (SP 800-162 §2.3 and §2.4.3, which also names a context handler). Figure 23.1 shows the flow at Enterprise One.</p>
+<figure class="ifig gf-fig" id="fig-ch23-mmd-1" aria-labelledby="fig-ch23-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 23.1</div><div class="ifig-title" id="fig-ch23-mmd-1-t">ABAC at Enterprise One</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 828 503" style="max-width:861.1px;margin:0 auto" role="img" aria-label="Diagram: ABAC at Enterprise One. Elements: Subject employee, workload, customer; PEP service or sidecar; PDP C-15 OPA, Cedar; PAP C-14 policy repository and CI; PIPs; HR C-12 employment, department; IdP C-01 roles, acr, amr; Device mgmt C-31 managed, compliant; Risk engine C-05 risk score; Systems of record classification, owner, amount; Resource"><defs><marker id="ch23-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch23-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="U" data-to="PEP" style="--d:110ms"><path d="M572.5,76 L572.5,79.7 C572.5,83.3 572.5,90.7 572.5,98 C572.5,105.3 572.5,112.7 572.5,120" marker-end="url(#ch23-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="PEP" data-to="PDP" style="--d:220ms"><path d="M508.5,160 L478.5,167.5 C448.5,175 388.5,190 367.3,203.7 C346.2,217.3 363.8,229.7 381.5,242" marker-end="url(#ch23-mmd-1-a)"/><text x="328.5" y="202.5" text-anchor="middle">subject, action, resource</text><text x="328.5" y="215.5" text-anchor="middle">ids, context</text></g><g class="gf-e solid" data-id="e2" data-from="PDP" data-to="PEP" style="--d:220ms"><path d="M460.5,251 L484.3,243.3 C508.2,235.7 555.8,220.3 576.5,206.5 C597.2,192.7 590.8,180.3 584.5,168" marker-end="url(#ch23-mmd-1-a)"/><text x="603.5" y="202.5" text-anchor="middle">permit or deny, reasons,</text><text x="603.5" y="215.5" text-anchor="middle">obligations</text></g><g class="gf-e solid" data-id="e3" data-from="PAP" data-to="PDP" style="--d:220ms"><path d="M415.5,168 L424,174.2 C432.5,180.3 449.5,192.7 452.8,205 C456.2,217.3 445.8,229.7 435.5,242" marker-end="url(#ch23-mmd-1-a)"/><text x="466.5" y="209" text-anchor="middle">signed policy bundle</text></g><g class="gf-e solid" data-id="e4" data-from="PDP" data-to="PIP" style="--d:330ms"><path d="M415.5,290 L415.5,295.2 C415.5,300.3 415.5,310.7 415.5,320.8 C415.5,331 415.5,341 415.5,351" marker-end="url(#ch23-mmd-1-a)" marker-start="url(#ch23-mmd-1-a)"/><text x="415.5" y="325" text-anchor="middle">attributes</text></g><g class="gf-e solid" data-id="e5" data-from="PIP" data-to="HR" style="--d:440ms"><path d="M383.5,371 L335.7,376.7 C287.8,382.3 192.2,393.7 144.3,404.3 C96.5,415 96.5,425 96.5,435"/></g><g class="gf-e solid" data-id="e6" data-from="PIP" data-to="IDP" style="--d:440ms"><path d="M383.5,375 L363.5,380 C343.5,385 303.5,395 283.5,405 C263.5,415 263.5,425 263.5,435"/></g><g class="gf-e solid" data-id="e7" data-from="PIP" data-to="DEV" style="--d:440ms"><path d="M415.5,383 L415.5,386.7 C415.5,390.3 415.5,397.7 415.5,406.3 C415.5,415 415.5,425 415.5,435"/></g><g class="gf-e solid" data-id="e8" data-from="PIP" data-to="RISK" style="--d:440ms"><path d="M447.5,375 L468.8,380 C490.2,385 532.8,395 554.2,405 C575.5,415 575.5,425 575.5,435"/></g><g class="gf-e solid" data-id="e9" data-from="PIP" data-to="SOR" style="--d:440ms"><path d="M447.5,371 L496.3,376.7 C545.2,382.3 642.8,393.7 691.7,403 C740.5,412.3 740.5,419.7 740.5,427"/></g><g class="gf-e solid" data-id="e10" data-from="PEP" data-to="R" style="--d:220ms"><path d="M616.5,168 L627.7,174.2 C638.8,180.3 661.2,192.7 672.3,206.3 C683.5,220 683.5,235 683.5,250" marker-end="url(#ch23-mmd-1-a)"/></g><g class="gf-n" data-id="U" tabindex="0" role="button" aria-label="Subject employee, workload, customer" style="--d:0ms"><rect class="gf-box" x="500" y="12" width="145" height="64" rx="8"/><text class="gf-t" x="572.5" y="32.2" text-anchor="middle">Subject</text><text class="gf-t" x="572.5" y="47.8" text-anchor="middle">employee, workload,</text><text class="gf-t" x="572.5" y="63.2" text-anchor="middle">customer</text></g><g class="gf-n" data-id="PEP" tabindex="0" role="button" aria-label="PEP service or sidecar" style="--d:110ms"><rect class="gf-box" x="508" y="120" width="129" height="48" rx="8"/><text class="gf-t" x="572.5" y="140" text-anchor="middle">PEP</text><text class="gf-t" x="572.5" y="155.5" text-anchor="middle">service or sidecar</text></g><g class="gf-n" data-id="PDP" tabindex="0" role="button" aria-label="PDP C-15 OPA, Cedar" style="--d:220ms"><rect class="gf-box" x="370.5" y="242" width="90" height="48" rx="8"/><text class="gf-t" x="415.5" y="262" text-anchor="middle">PDP C-15</text><text class="gf-t" x="415.5" y="277.5" text-anchor="middle">OPA, Cedar</text></g><g class="gf-n" data-id="PAP" tabindex="0" role="button" aria-label="PAP C-14 policy repository and CI" style="--d:110ms"><rect class="gf-box" x="298" y="120" width="167" height="48" rx="8"/><text class="gf-t" x="381.5" y="140" text-anchor="middle">PAP C-14</text><text class="gf-t" x="381.5" y="155.5" text-anchor="middle">policy repository and CI</text></g><g class="gf-n" data-id="PIP" tabindex="0" role="button" aria-label="PIPs" style="--d:330ms"><rect class="gf-box" x="383.5" y="351" width="64" height="32" rx="8"/><text class="gf-t" x="415.5" y="370.8" text-anchor="middle">PIPs</text></g><g class="gf-n" data-id="HR" tabindex="0" role="button" aria-label="HR C-12 employment, department" style="--d:440ms"><rect class="gf-box" x="12" y="435" width="169" height="48" rx="8"/><text class="gf-t" x="96.5" y="455" text-anchor="middle">HR C-12</text><text class="gf-t" x="96.5" y="470.5" text-anchor="middle">employment, department</text></g><g class="gf-n" data-id="IDP" tabindex="0" role="button" aria-label="IdP C-01 roles, acr, amr" style="--d:440ms"><rect class="gf-box" x="209" y="435" width="109" height="48" rx="8"/><text class="gf-t" x="263.5" y="455" text-anchor="middle">IdP C-01</text><text class="gf-t" x="263.5" y="470.5" text-anchor="middle">roles, acr, amr</text></g><g class="gf-n" data-id="DEV" tabindex="0" role="button" aria-label="Device mgmt C-31 managed, compliant" style="--d:440ms"><rect class="gf-box" x="345" y="435" width="141" height="48" rx="8"/><text class="gf-t" x="415.5" y="455" text-anchor="middle">Device mgmt C-31</text><text class="gf-t" x="415.5" y="470.5" text-anchor="middle">managed, compliant</text></g><g class="gf-n" data-id="RISK" tabindex="0" role="button" aria-label="Risk engine C-05 risk score" style="--d:440ms"><rect class="gf-box" x="514" y="435" width="123" height="48" rx="8"/><text class="gf-t" x="575.5" y="455" text-anchor="middle">Risk engine C-05</text><text class="gf-t" x="575.5" y="470.5" text-anchor="middle">risk score</text></g><g class="gf-n" data-id="SOR" tabindex="0" role="button" aria-label="Systems of record classification, owner, amount" style="--d:440ms"><rect class="gf-box" x="665" y="427" width="151" height="64" rx="8"/><text class="gf-t" x="740.5" y="447.2" text-anchor="middle">Systems of record</text><text class="gf-t" x="740.5" y="462.8" text-anchor="middle">classification, owner,</text><text class="gf-t" x="740.5" y="478.2" text-anchor="middle">amount</text></g><g class="gf-n" data-id="R" tabindex="0" role="button" aria-label="Resource" style="--d:220ms"><rect class="gf-box" x="644.5" y="250" width="78" height="32" rx="8"/><text class="gf-t" x="683.5" y="269.8" text-anchor="middle">Resource</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch23-mmd-1", {"nodes": {"U": {"t": "Subject employee, workload, customer", "s": "", "d": ""}, "PEP": {"t": "PEP service or sidecar", "s": "", "d": ""}, "PDP": {"t": "PDP C-15 OPA, Cedar", "s": "", "d": ""}, "PAP": {"t": "PAP C-14 policy repository and CI", "s": "", "d": ""}, "PIP": {"t": "PIPs", "s": "", "d": ""}, "HR": {"t": "HR C-12 employment, department", "s": "", "d": ""}, "IDP": {"t": "IdP C-01 roles, acr, amr", "s": "", "d": ""}, "DEV": {"t": "Device mgmt C-31 managed, compliant", "s": "", "d": ""}, "RISK": {"t": "Risk engine C-05 risk score", "s": "", "d": ""}, "SOR": {"t": "Systems of record classification, owner, amount", "s": "", "d": ""}, "R": {"t": "Resource", "s": "", "d": ""}}, "edges": [["e0", "U", "PEP", ""], ["e1", "PEP", "PDP", "subject, action, resource ids, context"], ["e2", "PDP", "PEP", "permit or deny, reasons, obligations"], ["e3", "PAP", "PDP", "signed policy bundle"], ["e4", "PDP", "PIP", "attributes"], ["e5", "PIP", "HR", ""], ["e6", "PIP", "IDP", ""], ["e7", "PIP", "DEV", ""], ["e8", "PIP", "RISK", ""], ["e9", "PIP", "SOR", ""], ["e10", "PEP", "R", ""]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch23-mmd-1-a", "markerHl": "ch23-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 23.1 — ABAC at Enterprise One: the attribute flows between the components highlighted in Figure 23.0 (CD-5), which remains the architecture view. Policies come from the PAP; attributes come from their authorities through PIPs, or arrive in validated tokens. The PEP supplies identifiers, not trusted resource attributes.</em></p>
+<p>Two placements of attribute retrieval are common. <strong>Push:</strong> the PEP gathers attributes (from tokens and systems of record) and sends them in the request; the PDP stays stateless and fast, but every PEP must gather correctly. <strong>Pull:</strong> the PDP fetches attributes through PIPs; PEPs stay thin and attribute logic is central, but the PDP gains dependencies and latency. Lab 11 uses push from a shared PIP library; Lab 15 shows a PDP that enriches requests.</p>
+<h3 id="2342-subject-attributes">23.4.2 Subject attributes</h3>
+<p>Subject attributes arrive in two ways: in the validated access token (<code>sub</code>, roles or groups, <code>acr</code>, <code>amr</code>, <code>auth_time</code>, <code>act</code> for actors; Chapters 13–16), or by lookup in directories, HR and IGA. Token attributes are signed by the issuer but frozen at issuance; looked-up attributes are current but cost a call. Authentication-context attributes (<code>acr</code>, <code>amr</code>, <code>auth_time</code>) belong in the token because only the IdP knows them; employment status and clearance belong to HR and security and should be looked up or carried in short-lived tokens. For workloads, the SPIFFE ID and workload metadata play the same role (Chapter 32).</p>
+<h3 id="2343-resource-attributes">23.4.3 Resource attributes</h3>
+<p>Resource attributes describe the object: owner, tenant, classification, permitted purposes, amount, state (draft, submitted, approved), parent. Their authority is the system that stores the resource, so the PEP or PDP must read them from there, not from the request. Classification labels need their own governance: who may label, who may <em>relabel downward</em>, and what happens to unlabelled data (Enterprise One: unlabelled means confidential).</p>
+<p>▲ <strong>Attack point.</strong> A PEP that builds the authorization input from the request body lets the caller choose the facts. Lab 11's PEP ignores a forged <code>amount_eur</code> and reads the payment record.</p>
+<h3 id="2344-action-attributes">23.4.4 Action attributes</h3>
+<p>Actions should be business verbs (<code>approve</code>, <code>export</code>, <code>read</code>) rather than HTTP methods, and can carry attributes such as "bulk" or "includes personal data". Distinguishing <code>read</code> of one record from <code>export</code> of all records is often the difference between a support tool and a data-exfiltration channel.</p>
+<h3 id="2345-environment-attributes">23.4.5 Environment attributes</h3>
+<p>Environment attributes describe the circumstances: time and calendar, network zone, geolocation, device identity and posture (managed, compliant, attested; Chapter 31A), session risk (C-05), threat level and the declared purpose of access. They are the most volatile category and the most likely to be spoofed when they originate on the client; device posture must come from device management or attestation, not from a header the client sets.</p>
+<h3 id="2346-attribute-authorities-and-attribute-quality">23.4.6 Attribute authorities and attribute quality</h3>
+<p>SP 800-205 frames attribute management as a first-class concern of ABAC. Table 23.2 condenses the properties an architect must decide for every policy-relevant attribute.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Question</th>
+<th>Control at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authority</td>
+<td>Which system is authoritative?</td>
+<td>One authority per attribute, recorded in the attribute catalogue</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>Is the value correct?</td>
+<td>Source validation; reconciliation (Chapter 19); access reviews</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>How old may it be?</td>
+<td>Maximum age per attribute by decision risk: HR 24 h, device 1 h, payment record 5 min (Lab 11, illustrative)</td>
+</tr>
+<tr>
+<td>Provenance and integrity</td>
+<td>Did it come from the authority unaltered?</td>
+<td>Signed tokens, mutually authenticated PIP calls, no client-supplied values</td>
+</tr>
+<tr>
+<td>Semantics</td>
+<td>Do all parties mean the same thing?</td>
+<td>Shared vocabulary (<code>confidential</code> has one definition) and schemas</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>What if it is missing?</td>
+<td>Missing means deny; unlabelled data defaults to a restrictive label</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Is the attribute necessary?</td>
+<td>Minimum attributes per decision; no sensitive attributes in logs</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 23.2 — Attribute quality properties and controls.</em></p>
+<h3 id="2347-policy-evaluation">23.4.7 Policy evaluation</h3>
+<p>A policy is a set of rules, each a condition over attributes with an effect. Evaluation has to resolve three things. <strong>Applicability:</strong> which rules apply to this request (XACML uses targets; Rego and Cedar use rule conditions and scopes). <strong>Conflicts:</strong> XACML 3.0 defines combining algorithms such as deny-overrides, permit-overrides, first-applicable, deny-unless-permit and permit-unless-deny; Cedar fixes the semantics as "permit only if some permit applies and no forbid applies" (Chapter 26). <strong>Undefined results:</strong> XACML distinguishes <em>NotApplicable</em> and <em>Indeterminate</em> from <em>Deny</em>; the PEP must map all non-permit results to deny unless a reviewed exception says otherwise.</p>
+<p>Listing 23.1 is the AZ-13 part of Lab 11's policy in Rego v1. Note the positive formulation of <code>strong_enough</code>.</p>
+<p><em>Listing 23.1 — Payment approval as an ABAC rule (excerpt of <code>labs/lab-11-abac-opa/policy/abac.rego</code>; OPA v1.22.4, Rego v1; teaching policy)</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Written positively: "not high_value" would be true when the amount is missing, and fail open.</span>
+<span class="n">strong_enough</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">acr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"aal3"</span>
+
+<span class="n">strong_enough</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">is_number</span><span class="p">(</span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">amount_eur</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">amount_eur</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">25000</span>
+<span class="p">}</span>
+
+<span class="n">approval_base</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">action</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"approve"</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"payment"</span>
+<span class="w">    </span><span class="n">active_subject</span>
+<span class="w">    </span><span class="s2">"payments-approver"</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">roles</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">initiator</span>
+<span class="p">}</span>
+
+<span class="n">allow</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">approval_base</span>
+<span class="w">    </span><span class="n">strong_enough</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The same file returns <code>reasons</code> and an <code>obligations</code> set; when the only failing condition is authentication strength it returns <code>step_up:aal3</code>, which tells the PEP how to cure the denial instead of simply refusing.</p>
+<p>▲ <strong>Attack point.</strong> The first version of this rule in the lab read <code>strong_enough if not high_value</code>. A payment record without an amount — a schema change, a partial migration — made every such payment approvable at AAL2. The Rego test <code>test_missing_amount_does_not_fail_open</code> now guards it.</p>
+<h3 id="2348-context-aware-authorization">23.4.8 Context-aware authorization</h3>
+<p>Context-aware decisions combine environment attributes with the subject's authentication state. Three patterns recur: <strong>step-up</strong> (deny with an obligation to re-authenticate at a higher level, Chapter 7), <strong>degraded permit</strong> (permit read but deny export from an unmanaged device; permit with an obligation to mask fields), and <strong>risk-adaptive</strong> decisions (thresholds that tighten as the risk engine's score rises). Each makes the permit perishable (Section 23.3.5): Enterprise One binds them to short token lifetimes and continuous evaluation (Chapter 28).</p>
+<h2 id="235-end-to-end-flows">23.5 End-to-end flows</h2>
+<h3 id="2351-high-value-approval-with-step-up">23.5.1 High-value approval with step-up</h3>
+<p>Figure 23.2 steps through AZ-13 for a 25,000 EUR payment, first with an approver at AAL2 who is asked to step up, then with a forged amount and stale attributes.</p>
+<figure class="ifig" id="fig-ch23-abac" aria-labelledby="fig-ch23-abac-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 23.2</div><div class="ifig-title" id="fig-ch23-abac-t">ABAC evaluation of a payment approval, with step-up — and with forged and stale attributes</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the decision</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Step-up flow</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Forged and stale attributes</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Five columns: the approver, the PEP in the payments service, the policy information points, the PDP and the IdP. In the normal flow the PEP gathers attributes from authorities, the PDP denies with a step-up obligation, the approver steps up to AAL3 and the second decision permits. In the attack flow a forged amount is ignored and a stale HR attribute causes a deny."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch23-abac .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch23-abac .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch23-abac .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch23-abac .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch23-abac .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["u", "Approver", "operations console"], ["pep", "PEP", "payments service"], ["pip", "PIPs", "HR, devices, records"], ["pdp", "PDP", "C-15 OPA"], ["idp", "IdP", "C-01 step-up"]], "modes": [[{"f": "u", "t": "pep", "l": "approve pay-889 (AAL2 token)", "k": "1 Request", "d": "The approver asks to approve payment pay-889. The access token says acr=aal2: she signed in with a passkey this morning.", "m": "POST /payments/pay-889/approve\nAuthorization: Bearer eyJ... (acr=aal2, roles=[payments-approver])"}, {"f": "pep", "t": "pep", "l": "validate token", "k": "2 Subject attributes from the token", "d": "The PEP validates the token (Chapter 12A) and takes sub, roles and acr from it: authentication context only the IdP can assert."}, {"f": "pep", "t": "pip", "l": "payment record, HR, device", "k": "3 Resource and environment attributes", "warn": true, "d": "Attack point: the amount and initiator come from the payment record, not the request body. HR says active (as of 1 h ago, limit 24 h); device management says managed and compliant (10 min, limit 1 h).", "m": "{\"amount_eur\": 25000, \"initiator\": \"u-1002\"}  {\"employment_status\": \"active\"}  {\"managed\": true, \"compliant\": true}"}, {"f": "pep", "t": "pdp", "l": "decide(subject, approve, payment, context)", "k": "4 Ask the PDP", "d": "The PEP sends the four-input request to C-15, which evaluates data.e1.abac.decision."}, {"f": "pdp", "t": "pep", "l": "deny + obligation step_up:aal3", "k": "5 Deny with an obligation", "d": "Role present, not the initiator, but 25,000 EUR needs AAL3. Only authentication strength is missing, so the decision carries the obligation step_up:aal3.", "m": "{\"allow\": false, \"reasons\": [\"AAL3 required at or above 25000 EUR\"], \"obligations\": [\"step_up:aal3\"]}"}, {"f": "pep", "t": "idp", "l": "step-up: acr_values=aal3", "k": "6 Fulfil the obligation", "d": "The console sends the approver to re-authenticate with her hardware security key (Chapter 7)."}, {"f": "idp", "t": "pep", "l": "new token acr=aal3", "k": "7 Fresh authentication context", "d": "A new token arrives with acr=aal3 and a fresh auth_time."}, {"f": "pep", "t": "pdp", "l": "decide again", "k": "8 Permit", "d": "Same request, new subject attribute: permit. The PEP logs subject, resource, decision, reasons and the policy bundle version, then approves."}], [{"f": "u", "t": "pep", "l": "approve pay-889, body says 20 EUR", "k": "1 Forged attribute", "warn": true, "d": "Attack point: the request body claims the payment is for 20 EUR, below the AAL3 threshold.", "m": "POST /payments/pay-889/approve\n{\"amount_eur\": 20}"}, {"f": "pep", "t": "pep", "l": "ignore body attributes", "k": "2 Facts come from authorities", "d": "The PEP never copies resource attributes from the request it is authorizing."}, {"f": "pep", "t": "pip", "l": "payment record: 25,000 EUR", "k": "3 Record wins", "d": "The record says 25,000 EUR. The forged amount has no effect."}, {"f": "pep", "t": "pip", "l": "HR record 3 days old", "k": "4 Stale attribute", "warn": true, "d": "Attack point: the HR attribute cache for this user is 3 days old, beyond the 24 h limit. A leaver could hide behind a stale cache."}, {"f": "pep", "t": "pep", "l": "deny: attributes stale", "k": "5 Fail closed", "d": "Missing or stale attributes deny without consulting the PDP. The deny reason is logged; the user is told to retry later or contact support."}]], "play": "Play the decision"};
+    var root = document.getElementById("fig-ch23-abac"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 23.2 — ABAC evaluation of a payment approval: attributes from authorities, a deny with a step-up obligation, and the permit after step-up; second mode shows forged and stale attributes. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal flow</th>
+<th>Attack flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Approver submits <code>approve pay-889</code> with an AAL2 token</td>
+<td>Request body claims amount 20 EUR</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PEP validates token: <code>sub</code>, roles, <code>acr=aal2</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PEP reads payment record: 25,000 EUR, initiator u-1002</td>
+<td>PEP ignores the body and reads 25,000 EUR from the record</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PIP: HR status active (1 h old), device managed (10 min)</td>
+<td>HR record 3 days old exceeds the 24 h limit</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PDP: deny, reason "AAL3 required", obligation <code>step_up:aal3</code></td>
+<td>PDP not called: stale attribute, deny</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Console triggers step-up with a hardware key (Chapter 7)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>New token <code>acr=aal3</code>; PDP permits; decision logged with policy version</td>
+<td>Deny logged with reason</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="2352-analyst-on-an-unmanaged-device-a-complete-walkthrough">23.5.2 Analyst on an unmanaged device: a complete walkthrough</h3>
+<p>AZ-05 data-classification access, step by step. An analyst with confidential clearance opens the cards dataset, classified <em>confidential</em>, to prepare a monthly report. Each step names the component that acts and the attribute authority behind each input.</p>
+<ol>
+<li><strong>Request.</strong> The analyst's browser reaches the data service through the access proxy C-19, which admits authenticated employees (Chapter 39). The data service — the enforcement point that owns the datasets — receives <code>read</code> on dataset <code>cards-monthly</code> with her access token from the workforce IdP C-01.</li>
+<li><strong>Subject attributes.</strong> From the token: her identifier and <code>acr</code>. From the HR system C-12 (through IGA C-11): employment status <em>active</em> and clearance <em>confidential</em>, with their retrieval time. HR is the authority for both; the token is not, because neither should be trusted at a token's age for a confidentiality decision (Table 23.2).</li>
+<li><strong>Resource attributes.</strong> From the data catalogue — the dataset's system of record — classification <em>confidential</em> and, for restricted data, the permitted purposes. Nothing about the dataset is taken from her request (Section 23.4.3).</li>
+<li><strong>Environment attributes.</strong> From device management C-31: her device's posture — <em>not managed</em> (it is a personal laptop), retrieved now; for restricted data the PEP would also send the declared purpose and the network zone.</li>
+<li><strong>Freshness check.</strong> The PEP checks each attribute's age against the catalogue's limits (HR 24 hours, device 1 hour; illustrative, Table 23.2). All are fresh; a stale value would end the request here with a deny, without calling the PDP (Figure 23.2, attack mode).</li>
+<li><strong>Decision.</strong> The PEP sends subject, resource, action and context to the policy decision service C-15. Lab 11's policy permits a dataset read only if the subject is active, cleared for the classification, on a managed device for confidential or restricted data, and — for restricted data — declares a permitted purpose from the corporate network. <code>device_ok</code> is false, so <code>allow</code> stays at its default, false; the reasons list "unmanaged or non-compliant device".</li>
+<li><strong>Enforcement and explanation.</strong> The data service refuses the read and shows the reason, which is safe to reveal to an employee and tells her what to do: use her managed laptop. On the managed laptop the same request is permitted.</li>
+<li><strong>Records.</strong> C-15's decision log records the inputs with their ages, the policy version and the reasons; the data service records the refusal. Both go to SIEM/ITDR C-29 through the logging pipeline C-38, where repeated attempts from unmanaged devices against classified data are a detection rule (Chapter 53).</li>
+</ol>
+<p><strong>Failure branch — the missing attribute that permits.</strong> The same pipeline fails open if a rule is written with a negation over an attribute that may be absent. While Lab 11 was being written, the AZ-13 approval rule was first expressed the natural way — "permit unless the amount is high", <code>not high_value</code> — and a test with the amount removed from the payment record showed the consequence: <code>high_value</code> was <em>undefined</em>, <code>not high_value</code> was <em>true</em>, and an approval at AAL2 was permitted whatever the real amount (Section 23.3.3). In production that record would come from a migration bug or a partially written payment; the PDP would return a well-formed permit and nothing would fail loudly. The fix is in the policy's shape, not in more data validation: <code>strong_enough</code> is written positively — AAL3, <em>or</em> a numeric amount below the threshold — so a missing amount can only lead to a deny (the comment in Lab 11's <code>abac.rego</code> records why). Enterprise One therefore requires every policy change to run a test suite that includes missing and malformed attributes (Chapter 25).</p>
+<h2 id="236-failure-modes">23.6 Failure modes</h2>
+<h3 id="2361-operational-failure-modes">23.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attribute source outage</td>
+<td>HR or device service down</td>
+<td>All decisions using it fail</td>
+<td>Cached values within freshness limits; deny beyond; tiered by risk</td>
+</tr>
+<tr>
+<td>Stale attributes</td>
+<td>Caches, long tokens</td>
+<td>Leavers and non-compliant devices admitted</td>
+<td>Per-attribute maximum age; change events (CAEP, Chapter 40A)</td>
+</tr>
+<tr>
+<td>Schema drift</td>
+<td>Attribute renamed or type changed</td>
+<td>Rules silently stop matching or fail open</td>
+<td>Input schema validation; positive rules; policy tests on real samples</td>
+</tr>
+<tr>
+<td>Vocabulary drift</td>
+<td>Two systems use different labels</td>
+<td>Inconsistent decisions</td>
+<td>Shared attribute catalogue and enumerations</td>
+</tr>
+<tr>
+<td>Policy sprawl</td>
+<td>Many teams writing rules</td>
+<td>Unreviewable interactions</td>
+<td>Policy ownership, tests, decision diffing (Chapter 25)</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Several PIP calls per decision</td>
+<td>Timeouts, pressure to skip checks</td>
+<td>Push attributes in tokens where stable; batch lookups; caches with TTL</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 23.3 — Operational failure modes of ABAC.</em></p>
+<h3 id="2362-common-mistakes">23.6.2 Common mistakes</h3>
+<ul>
+<li>Taking resource or environment attributes from the request being authorized.</li>
+<li>Negated conditions over attributes that may be missing.</li>
+<li>Letting subjects edit attributes that grant access (self-service department, user-settable tags).</li>
+<li>No owner or authority for an attribute; "whatever the directory says".</li>
+<li>Long-lived permits for context-dependent decisions.</li>
+<li>Logging every attribute, including sensitive ones, in decision logs.</li>
+<li>Treating ABAC as "no more roles": roles remain useful subject attributes.</li>
+</ul>
+<h2 id="237-trade-offs">23.7 Trade-offs</h2>
+<h3 id="2371-decisions">23.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attribute delivery</td>
+<td>In token · looked up by PEP (push) · looked up by PDP (pull)</td>
+<td>Token for authentication context and stable claims; lookup for volatile or sensitive attributes</td>
+<td>Staleness · PEP complexity · PDP dependencies</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>Per request · cached with TTL · event-driven</td>
+<td>Per request for payments and privileged actions; TTL for low-risk reads; events for leavers and device changes</td>
+<td>Latency and load · exposure window · event infrastructure</td>
+</tr>
+<tr>
+<td>Unknown or missing values</td>
+<td>Deny · default label · not applicable</td>
+<td>Deny for writes and sensitive reads; restrictive default label for unlabelled data</td>
+<td>Availability; labelling backlog</td>
+</tr>
+<tr>
+<td>Combining</td>
+<td>Deny-overrides · permit-overrides · first-applicable</td>
+<td>Deny-overrides (or Cedar's forbid-wins) by default</td>
+<td>Exceptions need explicit modelling</td>
+</tr>
+<tr>
+<td>Policy language</td>
+<td>XACML · Rego · Cedar · code</td>
+<td>Rego or Cedar for new systems (Chapter 26)</td>
+<td>Skills and tooling</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 23.4 — ABAC design decisions.</em></p>
+<h3 id="2372-comparison-with-alternatives">23.7.2 Comparison with alternatives</h3>
+<p>RBAC (Chapter 22) answers "who can do X?" directly from role memberships and is easy to certify; ABAC answers "may this request proceed?" precisely, but "who can do X?" requires analysis of rules and attribute data (Cedar's analysis tools and partial evaluation in OPA help; Chapter 26). ReBAC (Chapter 24) handles relationships — ownership chains, sharing, hierarchies — that ABAC can only approximate by copying relationship data into attributes. Enterprise One combines them: roles and relationships are attributes and facts available to one PDP.</p>
+<h3 id="2373-when-not-to-use-it">23.7.3 When not to use it</h3>
+<p><strong>ABAC is not always simpler.</strong> This is the misconception the chapter most needs to correct. ABAC is often sold as the cure for role explosion: "one rule instead of a thousand roles". The rule is shorter; the system is not. Three costs move from role administration to places that are harder to see:</p>
+<ul>
+<li><strong>Attribute quality.</strong> Every permit is only as good as the attributes behind it. Each needs an authority, an owner, a freshness limit and integrity protection (Table 23.2); a department field that HR updates weekly, or a device flag the client reports about itself, quietly becomes an access-control input. Role assignments are at least reviewed; attributes often are not.</li>
+<li><strong>Explainability and review.</strong> "Who can read restricted card data?" is a list of role members under RBAC. Under ABAC it is the set of subjects whose current attributes satisfy the rule, which requires analysis tooling and current data (Section 23.7.2). Auditors and managers can certify roles; they struggle to certify rules.</li>
+<li><strong>Testing.</strong> Rules interact; missing attributes take different values in different engines (Section 23.3.3); negations over absent attributes fail open (Section 23.5.2, failure branch). ABAC policy needs a test suite, coverage measurement and decision diffing before deployment (Chapter 25) — engineering effort that role tables never needed.</li>
+</ul>
+<p><strong>When not to use ABAC:</strong></p>
+<ul>
+<li><strong>Stable job-function access.</strong> Where access follows the job and changes when the job changes, roles are simpler to grant, review and explain (Chapter 22). Keep roles, and use them as one attribute.</li>
+<li><strong>Where attribute authorities do not exist.</strong> If nobody owns the attribute — "data owner" filled in by whoever created the dataset — do not let it grant access. Fix the source first, or use roles and explicit grants.</li>
+<li><strong>Ownership, sharing and hierarchies.</strong> Copying relationship data into attributes produces stale, duplicated facts; use ReBAC (Chapter 24).</li>
+<li><strong>Low-risk applications with a handful of rules and one team.</strong> A few conditions in code, tested, beat a PDP with an attribute pipeline (Chapter 21, Section 21.7.3).</li>
+<li><strong>Self-asserted or user-editable attributes.</strong> Anything the subject can set — a self-service department, a resource tag a developer can change — must not grant access (Section 23.6.2). Restrict who may set authorization-relevant attributes, as Enterprise One does for AWS tags (Section 23.8.1).</li>
+</ul>
+<h2 id="238-production-reality">23.8 Production reality</h2>
+<h3 id="2381-architecture-at-enterprise-one">23.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>AZ-05</strong> data access: classification from the data catalogue, clearance and employment status from HR (C-12), device posture from C-31, decided by C-15.</li>
+<li><strong>AZ-13</strong> approvals: roles and <code>acr</code> from the workforce token (C-01), payment record from the payments service, risk from C-05; deny with <code>step_up:aal3</code> obligation; fails closed (AP-07).</li>
+<li><strong>AZ-07</strong> AWS: IAM policies with principal and resource tag conditions; only the platform team's pipeline may set authorization-relevant tags (Chapters 33, 58).</li>
+<li><strong>Attribute catalogue</strong>: every policy-relevant attribute has an authority, owner, freshness limit and sensitivity; policies may reference only catalogued attributes, enforced by a CI check on the policy repository (C-14).</li>
+</ul>
+<h3 id="2382-operations-monitoring-and-performance">23.8.2 Operations, monitoring and performance</h3>
+<p>Monitor attribute age at decision time (distribution per attribute), PIP error and latency rates, decisions denied for stale or missing attributes, obligation fulfilment (step-ups requested versus completed), and changes to attributes that appear in permits (who changed a classification label or a tag, and which decisions changed as a result). For performance, push stable attributes in tokens, fetch volatile ones in parallel, and cache by attribute with its freshness limit rather than caching whole decisions (Chapter 27).</p>
+<h2 id="239-security">23.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Attribute stores and their write paths; policies; decision logs</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Insiders able to edit attributes or labels; attackers with stolen tokens; compromised PIPs; careless policy authors</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Request bodies and headers; directory and HR updates; tagging APIs; device-posture signals; PIP connections</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2W, TB-3, TB-4 (PIP calls between services), TB-5 (cloud tags)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Forged resource attributes in requests (Tampering); self-relabelling or tagging into access (Elevation of privilege); spoofed client-side device posture (Spoofing); fail-open on missing attributes (Elevation); stale attributes after termination (Elevation); attribute harvesting from verbose decision logs (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Attributes from authorities; restricted attribute write paths; positive rules and missing-means-deny; freshness limits; attested device posture</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Alerts on changes to access-relevant attributes; deny-reason analytics; comparison of PIP values with authorities</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Correct attributes at the authority; flush caches; re-evaluate sessions; review decisions made on bad attributes</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 23.5 — ABAC threat model.</em></p>
+<h2 id="2310-practice">23.10 Practice</h2>
+<h3 id="23101-practical-implementation-lab-11">23.10.1 Practical implementation: Lab 11</h3>
+<p>Lab 11 (<code>labs/lab-11-abac-opa/</code>) uses the real Open Policy Agent (v1.22.4, Rego v1). The policy implements AZ-05 and AZ-13 with reasons and a step-up obligation; 13 Rego unit tests run under <code>opa test</code> (95% line coverage), and the policy passes <code>opa check --strict</code> and <code>opa fmt</code>. A Python PEP builds the input through a PIP with per-source freshness limits, ignores forged request attributes and denies on stale or missing attributes and on engine failure (9 Python tests). Run <code>make tools</code> once, then <code>make opa-test</code> and <code>make test</code>.</p>
+<h3 id="23102-exercises">23.10.2 Exercises</h3>
+<ol>
+<li>Add a time-of-day rule: restricted datasets only between 07:00 and 20:00 in the reader's office time zone. Where does the time zone come from, and what happens when it is missing?</li>
+<li>Add a risk attribute from C-05 and lower the AAL3 threshold to 5,000 EUR when risk is high. Write the Rego tests first.</li>
+<li>Write the attribute-catalogue entry (authority, owner, freshness, sensitivity) for <code>clearance</code> and <code>device.compliant</code>.</li>
+<li>Replace the push PIP with PDP-side lookup using OPA's <code>http.send</code> and discuss the security of the PDP's outbound calls.</li>
+<li>Design a CI check that rejects policies referencing attributes not in the catalogue.</li>
+</ol>
+<h3 id="23103-investigation">23.10.3 Investigation</h3>
+<p>In 2019 an attacker exploited a server-side request forgery weakness in a misconfigured web application firewall at Capital One to obtain the temporary credentials of the firewall's IAM role and used them to copy data from S3 buckets, affecting more than 106 million people in the United States and Canada; the US Office of the Comptroller of the Currency imposed an 80 million US dollar penalty in August 2020. Using public analyses, examine the authorization side: which attributes of the request (the network origin of the call, the classification of the buckets, the role's purpose) were available to the cloud's policy engine but not used; how environment conditions (such as requiring calls from the organisation's own network endpoints) and resource-classification conditions would have changed the outcome for stolen credentials; and which Enterprise One controls (Sections 23.8.1 and 23.4.6) correspond.</p>
+<h3 id="23104-architecture-challenge">23.10.4 Architecture challenge</h3>
+<p>Enterprise One must enforce purpose limitation for customer data under data-protection law: analysts may read personal data only for a declared, approved purpose (fraud investigation, complaint handling), and every access must be attributable to a case. Design the attributes (purpose, case identifier, case assignment), their authorities and freshness, the policy, the PEP behaviour when the purpose is missing, the decision-log content needed for regulators, and how to prevent analysts from declaring purposes they are not assigned to.</p>
+<h3 id="23105-review-questions">23.10.5 Review questions</h3>
+<ol>
+<li>Name the four attribute categories and the authority for one attribute in each.</li>
+<li>Why can a negated condition fail open, and how do you write the rule safely?</li>
+<li>What does SP 800-205 add to SP 800-162?</li>
+<li>Compare pushing attributes from the PEP with pulling them in the PDP.</li>
+<li>How do obligations make a deny recoverable?</li>
+<li>Why must context-dependent permits be short-lived?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>ABAC decides on facts about subject, resource, action and environment; the facts are the policy.</li>
+<li>Take every attribute from its authority; never from the request being authorized.</li>
+<li>Missing or stale attributes deny; write permits positively.</li>
+<li>Obligations such as step-up turn a deny into a recoverable decision.</li>
+<li>Govern attribute write paths as strictly as policy; combine ABAC with roles and relationships rather than replacing them.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-162 §2–4 — the ABAC model, functional flow and enterprise considerations.</li>
+<li>NIST SP 800-205 — attribute assurance, metadata and management; the part of ABAC most often neglected.</li>
+<li>Open Policy Agent documentation, <em>Policy testing</em> and <em>Policy reference</em> — how Lab 11's tests and rules work.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>NIST SP 800-162, January 2014 (updated August 2019) [NIST-SP-800-162].</li>
+<li>NIST SP 800-205, <em>Attribute Considerations for Access Control Systems</em>, June 2019 [NIST-SP-800-205].</li>
+<li>NIST SP 800-178, <em>A Comparison of Attribute Based Access Control (ABAC) Standards for Data Service Applications: XACML and NGAC</em>, 2016 [NIST-SP-800-178].</li>
+<li>OASIS, XACML Version 3.0, OASIS Standard [OASIS-XACML-3].</li>
+<li>Open Policy Agent documentation [OPA-DOCS].</li>
+<li>Office of the Comptroller of the Currency, consent order and civil money penalty, Capital One, August 2020 [OCC-CAPONE-2020].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch22.html">← Chapter 22</a><a href="ch24.html">Chapter 24 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#231-why">23.1 Why</a><a href="#232-foundations">23.2 Foundations</a><a href="#233-mental-models">23.3 Mental models</a><a href="#234-mechanics">23.4 Mechanics</a><a href="#235-end-to-end-flows">23.5 End-to-end flows</a><a href="#236-failure-modes">23.6 Failure modes</a><a href="#237-trade-offs">23.7 Trade-offs</a><a href="#238-production-reality">23.8 Production reality</a><a href="#239-security">23.9 Security</a><a href="#2310-practice">23.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

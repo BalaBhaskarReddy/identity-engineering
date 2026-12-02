@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17 — Enterprise Federation and Single Sign-On — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html" aria-current="page"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 17 — Enterprise Federation and Single Sign-On</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Chapters 12 and 16 described the protocols; this chapter is about the relationships they serve. <strong>Federation</strong> is a trust relationship across administrative domains: one organisation accepts another's statements about who a user is. <strong>Single sign-on</strong> is a user experience: one authentication, many applications. They often coincide but are not the same: SSO inside one company needs no federation, and federation can be used without SSO.</p>
+<p>Enterprises federate in every direction: the workforce IdP to hundreds of SaaS applications, partners' IdPs into partner portals, corporate customers' IdPs into B2B services, and the workforce IdP into cloud providers. The engineering is less about message formats than about trust: who is authoritative for which users, which attributes are accepted and how they map to local permissions, how assurance carries across, how keys and metadata are managed, and how a federation is ended. This chapter covers architectures (bilateral, hub-and-spoke, multilateral), identity brokering and gateways, home realm discovery, account linking, B2B federation and the federation lifecycle. Lab 08 builds a broker's decision logic.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Distinguish federation from SSO, and identify the trust decisions in any federated login.</li>
+<li>Compare bilateral, brokered and multilateral federation topologies and their failure and compromise domains.</li>
+<li>Design home realm discovery and account linking that cannot be abused for takeover.</li>
+<li>Map upstream attributes and assurance safely to local roles and levels.</li>
+<li>Run a federation lifecycle: onboarding, metadata and key management, monitoring and off-boarding.</li>
+</ol>
+<h2 id="171-why">17.1 Why</h2>
+<h3 id="1711-historical-background">17.1.1 Historical background</h3>
+<p>Enterprise SSO began inside organisations — Kerberos and web access management products in the 1990s and 2000s (Chapter 18) — and crossed organisational boundaries with SAML, Shibboleth and Liberty Alliance federations in the 2000s (Chapter 12). Research and education built <strong>multilateral federations</strong> in which a federation operator publishes signed metadata aggregates listing hundreds of IdPs and SPs, and interfederation services such as eduGAIN, operated by GÉANT, connected national federations. The SaaS wave of the 2010s made the workforce IdP a federation hub with hundreds of SP relationships; OpenID Connect added mobile-friendly federation; and identity brokers emerged to translate protocols and normalise partner identities.</p>
+<p>Federation's central risk became visible in 2023: in the <strong>Storm-0558</strong> intrusion, an actor used a Microsoft consumer-account signing key to forge tokens that Exchange Online accepted for enterprise mailboxes, because of a validation gap between key scopes; the US Cyber Safety Review Board reviewed the incident in 2024 [INC-2024-CSRB-M365] (Chapter 1 records the CSRB findings). Federation multiplies whatever a signing key or a validation rule gets wrong.</p>
+<h3 id="1712-problems-being-solved">17.1.2 Problems being solved</h3>
+<ul>
+<li><strong>One identity per person across organisations</strong>, without duplicate accounts and passwords at every partner.</li>
+<li><strong>Joiner-mover-leaver at the source</strong>: a partner's leaver loses access everywhere when their home IdP disables them.</li>
+<li><strong>Authentication at the party that knows the user best</strong>, with that party's MFA and policies.</li>
+<li><strong>Scale</strong>: hundreds of SaaS SPs and partners without bilateral negotiation of every detail.</li>
+<li><strong>Protocol diversity</strong>: SAML partners, OIDC applications and legacy systems in one estate.</li>
+</ul>
+<h2 id="172-foundations">17.2 Foundations</h2>
+<h3 id="1721-where-this-sits">17.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch17-where" aria-labelledby="fig-ch17-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 17.0</div><div class="ifig-title" id="fig-ch17-where-t">Where enterprise federation and single sign-on sit in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where enterprise federation and single sign-on sit in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Employee (P-EMP); Partner user (P-PART); Partner IdP (external); Federation trust anchor (OpenID Federation); Vendor key custody (IdP vendor); Workforce IdP (C-01); Federation broker (C-06); Customer IdP / OP (C-03); SaaS applications (SP · RP); Internal apps (RP); Partner portals (RP); Identity Center (C-09); AWS IAM / STS (C-10)."><defs><marker id="ch17-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch17-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g hl" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g hl" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid hl" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch17-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch17-where-a)"/></g><g class="gf-e solid hl" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch17-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch17-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch17-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid hl" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch17-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch17-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch17-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch17-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch17-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid hl" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch17-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch17-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted hl" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch17-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch17-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch17-where-a)"/></g><g class="gf-e dotted" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch17-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch17-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch17-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch17-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch17-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext hl" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody hl" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext hl" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce hl" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp hl" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Employee</td><td>P-EMP</td><td>Signs in once at the workforce IdP (AF-01, AF-02).</td><td>→ C-01 (sign in)</td></tr><tr><td>Partner user</td><td>P-PU</td><td>An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06).</td><td>→ PIDP</td></tr><tr><td>Partner IdP</td><td>PIDP</td><td>The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata.</td><td>← P-PU; → C-06 (assertion); ← FEDTA</td></tr><tr><td>Federation trust anchor</td><td>FEDTA</td><td>OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata.</td><td>→ PIDP (trust chain); → C-06</td></tr><tr><td>Vendor key custody</td><td>VKEY</td><td>The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them.</td><td>→ C-01 (signing keys)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS. In this chapter: Federation hub for SaaS and AWS (bilateral; SAML or OIDC).</td><td>← P-EMP; ← C-06; → SAAS; → APPS; → C-09 (SAML); ← VKEY</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: The only entry point for partner identities: HRD, domain authority, (IdP, subject) linking, attribute allowlists, acr caps (Section 17.8.1).</td><td>← PIDP; → C-01 (brokered sign-in); → PORTAL (OIDC); → C-03; ← FEDTA</td></tr><tr><td>Customer IdP / OP</td><td>C-03</td><td>OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6).</td><td>← P-CUST; ← C-06; → CAPPS (tokens); ← C-26; ← C-36</td></tr><tr><td>SaaS applications</td><td>SAAS</td><td>SAML service providers and OIDC relying parties outside Enterprise One. In this chapter: FS-03 walkthrough, Section 17.5.3.</td><td>← C-01</td></tr><tr><td>Internal apps</td><td>APPS</td><td>Workforce applications behind the access proxy.</td><td>← C-01</td></tr><tr><td>Partner portals</td><td>PORTAL</td><td>B2B portals that accept the broker&#x27;s OIDC tokens.</td><td>← C-06</td></tr><tr><td>Identity Center</td><td>C-09</td><td>AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets.</td><td>← C-01; → C-10 (role session)</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Issues role sessions in each AWS account.</td><td>← C-09</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch17-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS. In this chapter: Federation hub for SaaS and AWS (bilateral; SAML or OIDC)."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: The only entry point for partner identities: HRD, domain authority, (IdP, subject) linking, attribute allowlists, acr caps (Section 17.8.1)."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9)."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One. In this chapter: FS-03 walkthrough, Section 17.5.3."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch17-where-a", "markerHl": "ch17-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 17.0 — Where enterprise federation and single sign-on sit in the federation trust architecture (CD-4).</em></p>
+<p>Figure 17.0 is the whole federation trust architecture, and this chapter is about its shape rather than any one protocol. On the workforce side, the workforce IdP C-01 is a hub federating bilaterally with SaaS applications (SAML, Chapter 12, or OIDC, Chapter 16), internal applications and AWS IAM Identity Center C-09, which in turn federates into AWS accounts through AWS IAM/STS C-10 across TB-5 (Chapters 33, 58); its signing keys are vendor-held. On the partner side, across TB-7, partner IdPs assert their users to the federation broker C-06, which applies home-realm discovery, domain authority, account linking, attribute and assurance policy, and re-issues OIDC tokens to partner portals — or, for specific cases, into the customer and workforce planes (AF-06). A federation trust anchor (OpenID Federation, Chapter 20) can replace pairwise metadata with signed trust chains. What crosses each edge is an assertion or ID token signed by a key the receiver learned from metadata; what must travel alongside it is provisioning — SCIM accounts and deprovisioning from the IGA platform C-11 through C-37 (Chapter 19) — and, where supported, CAEP events through C-30 (Chapter 40A). Upstream is authentication (Part II); downstream, each application's own session (Chapter 10) and authorization (Part IV).</p>
+<h3 id="1722-before-you-read">17.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4</strong> — Enterprise One's identity planes and trust boundaries.</li>
+<li><strong>Chapter 12</strong> — SAML (metadata, SP- and IdP-initiated SSO).</li>
+<li><strong>Chapter 16</strong> — OpenID Connect (ID tokens, (<code>iss</code>, <code>sub</code>) account keys, logout).</li>
+</ul>
+<h3 id="1723-key-terms">17.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Federation</td>
+<td>Trust relationship in which one domain accepts another's identity assertions</td>
+</tr>
+<tr>
+<td>Single sign-on (SSO)</td>
+<td>User experience of one authentication for many applications</td>
+</tr>
+<tr>
+<td>Identity broker</td>
+<td>An intermediary that is an RP/SP to upstream IdPs and an IdP/OP to downstream applications</td>
+</tr>
+<tr>
+<td>Federation gateway</td>
+<td>A broker at a network or organisational edge, often translating protocols</td>
+</tr>
+<tr>
+<td>Home realm discovery (HRD)</td>
+<td>Choosing which IdP should authenticate a user</td>
+</tr>
+<tr>
+<td>Account linking</td>
+<td>Associating a federated identity (IdP, subject) with a local account</td>
+</tr>
+<tr>
+<td>Metadata aggregate</td>
+<td>Signed document listing many federation members' entity metadata</td>
+</tr>
+<tr>
+<td>Federation assurance level (FAL)</td>
+<td>NIST SP 800-63C level for the strength of the assertion protocol</td>
+</tr>
+<tr>
+<td>Attribute release policy</td>
+<td>Which attributes an IdP sends to which RP, by agreement</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.1 — Key terms — Enterprise Federation and Single Sign-On.</em></p>
+<h2 id="173-mental-models">17.3 Mental models</h2>
+<h3 id="1731-federation-is-outsourced-authentication-not-outsourced-authorization">17.3.1 Federation is outsourced authentication, not outsourced authorization</h3>
+<p>The relying side accepts <em>who</em> the user is from the partner; <em>what</em> the user may do stays a local decision, informed but not dictated by partner attributes.</p>
+<p><strong>Rule:</strong> map partner attributes through local allowlists; never let a partner's group name become a local permission directly.</p>
+<h3 id="1732-every-idp-is-authoritative-for-some-users-and-none-of-the-others">17.3.2 Every IdP is authoritative for some users and none of the others</h3>
+<p>A partner IdP may speak for <code>@acme.example</code>; it may not speak for <code>@globex.example</code> or for Enterprise One's own employees.</p>
+<p><strong>Rule:</strong> bind each IdP to the namespaces it is authoritative for, and reject assertions outside them.</p>
+<h3 id="1733-a-broker-concentrates-trust-and-risk">17.3.3 A broker concentrates trust and risk</h3>
+<p>A broker simplifies applications — they trust one issuer — but the broker's compromise or misconfiguration affects every downstream application and every upstream relationship.</p>
+<p><strong>Rule:</strong> treat the broker as a tier-0 system: hardened, monitored, with its own key custody and change control.</p>
+<h3 id="1734-federations-end">17.3.4 Federations end</h3>
+<p>Partners are acquired, contracts expire, IdPs are breached. A federation without an off-boarding path is a standing door.</p>
+<p><strong>Rule:</strong> design off-boarding — disable, end sessions, revoke tokens, remove metadata — before onboarding the first partner.</p>
+<h2 id="174-mechanics">17.4 Mechanics</h2>
+<h3 id="1741-federation-architectures">17.4.1 Federation architectures</h3>
+<p><strong>Bilateral</strong> federation connects one IdP and one SP by exchanging metadata directly: simple, explicit, but O(n×m) relationships. <strong>Hub-and-spoke</strong> puts a broker between many IdPs and many SPs: each side configures one relationship with the hub, and the hub applies policy. <strong>Multilateral</strong> federation relies on a federation operator that vets members and publishes a signed metadata aggregate; members trust the operator's signature and per-entity metadata, and entity categories govern attribute release. <strong>OpenID Federation</strong> (Chapter 20) replaces aggregates with dynamically resolved trust chains. Figure 17.2 compares the topologies.</p>
+<h3 id="1742-trust-establishment">17.4.2 Trust establishment</h3>
+<p>Every federation answers the same questions, whatever the protocol:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who is the other party?</td>
+<td>Entity ID or issuer, verified through metadata exchanged out of band, a signed aggregate or a trust chain</td>
+</tr>
+<tr>
+<td>Which keys may sign?</td>
+<td>Certificates or JWKS from that metadata, pinned or refreshed from a verified source</td>
+</tr>
+<tr>
+<td>Which users may it assert?</td>
+<td>Domains, tenants or identifier namespaces bound to the IdP</td>
+</tr>
+<tr>
+<td>Which attributes, with which meaning?</td>
+<td>Attribute release and mapping agreements; schemas such as eduPerson or standard OIDC claims</td>
+</tr>
+<tr>
+<td>How strong is its authentication?</td>
+<td>Contracts and trust frameworks; <code>acr</code>/<code>AuthnContextClassRef</code> values with agreed meanings; caps</td>
+</tr>
+<tr>
+<td>How is it ended or suspended?</td>
+<td>Off-boarding procedure, emergency disable, metadata removal</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.2 — Trust establishment.</em></p>
+<p><strong>Federation assurance levels</strong> (NIST SP 800-63C-4) grade the federation transaction: at FAL1 the IdP signs a bearer assertion and injection protection is recommended; FAL2 requires strong protection against assertion injection (in practice, a transaction started by the RP and tied to its request) and a trust agreement established before the transaction; FAL3 additionally requires the RP to verify that the subscriber controls an authenticator besides the assertion — a holder-of-key assertion or a bound authenticator. Enterprise One targets FAL2 for partner sign-in (AF-06).</p>
+<h3 id="1743-cross-domain-authentication-sp-initiated-and-idp-initiated">17.4.3 Cross-domain authentication: SP-initiated and IdP-initiated</h3>
+<p>The flows of Chapters 12 and 16 apply. <strong>SP-initiated</strong> sign-in starts at the application, which must first find the right IdP (home realm discovery); the response is solicited and can be tied to the request (<code>InResponseTo</code>, <code>nonce</code>, <code>state</code>), which is what FAL2's injection protection needs. <strong>IdP-initiated</strong> sign-in starts at a portal; the response is unsolicited, which enables login CSRF and makes replay harder to detect. OIDC has no native IdP-initiated flow; portals use <em>third-party-initiated login</em>, in which the IdP sends the user to the RP's <code>initiate_login_uri</code> and the RP starts a normal, solicited request (OIDC Core §4, <em>Initiating Login from a Third Party</em>). Enterprise One converts IdP-initiated SAML into SP-initiated flows wherever the partner allows.</p>
+<h3 id="1744-identity-brokering-and-federation-gateways">17.4.4 Identity brokering and federation gateways</h3>
+<p>A broker (Enterprise One's C-06) is an RP or SP to each upstream IdP and an OP to internal applications. Per login it: discovers the home realm; runs the upstream protocol and validates the response (Labs 06 and 07); checks that the IdP is authoritative for the asserted user; links the federated identity to a local account; maps attributes and assurance through allowlists; and issues its own token to the application. Applications see one issuer and one claim schema regardless of the partner's protocol. A <strong>federation gateway</strong> is the same pattern at an edge — for example, translating a SAML partner federation into OIDC for internal microservices, or exposing a workforce IdP to a cloud provider. Listing 17.1 is Lab 08's acceptance logic.</p>
+<p><em>Listing 17.1 — A broker accepting an upstream assertion (excerpt of <code>labs/lab-08-federation-broker/src/broker_lab.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">accept</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alias</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">assertion</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">up</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">upstreams</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">alias</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">up</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">up</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="s2">"upstream IdP unknown or disabled"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">assertion</span><span class="p">,</span> <span class="n">up</span><span class="o">.</span><span class="n">public_key</span><span class="p">,</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="s2">"ES256"</span><span class="p">],</span> <span class="n">audience</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span> <span class="n">issuer</span><span class="o">=</span><span class="n">up</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span>
+                       <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"verify_exp"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"require"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"iss"</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">,</span> <span class="s2">"aud"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">]})</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">PyJWTError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"assertion invalid for </span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">now</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="s2">"assertion expired"</span><span class="p">)</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">email</span> <span class="ow">and</span> <span class="n">email</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">up</span><span class="o">.</span><span class="n">domains</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2"> is not authoritative for </span><span class="si">{</span><span class="n">email</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">'@'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">link</span> <span class="o">=</span> <span class="p">(</span><span class="n">alias</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">])</span>                                    <span class="c1"># federated identity: (IdP, upstream subject)</span>
+    <span class="n">user_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                                          <span class="c1"># just-in-time provisioning, never e-mail matching</span>
+        <span class="n">user_id</span> <span class="o">=</span> <span class="s2">"u-"</span> <span class="o">+</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">links</span><span class="p">[</span><span class="n">link</span><span class="p">]</span> <span class="o">=</span> <span class="n">user_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="n">user_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"idp"</span><span class="p">:</span> <span class="n">alias</span><span class="p">}</span>
+    <span class="n">profile</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">up</span><span class="o">.</span><span class="n">released_claims</span><span class="p">}</span>   <span class="c1"># attribute release by agreement</span>
+    <span class="n">roles</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">up</span><span class="o">.</span><span class="n">role_map</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"groups"</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">up</span><span class="o">.</span><span class="n">role_map</span><span class="p">})</span>
+    <span class="n">acr</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"acr"</span><span class="p">,</span> <span class="s2">"aal1"</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"acr"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">ASSURANCE</span> <span class="k">else</span> <span class="s2">"aal1"</span>
+    <span class="n">acr</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">acr</span><span class="p">,</span> <span class="n">up</span><span class="o">.</span><span class="n">max_acr</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">ASSURANCE</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>              <span class="c1"># cap at the partner's trust level</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="n">user_id</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="n">roles</span><span class="p">)</span>
+    <span class="n">session</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">[</span><span class="n">session</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"user"</span><span class="p">:</span> <span class="n">user_id</span><span class="p">,</span> <span class="s2">"idp"</span><span class="p">:</span> <span class="n">alias</span><span class="p">,</span> <span class="s2">"acr"</span><span class="p">:</span> <span class="n">acr</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">session</span>
+</code></pre></div>
+<p>▲ <strong>Attack points.</strong> Without the domain-authority check, any partner IdP can assert any e-mail address, including another partner's executives. Without the role allowlist, a partner administrator who creates a group called <code>treasury-approvers</code> grants Enterprise One permissions. Without the assurance cap, a partner's self-declared AAL3 unlocks payment approvals.</p>
+<h3 id="1745-home-realm-discovery-and-multiple-identity-providers">17.4.5 Home realm discovery and multiple identity providers</h3>
+<p><strong>Home realm discovery</strong> picks the IdP. Options: ask the user for an e-mail address and route by verified domain (the most common); use an IdP-specific URL or application (partner-specific portal links); remember the last choice in a cookie; show an IdP chooser (large federations); or use network or device context (workforce on managed devices). Rules: map each domain to exactly one IdP, and verify domain ownership at onboarding (for example a DNS TXT challenge); never let the choice of IdP be decided by a parameter the attacker controls without checking the result against the domain; and avoid user enumeration by responding uniformly for unknown addresses.</p>
+<h3 id="1746-account-linking">17.4.6 Account linking</h3>
+<p>When a federated user arrives, the broker must find or create the local account. The safe key is (IdP, upstream subject) — the federation analogue of (<code>iss</code>, <code>sub</code>). <strong>Just-in-time (JIT) provisioning</strong> creates an account on first login; <strong>pre-provisioning</strong> (SCIM, Chapter 19) creates it in advance with the federated identifier. <strong>Linking to an existing local account</strong> — a customer who later signs in with a partner IdP — must require the user to authenticate to <em>both</em> identities in one session, never matching by e-mail: addresses are recycled, attacker-settable in some IdPs, and identical across unrelated IdPs (Chapter 16's nOAuth lesson).</p>
+<h3 id="1747-b2b-federation">17.4.7 B2B federation</h3>
+<p>Business customers bring their own IdPs: Enterprise One's corporate treasury portal accepts sign-in from 60 customers' Entra ID, Okta, Ping or Google tenants over SAML or OIDC. B2B adds requirements: per-customer onboarding and self-service metadata upload with validation; tenant isolation (a token from customer A's IdP must never reach customer B's data); delegated administration (the customer's admin manages their users' roles within limits); and contractual attribute and assurance agreements. Multi-tenant SaaS design is covered in Chapter 48.</p>
+<h3 id="1748-federation-lifecycle-and-trust-management">17.4.8 Federation lifecycle and trust management</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Activities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onboarding</td>
+<td>Due diligence and contract; domain verification; metadata exchange and validation; attribute and assurance agreement; test logins; approval</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>Automated metadata refresh with signature checks; key rollover with overlap; monitoring of logins, failures and attribute changes; periodic recertification of the relationship</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>New endpoints, keys or attributes go through change control on both sides</td>
+</tr>
+<tr>
+<td>Incident</td>
+<td>Emergency disable, session and token revocation, communication</td>
+</tr>
+<tr>
+<td>Off-boarding</td>
+<td>Disable, end sessions (Lab 08), revoke tokens and grants, remove metadata, deprovision linked accounts or convert them</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.3 — Federation lifecycle and trust management.</em></p>
+<p>Shared Signals (Chapter 40A) let partners exchange session-revoked and credential-change events, so that a partner's incident reaches Enterprise One within minutes rather than at the next login.</p>
+<h2 id="175-end-to-end-flows">17.5 End-to-end flows</h2>
+<h3 id="1751-a-partner-user-signs-in-through-the-broker">17.5.1 A partner user signs in through the broker</h3>
+<p>Figure 17.1 follows a treasury user at Acme (a corporate customer using SAML) into Enterprise One's treasury portal, which speaks OIDC to the broker.</p>
+<figure class="ifig gf-fig" id="fig-ch17-mmd-1" aria-labelledby="fig-ch17-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 17.1</div><div class="ifig-title" id="fig-ch17-mmd-1-t">Brokered SP-initiated sign-in with protocol translation (AF-06; C-06 across TB-7)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 770.5" role="img" aria-label="Sequence diagram: Brokered SP-initiated sign-in with protocol translation (AF-06; C-06 across TB-7). Participants: Browser, Treasury portal (OIDC RP), C-06 broker, Acme IdP (SAML)."><defs><marker id="ch17-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch17-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="764.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="764.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="764.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="764.5"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">Browser</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">Treasury portal</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">OIDC RP</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">C-06 broker</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">Acme IdP</text><text class="sq-hs" x="775.5" y="46" text-anchor="middle">SAML</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="102.5"><text class="sq-l" x="233" y="93" text-anchor="middle">GET /treasury</text><line x1="134.5" y1="102.5" x2="340" y2="102.5" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="102.5" r="9"/><text class="sq-nt" x="124.5" y="106.1" text-anchor="middle">1</text></g><g class="sq-i sq-m dotted" data-step="1" data-x1="341.5" data-x2="124.5" data-y="153.5"><text class="sq-l" x="233" y="130.5" text-anchor="middle">302 to broker /authorize (nonce,</text><text class="sq-l" x="233" y="144" text-anchor="middle">state, PKCE)</text><line x1="331.5" y1="153.5" x2="126" y2="153.5" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="153.5" r="9"/><text class="sq-nt" x="341.5" y="157.1" text-anchor="middle">2</text></g><g class="sq-i sq-m" data-step="2" data-x1="124.5" data-x2="558.5" data-y="191"><text class="sq-l" x="341.5" y="181.5" text-anchor="middle">authorize, login_hint ada@acme.example</text><line x1="134.5" y1="191" x2="557" y2="191" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="191" r="9"/><text class="sq-nt" x="124.5" y="194.6" text-anchor="middle">3</text></g><g class="sq-i sq-s" data-step="3" data-x1="558.5" data-x2="558.5" data-y="226.5"><rect x="414.9" y="207" width="287.2" height="39" rx="7"/><text class="sq-l" x="565.5" y="222.5" text-anchor="middle">home realm discovery: acme.example is Acme</text><text class="sq-l" x="565.5" y="236" text-anchor="middle">(verified domain)</text><circle class="sq-num" cx="414.9" cy="226.5" r="9"/><text class="sq-nt" x="414.9" y="230.1" text-anchor="middle">4</text></g><g class="sq-i sq-m dotted" data-step="4" data-x1="558.5" data-x2="124.5" data-y="281.5"><text class="sq-l" x="341.5" y="272" text-anchor="middle">SAML AuthnRequest (HTTP-Redirect)</text><line x1="548.5" y1="281.5" x2="126" y2="281.5" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="281.5" r="9"/><text class="sq-nt" x="558.5" y="285.1" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="5" data-x1="124.5" data-x2="775.5" data-y="319"><text class="sq-l" x="450" y="309.5" text-anchor="middle">AuthnRequest</text><line x1="134.5" y1="319" x2="774" y2="319" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="319" r="9"/><text class="sq-nt" x="124.5" y="322.6" text-anchor="middle">6</text></g><g class="sq-i sq-s" data-step="6" data-x1="775.5" data-x2="775.5" data-y="347.8"><rect x="673.2" y="335" width="204.5" height="25.5" rx="7"/><text class="sq-l" x="782.5" y="350.5" text-anchor="middle">authenticate with Acme&#x27;s MFA</text><circle class="sq-num" cx="673.2" cy="347.8" r="9"/><text class="sq-nt" x="673.2" y="351.4" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="7" data-x1="775.5" data-x2="124.5" data-y="396"><text class="sq-l" x="450" y="386.5" text-anchor="middle">signed SAML Response (HTTP-POST)</text><line x1="765.5" y1="396" x2="126" y2="396" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="775.5" cy="396" r="9"/><text class="sq-nt" x="775.5" y="399.6" text-anchor="middle">8</text></g><g class="sq-i sq-m" data-step="8" data-x1="124.5" data-x2="558.5" data-y="433.5"><text class="sq-l" x="341.5" y="424" text-anchor="middle">POST /saml/acs</text><line x1="134.5" y1="433.5" x2="557" y2="433.5" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="433.5" r="9"/><text class="sq-nt" x="124.5" y="437.1" text-anchor="middle">9</text></g><g class="sq-i sq-s" data-step="9" data-x1="558.5" data-x2="558.5" data-y="469"><rect x="433.7" y="449.5" width="249.6" height="39" rx="7"/><text class="sq-l" x="565.5" y="465" text-anchor="middle">validate (Ch 12), Acme authoritative for</text><text class="sq-l" x="565.5" y="478.5" text-anchor="middle">acme.example, link (acme, NameID)</text><circle class="sq-num" cx="433.7" cy="469" r="9"/><text class="sq-nt" x="433.7" y="472.6" text-anchor="middle">10</text></g><g class="sq-i sq-s" data-step="10" data-x1="558.5" data-x2="558.5" data-y="522"><rect x="423.3" y="502.5" width="270.4" height="39" rx="7"/><text class="sq-l" x="565.5" y="518" text-anchor="middle">map groups by allowlist, cap acr at Acme&#x27;s</text><text class="sq-l" x="565.5" y="531.5" text-anchor="middle">trust level</text><circle class="sq-num" cx="423.3" cy="522" r="9"/><text class="sq-nt" x="423.3" y="525.6" text-anchor="middle">11</text></g><g class="sq-i sq-m dotted" data-step="11" data-x1="558.5" data-x2="124.5" data-y="577"><text class="sq-l" x="341.5" y="567.5" text-anchor="middle">302 to portal with code</text><line x1="548.5" y1="577" x2="126" y2="577" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="577" r="9"/><text class="sq-nt" x="558.5" y="580.6" text-anchor="middle">12</text></g><g class="sq-i sq-m" data-step="12" data-x1="124.5" data-x2="341.5" data-y="614.5"><text class="sq-l" x="233" y="605" text-anchor="middle">callback</text><line x1="134.5" y1="614.5" x2="340" y2="614.5" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="614.5" r="9"/><text class="sq-nt" x="124.5" y="618.1" text-anchor="middle">13</text></g><g class="sq-i sq-m" data-step="13" data-x1="341.5" data-x2="558.5" data-y="652"><text class="sq-l" x="450" y="642.5" text-anchor="middle">POST /token</text><line x1="351.5" y1="652" x2="557" y2="652" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="652" r="9"/><text class="sq-nt" x="341.5" y="655.6" text-anchor="middle">14</text></g><g class="sq-i sq-m dotted" data-step="14" data-x1="558.5" data-x2="341.5" data-y="703"><text class="sq-l" x="450" y="680" text-anchor="middle">ID token (iss broker, sub local, idp</text><text class="sq-l" x="450" y="693.5" text-anchor="middle">acme, acr aal2, roles)</text><line x1="548.5" y1="703" x2="343" y2="703" marker-end="url(#ch17-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="703" r="9"/><text class="sq-nt" x="558.5" y="706.6" text-anchor="middle">15</text></g><g class="sq-i sq-s" data-step="15" data-x1="341.5" data-x2="341.5" data-y="731.8"><rect x="203" y="719" width="277.1" height="25.5" rx="7"/><text class="sq-l" x="348.5" y="734.5" text-anchor="middle">validate (Ch 16), session, local authorization</text><circle class="sq-num" cx="203" cy="731.8" r="9"/><text class="sq-nt" x="203" y="735.4" text-anchor="middle">16</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch17-mmd-1", {"steps": [{"k": "Step 1", "d": "Browser → Treasury portal: GET /treasury", "w": false}, {"k": "Step 2", "d": "Treasury portal → Browser: 302 to broker /authorize (nonce, state, PKCE)", "w": false}, {"k": "Step 3", "d": "Browser → C-06 broker: authorize, login_hint ada@acme.example", "w": false}, {"k": "Step 4", "d": "C-06 broker: home realm discovery: acme.example is Acme (verified domain)", "w": false}, {"k": "Step 5", "d": "C-06 broker → Browser: SAML AuthnRequest (HTTP-Redirect)", "w": false}, {"k": "Step 6", "d": "Browser → Acme IdP: AuthnRequest", "w": false}, {"k": "Step 7", "d": "Acme IdP: authenticate with Acme's MFA", "w": false}, {"k": "Step 8", "d": "Acme IdP → Browser: signed SAML Response (HTTP-POST)", "w": false}, {"k": "Step 9", "d": "Browser → C-06 broker: POST /saml/acs", "w": false}, {"k": "Step 10", "d": "C-06 broker: validate (Ch 12), Acme authoritative for acme.example, link (acme, NameID)", "w": false}, {"k": "Step 11", "d": "C-06 broker: map groups by allowlist, cap acr at Acme's trust level", "w": false}, {"k": "Step 12", "d": "C-06 broker → Browser: 302 to portal with code", "w": false}, {"k": "Step 13", "d": "Browser → Treasury portal: callback", "w": false}, {"k": "Step 14", "d": "Treasury portal → C-06 broker: POST /token", "w": false}, {"k": "Step 15", "d": "C-06 broker → Treasury portal: ID token (iss broker, sub local, idp acme, acr aal2, roles)", "w": false}, {"k": "Step 16", "d": "Treasury portal: validate (Ch 16), session, local authorization", "w": false}], "intro": "16 steps between 4 participants. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 17.1 — Brokered SP-initiated sign-in with protocol translation (AF-06; C-06 across TB-7). The application trusts one issuer; the broker carries the trust decisions about Acme.</em></p>
+<h3 id="1752-trust-topologies-compared">17.5.2 Trust topologies compared</h3>
+<figure class="ifig" id="fig-ch17-topologies" aria-labelledby="fig-ch17-topologies-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 17.2</div><div class="ifig-title" id="fig-ch17-topologies-t">Federation topologies compared — choose a topology</div></div>
+    <div class="controls"><span role="group" aria-label="Topology" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Bilateral, broker (hub and spoke) and multilateral federation compared on six properties: onboarding, compromise of a central element, key rollover, ending one partner, per-partner policy and protocol translation."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch17-topologies .controls, #fig-ch17-topologies .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch17-topologies .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch17-topologies .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch17-topologies .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch17-topologies .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch17-topologies .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch17-topologies .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch17-topologies .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch17-topologies .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Onboarding a new partner", "Compromise of the central element", "Key rollover", "Ending one partner", "Per-partner policy", "Protocol translation"], "opts": [["Bilateral", [["bad", "Every SP configures every IdP it accepts: n x m relationships to create, test and maintain."], ["good", "No central element to compromise; a breach stays within one relationship."], ["part", "Each relationship rolls keys separately; easy to miss one."], ["bad", "Removing a partner means finding and changing every SP that trusts it."], ["part", "Policy lives in each SP; consistent only by discipline."], ["bad", "None: both sides must speak the same protocol."]]], ["Broker (hub and spoke)", [["good", "One relationship at the hub per partner; applications trust only the broker."], ["bad", "The broker's key or admin console is a master key to every downstream application: tier-0."], ["part", "Per partner, but in one place with one set of tooling and alerts."], ["good", "Disable at the hub; sessions and tokens can be ended centrally (Lab 08)."], ["good", "Domains, attribute release, role allowlists and assurance caps enforced consistently."], ["good", "SAML or OIDC upstream, OIDC downstream; legacy protocols contained at the edge."]]], ["Multilateral (aggregate)", [["good", "The federation operator vets and registers a member once for everyone."], ["bad", "A forged or compromised aggregate signature affects every member that consumes it."], ["good", "Members publish new keys in their metadata; aggregates propagate them on refresh."], ["part", "The operator removes the entity; each member is safe only after its next verified refresh."], ["part", "Entity categories and attribute bundles; little room for bilateral exceptions."], ["bad", "None: members must support the federation's protocol profile."]]]], "tags": {"good": "strength", "part": "trade-off", "bad": "weakness"}, "sum": ["strengths", "trade-offs", "weaknesses"]};
+    var root = document.getElementById("fig-ch17-topologies"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 17.2 — Bilateral, brokered and multilateral federation compared on six operational and security properties. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Bilateral</th>
+<th>Broker (hub and spoke)</th>
+<th>Multilateral (metadata aggregate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onboarding a new partner</td>
+<td>Every SP configures it</td>
+<td>One configuration at the hub</td>
+<td>Operator registers it once</td>
+</tr>
+<tr>
+<td>Compromise of the central element</td>
+<td>No central element</td>
+<td>All downstream apps exposed</td>
+<td>Forged aggregate affects all members</td>
+</tr>
+<tr>
+<td>Key rollover</td>
+<td>Per relationship</td>
+<td>Per relationship at the hub</td>
+<td>Through aggregate refresh</td>
+</tr>
+<tr>
+<td>Ending one partner</td>
+<td>Remove at every SP</td>
+<td>Disable at the hub</td>
+<td>Operator removes; members refresh</td>
+</tr>
+<tr>
+<td>Per-partner policy</td>
+<td>Each SP</td>
+<td>Central, consistent</td>
+<td>Entity categories; limited</td>
+</tr>
+<tr>
+<td>Protocol translation</td>
+<td>None</td>
+<td>Yes</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="1753-flagship-scenario-fs-03-accessing-an-enterprise-saas-application-through-federation-a-complete-walkthrough">17.5.3 Flagship scenario FS-03 — accessing an enterprise SaaS application through federation: a complete walkthrough</h3>
+<p>This is the book's reference walkthrough of federated access to a SaaS application (flagship scenario FS-03); Chapter 12 gives the SAML message-level checks and Chapter 48 extends the scenario to multi-tenant B2B. An Enterprise One relationship manager opens the bank's SaaS customer-relationship-management (CRM) application, federated by SAML with the workforce IdP C-01 (flows AF-02, AF-01). The partner variant of the same journey, through the broker, is Section 17.5.1 (AF-06).</p>
+<ol>
+<li><strong>Before the first sign-in — provisioning.</strong> When she joined the relationship-management team, the IGA platform C-11 granted her the CRM entitlement through an approved access request (AZ-04). C-01's SCIM connector, provisioning through SCIM services C-37, created her account in Enterprise One's CRM tenant with her immutable identifier, name and team (Chapter 19). The CRM tenant is configured for SSO only: local password sign-in is disabled for Enterprise One's domain.</li>
+<li><strong>Home-realm discovery at the SaaS.</strong> She browses to the CRM and enters her work email. The CRM maps <code>enterprise-one.example</code> to Enterprise One's tenant and its configured IdP, and sends a SAML <code>AuthnRequest</code> to C-01 (HTTP-Redirect), with its entity ID and ACS URL.</li>
+<li><strong>IdP checks.</strong> C-01 finds the CRM's enterprise-application registration, checks the ACS URL against it, and checks that she is assigned to the application — an unassigned employee is refused here, before any assertion is made.</li>
+<li><strong>Authentication and conditional access.</strong> C-01 reuses her session or runs the passkey ceremony (Chapter 8, FS-02), and evaluates Conditional Access: the device must be compliant according to device management C-31 (Chapter 31A), and sign-in risk must be low (Chapter 39).</li>
+<li><strong>Assertion.</strong> C-01 issues a SAML assertion signed with its vendor-held key: audience = the CRM's entity ID, recipient = its ACS URL, a NameID equal to the immutable identifier used at provisioning, an authentication context, and only the attributes agreed for this application (Section 17.8.1, attribute release).</li>
+<li><strong>SaaS validation and session.</strong> The CRM validates the response (Chapter 12, Section 12.5.3, step 5), finds the account provisioned in step 1 by NameID, maps her group attribute to its own role, and creates a session under its own session policy.</li>
+<li><strong>Records.</strong> C-01 logs the sign-in, Conditional Access result and assertion issuance; the CRM's audit log, exported through the logging pipeline C-38 where the vendor supports export, records the session and her actions; SIEM/ITDR C-29 correlates the two by user and time.</li>
+<li><strong>Leaving.</strong> When she leaves the bank, the HR system C-12 triggers the leaver process: C-11 removes the entitlement, C-01 disables her account, and SCIM deactivates the CRM account (flagship scenario FS-08, Chapter 19). An open CRM session ends at the CRM's own session limit or earlier where the CRM receives revocation events (Chapter 40A).</li>
+</ol>
+<p><strong>Failure branch — the side doors federation does not close.</strong> Two weeks after she leaves, CRM data is exported to an unknown address. Her federated sign-in is dead — C-01 refuses her at step 3 — so the investigation looks for paths that SSO never saw, and finds two. The export came through the first: months earlier she had granted a third-party email-sync integration an OAuth grant inside the CRM tenant, and that grant's refresh token belongs to the integration, not to her session, so it survived her departure — the pattern of the Salesloft Drift incident (Chapter 1, Table 1.1). The second was a near miss: the tenant had once allowed local passwords for "break-glass" use and her local password was never removed; it failed only because the CRM honours SCIM's <code>active=false</code>, and a SaaS without SCIM deprovisioning would have left it usable. Enterprise One's controls follow from both: SSO-only sign-in enforced and tested per SaaS, SCIM deprovisioning as a condition of onboarding a SaaS, an inventory of OAuth grants inside SaaS tenants reviewed through IGA (Chapters 15, 42), revocation of a leaver's grants as part of FS-08, and alerts at C-29 on access by integrations whose granting user has left.</p>
+<h2 id="176-failure-modes">17.6 Failure modes</h2>
+<h3 id="1761-operational-failure-modes">17.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partner certificate rollover</td>
+<td>New key used before Enterprise One refreshed metadata</td>
+<td>Partner users locked out</td>
+<td>Automated, verified metadata refresh; accept next key early; alert on new keys</td>
+</tr>
+<tr>
+<td>Broker outage</td>
+<td>Single broker instance or database</td>
+<td>All federated apps unavailable</td>
+<td>Active-active broker; health-based failover; tested runbooks</td>
+</tr>
+<tr>
+<td>Upstream IdP outage</td>
+<td>Partner IdP down</td>
+<td>Partner users cannot sign in</td>
+<td>Communicate; no local fallback passwords (they become shadow credentials)</td>
+</tr>
+<tr>
+<td>Attribute change upstream</td>
+<td>Partner renames groups or changes NameID format</td>
+<td>Roles lost or accounts duplicated</td>
+<td>Contractual change notice; mapping tests; persistent identifiers</td>
+</tr>
+<tr>
+<td>Domain transfer</td>
+<td>Partner sells a domain</td>
+<td>New owner could claim the domain</td>
+<td>Periodic domain re-verification</td>
+</tr>
+<tr>
+<td>HRD misrouting</td>
+<td>Overlapping domains or stale cookies</td>
+<td>Users sent to the wrong IdP</td>
+<td>One IdP per domain; clear "use another account" path</td>
+</tr>
+<tr>
+<td>Orphaned accounts</td>
+<td>Off-boarding not executed</td>
+<td>Dormant access</td>
+<td>Lifecycle procedure; access reviews (Chapter 42)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.4 — Operational failure modes — Enterprise Federation and Single Sign-On.</em></p>
+<h3 id="1762-common-mistakes">17.6.2 Common mistakes</h3>
+<ul>
+<li>Treating SSO as federation (or the reverse) in risk assessments.</li>
+<li>Accepting assertions from any configured IdP for any user.</li>
+<li>Linking accounts by e-mail.</li>
+<li>Passing partner group names straight into application roles.</li>
+<li>Trusting a partner's <code>acr</code> without a contractual meaning and a cap.</li>
+<li>IdP-initiated SSO enabled everywhere "for convenience".</li>
+<li>No tested off-boarding or emergency disable.</li>
+<li>Broker administrators with standing privileges and no change control.</li>
+</ul>
+<h2 id="177-trade-offs">17.7 Trade-offs</h2>
+<h3 id="1771-decisions">17.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topology</td>
+<td>Bilateral · broker · multilateral · OpenID Federation</td>
+<td>Broker for many partners into many apps; bilateral for a few strategic SaaS; multilateral or OpenID Federation in ecosystems with an operator</td>
+<td>Broker: concentration risk; multilateral: operator dependency</td>
+</tr>
+<tr>
+<td>Account creation</td>
+<td>JIT · pre-provisioned (SCIM)</td>
+<td>SCIM where deprovisioning must be immediate; JIT for low-risk portals</td>
+<td>SCIM integration per partner</td>
+</tr>
+<tr>
+<td>Linking existing accounts</td>
+<td>Never · user-driven with dual authentication</td>
+<td>User-driven, dual authentication only</td>
+<td>Support effort</td>
+</tr>
+<tr>
+<td>Initiation</td>
+<td>SP-initiated · IdP-initiated</td>
+<td>SP-initiated; IdP-initiated per partner on request</td>
+<td>Login CSRF exposure</td>
+</tr>
+<tr>
+<td>Assurance handling</td>
+<td>Trust partner <code>acr</code> · cap · step-up locally</td>
+<td>Cap per partner; step up locally for high-value actions</td>
+<td>Second factor at Enterprise One</td>
+</tr>
+<tr>
+<td>Protocol to applications</td>
+<td>Pass through partner protocol · translate at broker</td>
+<td>Translate to OIDC</td>
+<td>Broker complexity</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.5 — Design decisions — Enterprise Federation and Single Sign-On.</em></p>
+<h3 id="1772-comparison-with-alternatives">17.7.2 Comparison with alternatives</h3>
+<p>Guest accounts in the workforce directory (B2B collaboration features of SaaS IdPs) avoid running a broker but put partner identities inside the workforce plane — against AP-02 for Enterprise One. Local accounts per partner user duplicate credentials and break leaver processes. Verifiable credentials (Chapter 50) let a partner issue employee credentials that users present without the partner's IdP being online, a model still emerging for workforce use.</p>
+<h3 id="1773-when-not-to-use-it">17.7.3 When not to use it</h3>
+<p>Federation is the right way to give one identity access to many systems. Particular federation designs are wrong in these situations:</p>
+<ul>
+<li><strong>A broker for a handful of strategic SaaS applications.</strong> Each SaaS federates well and directly with the workforce IdP; inserting a broker adds a transitive trust hop and a high-value target for no policy gain (Chapter 4, Section 4.7.3). Use bilateral federation from C-01 and keep the broker for many-partners-to-many-apps (Section 17.7.1).</li>
+<li><strong>Guest accounts in the workforce directory for partners.</strong> Convenient, but they put partner identities inside the workforce plane and its breach domain (Section 17.7.2, AP-02). Use the broker, which keeps partners in their own namespace with capped assurance.</li>
+<li><strong>Just-in-time account creation where deprovisioning must be immediate.</strong> JIT creates accounts at first sign-in but deletes nothing: a leaver's SaaS account, API tokens and data shares survive. Use SCIM provisioning and deprovisioning wherever the application supports it (Chapter 19), and JIT only for low-risk portals.</li>
+<li><strong>Linking accounts by email address.</strong> An upstream IdP that can assert an email address it does not control takes over the matching local account — the federation form of nOAuth. Link by (issuer, subject) after authentication at both sides (Section 17.7.1).</li>
+<li><strong>Trusting a partner's <code>acr</code> as if it were your own.</strong> You do not see the partner's authenticator lifecycle or recovery process. Cap partner assurance per partner and step up locally for high-value actions.</li>
+<li><strong>Federation as the whole of SaaS security.</strong> SSO governs the sign-in; it does not govern OAuth grants that users or administrators give third-party integrations inside the SaaS tenant, nor local accounts that bypass SSO (Section 17.5.3, failure branch). Govern integrations and enforce SSO-only sign-in in each SaaS (Chapters 15, 48).</li>
+<li><strong>Multilateral federation without an operator you trust.</strong> A metadata aggregate makes every member trust whatever the operator signs; join only where the operator's governance and key custody are themselves assured (Section 17.5.2).</li>
+</ul>
+<h2 id="178-production-reality">17.8 Production reality</h2>
+<h3 id="1781-architecture-at-enterprise-one">17.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Workforce to SaaS and cloud (C-01, TB-2W, AF-01, AF-02).</strong> Entra ID federates bilaterally with SaaS SPs (OIDC preferred, SAML where required, Chapter 12) and with AWS through IAM Identity Center (C-09). Application owners receive key-rollover notices; SCIM provisions accounts where the SaaS supports it (Chapter 19).</li>
+<li><strong>Partners and corporate customers (C-06, TB-7, AF-06).</strong> The Keycloak broker realm is the only entry point for partner identities. Per-partner configuration as code: verified domains, metadata URL and signature checks, attribute release, role allowlist, <code>acr</code> cap, IdP-initiated policy, contacts. The broker issues OIDC tokens to internal applications; FAL2 is the target.</li>
+<li><strong>Separation.</strong> Partner identities never enter the workforce (C-01) or customer (C-03) planes directly (AP-02, TB-2W/TB-2C); where a partner user needs a workforce resource, the broker is the controlled path.</li>
+<li><strong>Signals.</strong> Partners that support it exchange CAEP session and credential events with C-30.</li>
+</ul>
+<h3 id="1782-operations-and-monitoring">17.8.2 Operations and monitoring</h3>
+<p>Per partner: login volume and failures by reason, new upstream keys and metadata changes, role-mapping outputs (alert when a partner suddenly asserts a privileged role), <code>acr</code> distributions, HRD misroutes, JIT creations, and dormant linked accounts. The broker's admin actions are logged to the SIEM with change tickets; the broker is in the tier-0 asset list with the IdPs.</p>
+<h2 id="179-security">17.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Broker and IdP signing keys; trust configuration; account links; partner attribute mappings</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Compromised partner IdPs or admins; external attackers forging assertions; insiders changing broker configuration</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Broker endpoints (ACS, redirect, token); metadata sources; HRD input; admin console</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-7 (partners), TB-2W and TB-2C (planes the broker must not bridge implicitly), TB-9 (keys)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Cross-partner impersonation (Spoofing); role injection via partner groups (Elevation of privilege); account takeover by e-mail linking (Spoofing); forged assertions with stolen or wrongly scoped keys (Spoofing — Storm-0558, Golden SAML); login CSRF via IdP-initiated SSO (Tampering); stale access after off-boarding (Elevation of privilege)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Domain authority binding, allowlisted mapping, (IdP, sub) linking, assurance caps, verified metadata, SP-initiated flows, broker as tier-0</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Role-mapping anomaly alerts; assertion volume per partner; new key alerts; issuance logs at the broker (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Emergency disable per partner; session and token revocation; key rotation; re-verification (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 17.6 — Security considerations — Enterprise Federation and Single Sign-On.</em></p>
+<h2 id="1710-practice">17.10 Practice</h2>
+<h3 id="17101-practical-implementation-lab-08">17.10.1 Practical implementation: Lab 08</h3>
+<p>Lab 08 (<code>labs/lab-08-federation-broker/</code>) models the broker's decisions. Its 13 tests cover home realm discovery by domain, refusal of overlapping domains, an IdP asserting another domain's user, an assertion verified against the wrong IdP, stable JIT links by (IdP, <code>sub</code>), no linking by a recycled e-mail address, role mapping as an allowlist, attribute filtering, assurance caps per partner, the downstream token's issuer and <code>idp</code> claim, wrong audience and expiry, off-boarding that ends sessions and stops discovery, and key rollover. The lab models the broker's decision logic in Python; Keycloak's identity brokering implements the same decisions. Run <code>make test</code>.</p>
+<h3 id="17102-exercises">17.10.2 Exercises</h3>
+<ol>
+<li>Add a DNS-TXT domain-verification step to Lab 08's <code>add_upstream</code> (simulated resolver) and a test that an unverified domain is refused.</li>
+<li>Implement user-driven account linking that requires a fresh authentication at both the local account and the partner IdP in one session.</li>
+<li>Write the per-partner configuration record for Acme as YAML: what fields, and which require approval to change?</li>
+<li>Design HRD for a portal that serves both corporate customers (by domain) and individual customers (local passkeys) without user enumeration.</li>
+<li>List the steps and owners of an emergency disable of a partner whose IdP has been breached, with target times.</li>
+</ol>
+<h3 id="17103-investigation">17.10.3 Investigation</h3>
+<p>Read the Cyber Safety Review Board's review of the summer 2023 Microsoft Exchange Online intrusion by Storm-0558 [INC-2024-CSRB-M365] and Microsoft's technical write-ups. Explain: which signing key was used and what it was meant to sign; why Exchange Online accepted tokens signed with it for enterprise mailboxes; which trust-management controls of Section 17.4.8 (key scoping, issuer-to-key binding, monitoring of issuance) failed; and how the "every IdP is authoritative for some users and none of the others" rule (Section 17.3.2) applies to <em>keys</em> within one provider.</p>
+<h3 id="17104-architecture-challenge">17.10.4 Architecture challenge</h3>
+<p>Enterprise One acquires a regional bank with its own Active Directory, ADFS federation to 40 SaaS applications and 300 corporate customers federated to its treasury portal. Design the 18-month federation integration: how the acquired workforce signs in to Enterprise One applications on day one, how the SaaS federations move to Entra ID without breaking users, how the 300 customer federations move to C-06 with their existing identifiers preserved, how account links survive, and how ADFS is decommissioned (with Chapter 18's legacy concerns).</p>
+<h3 id="17105-review-questions">17.10.5 Review questions</h3>
+<ol>
+<li>How do federation and SSO differ? Give an example of each without the other.</li>
+<li>What questions must trust establishment answer, and where does each answer come from?</li>
+<li>Why must each IdP be bound to the domains it is authoritative for?</li>
+<li>What is the safe key for account linking, and why not e-mail?</li>
+<li>What risks does a broker add, and how are they controlled?</li>
+<li>What does off-boarding a federation involve?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Federation is cross-domain trust; SSO is user experience. Assess them separately.</li>
+<li>Accept <em>who</em> from partners; decide <em>what</em> locally through allowlists and caps.</li>
+<li>Bind each IdP to its namespaces; link by (IdP, subject); never by e-mail.</li>
+<li>A broker centralises policy and risk: run it as tier-0.</li>
+<li>Plan the lifecycle, especially off-boarding and key rollover, before the first partner.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-63C-4 — federation assurance levels, trust agreements and the RP's obligations.</li>
+<li>Cyber Safety Review Board, <em>Review of the Summer 2023 Microsoft Exchange Online Intrusion</em> — what federation at cloud scale demands of key management.</li>
+<li>REFEDS and eduGAIN documentation — how a multilateral federation governs metadata and attribute release in practice.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OASIS, <em>SAML V2.0</em> (Metadata, Profiles) [OASIS-SAML2]; OpenID Foundation, <em>OpenID Connect Core 1.0</em> [OIDF-OIDC-CORE].</li>
+<li>NIST, SP 800-63C-4 <em>Digital Identity Guidelines: Federation and Assertions</em> [NIST-SP-800-63C-4].</li>
+<li>OpenID Foundation, <em>Shared Signals Framework 1.0</em>; <em>CAEP 1.0</em> [OIDF-SSF] [OIDF-CAEP].</li>
+<li>Cyber Safety Review Board, <em>Review of the Summer 2023 Microsoft Exchange Online Intrusion</em>, 2024 [INC-2024-CSRB-M365].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch16.html">← Chapter 16</a><a href="ch18.html">Chapter 18 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#171-why">17.1 Why</a><a href="#172-foundations">17.2 Foundations</a><a href="#173-mental-models">17.3 Mental models</a><a href="#174-mechanics">17.4 Mechanics</a><a href="#175-end-to-end-flows">17.5 End-to-end flows</a><a href="#176-failure-modes">17.6 Failure modes</a><a href="#177-trade-offs">17.7 Trade-offs</a><a href="#178-production-reality">17.8 Production reality</a><a href="#179-security">17.9 Security</a><a href="#1710-practice">17.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<figure class="ifig" id="fig-ch01-stale" aria-labelledby="fig-ch01-stale-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 1.3</div><div class="ifig-title" id="fig-ch01-stale-t">A decision made at 09:00, enforced at 09:45: how long does revoked access survive?</div></div>
+    <div class="controls" role="group" aria-label="Choose a design">
+      <button class="btn" type="button" data-mode="0" aria-pressed="true">60-minute bearer token</button>
+      <button class="btn" type="button" data-mode="1" aria-pressed="false">5-minute tokens + refresh</button>
+      <button class="btn" type="button" data-mode="2" aria-pressed="false">Continuous evaluation</button>
+      <button class="btn primary" type="button" data-act="play">Replay</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 960 220" role="img" aria-label="Timeline from 09:00 to 10:00. An employee's account is disabled at 09:22. Requests arrive at 09:10, 09:24, 09:30, 09:45 and 09:55. With a 60-minute bearer token every later request is still accepted; with 5-minute tokens exposure ends at 09:25; with continuous access evaluation it ends within seconds."></svg>
+    <div class="panel" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>allowed, legitimately</span><span><i style="background:var(--warn)"></i>allowed after access was revoked (stale)</span><span><i style="background:var(--muted)"></i>denied</span></div>
+    <div class="note">Illustrative timings. Real exposure also depends on caches at each enforcement point, and shorter tokens add refresh load on the authorization server (Chapters 14, 40, 40A, 47).</div>
+  </div>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch01-stale"), svg = root.querySelector("svg"), panel = root.querySelector(".panel"), B = window.Book;
+    var T0 = 120, T1 = 930, DISABLE = 22, REQ = [10, 24, 30, 45, 55];
+    function x(m) { return T0 + m / 60 * (T1 - T0); }
+    var modes = [
+      { end: 60, tokens: [[0, 60]], ev: null, deny: null,
+        txt: "The access token was issued at 09:00 with a 60-minute lifetime. The account is disabled at 09:22, but nothing tells the API. Every request until 10:00 is accepted.", exp: "38 minutes" },
+      { end: 25, tokens: [[0, 5], [5, 10], [10, 15], [15, 20], [20, 25]], ev: null, deny: 25,
+        txt: "The client refreshes every 5 minutes. The token issued at 09:20 is still valid at 09:24, but the refresh at 09:25 is refused because the account is disabled.", exp: "up to 5 minutes (3 here)" },
+      { end: 22.1, tokens: [[0, 60]], ev: 22.1, deny: null,
+        txt: "The identity provider sends a Continuous Access Evaluation Profile (CAEP) session-revoked or RISC account-disabled event over the Shared Signals Framework seconds after the account is disabled. The API, a signal receiver that can map the event to the tokens it holds, rejects the token from then on despite its 10:00 expiry. If the event were lost, the 60-minute lifetime would again be the backstop.", exp: "seconds (event delivery time), if delivered" }
+    ];
+    function lbl(t, xx, y, a) { svg.appendChild(B.svg("text", { x: xx, y: y, "font-size": 12, "text-anchor": a || "middle", fill: "currentColor" }, t)); }
+    var dyn = B.svg("g", {}), head = B.svg("line", { y1: 20, y2: 186, stroke: "var(--accent)", "stroke-width": 2 });
+    lbl("Control plane", 0, 64, "start"); lbl("API requests", 0, 140, "start");
+    svg.appendChild(B.svg("line", { x1: T0, x2: T1, y1: 186, y2: 186, stroke: "currentColor", "stroke-opacity": 0.4 }));
+    for (var m = 0; m <= 60; m += 10) {
+      svg.appendChild(B.svg("line", { x1: x(m), x2: x(m), y1: 186, y2: 192, stroke: "currentColor", "stroke-opacity": 0.5 }));
+      lbl(m === 60 ? "10:00" : "09:" + (m < 10 ? "0" + m : m), x(m), 208);
+    }
+    svg.appendChild(dyn); svg.appendChild(head);
+    var mode = 0, raf = null;
+    function draw(upto) {
+      while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+      var md = modes[mode];
+      dyn.appendChild(B.svg("rect", { x: x(DISABLE), y: 26, width: Math.max(2, x(md.end) - x(DISABLE)), height: 150, style: "fill: var(--warn-soft)" }));
+      md.tokens.forEach(function (t) {
+        if (t[0] > upto) return;
+        dyn.appendChild(B.svg("rect", { x: x(t[0]) + 1, y: 70, width: x(Math.min(t[1], Math.max(upto, t[0]))) - x(t[0]) - 2, height: 12, rx: 3, style: "fill: var(--accent); opacity: 0.75" }));
+      });
+      if (upto >= 0) { dyn.appendChild(B.svg("circle", { cx: x(0), cy: 76, r: 5, style: "fill: var(--accent)" })); }
+      if (upto >= DISABLE) {
+        dyn.appendChild(B.svg("line", { x1: x(DISABLE), x2: x(DISABLE), y1: 30, y2: 176, style: "stroke: var(--warn)", "stroke-width": 2 }));
+        dyn.appendChild(B.svg("text", { x: x(DISABLE) + 6, y: 42, "font-size": 12, style: "fill: var(--warn)" }, "09:22 account disabled"));
+      }
+      if (md.deny !== null && upto >= md.deny) {
+        dyn.appendChild(B.svg("text", { x: x(md.deny) + 4, y: 100, "font-size": 12, fill: "currentColor" }, "refresh refused"));
+      }
+      if (md.ev !== null && upto >= md.ev) {
+        dyn.appendChild(B.svg("text", { x: x(md.ev) + 6, y: 100, "font-size": 12, fill: "currentColor" }, "session-revoked event received"));
+      }
+      REQ.forEach(function (r) {
+        if (r > upto) return;
+        var cls = r < DISABLE ? "var(--ok)" : (r < md.end ? "var(--warn)" : "var(--muted)");
+        dyn.appendChild(B.svg("circle", { cx: x(r), cy: 140, r: 9, style: "fill:" + cls }));
+        dyn.appendChild(B.svg("text", { x: x(r), y: 166, "font-size": 11.5, "text-anchor": "middle", fill: "currentColor" }, "09:" + r));
+      });
+      head.setAttribute("x1", x(upto)); head.setAttribute("x2", x(upto));
+    }
+    function explain() {
+      var md = modes[mode];
+      panel.innerHTML = "<span class='k'>Exposure after revocation: " + md.exp + "</span>" + md.txt;
+    }
+    function play() {
+      if (raf) cancelAnimationFrame(raf);
+      explain();
+      if (B.reducedMotion()) { draw(60); return; }
+      var start = null;
+      function f(ts) { if (start === null) start = ts; var t = Math.min(1, (ts - start) / 5200); draw(t * 60); if (t < 1) raf = requestAnimationFrame(f); }
+      raf = requestAnimationFrame(f);
+    }
+    root.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.onclick = function () {
+        mode = +b.getAttribute("data-mode");
+        root.querySelectorAll("[data-mode]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        play();
+      };
+    });
+    root.querySelector("[data-act=play]").onclick = play;
+    draw(60); explain();
+  })();
+  </script>
+</figure>

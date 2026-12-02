@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch42-certification" aria-labelledby="fig-ch42-certification-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 42.2</div><div class="ifig-title" id="fig-ch42-certification-t">Three governance designs against six findings — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Governance design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six governance findings evaluated for three designs: an annual spreadsheet campaign, a manager review with usage data and owner sign-off, and continuous governance with risk-based micro-certifications, preventive separation-of-duty checks and reconciliation. The continuous design detects or prevents all six; the spreadsheet campaign mostly produces evidence that a review took place."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch42-certification .controls, #fig-ch42-certification .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch42-certification .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch42-certification .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch42-certification .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch42-certification .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch42-certification .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch42-certification .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch42-certification .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch42-certification .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["A mover kept their previous team's payment-release role", "A user holds payment initiation and approval", "A local admin account exists in a SaaS tenant", "A service account's owner left last year", "A manager approves 400 items in five minutes", "The auditor asks: who approved this access, and when was it last reviewed?"], "opts": [["Annual spreadsheet campaign", [["bad", "Found at the next annual review, if the reviewer notices it among hundreds of lines."], ["bad", "Nothing checks combinations; the conflict sits in two different application exports."], ["bad", "Not in the export: the account was never provisioned by IGA."], ["bad", "Reviewed by nobody: the owner field is empty."], ["bad", "Accepted: the campaign records 100% completion."], ["part", "A signed spreadsheet exists, but it cannot show why the access was granted."]]], ["Manager review with usage data", [["part", "Flagged as unused for 90 days; revoked if the manager acts."], ["part", "Shown if both entitlements are in IGA's catalogue; still detected after the fact."], ["bad", "Still invisible without reconciliation."], ["part", "Escalated to the application owner as an item without a reviewer."], ["part", "Usage data helps, but bulk approval remains possible."], ["part", "Review decisions are recorded with reviewer and date."]]], ["Continuous governance", [["good", "Mover event removed old birthright; the requested role entered a grace period and expired without re-approval."], ["good", "Prevented: the second request failed the separation-of-duty check at request time."], ["good", "Reconciliation reported an account without an HR link within a day."], ["good", "Ownership transfer was part of the owner's leaver workflow; unowned NHIs are certified by the platform team."], ["good", "Micro-certifications of a few risky items; bulk approval disabled; rubber-stamp patterns flagged."], ["good", "Every grant has a request, an approver, a policy reason, an expiry and its review history."]]]], "tags": {"bad": "missed", "part": "detected late", "good": "prevented or caught"}, "sum": ["prevented or caught", "detected late", "missed"]};
+    var root = document.getElementById("fig-ch42-certification"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

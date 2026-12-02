@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch47-chain" aria-labelledby="fig-ch47-chain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 47.1</div><div class="ifig-title" id="fig-ch47-chain-t">Identity across hops: Txn-Tokens inside the trust domain, chaining to a partner, federation to another cloud</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the hops</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Inside the trust domain</button><button class="btn" type="button" data-mode="1" aria-pressed="false">To a partner</button><button class="btn" type="button" data-mode="2" aria-pressed="false">To another cloud</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Five columns: gateway or calling workload, token service, payments service, the next hop and the target. The first flow carries a transaction token with a service identity across services and Regions inside one trust domain. The second obtains a one-time JWT authorization grant from the token exchange service and redeems it at a partner&#x27;s authorization server. The third federates a SPIFFE workload identity into another cloud with a pinned subject."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch47-chain .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch47-chain .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch47-chain .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch47-chain .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch47-chain .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["gw", "Gateway / caller", "C-18 or workload"], ["tts", "Token service", "C-17 or SPIRE"], ["svc", "Service A", "payments"], ["far", "Next hop", "ledger, partner AS, cloud STS"], ["api", "Target", "ledger, partner API, cloud API"]], "modes": [[{"f": "gw", "t": "gw", "l": "validate customer access token (AZ-01)", "k": "1 Entry"}, {"f": "gw", "t": "tts", "l": "mint Txn-Token: txn, sub, scope, rctx, tctx", "k": "2 Txn-Token", "m": "{\"txn\":\"7f3c...\",\"sub\":\"cust-1\",\"scope\":\"payments:initiate\",\"aud\":\"prod.enterprise-one.example\",\n \"tctx\":{\"amount\":2000,\"payee_hash\":\"...\"}}  (illustrative)"}, {"f": "gw", "t": "svc", "l": "mTLS (gateway SVID) + Txn-Token", "k": "3 First hop", "d": "Two identities: the peer (SVID over mTLS) and the request context (Txn-Token). The customer's access token stops here."}, {"f": "svc", "t": "far", "l": "mTLS (payments SVID) + same Txn-Token, Region A -> B", "k": "4 Cross-Region hop", "d": "Same trust domain, nested SPIRE servers: the ledger in Region B validates with the shared bundle and cached keys, without calling Region A."}, {"f": "far", "t": "far", "l": "mesh: peer may POST /entries; policy: entry = tctx", "k": "5 Decide", "d": "Peer check alone would make payments a confused deputy; context check alone would let any workload replay an observed Txn-Token."}], [{"f": "svc", "t": "tts", "l": "token exchange: subject = Txn context, audience = partner AS", "k": "1 Ask for a grant", "d": "C-17 checks that payments may chain to this partner, for this scope."}, {"f": "tts", "t": "svc", "l": "JWT authorization grant (aud = FraudScore AS, one-time jti)", "k": "2 Grant"}, {"f": "svc", "t": "far", "l": "RFC 7523 jwt-bearer grant + mTLS client auth", "k": "3 Present", "warn": true, "d": "Attack point: a replayed or mis-addressed grant. The partner AS accepts it only if the issuer is trusted, the audience is exactly itself and the jti is unused."}, {"f": "far", "t": "svc", "l": "partner access token, 5 min, bound to the client certificate", "k": "4 Partner token"}, {"f": "svc", "t": "api", "l": "score request with partner token", "k": "5 Call", "d": "No Enterprise One access token or Txn-Token leaves the trust domain."}], [{"f": "gw", "t": "tts", "l": "workload fetches JWT-SVID (aud = Entra token exchange)", "k": "1 Own identity", "d": "The regulatory-reporting workload on EKS holds no secret for the other cloud."}, {"f": "gw", "t": "far", "l": "client_credentials with JWT-SVID as client assertion", "k": "2 Federate"}, {"f": "far", "t": "far", "l": "federated credential: issuer, subject (SPIFFE ID), audience must match", "k": "3 Check", "warn": true, "d": "Attack point: trusting a whole issuer. The credential pins one SPIFFE ID; any other workload from the same issuer is refused."}, {"f": "far", "t": "gw", "l": "access token for the reporting API (short-lived)", "k": "4 Local token"}, {"f": "gw", "t": "api", "l": "call the Microsoft-hosted reporting API", "k": "5 Call"}]], "play": "Play the hops"};
+    var root = document.getElementById("fig-ch47-chain"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 212, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

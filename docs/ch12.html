@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12 — SAML 2.0 — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html" aria-current="page"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 12 — SAML 2.0</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>The Security Assertion Markup Language 2.0, an OASIS Standard since March 2005, is the federation protocol of the enterprise. OpenID Connect has replaced it for new consumer and mobile work, but workforce single sign-on to SaaS applications, partner portals, government and education federations, and many banking B2B integrations still run on SAML in 2026, and they will for years. An architect therefore needs to read a SAML response, configure a service provider correctly and, above all, know where SAML implementations break: almost every serious SAML vulnerability is a gap between <em>what was signed</em> and <em>what was read</em>.</p>
+<p>This chapter covers the architecture (assertions, protocols, bindings, profiles, metadata), XML Signature and Encryption as SAML uses them, SP- and IdP-initiated single sign-on, Single Logout, and the attack classes that keep recurring. Lab 07 builds a minimal IdP and a hardened SP and attacks it.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Name SAML's four building blocks and how assertions, protocols, bindings and profiles combine in Web Browser SSO.</li>
+<li>Read a SAML Response and say which element each validation check applies to.</li>
+<li>Configure an SP: metadata, pinned signing certificate, ACS URL, audience, NameID format, signing and encryption requirements.</li>
+<li>Explain SP-initiated and IdP-initiated SSO and the risks of unsolicited responses.</li>
+<li>Explain XML signature wrapping, comment injection, parser differentials and XXE, and the defences against each.</li>
+</ol>
+<h2 id="121-why">12.1 Why</h2>
+<h3 id="1211-historical-background">12.1.1 Historical background</h3>
+<p>Before SAML, web single sign-on was sold as proprietary web access management: an agent on each web server and a session cookie scoped to the organisation's DNS domain. It worked inside one company and one vendor's product, and stopped at both boundaries — a partner or a hosted application in another domain could not read the cookie, and each vendor's protocol interoperated only with itself. SAML was created to carry the authentication result across those boundaries in a signed, standard message. SAML 1.0 (2002) and 1.1 (2003) came from OASIS's Security Services Technical Committee; the Liberty Alliance's ID-FF and Internet2's Shibboleth added federation and privacy features, and SAML 2.0 (March 2005) merged the three. SAML became the default for enterprise SSO through the 2000s and 2010s — and the subject of a long line of security research: in 2012 Somorovsky and colleagues found critical XML signature wrapping vulnerabilities in 11 of the 14 major SAML frameworks they analysed; in 2018 Duo Security showed that XML comments inside a NameID let attackers truncate identities in several libraries; in 2024 and 2025 ruby-saml suffered critical signature bypasses (CVE-2024-45409, then CVE-2025-25291 and CVE-2025-25292), the latter caused by using two different XML parsers during signature verification.</p>
+<h3 id="1212-problems-being-solved">12.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Cross-domain single sign-on</strong> for browsers: one authentication at an IdP gives access to many SPs in other organisations, without sharing passwords.</li>
+<li><strong>Attribute exchange</strong>: roles, entitlements and identifiers sent with the authentication, under the IdP's signature.</li>
+<li><strong>Trust at scale</strong>: metadata documents publish endpoints and keys so that hundreds of partners can federate without bilateral configuration of each detail.</li>
+</ul>
+<h2 id="122-foundations">12.2 Foundations</h2>
+<h3 id="1221-where-this-sits">12.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch12-where" aria-labelledby="fig-ch12-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.0</div><div class="ifig-title" id="fig-ch12-where-t">Where SAML 2.0 sits in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where SAML 2.0 sits in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Employee (P-EMP); Partner user (P-PART); Partner IdP (external); Vendor key custody (IdP vendor); Workforce IdP (C-01); Federation broker (C-06); SaaS applications (SP · RP); Internal apps (RP); Partner portals (RP)."><defs><marker id="ch12-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch12-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g hl" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g hl" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid hl" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch12-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch12-where-a)"/></g><g class="gf-e solid hl" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch12-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch12-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch12-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid hl" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch12-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch12-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch12-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch12-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch12-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch12-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch12-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted hl" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch12-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch12-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch12-where-a)"/></g><g class="gf-e dotted" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch12-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch12-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch12-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch12-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch12-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext hl" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext hl" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce hl" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Employee</td><td>P-EMP</td><td>Signs in once at the workforce IdP (AF-01, AF-02).</td><td>→ C-01 (sign in)</td></tr><tr><td>Partner user</td><td>P-PU</td><td>An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06).</td><td>→ PIDP</td></tr><tr><td>Partner IdP</td><td>PIDP</td><td>The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata.</td><td>← P-PU; → C-06 (assertion); ← FEDTA</td></tr><tr><td>Vendor key custody</td><td>VKEY</td><td>The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them. In this chapter: Entra ID&#x27;s SAML signing keys are vendor-held (Section 12.8.1).</td><td>→ C-01 (signing keys)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS. In this chapter: SAML IdP (Entra ID) for SaaS and internal SPs without OIDC (AF-02).</td><td>← P-EMP; ← C-06; → SAAS; → APPS; → C-09 (SAML); ← VKEY</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: SAML SP towards partner IdPs that only speak SAML; re-issues OIDC internally (AF-06).</td><td>← PIDP; → C-01 (brokered sign-in); → PORTAL (OIDC); → C-03; ← FEDTA</td></tr><tr><td>SaaS applications</td><td>SAAS</td><td>SAML service providers and OIDC relying parties outside Enterprise One.</td><td>← C-01</td></tr><tr><td>Internal apps</td><td>APPS</td><td>Workforce applications behind the access proxy.</td><td>← C-01</td></tr><tr><td>Partner portals</td><td>PORTAL</td><td>B2B portals that accept the broker&#x27;s OIDC tokens.</td><td>← C-06</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch12-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them. In this chapter: Entra ID's SAML signing keys are vendor-held (Section 12.8.1)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS. In this chapter: SAML IdP (Entra ID) for SaaS and internal SPs without OIDC (AF-02)."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: SAML SP towards partner IdPs that only speak SAML; re-issues OIDC internally (AF-06)."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9)."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch12-where-a", "markerHl": "ch12-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 12.0 — Where SAML 2.0 sits in the federation trust architecture (CD-4).</em></p>
+<p>Figure 12.0 highlights the two places Enterprise One still speaks SAML. Inside, the workforce IdP C-01 (Entra ID) is the SAML identity provider for SaaS applications and internal service providers that do not support OpenID Connect (flow AF-02, TB-2W); its signing keys are vendor-held, so SPs pin certificates published in C-01's metadata. At the partner boundary TB-7, the federation broker C-06 is a SAML service provider to partner IdPs that only speak SAML and re-issues OIDC tokens to partner portals (AF-06; Chapter 17). What crosses each edge is a signed <code>&lt;Assertion&gt;</code> inside a <code>&lt;Response&gt;</code>, carried by the browser with the HTTP-POST binding; what anchors it is metadata — entity IDs, endpoints and certificates — exchanged in advance (Section 12.4.3). Upstream of C-01 is authentication (Part II): SAML only conveys its result in <code>AuthnContextClassRef</code>. Downstream, each SP turns the assertion into its own session (Chapter 10); provisioning of the accounts the assertions refer to is SCIM's job (Chapter 19). Chapter 17 places SAML in the full federation picture, including the flagship SaaS walkthrough FS-03; Chapter 16 is the OpenID Connect alternative; Chapter 12A covers the JSON token formats that replace XML signatures there.</p>
+<h3 id="1222-before-you-read">12.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 2</strong> — identity, authentication and authorization as separate functions; SAML carries the result of authentication across organisations.</li>
+<li><strong>Chapter 4A</strong> — signatures and certificates; XML Signature applies them to documents.</li>
+<li><strong>Chapter 10</strong> — sessions; a SAML assertion is a one-time proof that the SP turns into its own session.</li>
+</ul>
+<h3 id="1223-key-terms">12.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IdP / SP</td>
+<td>Identity provider (asserting party) / service provider (relying party)</td>
+</tr>
+<tr>
+<td>Assertion</td>
+<td>Signed statements about a subject: authentication, attributes, authorization decisions</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td>How a message travels: HTTP-Redirect, HTTP-POST, HTTP-Artifact, SOAP</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>A use case combining assertions, protocols and bindings (Web Browser SSO, Single Logout)</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>XML describing an entity's ID, endpoints and certificates</td>
+</tr>
+<tr>
+<td>ACS</td>
+<td>Assertion Consumer Service: the SP endpoint that receives responses</td>
+</tr>
+<tr>
+<td>C14N</td>
+<td>Canonicalization: the normalisation applied before signing XML</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.1 — Key terms — SAML 2.0.</em></p>
+<h2 id="123-mental-models">12.3 Mental models</h2>
+<h3 id="1231-the-browser-is-a-courier-not-a-trusted-party">12.3.1 The browser is a courier, not a trusted party</h3>
+<p>Every SAML message in Web Browser SSO passes through the user's browser, which can read and change it.</p>
+<p><strong>Rule:</strong> anything the SP relies on must be inside a signature it verifies.</p>
+<h3 id="1232-signed-is-not-the-same-as-read">12.3.2 Signed is not the same as read</h3>
+<p>XML lets the element you verified and the element you read be different nodes. Every major SAML vulnerability exploits that gap.</p>
+<p><strong>Rule:</strong> verify, then process only the node the verifier returns — never re-query the original document.</p>
+<h3 id="1233-trust-lives-in-metadata">12.3.3 Trust lives in metadata</h3>
+<p>Keys and endpoints come from metadata exchanged out of band, not from the message.</p>
+<p><strong>Rule:</strong> pin the IdP signing certificate and the SP's ACS URLs from metadata; ignore <code>KeyInfo</code> and unregistered URLs.</p>
+<h3 id="1234-an-assertion-is-a-ticket-not-a-session">12.3.4 An assertion is a ticket, not a session</h3>
+<p>The SP consumes an assertion once and creates its own session; replaying the ticket must fail.</p>
+<p><strong>Rule:</strong> short validity, <code>InResponseTo</code>, a replay cache — and session rules from Chapter 10 afterwards.</p>
+<h2 id="124-mechanics">12.4 Mechanics</h2>
+<h3 id="1241-architecture-four-building-blocks">12.4.1 Architecture: four building blocks</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it defines</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assertions</strong></td>
+<td>Statements an IdP (asserting party) makes about a subject</td>
+<td>Authentication, attribute and authorization decision statements</td>
+</tr>
+<tr>
+<td><strong>Protocols</strong></td>
+<td>Request/response messages</td>
+<td>AuthnRequest/Response, LogoutRequest/LogoutResponse, ArtifactResolve, AttributeQuery</td>
+</tr>
+<tr>
+<td><strong>Bindings</strong></td>
+<td>How messages travel over transports</td>
+<td>HTTP-Redirect, HTTP-POST, HTTP-Artifact, SOAP</td>
+</tr>
+<tr>
+<td><strong>Profiles</strong></td>
+<td>Combinations of the above for a use case</td>
+<td>Web Browser SSO, Single Logout, ECP</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.2 — Architecture: four building blocks.</em></p>
+<p>Plus <strong>metadata</strong>, an XML document per entity listing its entity ID, endpoints, supported bindings and certificates. The relying party is the <strong>service provider (SP)</strong>; the asserting party is the <strong>identity provider (IdP)</strong>.</p>
+<h3 id="1242-assertions-and-statements">12.4.2 Assertions and statements</h3>
+<p>An assertion carries an Issuer, an optional signature, a Subject (a <code>NameID</code> plus one or more <code>SubjectConfirmation</code> elements), Conditions (validity window, audience restriction, optionally <code>OneTimeUse</code>), and statements:</p>
+<ul>
+<li><strong>Authentication statement</strong> (<code>AuthnStatement</code>): when and how the subject authenticated (<code>AuthnInstant</code>, <code>AuthnContextClassRef</code>) and a <code>SessionIndex</code> for logout.</li>
+<li><strong>Attribute statement</strong>: named attributes with values.</li>
+<li><strong>Authorization decision statement</strong>: whether the subject may perform an action on a resource. Defined but rarely used; authorisation moved to XACML and later to policy engines (Part IV).</li>
+</ul>
+<p>The NameID format matters for privacy and stability: <strong>persistent</strong> (an opaque, pairwise identifier per SP), <strong>transient</strong> (a new value each session), or <strong>emailAddress</strong> (readable but changes when people change names, and correlatable across SPs). Prefer persistent pairwise identifiers for account linking.</p>
+<h3 id="1243-metadata">12.4.3 Metadata</h3>
+<p>Metadata is where trust lives. An SP's metadata gives its entity ID, ACS URLs with bindings and index, NameID formats and its own signing and encryption certificates; the IdP's gives SSO and SLO endpoints and the <strong>signing certificates the SP must use</strong>. Rules: exchange metadata out of band or fetch it over TLS and verify its own signature (aggregated federation metadata is signed by the federation operator); pin the IdP signing certificate from metadata and never accept a certificate from the message's <code>KeyInfo</code>; publish the next certificate before rolling over; and reject ACS URLs in an AuthnRequest that are not in the SP's registered metadata (otherwise an IdP can be made to post assertions to an attacker).</p>
+<h3 id="1244-xml-signature-and-xml-encryption">12.4.4 XML Signature and XML Encryption</h3>
+<p>SAML signs with W3C XML Signature, usually <strong>enveloped</strong> signatures over the Response, the Assertion, or both, with a <code>Reference</code> pointing to the element's <code>ID</code>, <strong>exclusive canonicalization</strong> so that the signed element can move between documents, and RSA-SHA256 or ECDSA-SHA256. SHA-1 must be refused. Canonicalization (C14N) is where complexity hides: it normalises namespaces, whitespace and attribute order, and it discards comments — which is why a comment inside a NameID changes what a naive parser reads without changing the signature.</p>
+<p><strong>What to require.</strong> The SP must require a valid signature over every assertion it uses (a signed Response with an unsigned Assertion is acceptable only if the SP processes the assertion as part of the verified Response tree); and it must continue processing <em>only the element the verifier returns as signed</em>, never re-query the original document. Figure 12.1 shows what the signature covers and how wrapping exploits the difference.</p>
+<figure class="ifig" id="fig-ch12-anatomy" aria-labelledby="fig-ch12-anatomy-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.1</div><div class="ifig-title" id="fig-ch12-anatomy-t">Anatomy of a SAML Response — select a part, then try a signature-wrapping attack</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="xsw" aria-pressed="false">Signature wrapping attack</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 400" role="img" aria-label="Nested boxes: a samlp:Response containing Issuer, Status and a saml:Assertion; the Assertion contains Issuer, ds:Signature, Subject with NameID and SubjectConfirmation, Conditions with Audience, AuthnStatement and AttributeStatement. In the attack view a forged unsigned Assertion is inserted before the genuine signed one; the signature still verifies because its reference points to the genuine assertion's ID, and a naive SP reads the first assertion."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12-anatomy .panel { font-size: 14px; min-height: 4em; margin-top: 8px; }
+    #fig-ch12-anatomy .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch12-anatomy svg g.part { cursor: pointer; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch12-anatomy"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var info = {
+      resp: ["samlp:Response", "The protocol message. Destination must equal the SP's ACS URL; InResponseTo, if present, must match the request the SP sent. The Response may also be signed, but the SP must still require a signature over the Assertion it uses."],
+      riss: ["Response Issuer", "Who sent the message. Must equal the IdP's entity ID from metadata."],
+      stat: ["Status", "Success, or an error code (Requester, Responder, AuthnFailed…). Anything but Success means no session."],
+      asr: ["saml:Assertion", "The signed statement the SP actually relies on. Its ID is what the signature's Reference points to. Require exactly one, and use only the element the signature covers."],
+      aiss: ["Assertion Issuer", "Must equal the IdP entity ID; checked after signature verification, on the signed element."],
+      sig: ["ds:Signature", "XML Signature (enveloped, exclusive C14N, RSA-SHA256 or ECDSA). Verify with the certificate pinned from IdP metadata, never with a certificate taken from KeyInfo in the message."],
+      subj: ["Subject: NameID + SubjectConfirmation", "NameID identifies the user (persistent, transient or e-mail format). Bearer SubjectConfirmationData carries Recipient (the ACS URL), NotOnOrAfter and InResponseTo; all three are checked. Read NameID from the signed, canonicalised element so comments cannot truncate it."],
+      cond: ["Conditions", "NotBefore and NotOnOrAfter bound the validity window (allow a small clock skew). AudienceRestriction must contain the SP's own entity ID."],
+      authn: ["AuthnStatement", "When and how the user authenticated (AuthnInstant, AuthnContextClassRef) and the SessionIndex used for Single Logout. Map the context class to an assurance level only by agreement with the IdP."],
+      attr: ["AttributeStatement", "Claims about the user: roles, e-mail, employee number. Treat them as input to authorisation, filtered by what this IdP is allowed to assert (Chapter 17)."],
+      forged: ["Forged Assertion (attack)", "An unsigned copy with NameID changed to 'admin', inserted before the genuine assertion. The signature still verifies: its Reference points to the genuine assertion's ID. An SP that verifies 'a signature in the document' and then reads the first Assertion it finds logs the attacker in as admin. Defence: exactly one assertion, and continue only with the element the verifier returns as signed (Lab 07)."]
+    };
+    var parts = {}, xsw = false, layer = B.svg("g", {}); svg.appendChild(layer);
+    function box(id, x, y, w, h, label, fill, stroke) {
+      var g = B.svg("g", { class: "part", tabindex: 0, role: "button", "aria-label": info[id][0] });
+      g.appendChild(B.svg("rect", { x: x, y: y, width: w, height: h, rx: 8, fill: fill || "var(--surface)", stroke: stroke || "var(--rule)", "stroke-width": 1.5 }));
+      g.appendChild(B.svg("text", { x: x + 10, y: y + 18, "font-size": 12.5, "font-weight": 600, fill: "var(--ink)" }, label));
+      g.addEventListener("click", function (e) { e.stopPropagation(); select(id); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } });
+      layer.appendChild(g); parts[id] = g.firstChild; return g;
+    }
+    function draw() {
+      while (layer.firstChild) layer.removeChild(layer.firstChild); parts = {};
+      var off = xsw ? 60 : 0;
+      box("resp", 20, 10, 560, 380 + 0, "samlp:Response  Destination=…/acs  InResponseTo=_a1");
+      box("riss", 40, 38, 250, 28, "Issuer: idp.e1.example");
+      box("stat", 300, 38, 260, 28, "Status: Success");
+      if (xsw) {
+        box("forged", 40, 76, 520, 50, "saml:Assertion ID=_forged   (no signature)", "var(--warn-soft)", "var(--warn)");
+        layer.appendChild(B.svg("text", { x: 52, y: 116, "font-size": 12, fill: "var(--warn)" }, "NameID: admin"));
+      }
+      var ay = 76 + off, ah = 304 - off;
+      box("asr", 40, ay, 520, ah, "saml:Assertion ID=_9f2c");
+      var h = (ah - 40) / 6, labels = [["aiss", "Issuer"], ["sig", "ds:Signature  Reference URI=#_9f2c"], ["subj", "Subject: NameID alice · Bearer: Recipient, InResponseTo"], ["cond", "Conditions: NotBefore/NotOnOrAfter · Audience"], ["authn", "AuthnStatement: AuthnInstant · SessionIndex"], ["attr", "AttributeStatement: role=teller"]];
+      labels.forEach(function (l, i) { box(l[0], 60, ay + 30 + i * h, 480, h - 6, l[1], l[0] === "sig" ? "var(--accent-soft)" : null, l[0] === "sig" ? "var(--accent)" : null); });
+      // signature coverage bracket
+      layer.appendChild(B.svg("path", { d: "M600," + ay + " h14 v" + ah + " h-14", fill: "none", stroke: "var(--accent)", "stroke-width": 2 }));
+      layer.appendChild(B.svg("text", { x: 622, y: ay + ah / 2, "font-size": 12.5, fill: "var(--accent)" }, "covered by the signature"));
+      if (xsw) {
+        layer.appendChild(B.svg("path", { d: "M600,76 h14 v50 h-14", fill: "none", stroke: "var(--warn)", "stroke-width": 2 }));
+        layer.appendChild(B.svg("text", { x: 622, y: 98, "font-size": 12.5, fill: "var(--warn)" }, "not signed —"));
+        layer.appendChild(B.svg("text", { x: 622, y: 114, "font-size": 12.5, fill: "var(--warn)" }, "a naive SP reads this first"));
+      }
+    }
+    function select(id) {
+      Object.keys(parts).forEach(function (k) { parts[k].setAttribute("stroke-width", k === id ? 3 : 1.5); });
+      panel.innerHTML = "<span class='k'>" + info[id][0] + "</span>" + info[id][1];
+    }
+    root.querySelector("[data-act=xsw]").onclick = function () {
+      xsw = !xsw; this.setAttribute("aria-pressed", xsw ? "true" : "false"); draw(); select(xsw ? "forged" : "asr");
+    };
+    draw();
+    panel.innerHTML = "<span class='k'>Select a part</span>Each box is an element of a real Web Browser SSO response. The bracket shows what the signature protects; everything outside it can be changed by whoever carries the message — including the browser.";
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 12.1 — Anatomy of a SAML Response and a signature-wrapping attack. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>SP check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response <code>Destination</code>, <code>InResponseTo</code></td>
+<td>Equals the ACS URL; matches a pending AuthnRequest</td>
+</tr>
+<tr>
+<td>Response <code>Issuer</code>, <code>Status</code></td>
+<td>IdP entity ID; Success</td>
+</tr>
+<tr>
+<td>Assertion <code>ds:Signature</code></td>
+<td>Valid with the certificate pinned from metadata; <code>Reference</code> covers this Assertion</td>
+</tr>
+<tr>
+<td>Assertion <code>Issuer</code></td>
+<td>IdP entity ID (read from the signed element)</td>
+</tr>
+<tr>
+<td>Subject <code>NameID</code>, bearer <code>SubjectConfirmationData</code></td>
+<td>NameID read after canonicalization; Recipient = ACS URL, NotOnOrAfter, InResponseTo</td>
+</tr>
+<tr>
+<td><code>Conditions</code></td>
+<td>Time window with small skew; Audience = SP entity ID</td>
+</tr>
+<tr>
+<td><code>AuthnStatement</code>, <code>AttributeStatement</code></td>
+<td>Assurance mapping and attribute filtering by agreement</td>
+</tr>
+<tr>
+<td>Attack: extra unsigned Assertion</td>
+<td>Exactly one assertion; process only the signed element</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><strong>XML Encryption</strong> protects assertions or attributes from the browser and from anyone who sees the POST. Use XML Encryption 1.1 with AES-GCM: the older AES-CBC mode is vulnerable to padding-oracle style attacks published by Jager and Somorovsky at ACM CCS 2011, <em>How to Break XML Encryption</em>. Encrypt to the SP's encryption certificate from its metadata; decryption happens before signature verification of the inner assertion, which must still be signed.</p>
+<p>Listing 12.1 shows the SP's entry point in Lab 07: refuse DTDs, check the envelope, require exactly one assertion, verify with the pinned certificate, and hand only the signed element to the remaining checks.</p>
+<p><em>Listing 12.1 — Consuming a SAML Response (excerpt of <code>labs/lab-07-saml-sso/src/saml_lab.py</code>; Python 3.13; teaching code; signature verification delegated to signxml)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">consume</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">saml_response_b64</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">saml_response_b64</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># The parser configuration (PARSER: no DTD loading, no entity resolution, no network) is the real XXE control.</span>
+    <span class="c1"># The byte test is a cheap early refusal that UTF-16 input bypasses, so the parsed tree is checked as well.</span>
+    <span class="k">if</span> <span class="sa">b</span><span class="s2">"&lt;!DOCTYPE"</span> <span class="ow">in</span> <span class="n">raw</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">"&lt;!ENTITY"</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"DTDs are not allowed"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">etree</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">PARSER</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">etree</span><span class="o">.</span><span class="n">XMLSyntaxError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"malformed XML: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">getroottree</span><span class="p">()</span><span class="o">.</span><span class="n">docinfo</span><span class="o">.</span><span class="n">internalDTD</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">doc</span><span class="o">.</span><span class="n">getroottree</span><span class="p">()</span><span class="o">.</span><span class="n">docinfo</span><span class="o">.</span><span class="n">doctype</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"DTDs are not allowed"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">{{</span><span class="si">{</span><span class="n">NS</span><span class="p">[</span><span class="s1">'samlp'</span><span class="p">]</span><span class="si">}</span><span class="se">}}</span><span class="s2">Response"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"not a SAML Response"</span><span class="p">)</span>
+    <span class="c1"># Destination and Status sit on the Response envelope, which is unsigned when only the Assertion is signed:</span>
+    <span class="c1"># early refusals only. The binding checks (Recipient, InResponseTo) are read from the signed assertion.</span>
+    <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Destination"</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acs_url</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"wrong Destination"</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"samlp:Status/samlp:StatusCode"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">code</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Value"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">SUCCESS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"IdP returned an error status"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">".//saml:EncryptedAssertion"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"EncryptedAssertion: decrypt with the SP's key before validation (not implemented in this lab)"</span><span class="p">)</span>
+    <span class="n">assertions</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">".//saml:Assertion"</span><span class="p">,</span> <span class="n">NS</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">assertions</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"exactly one assertion required"</span><span class="p">)</span>
+    <span class="c1"># Verify the signature with the pinned certificate and continue ONLY with what the signature covers.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">XMLVerifier</span><span class="p">()</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">etree</span><span class="o">.</span><span class="n">tostring</span><span class="p">(</span><span class="n">assertions</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x509_cert</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">idp_cert_pem</span><span class="p">,</span> <span class="n">expect_references</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                                      <span class="n">parser</span><span class="o">=</span><span class="n">PARSER</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">InvalidSignature</span><span class="p">,</span> <span class="n">InvalidInput</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>            <span class="c1"># bad, missing or malformed signature</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"assertion signature invalid: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">signed_xml</span>
+    <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">{{</span><span class="si">{</span><span class="n">NS</span><span class="p">[</span><span class="s1">'saml'</span><span class="p">]</span><span class="si">}</span><span class="se">}}</span><span class="s2">Assertion"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SamlError</span><span class="p">(</span><span class="s2">"signature does not cover an Assertion"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_assertion</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"InResponseTo"</span><span class="p">),</span> <span class="n">now</span><span class="p">)</span>
+</code></pre></div>
+<p><code>_check_assertion</code> then reads the bearer <code>SubjectConfirmationData</code> from the signed assertion: <code>Recipient</code> must equal the ACS URL, and its <code>InResponseTo</code> must match a pending <code>AuthnRequest</code>. The envelope's <code>InResponseTo</code> is only cross-checked against it, because the envelope is unsigned when only the assertion is signed. The lab refuses an <code>EncryptedAssertion</code> rather than decrypting it; a production SP decrypts with its own key (Section 12.4.4) and then applies the same checks to the decrypted assertion.</p>
+<h2 id="125-end-to-end-flows">12.5 End-to-end flows</h2>
+<h3 id="1251-protocols-bindings-and-profiles">12.5.1 Protocols, bindings and profiles</h3>
+<p>The Web Browser SSO profile uses an <code>AuthnRequest</code> sent by <strong>HTTP-Redirect</strong> (deflated, base64-encoded in the URL, signed with query parameters) and a <code>Response</code> returned by <strong>HTTP-POST</strong> (an auto-submitting HTML form, because responses are too large for URLs). The <strong>HTTP-Artifact</strong> binding sends a short reference instead and lets the SP fetch the message over a back channel (SOAP), keeping the assertion out of the browser. Figure 12.2 plays both variants of SSO.</p>
+<figure class="ifig" id="fig-ch12-sso" aria-labelledby="fig-ch12-sso-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.2</div><div class="ifig-title" id="fig-ch12-sso-t">SP-initiated SAML Web Browser SSO — the browser carries every message</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button>
+      <button class="btn primary" type="button" data-act="play">Play the sign-in</button>
+      <button class="btn" type="button" data-act="next" aria-label="Next step">▶</button>
+      <button class="btn" type="button" data-act="mode" aria-pressed="false">IdP-initiated</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Three columns: service provider, browser and identity provider. In SP-initiated SSO the SP sends an AuthnRequest through the browser by HTTP-Redirect, the IdP authenticates the user and returns a signed Response through the browser by HTTP-POST to the SP's assertion consumer service, which validates it and creates a session. In IdP-initiated SSO the first two steps are absent and the response is unsolicited."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12-sso .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch12-sso .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch12-sso .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch12-sso .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch12-sso"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = { sp: 130, br: 450, idp: 770 }, cols = [["sp", "Service provider", "app.e1.example"], ["br", "Browser", "user agent"], ["idp", "Identity provider", "idp.e1.example"]];
+    cols.forEach(function (c) {
+      svg.appendChild(B.svg("rect", { x: X[c[0]] - 95, y: 10, width: 190, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: X[c[0]], y: 30, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: X[c[0]], y: 47, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: X[c[0]], y1: 56, x2: X[c[0]], y2: 292, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var SP_STEPS = [
+      { f: "br", t: "sp", y: 78, l: "GET /accounts (no session)", k: "1 Request", d: "The user opens a protected page at the SP. There is no SP session yet.", m: "GET https://app.e1.example/accounts" },
+      { f: "sp", t: "br", y: 104, l: "302 + AuthnRequest (HTTP-Redirect)", k: "2 AuthnRequest", d: "The SP creates an AuthnRequest with a fresh ID, remembers it, deflates and base64-encodes it into the redirect URL with RelayState. Redirect-binding requests are signed with query parameters (SigAlg, Signature), not XML signatures.", m: "302 Location: https://idp.e1.example/sso?SAMLRequest=fZJb…&RelayState=…&SigAlg=…&Signature=…" },
+      { f: "br", t: "idp", y: 130, l: "GET /sso?SAMLRequest=…", k: "3 To the IdP", d: "The browser follows the redirect. The IdP checks the request's Issuer and AssertionConsumerServiceURL against the SP's registered metadata, never trusting a URL from the request alone." },
+      { f: "idp", t: "idp", y: 156, l: "authenticate user (passkey)", k: "4 Authenticate", d: "The IdP authenticates the user, or reuses its own SSO session. SAML says nothing about how; that is Part II's job." },
+      { f: "idp", t: "br", y: 182, l: "HTML form auto-POST: SAMLResponse", k: "5 Response", d: "The IdP builds a Response containing a signed Assertion: Issuer, Subject/NameID, bearer SubjectConfirmation (Recipient, InResponseTo, NotOnOrAfter), Conditions (Audience), AuthnStatement and attributes. It returns an auto-submitting form (HTTP-POST binding) because responses are too large for a URL.", m: "<form method=\"post\" action=\"https://app.e1.example/saml/acs\">\n  <input type=\"hidden\" name=\"SAMLResponse\" value=\"PHNhbWxwOlJlc3BvbnNl…\"/>\n  <input type=\"hidden\" name=\"RelayState\" value=\"…\"/>" },
+      { f: "br", t: "sp", y: 208, l: "POST /saml/acs", k: "6 To the ACS", d: "The browser posts the response to the SP's Assertion Consumer Service. The browser could alter it, so everything the SP relies on must be signed." },
+      { f: "sp", t: "sp", y: 234, l: "validate (Lab 07 checks)", k: "7 Validate", d: "Signature with the pinned IdP certificate, then only the signed element: Issuer, time window, Audience, Recipient, InResponseTo matches the pending request ID, assertion ID not seen before. Any failure: no session." },
+      { f: "sp", t: "br", y: 260, l: "302 to RelayState + session cookie", k: "8 Session", d: "The SP creates its own session (Chapter 10) and returns the user to the page they wanted. The SAML assertion is not the session; it was a one-time proof." }
+    ];
+    var IDP_STEPS = [SP_STEPS[3], SP_STEPS[4], SP_STEPS[5],
+      { f: "sp", t: "sp", y: 234, l: "validate — no InResponseTo", k: "Unsolicited", d: "In IdP-initiated SSO there was no AuthnRequest, so InResponseTo is absent and the SP cannot tie the response to anything it started. An attacker can post their own valid response to log the victim into the attacker's account (login CSRF). Enable it only per partner, with replay caching and short validity, or prefer SP-initiated SSO started from a portal link." }, SP_STEPS[7]];
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = SP_STEPS, idpMode = false;
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], col = on ? "var(--accent)" : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 80, y: s.y - 9, width: 160, height: 18, rx: 6, fill: on ? "var(--accent-soft)" : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: s.y, x2: x2 + (x2 > x1 ? -6 : 6), y2: s.y, stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: s.y - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11.5, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], s.y], [X[s.t], s.y]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = "Play the sign-in"; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    root.querySelector("[data-act=mode]").onclick = function () {
+      stopUi(); idpMode = !idpMode; this.setAttribute("aria-pressed", idpMode ? "true" : "false");
+      S = idpMode ? IDP_STEPS : SP_STEPS; mk(); stepper.go(0);
+    };
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 12.2 — SP-initiated and IdP-initiated Web Browser SSO. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From → to</th>
+<th>Message</th>
+<th>Binding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Browser → SP</td>
+<td>Request for protected page</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SP → browser → IdP</td>
+<td>AuthnRequest (ID, Issuer, ACS URL), RelayState</td>
+<td>HTTP-Redirect, query-string signature</td>
+</tr>
+<tr>
+<td>3</td>
+<td>IdP</td>
+<td>Authenticate user or reuse IdP session</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>IdP → browser → SP</td>
+<td>Response with signed Assertion</td>
+<td>HTTP-POST to ACS</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SP</td>
+<td>Validate; create SP session; redirect to RelayState</td>
+<td>—</td>
+</tr>
+<tr>
+<td>IdP-initiated</td>
+<td>IdP → browser → SP</td>
+<td>Unsolicited Response (no InResponseTo); steps 1–2 absent</td>
+<td>HTTP-POST</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><strong>IdP-initiated SSO</strong> starts at the IdP (a portal tile). It is convenient but the response is unsolicited: the SP cannot link it to a request, which enables login CSRF (an attacker posts their own valid response so the victim works inside the attacker's account) and widens the window for replayed responses. Prefer SP-initiated flows started from the portal link; where IdP-initiated SSO is required, enable it per IdP and keep strict replay caching and short validity. Lab 07 refuses unsolicited responses unless configured.</p>
+<h3 id="1252-single-logout">12.5.2 Single Logout</h3>
+<p>Single Logout (SLO) ends the IdP session and the sessions at every SP that used it. The IdP sends a <code>LogoutRequest</code> naming the NameID and <code>SessionIndex</code> to each SP, by front channel (browser redirects in sequence) or back channel (SOAP), and collects <code>LogoutResponse</code> messages. Front-channel SLO breaks as soon as one SP is unreachable or the user closes the tab, and browser third-party cookie restrictions make iframe variants unreliable (Chapter 10). Treat SAML SLO as best effort: keep SP sessions short, and use back-channel mechanisms or Shared Signals/CAEP for revocation that matters. Figure 12.3 shows the SP-initiated sequence.</p>
+<figure class="ifig gf-fig" id="fig-ch12-mmd-1" aria-labelledby="fig-ch12-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.3</div><div class="ifig-title" id="fig-ch12-mmd-1-t">SP-initiated Single Logout over the front channel</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 615.5" role="img" aria-label="Sequence diagram: SP-initiated Single Logout over the front channel. Participants: Browser, SP 1 (where the user clicked logout), IdP, SP 2."><defs><marker id="ch12-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch12-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="609.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="609.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="609.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="609.5"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">Browser</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">SP 1</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">where the user clicked logout</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">IdP</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="37.2" text-anchor="middle">SP 2</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="102.5"><text class="sq-l" x="233" y="93" text-anchor="middle">click &quot;Sign out&quot;</text><line x1="134.5" y1="102.5" x2="340" y2="102.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="102.5" r="9"/><text class="sq-nt" x="124.5" y="106.1" text-anchor="middle">1</text></g><g class="sq-i sq-s" data-step="1" data-x1="341.5" data-x2="341.5" data-y="131.2"><rect x="275.9" y="118.5" width="131.1" height="25.5" rx="7"/><text class="sq-l" x="348.5" y="134" text-anchor="middle">end local session</text><circle class="sq-num" cx="275.9" cy="131.2" r="9"/><text class="sq-nt" x="275.9" y="134.8" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="341.5" data-x2="124.5" data-y="193"><text class="sq-l" x="233" y="170" text-anchor="middle">redirect with LogoutRequest</text><text class="sq-l" x="233" y="183.5" text-anchor="middle">(NameID, SessionIndex)</text><line x1="331.5" y1="193" x2="126" y2="193" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="193" r="9"/><text class="sq-nt" x="341.5" y="196.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="3" data-x1="124.5" data-x2="558.5" data-y="230.5"><text class="sq-l" x="341.5" y="221" text-anchor="middle">LogoutRequest</text><line x1="134.5" y1="230.5" x2="557" y2="230.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="230.5" r="9"/><text class="sq-nt" x="124.5" y="234.1" text-anchor="middle">4</text></g><g class="sq-i sq-s" data-step="4" data-x1="558.5" data-x2="558.5" data-y="259.2"><rect x="455" y="246.5" width="207.1" height="25.5" rx="7"/><text class="sq-l" x="565.5" y="262" text-anchor="middle">find all SPs in this IdP session</text><circle class="sq-num" cx="455" cy="259.2" r="9"/><text class="sq-nt" x="455" y="262.9" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="5" data-x1="558.5" data-x2="124.5" data-y="307.5"><text class="sq-l" x="341.5" y="298" text-anchor="middle">redirect with LogoutRequest for SP 2</text><line x1="548.5" y1="307.5" x2="126" y2="307.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="307.5" r="9"/><text class="sq-nt" x="558.5" y="311.1" text-anchor="middle">6</text></g><g class="sq-i sq-m" data-step="6" data-x1="124.5" data-x2="775.5" data-y="345"><text class="sq-l" x="450" y="335.5" text-anchor="middle">LogoutRequest</text><line x1="134.5" y1="345" x2="774" y2="345" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="345" r="9"/><text class="sq-nt" x="124.5" y="348.6" text-anchor="middle">7</text></g><g class="sq-i sq-s" data-step="7" data-x1="775.5" data-x2="775.5" data-y="373.8"><rect x="675.8" y="361" width="199.3" height="25.5" rx="7"/><text class="sq-l" x="782.5" y="376.5" text-anchor="middle">end session for SessionIndex</text><circle class="sq-num" cx="675.8" cy="373.8" r="9"/><text class="sq-nt" x="675.8" y="377.4" text-anchor="middle">8</text></g><g class="sq-i sq-m dotted" data-step="8" data-x1="775.5" data-x2="124.5" data-y="422"><text class="sq-l" x="450" y="412.5" text-anchor="middle">redirect with LogoutResponse</text><line x1="765.5" y1="422" x2="126" y2="422" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="775.5" cy="422" r="9"/><text class="sq-nt" x="775.5" y="425.6" text-anchor="middle">9</text></g><g class="sq-i sq-m" data-step="9" data-x1="124.5" data-x2="558.5" data-y="459.5"><text class="sq-l" x="341.5" y="450" text-anchor="middle">LogoutResponse from SP 2</text><line x1="134.5" y1="459.5" x2="557" y2="459.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="459.5" r="9"/><text class="sq-nt" x="124.5" y="463.1" text-anchor="middle">10</text></g><g class="sq-i sq-s" data-step="10" data-x1="558.5" data-x2="558.5" data-y="488.2"><rect x="495.1" y="475.5" width="126.8" height="25.5" rx="7"/><text class="sq-l" x="565.5" y="491" text-anchor="middle">end IdP session</text><circle class="sq-num" cx="495.1" cy="488.2" r="9"/><text class="sq-nt" x="495.1" y="491.9" text-anchor="middle">11</text></g><g class="sq-i sq-m dotted" data-step="11" data-x1="558.5" data-x2="124.5" data-y="536.5"><text class="sq-l" x="341.5" y="527" text-anchor="middle">redirect with LogoutResponse for SP 1</text><line x1="548.5" y1="536.5" x2="126" y2="536.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="536.5" r="9"/><text class="sq-nt" x="558.5" y="540.1" text-anchor="middle">12</text></g><g class="sq-i sq-m" data-step="12" data-x1="124.5" data-x2="341.5" data-y="587.5"><text class="sq-l" x="233" y="564.5" text-anchor="middle">LogoutResponse (status Success</text><text class="sq-l" x="233" y="578" text-anchor="middle">or PartialLogout)</text><line x1="134.5" y1="587.5" x2="340" y2="587.5" marker-end="url(#ch12-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="587.5" r="9"/><text class="sq-nt" x="124.5" y="591.1" text-anchor="middle">13</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch12-mmd-1", {"steps": [{"k": "Step 1", "d": "Browser → SP 1: click \"Sign out\"", "w": false}, {"k": "Step 2", "d": "SP 1: end local session", "w": false}, {"k": "Step 3", "d": "SP 1 → Browser: redirect with LogoutRequest (NameID, SessionIndex)", "w": false}, {"k": "Step 4", "d": "Browser → IdP: LogoutRequest", "w": false}, {"k": "Step 5", "d": "IdP: find all SPs in this IdP session", "w": false}, {"k": "Step 6", "d": "IdP → Browser: redirect with LogoutRequest for SP 2", "w": false}, {"k": "Step 7", "d": "Browser → SP 2: LogoutRequest", "w": false}, {"k": "Step 8", "d": "SP 2: end session for SessionIndex", "w": false}, {"k": "Step 9", "d": "SP 2 → Browser: redirect with LogoutResponse", "w": false}, {"k": "Step 10", "d": "Browser → IdP: LogoutResponse from SP 2", "w": false}, {"k": "Step 11", "d": "IdP: end IdP session", "w": false}, {"k": "Step 12", "d": "IdP → Browser: redirect with LogoutResponse for SP 1", "w": false}, {"k": "Step 13", "d": "Browser → SP 1: LogoutResponse (status Success or PartialLogout)", "w": false}], "intro": "13 steps between 4 participants. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 12.3 — SP-initiated Single Logout over the front channel. If any hop fails, the user may remain signed in elsewhere; the IdP reports PartialLogout.</em></p>
+<h3 id="1253-sp-initiated-sso-to-an-internal-application-a-complete-walkthrough">12.5.3 SP-initiated SSO to an internal application: a complete walkthrough</h3>
+<p>An employee opens the internal treasury reporting application, a Java service provider built on Spring Security SAML2, which trusts the workforce IdP C-01 (flow AF-02). The SaaS version of this journey, with provisioning and conditional access, is flagship scenario FS-03 in Chapter 17; this walkthrough stays at the level of the SAML messages and the checks on them (Figures 12.1 and 12.2).</p>
+<ol>
+<li><strong>Protected request.</strong> The browser requests <code>https://treasury-reports.enterprise-one.example/</code> with no SP session. The SP creates an <code>AuthnRequest</code> with a fresh <code>ID</code>, its entity ID as <code>Issuer</code> and its Assertion Consumer Service (ACS) URL, stores the <code>ID</code> as pending, and redirects the browser to C-01's SSO endpoint with the HTTP-Redirect binding (deflated, base64-encoded, signed query string) plus a <code>RelayState</code> naming the requested page.</li>
+<li><strong>IdP checks the request.</strong> C-01 looks up the SP's entity ID in its configuration, verifies the request signature with the SP's registered certificate, and confirms that the ACS URL is one registered for that SP. An unknown ACS URL is refused — otherwise the IdP could be made to post an assertion to an attacker.</li>
+<li><strong>Authentication.</strong> C-01 reuses the employee's existing session or authenticates her with her device-bound passkey (Chapter 8, FS-02), and applies Conditional Access (Chapter 40).</li>
+<li><strong>Assertion.</strong> C-01 builds a <code>Response</code> containing one <code>Assertion</code>: <code>Issuer</code> = C-01's entity ID; <code>Subject</code> with a persistent pairwise <code>NameID</code> and bearer <code>SubjectConfirmationData</code> (Recipient = the ACS URL, <code>InResponseTo</code> = the request <code>ID</code>, <code>NotOnOrAfter</code> a few minutes ahead); <code>Conditions</code> with a short time window and <code>AudienceRestriction</code> = the SP's entity ID; an <code>AuthnStatement</code> with the authentication context; and an <code>AttributeStatement</code> with the groups agreed for this SP. It signs the assertion with its vendor-held key (RSA-SHA256, exclusive canonicalization), and returns it in an auto-submitting HTML form to the ACS URL (HTTP-POST).</li>
+<li><strong>SP validation</strong>, in the order of Listing 12.1 and Figure 12.1: DTDs refused; <code>Destination</code> equals the ACS URL and <code>InResponseTo</code> matches the pending request, which is then consumed; exactly one assertion; its signature valid with the certificate pinned from C-01's metadata, with SHA-1 refused; from here on only the element the verifier returned as signed is read — <code>Issuer</code>, <code>NameID</code> after canonicalization, Recipient, <code>NotOnOrAfter</code>, <code>Conditions</code>, <code>Audience</code>; the assertion <code>ID</code> is recorded in a replay cache until it expires.</li>
+<li><strong>Session.</strong> The SP maps the NameID to its local account (provisioned through SCIM, Chapter 19), maps groups to roles (Chapter 22), creates its own session with a <code>__Host-</code> cookie (Chapter 10) and redirects to the <code>RelayState</code> page.</li>
+<li><strong>Records.</strong> C-01 logs the issuance (SP, NameID, assertion ID); the SP logs the validation outcome with the assertion ID. Both reach SIEM/ITDR C-29 through the logging pipeline C-38, where assertions issued per user per hour and assertions with no matching sign-in are watched (Section 12.8.2).</li>
+</ol>
+<p><strong>Failure branch 1 — signature wrapping.</strong> An attacker with a legitimate low-privilege account captures her own valid <code>Response</code>, inserts a second, unsigned assertion naming a treasury administrator, and moves the signed assertion where a naive library would still find it for verification but not for processing. At step 5 the check "exactly one assertion" refuses the document; a library that skipped that check would still read identity only from the element the verifier returned as signed, so the forged assertion is never read (Figure 12.1, attack row). The refusal is logged with the account that submitted it.</p>
+<p><strong>Failure branch 2 — Golden SAML.</strong> If an attacker obtains a signing key the SP trusts — for a self-hosted IdP, by compromising its key store; for C-01, a vendor incident — he can sign any assertion for any user and skip steps 1–3 entirely, posting an unsolicited response. This SP refuses unsolicited responses (no matching <code>InResponseTo</code>), which forces the attacker to start a real SP-initiated flow, but the signature checks of step 5 all pass. Detection at step 7 — an assertion accepted by the SP with no matching issuance at C-01 — is the control that remains, followed by certificate replacement in every SP's metadata (Chapter 4A, Section 4A.5.2; Chapter 56).</p>
+<h2 id="126-failure-modes">12.6 Failure modes</h2>
+<h3 id="1261-operational-failure-modes">12.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signing certificate expiry</td>
+<td>IdP certificate expires without rollover</td>
+<td>All SSO to the SP fails</td>
+<td>Monitor expiry; publish the next certificate in metadata before switching</td>
+</tr>
+<tr>
+<td>Metadata drift</td>
+<td>Endpoints or keys changed on one side only</td>
+<td>Signature or endpoint errors</td>
+<td>Automated metadata refresh with signature checks; change notifications</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Unsynchronised servers</td>
+<td>Assertions rejected as not yet valid or expired</td>
+<td>NTP; small allowed skew (minutes)</td>
+</tr>
+<tr>
+<td>NameID change</td>
+<td>Email-based NameID after a name change</td>
+<td>Duplicate or orphaned accounts</td>
+<td>Persistent, immutable identifiers</td>
+</tr>
+<tr>
+<td>Partial Single Logout</td>
+<td>One SP unreachable, tab closed</td>
+<td>User still signed in elsewhere</td>
+<td>Short SP sessions; back-channel revocation</td>
+</tr>
+<tr>
+<td>Large responses</td>
+<td>Many attributes or groups</td>
+<td>Proxy or browser POST limits exceeded</td>
+<td>Filter attributes per SP; group claims by reference</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.3 — Operational failure modes — SAML 2.0.</em></p>
+<h3 id="1262-common-mistakes">12.6.2 Common mistakes</h3>
+<ul>
+<li>Verifying a signature, then reading the assertion by XPath from the original document.</li>
+<li>Trusting the certificate in <code>KeyInfo</code>.</li>
+<li>Accepting unsigned assertions when the Response is signed, without processing within the verified tree.</li>
+<li>Leaving IdP-initiated SSO enabled everywhere.</li>
+<li>Using email NameIDs as permanent account keys.</li>
+<li>Allowing SHA-1 or AES-CBC.</li>
+<li>Parsing SAML with DTDs enabled.</li>
+<li>Treating front-channel SLO as reliable revocation.</li>
+</ul>
+<h2 id="127-trade-offs">12.7 Trade-offs</h2>
+<h3 id="1271-decisions">12.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol for a new integration</td>
+<td>SAML · OpenID Connect</td>
+<td>OIDC for new and mobile integrations; SAML where the partner or SaaS only supports it</td>
+<td>Running two protocols</td>
+</tr>
+<tr>
+<td>SSO initiation</td>
+<td>SP-initiated · IdP-initiated</td>
+<td>SP-initiated; IdP-initiated only per partner that needs portal tiles</td>
+<td>Login CSRF and replay exposure for IdP-initiated</td>
+</tr>
+<tr>
+<td>What to sign</td>
+<td>Assertion · Response · both</td>
+<td>Always the assertion; both where partners expect it</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>None (TLS only) · XML Encryption (AES-GCM)</td>
+<td>Encrypt when attributes are personal or sensitive, or pass through third parties</td>
+<td>Key management; debugging is harder</td>
+</tr>
+<tr>
+<td>Binding for responses</td>
+<td>HTTP-POST · HTTP-Artifact</td>
+<td>POST by default; Artifact to keep assertions out of the browser</td>
+<td>Back-channel connectivity</td>
+</tr>
+<tr>
+<td>NameID</td>
+<td>Persistent · transient · email</td>
+<td>Persistent pairwise</td>
+<td>Account linking needs care</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.4 — Design decisions — SAML 2.0.</em></p>
+<h3 id="1272-comparison-with-openid-connect">12.7.2 Comparison with OpenID Connect</h3>
+<p>OIDC (Chapter 16) carries the same idea — an IdP vouching for a user to a relying party — with JSON tokens, simpler signatures (JWS, Chapter 12A), mobile and API support, and dynamic discovery. SAML keeps its place through installed base, rich attribute exchange and mature federation metadata (Chapter 17).</p>
+<h3 id="1273-when-not-to-use-it">12.7.3 When not to use it</h3>
+<p>SAML is mature and widely deployed; it is also the federation protocol with the worst security record in libraries. Do not choose it in these cases:</p>
+<ul>
+<li><strong>New integrations where both sides support OpenID Connect.</strong> OIDC gives the same SSO with JSON tokens and JWS signatures that are far harder to get wrong than XML Signature with canonicalization, plus discovery and mobile support (Section 12.7.2, Chapter 16). Enterprise One uses SAML only where a SaaS or partner supports nothing else (Section 12.8.1).</li>
+<li><strong>Mobile apps and APIs.</strong> SAML's bindings assume a browser and HTML forms; the Enhanced Client or Proxy profile exists but is rarely supported. Use OAuth 2.0 and OIDC (Chapters 13–16).</li>
+<li><strong>API authorization.</strong> A SAML assertion is an authentication statement for a browser session, not an access token. Using it as a bearer credential for API calls (or the SAML bearer grant, RFC 7522, outside narrow legacy bridges) carries a large, long-lived, replayable artefact to places that should see an audience-restricted, short-lived token (Chapter 15 for token exchange).</li>
+<li><strong>Hand-written SAML processing.</strong> Signature wrapping, comment truncation and parser differentials have broken mature libraries repeatedly (Section 12.1.1). If you must consume SAML, use a maintained library, one parser, exactly one assertion and only the signed element (Listing 12.1) — never your own XML signature code.</li>
+<li><strong>IdP-initiated SSO as the default.</strong> Unsolicited responses enable login CSRF and widen replay windows (Section 12.5.1). Enable it only per SP that requires portal tiles.</li>
+<li><strong>Single Logout as the revocation mechanism.</strong> Front-channel SLO is fragile across many SPs and browsers that block third-party cookies (Section 12.5.2). Use short SP sessions, and Shared Signals where SPs can receive them (Chapter 40A).</li>
+</ul>
+<h2 id="128-production-reality">12.8 Production reality</h2>
+<h3 id="1281-architecture-at-enterprise-one">12.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Workforce SaaS (C-01, TB-2W).</strong> Microsoft Entra ID is the SAML IdP for SaaS applications that do not support OIDC. Each enterprise application uses SP-initiated SSO, a persistent or immutable-ID NameID, signed assertions with SHA-256, and certificate rollover notices to application owners. IdP-initiated tiles are allowed only for applications that require them.</li>
+<li><strong>Partner portals (C-06, TB-7).</strong> The Keycloak broker acts as SAML SP towards partner IdPs that only speak SAML, and re-issues OIDC tokens internally (protocol translation, Chapter 17). Partner metadata is fetched over TLS, signature-checked, and changes require approval.</li>
+<li><strong>Encryption.</strong> Assertions to external SPs carrying customer or employee attributes are encrypted with AES-GCM.</li>
+<li><strong>Key custody (TB-9).</strong> Entra holds its signing keys (vendor-held, Chapter 4); Keycloak's SAML signing keys follow the recorded exception and are rotated annually with overlapping certificates.</li>
+<li><strong>Libraries.</strong> Internal Java SPs use Spring Security SAML2 (OpenSAML underneath), kept current; no hand-written XML signature code anywhere.</li>
+</ul>
+<h3 id="1282-operations-and-monitoring">12.8.2 Operations and monitoring</h3>
+<p>Track certificate expiry for every IdP and SP relationship, metadata changes, signature and audience failures per partner, unsolicited-response volumes, and assertions issued per user per hour at the IdP (a Golden SAML or misissuance signal). Library versions belong in the vulnerability management inventory: SAML library CVEs are frequently critical.</p>
+<h2 id="129-security">12.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Control</th>
+<th>Residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forged or modified assertion</td>
+<td>Signature with pinned certificate; process signed element only</td>
+<td>Library bugs (keep current)</td>
+</tr>
+<tr>
+<td>Signature wrapping / parser differential</td>
+<td>Maintained library; one parser; exactly-one-assertion; DTDs off</td>
+<td>Undiscovered differentials</td>
+</tr>
+<tr>
+<td>Stolen IdP signing key (Golden SAML)</td>
+<td>HSM or vendor-held keys; issuance logging and anomaly detection</td>
+<td>Detection lag</td>
+</tr>
+<tr>
+<td>Replay and login CSRF</td>
+<td>InResponseTo, replay cache, short validity, SP-initiated</td>
+<td>IdP-initiated apps</td>
+</tr>
+<tr>
+<td>Assertion disclosure in browser</td>
+<td>HTTPS; XML Encryption (AES-GCM) for sensitive attributes; Artifact binding where needed</td>
+<td>Logs that capture POST bodies</td>
+</tr>
+<tr>
+<td>Rogue ACS URL</td>
+<td>ACS URLs only from registered metadata</td>
+<td>Metadata tampering (sign metadata)</td>
+</tr>
+<tr>
+<td>Stale sessions after logout</td>
+<td>Short SP sessions; CAEP/back-channel revocation</td>
+<td>Front-channel SLO failures</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.5 — Threats and controls — SAML 2.0.</em></p>
+<h3 id="1291-saml-security-vulnerabilities">12.9.1 SAML security vulnerabilities</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>How it works</th>
+<th>Defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signature wrapping (XSW)</td>
+<td>Insert a forged unsigned element; the signature still verifies over the genuine one, the SP reads the forged one</td>
+<td>Exactly one assertion; process only the verifier's signed output; schema validation; maintained library</td>
+</tr>
+<tr>
+<td>Parser differentials</td>
+<td>Two parsers (or verifier and reader) see different trees — DOCTYPE or namespace tricks (ruby-saml CVE-2025-25291/25292)</td>
+<td>One parser for verify and read; refuse DTDs; keep the library current</td>
+</tr>
+<tr>
+<td>Comment injection</td>
+<td><code>&lt;NameID&gt;alice@bank.example&lt;!----&gt;.evil.test&lt;/NameID&gt;</code> canonicalizes to the full value but naive text extraction returns the prefix</td>
+<td>Read text from the canonicalized signed element; reject comments in identifiers</td>
+</tr>
+<tr>
+<td>Missing or optional signature checks</td>
+<td>SP accepts unsigned assertions, or any signature, or a certificate from <code>KeyInfo</code></td>
+<td>Require signatures; pin the IdP certificate from metadata</td>
+</tr>
+<tr>
+<td>XXE and entity expansion</td>
+<td>DTDs read local files, reach internal URLs or exhaust memory</td>
+<td>Disable DTDs and external entities in the parser</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>A captured response is posted again</td>
+<td>Short validity, <code>InResponseTo</code>, assertion ID cache</td>
+</tr>
+<tr>
+<td>Audience / Recipient confusion</td>
+<td>An assertion for SP A is accepted by SP B</td>
+<td>Check Audience and Recipient against this SP</td>
+</tr>
+<tr>
+<td>Login CSRF via unsolicited responses</td>
+<td>Attacker's valid response posted into the victim's browser</td>
+<td>SP-initiated flows; IdP-initiated only where needed</td>
+</tr>
+<tr>
+<td>Weak algorithms, CBC encryption</td>
+<td>SHA-1 signatures, AES-CBC padding oracles</td>
+<td>RSA/ECDSA with SHA-256; AES-GCM</td>
+</tr>
+<tr>
+<td>Golden SAML</td>
+<td>Stolen IdP signing key mints assertions for any user</td>
+<td>HSM-held signing keys, monitoring of token issuance (Chapters 4A, 54)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12.6 — SAML security vulnerabilities.</em></p>
+<h2 id="1210-practice">12.10 Practice</h2>
+<h3 id="12101-practical-implementation-lab-07">12.10.1 Practical implementation: Lab 07</h3>
+<p>Lab 07 (<code>labs/lab-07-saml-sso/</code>) contains a minimal IdP that signs assertions with signxml (exclusive C14N, RSA-SHA256) and an SP that applies the checks of Section 12.4.4. Its 15 tests cover SP- and IdP-initiated SSO and attack each check: tampered attribute, attacker-signed and unsigned assertions, signature wrapping, comment injection, XXE, wrong audience and destination, expiry, replay, unsolicited responses, mismatched InResponseTo and error status. The recorded deviation: the plan used Spring Security SAML2 with Keycloak; this version is Python so every check is visible. Run <code>make test</code>.</p>
+<h3 id="12102-exercises">12.10.2 Exercises</h3>
+<ol>
+<li>Extend Lab 07's IdP to sign the Response as well as the Assertion, and add a test where the Response signature is valid but the Assertion was swapped. Which check catches it?</li>
+<li>Write the SP metadata (entity ID, ACS with HTTP-POST binding, signing and encryption certificates) for an Enterprise One partner portal, and list what the partner's IdP must check against it.</li>
+<li>Add a NotBefore check that rejects assertions issued more than five minutes in the future, and justify the clock-skew value.</li>
+<li>Read the GitHub Security Lab write-up of CVE-2025-25291 and explain why using one parser for both verification and extraction prevents it.</li>
+<li>Design the certificate rollover for Keycloak's SAML signing key across 40 partner SPs without downtime.</li>
+</ol>
+<h3 id="12103-investigation">12.10.3 Investigation</h3>
+<p>Study CVE-2025-25291 using GitHub Security Lab's write-up. Draw the two parse trees the library built, mark the node that was verified and the node that was read, and explain which single design rule from Section 12.3.2 would have made the bug impossible.</p>
+<h3 id="12104-architecture-challenge">12.10.4 Architecture challenge</h3>
+<p>Enterprise One's Keycloak broker federates with 60 corporate customers' IdPs over SAML for its treasury portal, each with its own certificates, attribute names and NameID choices. Design the onboarding and operation of these federations: metadata intake and validation, attribute mapping to internal roles, certificate rollover without outages, per-partner IdP-initiated policy, and the monitoring that detects a partner IdP sending unexpected roles.</p>
+<h3 id="12105-review-questions">12.10.5 Review questions</h3>
+<ol>
+<li>What are SAML's four building blocks, and which combination is Web Browser SSO?</li>
+<li>Why does the AuthnRequest use HTTP-Redirect and the Response HTTP-POST?</li>
+<li>What does exclusive canonicalization make possible, and what does canonicalization do to comments?</li>
+<li>How does signature wrapping work, and what two SP rules defeat it?</li>
+<li>Why is IdP-initiated SSO riskier than SP-initiated SSO?</li>
+<li>Why is front-channel Single Logout unreliable?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>SAML is still the workforce and B2B federation workhorse; know it well enough to configure and audit it.</li>
+<li>Trust comes from metadata: pin the IdP's signing certificate and registered ACS URLs.</li>
+<li>Verify, then use only what was signed; require exactly one assertion and refuse DTDs.</li>
+<li>Prefer SP-initiated SSO, persistent pairwise NameIDs, SHA-256 signatures and AES-GCM encryption.</li>
+<li>Use a maintained library, keep it patched, and treat SLO as best effort.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OASIS, SAML 2.0 <em>Profiles</em> §4.1 (Web Browser SSO) and <em>Core</em> §2–3 — the processing rules behind the checks in Figure 12.1.</li>
+<li>Somorovsky et al., <em>On Breaking SAML</em> (USENIX Security 2012) — the systematic study of signature wrapping.</li>
+<li>GitHub Security Lab's ruby-saml write-up (March 2025) — a modern parser-differential bypass, used in Section 12.10.3.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OASIS, <em>Security Assertion Markup Language (SAML) V2.0</em> (Core, Bindings, Profiles, Metadata), OASIS Standard, March 2005 [OASIS-SAML2].</li>
+<li>W3C, <em>XML Signature Syntax and Processing Version 1.1</em>; <em>XML Encryption Syntax and Processing Version 1.1</em>; <em>Exclusive XML Canonicalization</em> [W3C-XMLDSIG-11] [W3C-XMLENC-11] [W3C-EXC-C14N].</li>
+<li>Somorovsky, J., et al., <em>On Breaking SAML: Be Whoever You Want to Be</em>, USENIX Security 2012 [Somorovsky2012SAML]; Jager, T., Somorovsky, J., <em>How to Break XML Encryption</em>, ACM CCS 2011 [Jager2011XMLENC].</li>
+<li>GitHub Security Lab, <em>Sign in as anyone: Bypassing SAML SSO authentication with parser differentials</em>, March 2025 [GHSL-RUBYSAML-2025].</li>
+<li>Duo Security, XML comment handling vulnerabilities in SAML libraries, February 2018 [DUO-SAML-2018].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch11.html">← Chapter 11</a><a href="ch12a.html">Chapter 12A →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#121-why">12.1 Why</a><a href="#122-foundations">12.2 Foundations</a><a href="#123-mental-models">12.3 Mental models</a><a href="#124-mechanics">12.4 Mechanics</a><a href="#125-end-to-end-flows">12.5 End-to-end flows</a><a href="#126-failure-modes">12.6 Failure modes</a><a href="#127-trade-offs">12.7 Trade-offs</a><a href="#128-production-reality">12.8 Production reality</a><a href="#129-security">12.9 Security</a><a href="#1210-practice">12.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

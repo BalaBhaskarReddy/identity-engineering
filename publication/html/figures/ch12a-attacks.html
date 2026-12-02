@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch12a-attacks" aria-labelledby="fig-ch12a-attacks-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12A.3</div><div class="ifig-title" id="fig-ch12a-attacks-t">The JWT attack catalogue against three validators — choose a validator</div></div>
+    <div class="controls"><span role="group" aria-label="Validator" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Eight JWT attacks and their outcome against a validator that trusts the header, one with only an algorithm allowlist, and the full validation algorithm. Only full validation blocks all eight."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12a-attacks .controls, #fig-ch12a-attacks .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch12a-attacks .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch12a-attacks .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch12a-attacks .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch12a-attacks .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch12a-attacks .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch12a-attacks .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch12a-attacks .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch12a-attacks .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["alg: none", "HS256 with the public key as secret", "kid path or SQL injection", "Embedded jwk or jku key", "ID token presented as access token", "Token for another API", "Expired or long-lived token", "ECDSA r = s = 0 signature"], "opts": [["Trusts the header", [["bad", "The token says no signature is needed and the library agrees."], ["bad", "The library verifies an HMAC using the issuer's public key bytes, which the attacker also has."], ["bad", "kid=../../dev/null makes the key lookup return an empty secret; an injected query returns a chosen key."], ["bad", "The token carries the attacker's key, or points to the attacker's JWKS, and the library uses it."], ["bad", "Same issuer, same key, same audience: without typ checks the ID token passes as an API credential."], ["bad", "No audience check: a token minted for the cards API works at the payments API."], ["bad", "No time policy: a stolen token works for as long as the attacker likes."], ["bad", "On unpatched Java 15-18 the zero signature verifies for any payload."]]], ["Algorithm allowlist only", [["good", "none is not on the list."], ["good", "HS256 is not on the list (if the list mixes HMAC and ES256, the attack returns)."], ["part", "Outcome depends on how the key is looked up; an allowlist does not make kid safe."], ["bad", "The algorithm is allowed and the signature is valid — under the attacker's key."], ["bad", "Allowed algorithm, valid signature, wrong kind of token."], ["bad", "Allowed algorithm, valid signature, wrong audience."], ["bad", "Allowed algorithm, valid signature, no time policy."], ["part", "Depends on the crypto library underneath; the allowlist does not help."]]], ["Full validation (12A.4.6)", [["good", "The header alg must equal the algorithm bound to the selected key."], ["good", "The key k1 is bound to ES256; HS256 does not match."], ["good", "kid only selects from an in-memory map; unknown kid is refused."], ["good", "jku, x5u, jwk and x5c headers are refused; keys come from configuration."], ["good", "typ must be at+jwt; ID tokens carry JWT or nothing."], ["good", "aud must equal this API's identifier."], ["good", "exp, nbf, iat with small leeway, and a maximum lifetime."], ["good", "A patched library rejects out-of-range values; Lab 38 keeps the regression test."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch12a-attacks"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = { bad: "attacker wins", part: "limited", good: "blocked" }, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

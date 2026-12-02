@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch54-defences" aria-labelledby="fig-ch54-defences-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 54.1</div><div class="ifig-title" id="fig-ch54-defences-t">Ten identity attacks against three Enterprise One configurations (Lab 43)</div></div>
+    <div class="controls"><span role="group" aria-label="Configuration" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten attacks against a baseline with passwords and push MFA, a configuration with phishing-resistant authentication and sender-constrained tokens, and the full design with hardware key custody, hardened validation and detection. Each card states the outcome demonstrated in Lab 43."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch54-defences .controls, #fig-ch54-defences .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch54-defences .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch54-defences .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch54-defences .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch54-defences .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch54-defences .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch54-defences .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch54-defences .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch54-defences .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Password spraying", "Credential stuffing", "MFA fatigue", "AiTM phishing", "Session or token theft", "Kerberoasting", "Golden SAML-style forgery", "JWT algorithm confusion", "OAuth redirect abuse", "CI trust wildcard"], "opts": [["Passwords + push MFA", [["bad", "Finds weak accounts under lockout"], ["bad", "Reused passwords accepted"], ["bad", "Approved on the 7th prompt"], ["bad", "OTP relayed"], ["bad", "Bearer token replayed"], ["bad", "Weak service password cracked"], ["bad", "Key on the AD FS host"], ["part", "Depends on validator"], ["part", "Depends on AS"], ["bad", "Any repository assumes the role"]]], ["Phishing-resistant + bound tokens", [["good", "No password to spray"], ["good", "No password to stuff"], ["good", "No push to approve"], ["good", "Origin-bound passkey"], ["good", "DPoP proof required"], ["part", "Unchanged: directory issue"], ["bad", "Unchanged: issuer key issue"], ["part", "Depends on validator"], ["good", "Exact match"], ["bad", "Unchanged"]]], ["+ custody, hardened validation, detection", [["good", "Denylist; ITDR-01 for remnants"], ["good", "Screening"], ["good", "ITDR-02 for legacy"], ["good", "Passkeys"], ["good", "Bound; ITDR-06 on replay"], ["good", "Managed secrets, AES; ITDR-04"], ["part", "HSM blocks theft; ITDR-05 sees forgery"], ["good", "Algorithm bound to key"], ["good", "Exact match"], ["good", "Exact sub condition"]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch54-defences"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

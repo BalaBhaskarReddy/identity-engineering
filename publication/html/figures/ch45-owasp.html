@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch45-owasp" aria-labelledby="fig-ch45-owasp-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 45.2</div><div class="ifig-title" id="fig-ch45-owasp-t">Three API designs against six OWASP 2023 failures — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="API design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six API failures from the OWASP API Security Top 10 2023 evaluated for three designs: gateway-only authorization with scopes, gateway plus service-level decisions, and the full design with property allow-lists, separate admin audiences, business-flow limits and inventory reconciliation. Only the full design blocks all six."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch45-owasp .controls, #fig-ch45-owasp .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch45-owasp .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch45-owasp .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch45-owasp .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch45-owasp .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch45-owasp .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch45-owasp .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch45-owasp .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch45-owasp .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["BOLA: valid token, someone else's account (API1)", "Token minted for another API (API2)", "Mass assignment: PATCH overdraft_limit (API3)", "Customer token calls an admin function (API5)", "Bot changes payees 200 times a day (API6)", "Forgotten endpoint on a dormant subdomain (API9)"], "opts": [["Gateway only (scopes)", [["bad", "The gateway sees a valid token with accounts:read; it has no idea who owns acc-2."], ["good", "Audience check at the gateway refuses it."], ["bad", "The gateway forwards the body; the service writes whatever it receives."], ["part", "Blocked only if admin routes need a scope customers never get; one misconfigured client and it is open."], ["bad", "Each call is individually valid."], ["bad", "Not behind the gateway at all."]]], ["+ service-level decision", [["good", "The service asks C-15: not owner, not delegate. 404."], ["good", "Refused at the gateway; the service re-validates as well."], ["bad", "The policy checks the object, not the fields being written."], ["good", "Operator role required by policy; separate admin audience."], ["part", "Per-request decisions permit each change; only per-client limits slow it."], ["bad", "Still not behind the gateway; no decision is ever asked."]]], ["+ property rules, inventory, flow limits", [["good", "Same object-level decision, logged with reason; probing detected."], ["good", "Refused; logged as invalid_token."], ["good", "overdraft_limit is not in the writable allow-list: refused, not ignored."], ["good", "Admin API has its own audience behind the workforce proxy; policy requires the role."], ["good", "Per-subject business-flow limit plus step-up on payee changes."], ["good", "Daily reconciliation finds routes not in the gateway; admission control refuses unregistered services."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch45-owasp"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

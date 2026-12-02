@@ -1,0 +1,46 @@
+# Lab 42 — kube-apiserver structured authentication (apiserver.config.k8s.io/v1, stable since Kubernetes 1.34).
+# Illustrative values for Enterprise One; not production-ready. Passed with --authentication-config (never
+# together with --oidc-* flags). Evaluated by src/reference.py with a real CEL implementation (cel-python).
+apiVersion: apiserver.config.k8s.io/v1
+kind: AuthenticationConfiguration
+jwt:
+- issuer:
+    url: https://login.enterprise-one.example/workforce
+    audiences:
+    - kubernetes-prod
+    audienceMatchPolicy: MatchAny
+  claimValidationRules:
+  - expression: "has(claims.acr) && claims.acr == 'aal3'"
+    message: cluster access requires an AAL3 (hardware-key) sign-in
+  - expression: "claims.exp - claims.iat <= 3600"
+    message: tokens for cluster access live at most one hour
+  - expression: "!has(claims.email_verified) || claims.email_verified == true"
+    message: an email claim marked unverified cannot become a username
+  claimMappings:
+    username:
+      expression: "'oidc:' + claims.email"
+    groups:
+      # Claim values are typed 'any' in the API server's CEL environment; dyn() is needed before .map().
+      expression: "dyn(claims.groups).map(g, 'oidc:' + g)"
+    uid:
+      claim: oid
+  userValidationRules:
+  - expression: "!user.username.startsWith('system:')"
+    message: username must not use the reserved system prefix
+  - expression: "user.groups.all(g, !g.startsWith('system:'))"
+    message: groups must not use the reserved system prefix
+- issuer:
+    url: https://token.actions.ci.enterprise-one.example
+    audiences:
+    - kubernetes-prod-deploy
+  claimValidationRules:
+  - expression: "claims.sub == 'repo:enterprise-one/platform-deploy:environment:production'"
+    message: only the production deployment environment may deploy
+  claimMappings:
+    username:
+      expression: "'ci:' + claims.sub"
+    groups:
+      expression: "['ci:deployers']"
+  userValidationRules:
+  - expression: "user.username.startsWith('ci:')"
+    message: pipeline identities stay in the ci prefix

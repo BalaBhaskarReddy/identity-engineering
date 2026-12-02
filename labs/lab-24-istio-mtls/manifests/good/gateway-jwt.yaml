@@ -1,0 +1,45 @@
+# Request authentication at the payments API: validate customer access tokens; requests without a token are denied
+# by the DENY policy (RequestAuthentication alone accepts requests that carry no token).
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata:
+  name: payments-api-jwt
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: payments-api
+  jwtRules:
+    - issuer: https://login.enterprise-one.example
+      jwksUri: https://login.enterprise-one.example/jwks
+      audiences: ["https://api.enterprise-one.example/payments"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: payments-api-require-jwt
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: payments-api
+  action: DENY
+  rules:
+    - from:
+        - source:
+            notRequestPrincipals: ["*"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: payments-api-from-gateway
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: payments-api
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["prod.enterprise-one.example/ns/edge/sa/gateway"]

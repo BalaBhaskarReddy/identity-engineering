@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch34-client-auth" aria-labelledby="fig-ch34-client-auth-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 34.2</div><div class="ifig-title" id="fig-ch34-client-auth-t">Client authentication for machine-to-machine OAuth — choose a method</div></div>
+    <div class="controls"><span role="group" aria-label="Client authentication method" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six M2M threats evaluated for four client authentication designs: a client secret, Private Key JWT with bearer tokens, mutual TLS with certificate-bound tokens, and a platform workload assertion with bound tokens. Keys and binding close most threats; a breached integration can still mint tokens within its own scopes under every design, which is why scopes and audiences matter."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch34-client-auth .controls, #fig-ch34-client-auth .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch34-client-auth .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch34-client-auth .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch34-client-auth .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch34-client-auth .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch34-client-auth .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch34-client-auth .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch34-client-auth .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch34-client-auth .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Credential committed to a repository", "Access token stolen from logs", "AS credential store breached", "Rotating the credential", "Replay of the authentication credential", "Third-party integration breached"], "opts": [["Client secret (bearer token)", [["bad", "Usable by anyone until rotated."], ["bad", "Replayable for its whole lifetime, against every API that accepts its audience."], ["part", "Hashed verifiers exposed; weak secrets can be guessed offline."], ["part", "Needs two active versions and coordination with the client (Lab 17)."], ["bad", "The secret itself is the credential and can be replayed indefinitely."], ["bad", "The integration mints any token its scopes allow."]]], ["Private Key JWT (bearer token)", [["part", "Only if the private key file itself is committed; the AS holds only public keys."], ["bad", "Bearer token replayable for its lifetime."], ["good", "Only public keys are stored at the AS."], ["good", "Publish the new key in jwks_uri, switch, retire (Lab 18)."], ["good", "Assertions are single use (jti), audience-bound to the issuer, valid at most 5 minutes."], ["bad", "The integration mints any token its scopes allow."]]], ["mTLS with certificate-bound token", [["part", "Only if the private key file is committed; keys in an HSM or TPM cannot be."], ["good", "Useless without the client's private key: cnf x5t#S256 must match the presented certificate."], ["good", "Only expected names or certificates stored."], ["good", "Renew the certificate; tls_client_auth matches names, so no re-registration."], ["good", "Proof of possession inside every TLS handshake."], ["part", "Mints tokens within its scopes, but only from hosts holding its key."]]], ["Workload assertion + bound token", [["good", "Nothing long-lived exists to commit."], ["good", "Useless without the workload's key."], ["good", "The AS stores only trust in the platform issuer."], ["good", "Automatic: SVIDs rotate hourly."], ["good", "Short-lived platform tokens, audience-bound."], ["part", "A compromised workload can mint tokens for its own registration only."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch34-client-auth"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

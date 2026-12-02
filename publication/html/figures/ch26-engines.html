@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch26-engines" aria-labelledby="fig-ch26-engines-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 26.1</div><div class="ifig-title" id="fig-ch26-engines-t">Four engine families against six requirements — choose an engine</div></div>
+    <div class="controls"><span role="group" aria-label="Engine family" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="OPA with Rego, Cedar, XACML engines and Zanzibar-style relationship engines compared on attribute rules, relationship graphs, analysability, non-authorization policy, standard PEP interfaces and in-process latency. No family wins everywhere; Enterprise One combines a rule engine with a relationship engine behind one decision API."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch26-engines .controls, #fig-ch26-engines .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch26-engines .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch26-engines .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch26-engines .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch26-engines .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch26-engines .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch26-engines .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch26-engines .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch26-engines .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Attribute rules with thresholds and context", "Relationship graphs at scale", "Analysability and validation", "Non-authorization policy (admission, IaC checks)", "Standard PEP-to-PDP interface", "In-process latency"], "opts": [["OPA / Rego", [["good", "Any JSON input; arithmetic, sets, comparisons; Lab 11 and Lab 13."], ["part", "Relationship data must be shipped in bundles or fetched from a PIP; large graphs do not fit."], ["part", "opa test, coverage and strict checks; undefined values make some properties hard to prove."], ["good", "Kubernetes admission, Terraform plans, configuration checks: one language for all."], ["part", "REST API is OPA's own; put an AuthZEN service in front (Lab 15)."], ["good", "Go library or WebAssembly in-process; sidecar on loopback in about half a millisecond (lab measurement)."]]], ["Cedar", [["good", "permit/forbid over principal, action, resource and context; Lab 14."], ["part", "Entity hierarchies per request work for local structure, not global graphs."], ["good", "Schema validation, formally verified semantics, analysis tools; validator caught the skip-on-error trap."], ["bad", "Designed only for authorization."], ["part", "Behind an AuthZEN service, or Amazon Verified Permissions' own API."], ["good", "Rust library with bindings; about 30 microseconds per decision through cedarpy (lab measurement)."]]], ["XACML engine", [["good", "The original attribute language, with obligations and combining algorithms."], ["part", "Through PIPs only."], ["part", "Depends on the product's tooling."], ["part", "Possible, rarely done."], ["good", "XACML defines its own request/response context; REST and JSON profiles exist."], ["bad", "Mostly central servers; XML processing costs."]]], ["OpenFGA / SpiceDB", [["part", "Conditions and caveats cover simple limits such as expiry; not a rule engine."], ["good", "Built for it: tuples, inheritance, reverse queries, consistency tokens (Lab 12)."], ["part", "Model tests; reasoning is about graphs, not rules."], ["bad", "Not applicable."], ["part", "Own APIs; an AuthZEN service can front them."], ["bad", "Stateful servers; network calls by design."]]]], "tags": {"bad": "poor fit", "part": "possible", "good": "strong fit"}, "sum": ["strong fit", "possible", "poor fit"]};
+    var root = document.getElementById("fig-ch26-engines"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

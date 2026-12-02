@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch57-buildbuy" aria-labelledby="fig-ch57-buildbuy-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 57.1</div><div class="ifig-title" id="fig-ch57-buildbuy-t">Build, buy or adopt cloud-native: Enterprise One&#x27;s capability decisions</div></div>
+    <div class="controls"><span role="group" aria-label="Sourcing option" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten platform capabilities against three sourcing options: buy a product, build on open source, or adopt the cloud provider&#x27;s native service. Each card states whether the option fits Enterprise One and why; the chosen option for each capability is the one marked as fitting in Table 57.3."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch57-buildbuy .controls, #fig-ch57-buildbuy .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch57-buildbuy .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch57-buildbuy .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch57-buildbuy .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch57-buildbuy .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch57-buildbuy .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch57-buildbuy .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch57-buildbuy .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch57-buildbuy .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Workforce SSO and MFA (C-01, C-08)", "Customer identity (C-03)", "Federation broker (C-06)", "Policy decision (C-15, C-16)", "Workload identity (C-22, C-23)", "Privileged access (C-13)", "Governance (C-11)", "Detection (C-29)", "Key custody (C-26)", "Agent gateway (C-34)"], "opts": [["Buy a product", [["good", "Chosen: Entra ID"], ["part", "Possible; lock-in on customer data"], ["part", "Possible"], ["part", "Few mature products"], ["bad", "No product spans SPIFFE + clouds"], ["good", "Chosen: commercial PAM"], ["good", "Chosen: commercial IGA"], ["good", "Chosen: SIEM"], ["good", "Chosen: HSMs"], ["bad", "Immature market"]]], ["Build on open source", [["bad", "Unjustified for 10,000 staff"], ["good", "Chosen: Keycloak on EKS"], ["good", "Chosen: Keycloak realm"], ["good", "Chosen: OPA/Cedar, OpenFGA"], ["good", "Chosen: SPIRE"], ["bad", "Session recording is hard"], ["bad", "Workflow and certification UI"], ["part", "Detections as code on top"], ["bad", "Never build custody"], ["good", "Chosen: in-house gateway"]]], ["Adopt cloud-native", [["part", "Identity Center for AWS only"], ["part", "Region-locked CIAM"], ["bad", "Not for 500 partners"], ["part", "AWS Verified Permissions possible"], ["good", "Chosen with SPIRE: Pod Identity"], ["part", "Cloud-only"], ["bad", "No HR-driven lifecycle"], ["part", "Cloud logs only"], ["good", "Chosen: AWS KMS"], ["part", "Vendor agent gateways emerging"]]]], "tags": {"bad": "poor fit", "part": "conditional", "good": "fits"}, "sum": ["fits", "conditional", "poor fit"]};
+    var root = document.getElementById("fig-ch57-buildbuy"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

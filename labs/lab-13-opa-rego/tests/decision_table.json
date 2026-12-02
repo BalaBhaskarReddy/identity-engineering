@@ -1,0 +1,30 @@
+{
+  "_comment": "AZ-02 customer API decisions shared by Lab 13 (Rego/OPA) and Lab 14 (Cedar). Illustrative identifiers.",
+  "accounts": {
+    "a-100": {"owner": "c-1", "delegates": ["c-2"], "frozen": false, "branch": "b-12", "transfer_limit": 5000},
+    "a-200": {"owner": "c-1", "delegates": [], "frozen": true, "branch": "b-12", "transfer_limit": 5000}
+  },
+  "principals": {
+    "c-1": {"type": "Customer"},
+    "c-2": {"type": "Customer"},
+    "c-9": {"type": "Customer"},
+    "e-7": {"type": "Employee", "roles": ["customer-adviser"], "branch": "b-12"},
+    "e-8": {"type": "Employee", "roles": ["customer-adviser"], "branch": "b-99"}
+  },
+  "cases": [
+    {"p": "c-1", "a": "read", "r": "a-100", "ctx": {}, "allow": true, "why": "owner reads"},
+    {"p": "c-2", "a": "read", "r": "a-100", "ctx": {}, "allow": true, "why": "delegate reads"},
+    {"p": "c-9", "a": "read", "r": "a-100", "ctx": {}, "allow": false, "why": "stranger (BOLA probe)"},
+    {"p": "c-1", "a": "transfer", "r": "a-100", "ctx": {"amount": 5000, "acr": "aal2"}, "allow": true, "why": "owner within limit at AAL2"},
+    {"p": "c-1", "a": "transfer", "r": "a-100", "ctx": {"amount": 5001, "acr": "aal3"}, "allow": false, "why": "over limit"},
+    {"p": "c-1", "a": "transfer", "r": "a-100", "ctx": {"amount": 10, "acr": "aal1"}, "allow": false, "why": "AAL1 too weak"},
+    {"p": "c-2", "a": "transfer", "r": "a-100", "ctx": {"amount": 10, "acr": "aal2"}, "allow": false, "why": "delegate may not transfer"},
+    {"p": "c-1", "a": "transfer", "r": "a-200", "ctx": {"amount": 10, "acr": "aal2"}, "allow": false, "why": "frozen: forbid wins"},
+    {"p": "c-1", "a": "read", "r": "a-200", "ctx": {}, "allow": true, "why": "frozen account still readable"},
+    {"p": "e-7", "a": "read", "r": "a-100", "ctx": {"purpose": "customer-service"}, "allow": true, "why": "adviser in branch for service"},
+    {"p": "e-7", "a": "read", "r": "a-100", "ctx": {"purpose": "marketing"}, "allow": false, "why": "wrong purpose"},
+    {"p": "e-8", "a": "read", "r": "a-100", "ctx": {"purpose": "customer-service"}, "allow": false, "why": "other branch"},
+    {"p": "e-7", "a": "transfer", "r": "a-100", "ctx": {"amount": 10, "acr": "aal3"}, "allow": false, "why": "advisers never transfer"},
+    {"p": "c-1", "a": "transfer", "r": "a-100", "ctx": {"acr": "aal2"}, "allow": false, "why": "missing amount"}
+  ]
+}

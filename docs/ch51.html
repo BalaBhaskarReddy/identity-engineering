@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 51 — Privacy-Preserving Identity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html" aria-current="page"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IX · Decentralized and Emerging Identity</div><h1>Chapter 51 — Privacy-Preserving Identity</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Identity systems collect the most sensitive data an organisation holds: names, birth dates, addresses, government identifiers, faces, device fingerprints, and a record of everywhere a person signs in. Every chapter so far has asked "is this the right person?"; this one asks "what is the least we need to know to be sure, and who else learns it?" The two questions pull against each other — fraud prevention wants more signals, privacy wants fewer — and the engineering task is to satisfy both by design rather than by policy statement.</p>
+<p>This chapter covers data minimisation and attribute disclosure, selective disclosure, zero-knowledge proofs and anonymous credentials, unlinkability and identity correlation, privacy-preserving authentication, privacy-enhancing technologies, GDPR and India's Digital Personal Data Protection Act as design constraints, the tension between privacy and fraud prevention, and age assurance. It has no new laboratory: Lab 32 already shows selective disclosure and the linkability that batch issuance removes. The investigation analyses the 2025 Tea app breach, in which identity-verification selfies and photo IDs that users had submitted to prove who they were became the most damaging data exposed.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Apply data minimisation to authentication, proofing, authorization and logging.</li>
+<li>Identify the correlation vectors in an identity architecture and remove the avoidable ones.</li>
+<li>Explain what selective disclosure, predicates, zero-knowledge proofs and anonymous credentials each achieve.</li>
+<li>Design privacy-preserving authentication with pairwise identifiers and minimal claims.</li>
+<li>Translate GDPR and DPDP obligations into identity design decisions.</li>
+<li>Balance fraud prevention with privacy, including in age assurance.</li>
+</ol>
+<h2 id="511-why">51.1 Why</h2>
+<h3 id="5111-historical-background">51.1.1 Historical background</h3>
+<p>Identity systems were designed for the relying party's convenience. <strong>Account registration</strong> collected everything that might be useful later. <strong>Federation</strong> sent full profiles to every relying party and used one global identifier for the user, so that any two relying parties could join their data. <strong>Identity proofing</strong> copied passports and selfies into vendor and bank storage, often indefinitely. <strong>Telemetry</strong> logged every sign-in with IP address and device fingerprint "for security".</p>
+<p>Each era added a privacy fix that addressed part of the problem. Consent screens made disclosure visible but not smaller. OpenID Connect introduced <strong>pairwise subject identifiers</strong> so that relying parties cannot correlate users by <code>sub</code> (Chapter 16). Data protection law turned minimisation into an obligation: GDPR requires data protection by design and by default — measures such as pseudonymisation that implement principles such as data minimisation, and by default only the personal data necessary for each specific purpose (Article 25). Cryptography offered more than law could: selective disclosure (Chapter 50), predicates, and zero-knowledge proofs that convince a verifier of a statement — "over 18", "holds a valid credential from this issuer" — without revealing the underlying data. These techniques are now standards or close to it, but they work only if the rest of the architecture does not leak what the cryptography hides.</p>
+<h3 id="5112-problems-being-solved">51.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Over-collection</strong>: data gathered because it might be useful, then breached.</li>
+<li><strong>Correlation</strong>: identifiers, signatures and metadata that let parties join a person's activity.</li>
+<li><strong>Phone-home verification</strong>: issuers or IdPs learning every use of an identity.</li>
+<li><strong>Retention</strong>: proofing artefacts and logs kept long after their purpose ended.</li>
+<li><strong>Privacy versus fraud</strong>: security signals that are themselves personal data.</li>
+</ul>
+<h2 id="512-foundations">51.2 Foundations</h2>
+<h3 id="5121-where-this-sits">51.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch51-where" aria-labelledby="fig-ch51-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 51.0</div><div class="ifig-title" id="fig-ch51-where-t">Where privacy-preserving identity sits in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where privacy-preserving identity sits in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Person (P-EMP · P-CUST); Customer IdP (C-03); Credential store (C-04); Risk engine (C-05); Proofing, recovery (IAL); Relying parties (apps · SaaS); SIEM / ITDR (C-29)."><defs><marker id="ch51-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch51-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch51-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch51-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch51-where-a)"/></g><g class="gf-e solid" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch51-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch51-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch51-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch51-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch51-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch51-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch51-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch51-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch51-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch51-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal hl" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov hl" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce hl" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Person</td><td>P-USER</td><td>An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator.</td><td>→ AUTHN (gesture, PIN, biometric)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Decides what each relying party learns: pairwise sub for third parties, claim sets per purpose, predicates (age_over_18).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>Credential store</td><td>C-04</td><td>Stores public keys, password hashes and authenticator metadata; never secrets in clear.</td><td>← C-03</td></tr><tr><td>Risk engine</td><td>C-05</td><td>Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up. In this chapter: Fraud signals are personal data too: purpose-bound, short-lived raw signals, longer-lived derived features.</td><td>← C-03</td></tr><tr><td>Proofing, recovery</td><td>REC</td><td>Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Collects the most sensitive evidence; wallet presentations replace stored images; retention with crypto-shredding.</td><td></td></tr><tr><td>Relying parties</td><td>RP</td><td>Applications and SaaS that accept the ID token or SAML assertion and create their own session.</td><td>← C-01</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detects anomalous sign-ins, token replay and recovery abuse.</td><td>← SESS</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch51-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Decides what each relying party learns: pairwise sub for third parties, claim sets per purpose, predicates (age_over_18)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up. In this chapter: Fraud signals are personal data too: purpose-bound, short-lived raw signals, longer-lived derived features."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Collects the most sensitive evidence; wallet presentations replace stored images; retention with crypto-shredding."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch51-where-a", "markerHl": "ch51-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 51.0 — Where privacy-preserving identity sits in the authentication architecture (CD-3).</em></p>
+<p>In canonical diagram CD-3 privacy is decided at five places. <strong>Proofing and recovery</strong> collect the most sensitive evidence (Chapter 11); a wallet presentation through C-36 (AF-18, Chapter 50) can replace stored document images with issuer-signed, minimal claims. The <strong>customer IdP C-03</strong> decides what identifier and which claims each relying party receives (AF-04; Chapter 16): pairwise subjects and claim sets per purpose. The <strong>credential store C-04</strong> holds profile and authenticator data whose minimisation and retention are design choices. The <strong>risk engine C-05</strong> processes device and behaviour signals that are personal data in their own right; it needs them, and must bound them. <strong>Relying parties</strong> receive only what they need; and the logging pipeline C-38 and <strong>SIEM/ITDR C-29</strong> keep security telemetry (AP-08) with pseudonymised identifiers and retention limits. All within the customer plane TB-2C.</p>
+<h3 id="5122-before-you-read">51.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 50</strong> — SD-JWT, batch issuance, status lists.</li>
+<li><strong>Chapter 16</strong> — OIDC claims and pairwise subject identifiers.</li>
+<li><strong>Chapter 11</strong> — proofing evidence and retention.</li>
+</ul>
+<h3 id="5123-key-terms">51.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data minimisation</td>
+<td>Processing only personal data adequate, relevant and limited to the purpose.</td>
+</tr>
+<tr>
+<td>Selective disclosure</td>
+<td>Revealing chosen attributes of a credential while keeping the others hidden.</td>
+</tr>
+<tr>
+<td>Predicate proof</td>
+<td>A proof of a statement about an attribute (age ≥ 18) rather than the attribute itself.</td>
+</tr>
+<tr>
+<td>Zero-knowledge proof (ZKP)</td>
+<td>A proof that a statement is true that reveals nothing beyond its truth.</td>
+</tr>
+<tr>
+<td>Anonymous credential</td>
+<td>A credential whose presentations cannot be linked to each other or to issuance.</td>
+</tr>
+<tr>
+<td>Unlinkability</td>
+<td>The property that two uses of an identity cannot be recognised as the same subject.</td>
+</tr>
+<tr>
+<td>Pairwise identifier</td>
+<td>A subject identifier different for each relying party (OIDC <code>subject_type</code> pairwise).</td>
+</tr>
+<tr>
+<td>Pseudonymisation</td>
+<td>Processing so data can no longer be attributed to a person without separately kept information.</td>
+</tr>
+<tr>
+<td>Correlation handle</td>
+<td>Any value repeated across contexts that lets observers link them.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 51.1 — Privacy terms.</em></p>
+<h2 id="513-mental-models">51.3 Mental models</h2>
+<h3 id="5131-data-you-do-not-collect-cannot-be-breached">51.3.1 Data you do not collect cannot be breached</h3>
+<p>Every attribute stored is a liability with a retention period. The cheapest privacy control — and the most effective security control — is not to collect.</p>
+<p><strong>Rule:</strong> for every attribute, write down the purpose, the decision it supports and its deletion date; collect nothing without all three.</p>
+<h3 id="5132-privacy-fails-at-the-weakest-correlation-handle">51.3.2 Privacy fails at the weakest correlation handle</h3>
+<p>Selective disclosure hides a birth date, then the same credential signature, the same device fingerprint, the same IP address or a stable identifier links the presentation anyway. Privacy is a property of the whole path.</p>
+<p><strong>Rule:</strong> enumerate correlation handles per flow — identifiers, signatures, keys, metadata, timing — and remove or rotate each.</p>
+<h3 id="5133-prove-the-predicate-not-the-attribute">51.3.3 Prove the predicate, not the attribute</h3>
+<p>Most decisions need a fact about an attribute: over 18, resident in the EU, account in good standing. Disclosing the attribute discloses far more than the decision needs.</p>
+<p><strong>Rule:</strong> request predicates where the issuer or the proof system supports them; request attributes only when the attribute itself is the purpose.</p>
+<h3 id="5134-fraud-controls-are-processing-too">51.3.4 Fraud controls are processing too</h3>
+<p>Device fingerprints, behavioural biometrics and IP histories protect customers and are personal data. They need a purpose, a lawful basis, minimisation and retention like anything else.</p>
+<p><strong>Rule:</strong> design fraud signals to be purpose-bound, pseudonymised and short-lived; keep raw signals shorter than derived risk scores.</p>
+<h2 id="514-mechanics">51.4 Mechanics</h2>
+<h3 id="5141-data-minimisation-and-attribute-disclosure">51.4.1 Data minimisation and attribute disclosure</h3>
+<p>Minimisation applies at each identity stage. <strong>Collection</strong>: onboarding collects what anti-money-laundering rules require (Chapter 11), not what marketing might like. <strong>Storage</strong>: proofing artefacts are kept only as long as the law requires, separate from the profile, encrypted with keys that can be destroyed. <strong>Disclosure to relying parties</strong>: the customer IdP releases claim sets per relying party and purpose (<code>scope</code> and <code>claims</code> in OIDC; DCQL in OpenID4VP). <strong>Use</strong>: authorization decisions read attributes from the PDP's sources rather than copying them into tokens (a JWT is readable by its holder and everyone it is forwarded to; Chapter 12A). <strong>Logs</strong>: identifiers are pseudonymised; tokens and claim values are never logged.</p>
+<h3 id="5142-selective-disclosure">51.4.2 Selective disclosure</h3>
+<p>SD-JWT, mdoc and the W3C ECDSA-SD and BBS cryptosuites let a holder disclose a subset of signed claims (Chapter 50). Selective disclosure limits <em>what</em> is revealed, not <em>that</em> the same credential is used: in SD-JWT the issuer-signed JWT, its digests and the holder key in <code>cnf</code> are identical in every presentation, so two verifiers can link them — Lab 32 asserts exactly this, and that batch-issued single-use copies remove the link (<code>test_same_credential_is_linkable_batch_is_not</code>). Decoy digests (RFC 9901) hide the number of claims, not the credential.</p>
+<h3 id="5143-zero-knowledge-proofs-and-anonymous-credentials">51.4.3 Zero-knowledge proofs and anonymous credentials</h3>
+<p>A zero-knowledge proof convinces a verifier that a statement is true without revealing why. In identity, two families matter. <strong>Signature schemes with efficient proofs</strong>, notably BBS: the issuer signs a list of messages; the holder derives a fresh proof for each presentation that reveals chosen messages and proves knowledge of a valid signature over the rest, and different proofs from the same signature are unlinkable. BBS is specified in the IRTF CFRG as draft-irtf-cfrg-bbs-signatures, revision -12 of September 2026, work in progress, and is used by a W3C Data Integrity cryptosuite. <strong>General-purpose ZK systems</strong> (zk-SNARKs and related) prove arbitrary statements — "this mdoc's issuer signature verifies, and the birth date in it is before 2008-11-23" — over credentials signed with ordinary ECDSA, at higher computational cost. Anonymous credentials (from Camenisch–Lysyanskaya and U-Prove to BBS) combine these properties: issuance-presentation unlinkability, presentation-presentation unlinkability and predicates.</p>
+<p>The obstacles are practical: issuer adoption (high-assurance ecosystems such as HAIP profile ECDSA-signed SD-JWT VC and mdoc, Chapter 50), hardware support for holder keys inside the proof, revocation that does not reintroduce linkability, and post-quantum security (BBS's pairing-based security is not quantum-resistant).</p>
+<h3 id="5144-unlinkability-and-identity-correlation">51.4.4 Unlinkability and identity correlation</h3>
+<p>Table 51.2 lists the correlation handles in identity flows and their fixes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Handle</th>
+<th>Where it appears</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global user identifier</td>
+<td><code>sub</code>, e-mail, phone number, customer number sent to many RPs</td>
+<td>Pairwise <code>sub</code>; no e-mail unless needed; aliases</td>
+</tr>
+<tr>
+<td>Credential signature and holder key</td>
+<td>Every presentation of one SD-JWT VC or mdoc</td>
+<td>Batch issuance with single use; ZKP-based credentials</td>
+</tr>
+<tr>
+<td>Status index</td>
+<td>Status-list index per credential</td>
+<td>Unpredictable indices, large lists, no per-credential queries</td>
+</tr>
+<tr>
+<td>Issuer phone-home</td>
+<td>Online verification APIs, OCSP-style checks</td>
+<td>Offline verification; status lists</td>
+</tr>
+<tr>
+<td>Device and network metadata</td>
+<td>IP, device fingerprint, user agent</td>
+<td>Minimise at RPs; keep in risk engine only, short-lived</td>
+</tr>
+<tr>
+<td>Disclosed quasi-identifiers</td>
+<td>Birth date + postcode + gender</td>
+<td>Predicates; coarser attributes</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Presentation immediately after issuance</td>
+<td>Batching and delays where risk allows</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 51.2 — Correlation handles and their fixes.</em></p>
+<h3 id="5145-privacy-preserving-authentication">51.4.5 Privacy-preserving authentication</h3>
+<p>At Enterprise One, privacy in authentication means: passkeys, which give each relying party a distinct credential and public key by design (Chapter 8); <strong>pairwise subject identifiers</strong> from C-03 for third-party relying parties (partner merchants, fintechs), so two partners cannot join customers by <code>sub</code>; per-purpose claim sets reviewed by the privacy team; ID tokens without unnecessary claims (claims fetched from userinfo or the PDP when needed); and session and refresh logs pseudonymised after 90 days (illustrative). First-party Enterprise One applications use the public <code>sub</code> internally, because correlation within one controller and purpose is not the risk.</p>
+<h3 id="5146-privacy-enhancing-technologies">51.4.6 Privacy-enhancing technologies</h3>
+<p>Beyond credentials: <strong>pseudonymisation</strong> with keyed hashing for analytics and detection (GDPR treats pseudonymised data as personal data, but it reduces risk); <strong>tokenisation</strong> of identifiers such as account numbers; <strong>secure enclaves</strong> for processing sensitive attributes; <strong>differential privacy</strong> for aggregate reporting; <strong>private set intersection</strong> for comparing fraud lists between institutions without sharing them; and <strong>privacy-preserving age estimation</strong> that keeps images on the device. Each has a cost and a failure mode; none fixes an over-collecting design.</p>
+<h3 id="5147-gdpr-and-dpdp-considerations">51.4.7 GDPR and DPDP considerations</h3>
+<p>For EU data subjects, GDPR requires data protection by design and by default (Article 25) and a data protection impact assessment for high-risk processing (Article 35), and treats biometric data processed to uniquely identify a person as a special category (Article 9(1)). The data-minimisation principle of Article 5(1)(c) — personal data "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed" — and the definition of pseudonymisation in Article 4(5) frame the rest of this section. Identity design consequences: a lawful basis per purpose (legal obligation for AML proofing; legitimate interest or contract for fraud signals, with balancing); storage limitation for proofing artefacts; access and erasure rights that must reach every copy of identity data, including logs and the risk engine; and DPIAs for face matching and behavioural biometrics. India's Digital Personal Data Protection Act, 2023 became operational with the DPDP Rules notified on 13 November 2025, with obligations phased in over 12 to 18 months; Enterprise One's Indian operations apply consent and purpose limitation in the same design. Chapter 61 covers the regulatory frameworks; here they are design inputs.</p>
+<h3 id="5148-privacy-versus-fraud-prevention">51.4.8 Privacy versus fraud prevention</h3>
+<p>Fraud teams want persistent device identifiers, cross-institution signals and long histories; privacy wants rotation, minimisation and short retention. Enterprise One resolves the tension with four patterns. <strong>Purpose binding</strong>: risk signals collected for fraud are used for fraud only, in C-05, not exported to marketing. <strong>Derivation and decay</strong>: raw signals (full IP, device attributes) are kept for 30 days; derived features (risk score, device reputation) for 13 months (illustrative). <strong>Pseudonymous sharing</strong>: indicators shared through Shared Signals (Chapter 40A) and fraud consortia use pseudonymous or hashed identifiers. <strong>Proportionality</strong>: step-up and additional signals only when risk is elevated, not for every customer. The honest statement is that some fraud controls require personal data; the design obligation is to make that processing necessary, bounded and visible.</p>
+<h3 id="5149-age-assurance">51.4.9 Age assurance</h3>
+<p>Age assurance asks one predicate — "is this person at least N?" — and is often implemented by collecting a full identity document. Options, from most to least privacy-preserving: an <strong>age predicate from a wallet credential</strong> (<code>age_over_18</code> claims in PID and mDL credentials, disclosed alone; Chapter 50), ideally with batch issuance or ZKP so the presentation cannot be linked; <strong>age estimation</strong> from a face image processed on the device and discarded, which gives a probability, not a fact; an <strong>attestation from an account holder</strong> (a bank confirming a customer is over 18); and <strong>document verification</strong>, which reveals everything. Enterprise One offers the predicate to partners as a relying party of its own customers: a merchant receives "over 18: true" and a pairwise identifier, never a birth date.</p>
+<h2 id="515-end-to-end-flows">51.5 End-to-end flows</h2>
+<h3 id="5151-correlation-in-one-figure">51.5.1 Correlation in one figure</h3>
+<p>Figure 51.1 is interactive in the HTML edition: three designs against six correlation and exposure risks.</p>
+<figure class="ifig" id="fig-ch51-correlation" aria-labelledby="fig-ch51-correlation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 51.1</div><div class="ifig-title" id="fig-ch51-correlation-t">Three identity designs against six privacy risks — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Identity design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six privacy risks evaluated for three designs: a global identifier with full profiles and online verification; pairwise identifiers, minimal claims, batch-issued credentials, status lists, retention limits and purpose binding; and the same with predicates and zero-knowledge credentials. The middle design removes most correlation; predicates remove attribute over-disclosure; no design removes the harm of images that were kept."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch51-correlation .controls, #fig-ch51-correlation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch51-correlation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch51-correlation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch51-correlation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch51-correlation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch51-correlation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch51-correlation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch51-correlation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch51-correlation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Two partner merchants join customer records", "Verifiers link presentations by the credential's signature", "A merchant learns a birth date for an age check", "The issuer learns where credentials are used", "Stored proofing images are breached", "Fraud signals are reused for marketing"], "opts": [["Global identifier + full profile", [["bad", "Same sub and e-mail at every merchant: a join key for free."], ["part", "Not applicable: no wallet credentials in this design."], ["bad", "The full profile includes the birth date."], ["bad", "Online verification APIs see every check."], ["bad", "Images kept indefinitely in the proofing store."], ["bad", "One data lake, no purpose limits."]]], ["Pairwise + minimal + batch", [["good", "Each merchant gets a different sub; no e-mail unless the customer chooses."], ["good", "Single-use copies from batch issuance: different signatures every time (Lab 32)."], ["part", "If no predicate exists, the attribute is still disclosed - minimised, but disclosed."], ["good", "Status lists: the issuer never sees individual checks."], ["part", "Deleted after the retention period; exposure limited to the window."], ["good", "Risk signals purpose-bound in C-05; raw signals short-lived."]]], ["+ predicates / ZKP credentials", [["good", "Same as pairwise; nothing joinable from Enterprise One's side."], ["good", "Each proof is fresh and unlinkable by construction."], ["good", "Only 'over 18: true' is proven."], ["good", "Offline verification and status lists."], ["part", "Fewer images collected when wallets or attestations replace uploads - but anything kept can still leak."], ["good", "Same purpose binding."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "prevented"}, "sum": ["prevented", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch51-correlation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 51.1 — Three identity designs against six privacy risks. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Global identifier + full profile</th>
+<th>Pairwise + minimal claims + batch credentials</th>
+<th>+ predicates / ZKP credentials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two partners join customer records</td>
+<td>Exposed</td>
+<td>Prevented</td>
+<td>Prevented</td>
+</tr>
+<tr>
+<td>Verifiers link presentations by credential signature</td>
+<td>Not applicable</td>
+<td>Prevented (single-use copies)</td>
+<td>Prevented</td>
+</tr>
+<tr>
+<td>Partner learns birth date for an age check</td>
+<td>Exposed</td>
+<td>Limited (attribute disclosed if no predicate)</td>
+<td>Prevented</td>
+</tr>
+<tr>
+<td>Issuer learns where credentials are used</td>
+<td>Exposed (online checks)</td>
+<td>Prevented (status lists)</td>
+<td>Prevented</td>
+</tr>
+<tr>
+<td>Breach of stored proofing images</td>
+<td>Exposed</td>
+<td>Limited (retention)</td>
+<td>Limited</td>
+</tr>
+<tr>
+<td>Fraud signals reused for marketing</td>
+<td>Exposed</td>
+<td>Prevented (purpose binding)</td>
+<td>Prevented</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5152-a-customer-pays-later-at-a-partner-merchant-a-complete-walkthrough">51.5.2 A customer pays later at a partner merchant: a complete walkthrough</h3>
+<p>Leila buys a 600 EUR laptop at an online partner merchant using Enterprise One's pay-later service. The merchant must know that she is an adult Enterprise One customer approved for the amount; it must not learn her identity details, and two merchants must not be able to join her purchases (flows AF-04, AF-18 pattern; decision AZ-02).</p>
+<ol>
+<li><strong>Redirect (merchant → C-03).</strong> The merchant, an OIDC relying party registered with <code>subject_type</code> pairwise and the scope <code>paylater age_over_18</code>, redirects Leila to C-03 with PAR and PKCE (Chapters 13–14).</li>
+<li><strong>Authentication (C-03, C-08).</strong> Leila signs in with her passkey; the passkey's credential is specific to Enterprise One's relying-party ID, so the merchant learns nothing about it.</li>
+<li><strong>Risk (C-05).</strong> C-05 evaluates device and behaviour signals collected under the fraud purpose: new device, but known network and normal behaviour; low risk. The raw signals stay in C-05.</li>
+<li><strong>Consent and minimal claims (C-03).</strong> C-03 shows: "Merchant X will receive: you are over 18; pay-later approval for this purchase." No name, e-mail or birth date is released; age comes from the verified birth date in C-04, evaluated as a predicate.</li>
+<li><strong>Tokens (C-03 → merchant).</strong> The ID token carries a pairwise <code>sub</code> computed for the merchant's sector identifier and <code>age_over_18: true</code> (an Enterprise One-defined claim released for the custom <code>age_over_18</code> scope; OIDC Core defines no age-predicate claim); the access token for the pay-later API carries the purchase in <code>authorization_details</code> (Chapter 15). Another merchant would receive a different <code>sub</code> for Leila.</li>
+<li><strong>Approval (pay-later service → C-15).</strong> The service checks the customer's credit decision (internal data, never shared) and the purchase; permit. The merchant receives an approval reference.</li>
+<li><strong>Records.</strong> C-03 logs the consent with the merchant and claim set; the pay-later service logs the decision with an internal customer identifier; the merchant's pairwise identifier exists only in C-03's mapping table, and the logging pipeline C-38 receives keyed-hash pseudonyms. Logs are re-pseudonymised after 90 days (illustrative).</li>
+<li><strong>Final state.</strong> The merchant knows: an adult Enterprise One customer, pairwise identifier, approved purchase. Enterprise One knows the purchase. No party holds more than its purpose needs.</li>
+</ol>
+<p><strong>Failure branch — the merchant asks for more.</strong> A new merchant integration requests <code>profile email birthdate</code> "for fraud checks". The privacy review in the registration process (Section 51.8.1) refuses: the merchant's fraud needs are met by Enterprise One's approval, which already includes Enterprise One's own fraud checks; the merchant may receive <code>email</code> only if Leila chooses to share it for delivery, as a separate optional claim. Had the request passed, the birth date would be stored at every merchant — the over-collection pattern of Section 51.1.1.</p>
+<p><strong>Attack branch — colluding merchants.</strong> Two merchants owned by one data broker pool their customer records to build profiles. With pairwise identifiers they cannot join on <code>sub</code>; with no e-mail or phone number released, they have no other stable key from Enterprise One's side. They may still join on delivery addresses or payment cards they collect themselves — which is outside identity, and a reminder that privacy is a property of the whole system.</p>
+<h2 id="516-failure-modes">51.6 Failure modes</h2>
+<h3 id="5161-operational-failure-modes">51.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pairwise mapping lost</td>
+<td>Sector identifier changed or mapping table restored wrongly</td>
+<td>Customers appear as new users at partners</td>
+<td>Stable sector identifiers; backed-up mapping; migration plan</td>
+</tr>
+<tr>
+<td>Erasure incomplete</td>
+<td>Copies in logs, caches, risk engine, backups</td>
+<td>Regulatory breach</td>
+<td>Data inventory per identity attribute; erasure workflow per store</td>
+</tr>
+<tr>
+<td>Retention not enforced</td>
+<td>Jobs fail silently</td>
+<td>Proofing images kept for years</td>
+<td>Retention monitoring with alerts; crypto-shredding keys</td>
+</tr>
+<tr>
+<td>Predicate not supported</td>
+<td>Issuer or RP cannot express age predicates</td>
+<td>Full attribute disclosed</td>
+<td>Fallback with explicit review; push issuers to support predicates</td>
+</tr>
+<tr>
+<td>Pseudonymisation key compromise</td>
+<td>Keyed-hash secret leaked</td>
+<td>Logs re-identifiable</td>
+<td>Key in KMS; rotation; separation from log access</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 51.3 — Operational failure modes of privacy controls.</em></p>
+<h3 id="5162-common-mistakes">51.6.2 Common mistakes</h3>
+<ul>
+<li>Logging ID tokens, access tokens or full claim sets.</li>
+<li>One global <code>sub</code> for all third-party relying parties.</li>
+<li>Keeping proofing selfies and document images "in case".</li>
+<li>Treating hashed e-mail addresses as anonymous.</li>
+<li>Selective disclosure with one long-lived credential reused everywhere.</li>
+<li>Fraud data lakes with no purpose limitation or retention.</li>
+</ul>
+<h2 id="517-trade-offs">51.7 Trade-offs</h2>
+<h3 id="5171-decisions">51.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RP identifier</td>
+<td>Public · pairwise</td>
+<td>Pairwise for third parties; public within Enterprise One</td>
+<td>Mapping management</td>
+</tr>
+<tr>
+<td>Claims in tokens</td>
+<td>Full profile · minimal · fetched on demand</td>
+<td>Minimal; userinfo or PDP for more</td>
+<td>More calls</td>
+</tr>
+<tr>
+<td>Credential unlinkability</td>
+<td>Single credential · batch · ZKP</td>
+<td>Batch now; ZKP when ecosystems support it</td>
+<td>Issuance volume; maturity</td>
+</tr>
+<tr>
+<td>Age assurance</td>
+<td>Document · estimation · attestation · wallet predicate</td>
+<td>Wallet predicate or account attestation</td>
+<td>Ecosystem availability</td>
+</tr>
+<tr>
+<td>Fraud signal retention</td>
+<td>Long · short raw + longer derived</td>
+<td>Short raw, longer derived</td>
+<td>Model retraining limits</td>
+</tr>
+<tr>
+<td>Proofing artefacts</td>
+<td>Keep · keep minimal record · none</td>
+<td>Minimal record (issuer, credential type, result) when evidence is signed</td>
+<td>Audit questions answered differently</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 51.4 — Privacy-preserving identity decisions.</em></p>
+<h3 id="5172-comparison-with-alternatives">51.7.2 Comparison with alternatives</h3>
+<p>Policy-only privacy (consent text, contractual limits on relying parties) is necessary and insufficient: it does nothing when data is breached. Encryption at rest protects against stolen disks, not against over-collection or authorized misuse. Anonymisation of identity data is rarely achievable — identity data is identifying by definition — so pseudonymisation with strict key separation is the realistic tool.</p>
+<h3 id="5173-when-not-to-use-it">51.7.3 When not to use it</h3>
+<ul>
+<li><strong>Zero-knowledge credentials where the ecosystem requires ECDSA-signed SD-JWT VC or mdoc.</strong> Use batch issuance and minimal disclosure within HAIP; a ZKP layer that no issuer or verifier supports adds risk without privacy.</li>
+<li><strong>Pairwise identifiers between first-party applications of one controller.</strong> Use the public <code>sub</code>; pairwise identifiers there complicate support and fraud detection without protecting against a different controller.</li>
+<li><strong>Anonymous access to regulated financial services.</strong> AML and sanctions rules require identification; use pseudonymous presentation to <em>third parties</em> and full identification at Enterprise One.</li>
+<li><strong>Removing fraud signals to "improve privacy".</strong> Account takeover is a privacy breach too; minimise and bound the signals rather than abandon them.</li>
+<li><strong>Age estimation where the law requires verification.</strong> Estimation gives a probability; where a legal threshold must be proven, use a predicate from a verified credential.</li>
+</ul>
+<h2 id="518-production-reality">51.8 Production reality</h2>
+<h3 id="5181-architecture-at-enterprise-one">51.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-03:</strong> pairwise subjects for all third-party relying parties; claim sets per purpose approved in a privacy review at client registration; age and residency predicates from verified attributes.</li>
+<li><strong>C-36 issuer:</strong> batch issuance (ten single-use copies), unpredictable status indices, no presentation telemetry (Chapter 50).</li>
+<li><strong>Proofing:</strong> wallet first; document images deleted after the regulatory retention period, encrypted with per-batch keys in KMS for crypto-shredding; minimal evidence record kept.</li>
+<li><strong>C-05:</strong> raw signals 30 days, derived features 13 months (illustrative); purpose-limited access.</li>
+<li><strong>Logs (C-38):</strong> keyed-hash pseudonyms for subjects; no tokens or claim values; 90-day re-pseudonymisation (illustrative).</li>
+</ul>
+<h3 id="5182-operations-and-monitoring">51.8.2 Operations and monitoring</h3>
+<p>Metrics: claims released per relying party against the approved set; relying parties with public <code>sub</code> (target zero for third parties); proofing artefacts past retention (target zero); erasure requests completed across all stores within the deadline; tokens or claim values detected in logs (scanner, target zero); DPIAs current for biometric processing.</p>
+<h2 id="519-security">51.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Identity attributes; proofing artefacts; pairwise mappings; pseudonymisation keys; risk signals</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers seeking identity data; colluding relying parties; data brokers; insiders</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Proofing storage; IdP claim release; logs and analytics; risk-engine exports; backups</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2C; between Enterprise One and relying parties; between operational and analytics stores</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Breach of retained verification images (Information disclosure — Section 51.10.3); cross-RP correlation (Information disclosure); re-identification of pseudonymised logs (Information disclosure); purpose creep of fraud data (Elevation of privilege over data)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Minimisation; pairwise identifiers; predicates; retention with crypto-shredding; keyed pseudonymisation; purpose-bound access</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Claim-release audits; retention monitors; token-in-log scanners; anomalous exports (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Breach notification; key rotation for pseudonyms; purge; customer communication (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 51.5 — Privacy threat model.</em></p>
+<h2 id="5110-practice">51.10 Practice</h2>
+<h3 id="51101-practical-implementation">51.10.1 Practical implementation</h3>
+<p>There is no dedicated laboratory for this chapter. Lab 32 demonstrates selective disclosure (only requested claims leave the wallet) and the linkability of a single credential against batch issuance; the exercises extend it.</p>
+<h3 id="51102-exercises">51.10.2 Exercises</h3>
+<ol>
+<li>Extend Lab 32's issuer with an <code>age_over_18</code> predicate claim and a verifier request that asks only for it; show that no birth date appears in any message.</li>
+<li>Implement pairwise subject identifiers in Lab 06's OP (sector identifier, keyed hash) and show two relying parties receive different <code>sub</code> values for one user.</li>
+<li>Build the attribute inventory for Enterprise One's customer onboarding: purpose, lawful basis, store, retention, deletion method.</li>
+<li>Write a log scanner that detects JWTs and e-mail addresses in log lines.</li>
+<li>Design a fraud-signal retention policy and argue its proportionality.</li>
+</ol>
+<h3 id="51103-investigation">51.10.3 Investigation</h3>
+<p>In July 2025 the Tea app — a dating-safety app for women — confirmed that about 72,000 images had been leaked online: about 13,000 selfies or photo identification that users had submitted during account verification, and about 59,000 images viewable in the app from posts, comments and direct messages; the company said only users who signed up before February 2024 were affected (Fortune reporting the company's statement). Analyse: why the verification images were the most harmful data in the breach; which design choices in Section 51.4.1 and 51.4.9 would have meant those images did not exist to leak (verification by predicate or attestation rather than image upload, on-device processing, deletion after verification, crypto-shredding); what a data inventory (Exercise 3) would have shown about images kept from an older verification process; and how "we verify every user" — a safety promise — became a privacy failure without a retention design.</p>
+<h3 id="51104-architecture-challenge">51.10.4 Architecture challenge</h3>
+<p>A regulator requires Enterprise One to confirm, for an online gambling partner, that customers are over 18 and not on a national self-exclusion list, without the partner learning their identity and without Enterprise One learning which customers gamble. Design the flow: identifiers, predicates, the self-exclusion check (consider private set intersection or a trusted intermediary), what each party learns, logging, and what happens when a customer disputes a result.</p>
+<h3 id="51105-review-questions">51.10.5 Review questions</h3>
+<ol>
+<li>Why is data minimisation also a security control?</li>
+<li>Which correlation handles remain after selective disclosure, and how are they removed?</li>
+<li>What does a BBS-style anonymous credential achieve that SD-JWT does not?</li>
+<li>When should Enterprise One use pairwise identifiers, and when not?</li>
+<li>How do GDPR Articles 25 and 35 shape identity design?</li>
+<li>How can fraud prevention be designed to respect privacy?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Do not collect what no decision needs; data not held cannot be breached.</li>
+<li>Privacy fails at the weakest correlation handle: identifiers, signatures, indices, metadata.</li>
+<li>Prove predicates, not attributes; use pairwise identifiers for third parties.</li>
+<li>Selective disclosure hides values; batch issuance or zero-knowledge credentials hide the credential.</li>
+<li>Fraud signals are personal data: purpose-bound, pseudonymised, short-lived.</li>
+<li>Treat GDPR and DPDP as design constraints, and design erasure and retention into every identity store.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Regulation (EU) 2016/679 (GDPR), Articles 5, 9, 25 and 35.</li>
+<li>IRTF CFRG, <em>The BBS Signature Scheme</em>, draft-irtf-cfrg-bbs-signatures-12 (work in progress).</li>
+<li>OpenID Connect Core 1.0, §8 subject identifier types (pairwise).</li>
+<li>Fortune, <em>Tea app hack: images online</em>, 26 July 2025.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Regulation (EU) 2016/679 (General Data Protection Regulation) [GDPR].</li>
+<li>India, <em>Digital Personal Data Protection Act, 2023</em> and <em>Digital Personal Data Protection Rules, 2025</em> [IN-DPDP-2023].</li>
+<li>IRTF, <em>The BBS Signature Scheme</em>, draft-irtf-cfrg-bbs-signatures-12, September 2026, work in progress [I-D.irtf-cfrg-bbs].</li>
+<li>RFC 9901, <em>Selective Disclosure for JSON Web Tokens</em>, November 2025 [RFC9901].</li>
+<li>Fortune, <em>Tea app hacked; images leaked online</em>, 26 July 2025 [FORTUNE-TEA-2025].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch50.html">← Chapter 50</a><a href="ch52.html">Chapter 52 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#511-why">51.1 Why</a><a href="#512-foundations">51.2 Foundations</a><a href="#513-mental-models">51.3 Mental models</a><a href="#514-mechanics">51.4 Mechanics</a><a href="#515-end-to-end-flows">51.5 End-to-end flows</a><a href="#516-failure-modes">51.6 Failure modes</a><a href="#517-trade-offs">51.7 Trade-offs</a><a href="#518-production-reality">51.8 Production reality</a><a href="#519-security">51.9 Security</a><a href="#5110-practice">51.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

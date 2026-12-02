@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch41-jml" aria-labelledby="fig-ch41-jml-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 41.2</div><div class="ifig-title" id="fig-ch41-jml-t">Joiner, mover, leave and leaver — the access deltas at each lifecycle event</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the lifecycle</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Joiner and mover</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Leave and return</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Leaver, rehire, purge</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Five columns: HR system, IGA, identity provider and directory, applications and signals. The first flow shows pre-hire, start with birthright access, a requested entitlement, and a mover whose old birthright is removed and whose requested access enters a grace period. The second shows a leave of absence that suspends without removing access. The third shows the leaver, reconciliation, a rehire with birthright only, and purge after retention."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch41-jml .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch41-jml .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch41-jml .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch41-jml .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch41-jml .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["hr", "HR system", "C-12, authoritative"], ["iga", "IGA", "C-11, lifecycle engine"], ["idp", "IdP + directory", "C-01, C-02"], ["app", "Applications", "SCIM via C-37"], ["sig", "Signals", "C-30"]], "modes": [[{"f": "hr", "t": "iga", "l": "hire E-104233, start in 7 days", "k": "1 Pre-hire", "d": "HR creates the record a week before the start date. IGA creates the identity in state pre-hire and an account that cannot sign in yet."}, {"f": "iga", "t": "idp", "l": "account created inactive", "k": "2 Account ahead of time", "d": "The account exists so that provisioning can complete before day one; it has no credential and sign-in is blocked."}, {"f": "hr", "t": "iga", "l": "start date reached", "k": "3 Start", "d": "IGA activates the identity and computes birthright access from (department, job): all-staff, dept-treasury-ops, treasury-dashboard."}, {"f": "iga", "t": "app", "l": "SCIM: activate user; add to 3 groups", "k": "4 Birthright provisioned", "m": "PATCH /Users/{id}  replace active=true\nPATCH /Groups/{dept-treasury-ops}  add members"}, {"f": "iga", "t": "iga", "l": "request fx-pricing, approved by owner, expires in 90 days", "k": "5 Requested access", "d": "Anything beyond birthright needs a request, an approver who is not the requester, a separation-of-duty check and an expiry (Chapter 42)."}, {"f": "hr", "t": "iga", "l": "transfer: treasury/analyst -> payments/ops", "k": "6 Mover", "warn": true, "d": "Attack point for privilege creep: if nothing removes old access, movers accumulate the union of every job they have had."}, {"f": "iga", "t": "app", "l": "remove treasury birthright; add payments birthright", "k": "7 Access delta", "d": "Old birthright is removed at once and new birthright added at once. The requested fx-pricing access gets a 14-day grace expiry: re-approve it for the new job or lose it."}, {"f": "iga", "t": "iga", "l": "day 14: fx-pricing not re-approved -> removed", "k": "8 Grace ends"}], [{"f": "hr", "t": "iga", "l": "leave of absence from 1 March", "k": "1 Leave", "d": "Parental leave: the person remains employed and will return."}, {"f": "iga", "t": "idp", "l": "disable sign-in; keep entitlements", "k": "2 Suspend", "d": "Sign-in is disabled and sessions are ended, but access is not removed, so the return is not a rebuild."}, {"f": "idp", "t": "sig", "l": "CAEP session-revoked", "k": "3 Sessions end", "d": "Receivers end live sessions (Chapter 40A)."}, {"f": "hr", "t": "iga", "l": "return from leave", "k": "4 Return"}, {"f": "iga", "t": "idp", "l": "enable sign-in", "k": "5 Resume", "d": "Access is as it was, subject to any certification that ran meanwhile; requested grants that expired during the leave stay expired."}], [{"f": "hr", "t": "iga", "l": "terminated 17:00", "k": "1 Leaver", "d": "FS-08 owns the full walkthrough (Section 19.5.4)."}, {"f": "iga", "t": "idp", "l": "disable; revoke sessions and tokens", "k": "2 Disable"}, {"f": "iga", "t": "app", "l": "SCIM: active=false; remove all memberships", "k": "3 Deprovision", "d": "Deactivate, not delete: audit trails and data ownership survive; purge is scheduled after the retention period (90 days, illustrative)."}, {"f": "iga", "t": "iga", "l": "reconcile: find accounts SCIM cannot reach", "k": "4 Reconcile", "warn": true, "d": "Applications without SCIM appear on a manual-removal report with an owner and a deadline."}, {"f": "hr", "t": "iga", "l": "rehired 30 days later", "k": "5 Rehire", "d": "Same employee number, before purge: the same identity and account are reactivated with birthright only. Old requested access does not come back."}, {"f": "iga", "t": "app", "l": "day 90 after a final leave: DELETE /Users/{id}", "k": "6 Purge", "d": "After retention the account is deleted everywhere; the identity record keeps only what retention rules require."}]], "play": "Play the lifecycle"};
+    var root = document.getElementById("fig-ch41-jml"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

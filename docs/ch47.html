@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 47 — Distributed Systems and Multi-Cloud Identity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html" aria-current="page"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VIII · Application, API and Distributed Identity</div><h1>Chapter 47 — Distributed Systems and Multi-Cloud Identity</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>A single request at Enterprise One can touch an API gateway in Region A, three services in two clusters, a ledger replica in Region B, a partner's fraud service, an AWS account for storage and a Microsoft-hosted reporting API. Identity has to travel with that request: who started it, which client, which services acted on it, under which policy, with which delegation — and it has to be checked at each hop by components that do not share a database, a clock or a cloud. When identity is lost or forged in transit, authorization becomes guesswork; when revocation does not travel, a leaver's or a stolen token's power outlives the decision that ended it.</p>
+<p>This chapter is about identity as a distributed systems problem. It sets out the four ways to propagate identity across services, how to authorize across services and trust domains, how federation replaces stored credentials between clouds and accounts, how policy and identity data are distributed and cached, how revocation propagates and how long it takes, what stays consistent and what cannot, and how traces and audit records are correlated across all of it. It applies the mechanisms of Chapters 15, 30, 32 and 33 rather than re-deriving them. There is no new laboratory; the exercises reuse Labs 15, 23, 39 and 50. The investigation analyses the 2025 Salesloft Drift campaign, in which OAuth tokens held by one integration were used to export data from hundreds of other organisations' Salesforce instances.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Compare four patterns for propagating identity across services and choose one per boundary.</li>
+<li>Authorize across services and trust domains without confused deputies.</li>
+<li>Design cross-account and multi-cloud trust with federation instead of stored keys.</li>
+<li>Distribute policies and identity data, and state each cache's staleness bound.</li>
+<li>Design revocation propagation with a measurable worst-case delay.</li>
+<li>Correlate traces and audit records across services, regions and clouds.</li>
+</ol>
+<h2 id="471-why">47.1 Why</h2>
+<h3 id="4711-historical-background">47.1.1 Historical background</h3>
+<p>In a monolith, identity was a variable: the web tier authenticated the user, stored the principal in the session, and every function called afterwards could read it. Distribution broke this. <strong>Service-oriented architectures</strong> sent requests between applications with a shared service account and, at best, a username in a header — the receiver trusted the network and the caller's word. <strong>Microservices</strong> multiplied the hops; teams either forwarded the user's access token everywhere (every service could replay it anywhere it was accepted) or dropped the user entirely and relied on service identity (no service could tell whose request it was). <strong>Multi-account and multi-cloud</strong> estates added a third problem: credentials to call another account or cloud were long-lived keys stored as secrets.</p>
+<p>Each answer fixed the last one's worst flaw. Mutual TLS and workload identity gave services real identities (SPIFFE, Chapter 32). Token exchange (RFC 8693, 2020) let a service obtain a token for the next audience while preserving the subject and recording the actor (Chapter 15). Transaction tokens — an IETF working-group draft, revision -11 of July 2026 — carry immutable request context inside a trust domain (Chapter 30). Identity and authorization chaining across domains (draft-ietf-oauth-identity-chaining, revision -17, in the RFC Editor queue) carries it across. Cloud providers built workload identity federation so that a workload proves itself with a token from its own platform and receives short-lived credentials in another. The remaining hard problems are not protocol gaps; they are distributed-systems properties — caches, clocks, partitions, propagation delays — which this chapter treats as design inputs.</p>
+<h3 id="4712-problems-being-solved">47.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Lost context</strong>: a downstream service cannot tell which user or client started a request.</li>
+<li><strong>Over-powered propagation</strong>: a user's token forwarded everywhere can be replayed anywhere.</li>
+<li><strong>Confused deputies</strong>: a service uses its own broad privilege on behalf of a caller who lacked it.</li>
+<li><strong>Stored cross-cloud credentials</strong>: long-lived keys connecting accounts, clouds and partners.</li>
+<li><strong>Stale decisions</strong>: caches of tokens, keys, policies and attributes that outlive revocation.</li>
+<li><strong>Uncorrelated evidence</strong>: logs in five systems that cannot be joined into one story.</li>
+</ul>
+<h2 id="472-foundations">47.2 Foundations</h2>
+<h3 id="4721-where-this-sits">47.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch47-where" aria-labelledby="fig-ch47-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 47.0</div><div class="ifig-title" id="fig-ch47-where-t">Where distributed and multi-cloud identity sits in the enterprise identity ecosystem</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 962 610" style="max-width:1000.5px;margin:0 auto" role="img" aria-label="Where distributed and multi-cloud identity sits in the enterprise identity ecosystem. Canonical diagram CD-1 (Enterprise identity ecosystem) with these components highlighted: Partners (P-PART); Workloads (P-WL); Customer IdP / AS (C-03); M2M auth server (C-07); API gateway (C-18); Policy decision (C-15); Token exchange (C-17); Service mesh (C-21); Microservices (APIs); SPIRE (C-22); EKS Pod Identity (C-23); AWS IAM / STS (C-10); Logging pipeline (C-38); SIEM / ITDR (C-29); Shared Signals (C-30)."><defs><marker id="ch47-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch47-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PRIN"><rect x="6" y="46.8" width="148" height="360.5" rx="12"/><text x="18" y="63.8"><tspan x="18" dy="0">Principals</tspan></text></g><g class="gf-g" data-id="TB-2W"><rect x="174" y="46.8" width="304" height="136.5" rx="12"/><text x="186" y="63.8"><tspan x="186" dy="0">TB-2W Workforce</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="174" y="206.8" width="304" height="80.5" rx="12"/><text x="186" y="223.8"><tspan x="186" dy="0">TB-2C Customer plane</tspan></text></g><g class="gf-g hl" data-id="TB-7"><rect x="174" y="304.8" width="304" height="80.5" rx="12"/><text x="186" y="321.8"><tspan x="186" dy="0">TB-7 Partner federation</tspan></text></g><g class="gf-g hl" data-id="TB-0"><rect x="488" y="46.8" width="304" height="80.5" rx="12"/><text x="500" y="63.8"><tspan x="500" dy="0">TB-0 Edge</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="488" y="144.8" width="304" height="136.5" rx="12"/><text x="500" y="161.8"><tspan x="500" dy="0">Authorization platform</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="488" y="298.8" width="304" height="192.5" rx="12"/><text x="500" y="315.8"><tspan x="500" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="802" y="46.8" width="152" height="136.5" rx="12"/><text x="814" y="63.8"><tspan x="814" dy="0">TB-5 AWS accounts</tspan></text></g><g class="gf-g" data-id="TB-6"><rect x="802" y="206.8" width="152" height="136.5" rx="12"/><text x="814" y="223.8"><tspan x="814" dy="0">TB-6 On-premises</tspan></text></g><g class="gf-g" data-id="TB-8"><rect x="802" y="347.8" width="152" height="93.5" rx="12"/><text x="814" y="364.8"><tspan x="814" dy="0">TB-8 Privileged</tspan><tspan x="814" dy="13">admin</tspan></text></g><g class="gf-g" data-id="TB-9"><rect x="6" y="516.8" width="472" height="80.5" rx="12"/><text x="18" y="533.8"><tspan x="18" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="SECOPS"><rect x="488" y="516.8" width="466" height="80.5" rx="12"/><text x="500" y="533.8"><tspan x="500" dy="0">Security operations</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:35ms"><path d="M142,94 L186,94" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:490ms"><path d="M142,150 L162,150 Q170,150 170,158 L170,246 Q170,254 178,254 L186,254" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="P-PART&gt;C-06" data-from="P-PART" data-to="C-06" style="--d:700ms"><path d="M142,206 L150,206 Q158,206 158,214 L158,344 Q158,352 166,352 L186,352" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="P-WL&gt;C-22" data-from="P-WL" data-to="C-22" style="--d:910ms"><path d="M142,318 L145,318 Q148,318 148,321 L148,478 Q148,486 156,486 L466,486 Q474,486 474,478 L474,404 Q474,396 482,396 L500,396" marker-end="url(#ch47-where-a)"/><text x="310" y="490" text-anchor="middle">attest</text></g><g class="gf-e solid" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:70ms"><path d="M334,94 L318,94" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:245ms"><path d="M252,115.2 L252,128.8" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:280ms"><path d="M400,115.2 L400,128.8" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:700ms"><path d="M252,330.8 L252,275.2" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:525ms"><path d="M318,254 L334,254" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-19" data-from="C-01" data-to="C-19" style="--d:105ms"><path d="M314,73 L314,38 Q314,30 322,30 L592,30 Q600,30 600,38 L600,73" marker-end="url(#ch47-where-a)"/><text x="460" y="34" text-anchor="middle">tokens</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-18" data-from="C-03" data-to="C-18" style="--d:490ms"><path d="M318,262 L322,262 Q326,262 326,266 L326,282 Q326,290 334,290 L475,290 Q483,290 483,282 L483,143 Q483,135 491,135 L690,135 Q698,135 698,127 L698,115" marker-end="url(#ch47-where-a)"/><text x="405" y="294" text-anchor="middle">tokens</text></g><g class="gf-e solid hl" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:420ms"><path d="M740.4,115.2 L740.4,143 L740.4,143 L740.4,170.8" marker-end="url(#ch47-where-a)"/><text x="760" y="150" text-anchor="middle">decision</text></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:420ms"><path d="M632,192 L648,192" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="C-21&gt;SVC" data-from="C-21" data-to="SVC" style="--d:805ms"><path d="M632,346 L648,346" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="C-22&gt;C-21" data-from="C-22" data-to="C-21" style="--d:910ms"><path d="M566,380.8 L566,367.2" marker-end="url(#ch47-where-a)"/><text x="566" y="378" text-anchor="middle">SVIDs</text></g><g class="gf-e solid" data-id="C-35&gt;C-34" data-from="C-35" data-to="C-34" style="--d:1050ms"><path d="M648,458 L632,458" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;SVC" data-from="C-34" data-to="SVC" style="--d:1015ms"><path d="M632,452 L636,452 Q640,452 640,448 L640,356 Q640,352 644,352 L648,352" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:945ms"><path d="M780,402 L789,402 Q797,402 797,394 L797,166 Q797,158 805,158 L814,158" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M304,73 L304,22 Q304,14 312,14 L928,14 Q936,14 936,22 L936,73" marker-end="url(#ch47-where-a)"/><text x="720" y="18" text-anchor="middle">federation into AWS</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:315ms"><path d="M878,115.2 L878,128.8" marker-end="url(#ch47-where-a)"/></g><g class="gf-e dotted" data-id="C-13&gt;C-02" data-from="C-13" data-to="C-02" style="--d:980ms"><path d="M942,408 L946.5,408 Q951,408 951,403.5 L951,258.5 Q951,254 946.5,254 L942,254" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:1120ms"><path d="M252,543 L252,510 Q252,502 260,502 L476,502 Q484,502 484,494 L484,418 Q484,410 492,410 L500,410" marker-end="url(#ch47-where-a)"/><text x="368" y="506" text-anchor="middle">upstream CA</text></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1155ms"><path d="M334,564 L318,564" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M632,564 L648,564" marker-end="url(#ch47-where-a)"/></g><g class="gf-e solid hl" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M780,564 L814,564" marker-end="url(#ch47-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employees (P-EMP): 10,000 employees and contractors; workforce identities governed from the HR record." style="--d:0ms"><rect class="gf-box" x="18" y="72.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="91.2" text-anchor="middle">Employees</text><text class="gf-id" x="80" y="107.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million retail payment and lending customers; customer identities live in the CIAM plane." style="--d:210ms"><rect class="gf-box" x="18" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="147.2" text-anchor="middle">Customers</text><text class="gf-id" x="80" y="163.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal hl" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)." style="--d:350ms"><rect class="gf-box" x="18" y="184.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="185.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="203.2" text-anchor="middle">Partners</text><text class="gf-id" x="80" y="219.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="AI agents (P-AGT): Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)." style="--d:455ms"><rect class="gf-box" x="18" y="240.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="241.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="259.2" text-anchor="middle">AI agents</text><text class="gf-id" x="80" y="275.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-principal hl" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads." style="--d:665ms"><rect class="gf-box" x="18" y="296.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="297.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="315.2" text-anchor="middle">Workloads</text><text class="gf-id" x="80" y="331.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Devices (P-DEV): About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)." style="--d:875ms"><rect class="gf-box" x="18" y="352.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="353.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="371.2" text-anchor="middle">Devices</text><text class="gf-id" x="80" y="387.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS." style="--d:35ms"><rect class="gf-box" x="186" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="91.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="252" y="107.2" text-anchor="middle">C-01</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM." style="--d:70ms"><rect class="gf-box" x="334" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="91.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="400" y="107.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers." style="--d:245ms"><rect class="gf-box" x="186" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="147.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="252" y="163.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS." style="--d:280ms"><rect class="gf-box" x="334" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="147.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="400" y="163.2" text-anchor="middle">C-37</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)." style="--d:490ms"><rect class="gf-box" x="186" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="251.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="252" y="267.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Authentication risk signals for adaptive authentication and step-up." style="--d:525ms"><rect class="gf-box" x="334" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="251.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="400" y="267.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims." style="--d:700ms"><rect class="gf-box" x="186" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="349.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="252" y="365.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication." style="--d:735ms"><rect class="gf-box" x="334" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="349.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="400" y="365.2" text-anchor="middle">C-07</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)." style="--d:105ms"><rect class="gf-box" x="500" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="91.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="566" y="107.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)." style="--d:140ms"><rect class="gf-box" x="648" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="91.2" text-anchor="middle">API gateway</text><text class="gf-id" x="714" y="107.2" text-anchor="middle">C-18</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy administration point: policy repository and CI pipeline that tests and signs policy bundles." style="--d:385ms"><rect class="gf-box" x="500" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="189.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="566" y="205.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships." style="--d:420ms"><rect class="gf-box" x="648" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="189.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="714" y="205.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship store (OpenFGA) for sharing and delegation relationships." style="--d:560ms"><rect class="gf-box" x="500" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="245.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="566" y="261.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz hl" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): RFC 8693 token exchange and the transaction-token service for call chains and agents." style="--d:595ms"><rect class="gf-box" x="648" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="245.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="714" y="261.2" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce hl" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Fine-grained PEP and mutual TLS between services (Istio)." style="--d:770ms"><rect class="gf-box" x="500" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="343.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="566" y="359.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="SVC" tabindex="0" role="button" aria-label="Microservices (APIs): Resource servers and business services: the final, object-level enforcement point." style="--d:805ms"><rect class="gf-box" x="648" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="343.2" text-anchor="middle">Microservices</text><text class="gf-id" x="714" y="359.2" text-anchor="middle">APIs</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs." style="--d:910ms"><rect class="gf-box" x="500" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="399.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="566" y="415.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys." style="--d:945ms"><rect class="gf-box" x="648" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="399.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="714" y="415.2" text-anchor="middle">C-23</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls and resource server for MCP." style="--d:1015ms"><rect class="gf-box" x="500" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="455.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="566" y="471.2" text-anchor="middle">C-34</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Where enterprise agents run, each with its own workload identity." style="--d:1050ms"><rect class="gf-box" x="648" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="455.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="714" y="471.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: workforce federation from C-01 into AWS accounts." style="--d:175ms"><rect class="gf-box" x="814" y="72.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="91.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="878" y="107.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues temporary AWS credentials and evaluates IAM policies for every AWS API call." style="--d:315ms"><rect class="gf-box" x="814" y="128.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="147.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="878" y="163.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises Active Directory forest: directory and Kerberos KDC." style="--d:630ms"><rect class="gf-box" x="814" y="232.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="251.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="878" y="267.2" text-anchor="middle">C-02</text></g><g class="gf-n L-enforce" data-id="LEG" tabindex="0" role="button" aria-label="Legacy apps (on-prem): Kerberos, LDAP and SAML applications in the data centres, reached through C-19." style="--d:840ms"><rect class="gf-box" x="814" y="288.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="289.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="307.2" text-anchor="middle">Legacy apps</text><text class="gf-id" x="878" y="323.2" text-anchor="middle">on-prem</text></g><g class="gf-n L-gov" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged access: vault, just-in-time elevation and session recording for about 300 administrators." style="--d:980ms"><rect class="gf-box" x="814" y="386.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="387.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="405.2" text-anchor="middle">PAM</text><text class="gf-id" x="878" y="421.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): AWS Secrets Manager and a vault: secret storage and dynamic secrets." style="--d:1085ms"><rect class="gf-box" x="18" y="542.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="561.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="80" y="577.2" text-anchor="middle">C-27</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root CA and issuing CAs; upstream authority for SPIRE." style="--d:1120ms"><rect class="gf-box" x="186" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="561.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="252" y="577.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody: HSM pair on premises and AWS KMS; dual control for root keys." style="--d:1155ms"><rect class="gf-box" x="334" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="561.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="400" y="577.2" text-anchor="middle">C-26</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema." style="--d:1190ms"><rect class="gf-box" x="500" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="561.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="566" y="577.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and correlation of identity threats." style="--d:1200ms"><rect class="gf-box" x="648" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="561.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="714" y="577.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03." style="--d:1200ms"><rect class="gf-box" x="814" y="542.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="561.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="878" y="577.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Partners</td><td>P-PART</td><td>500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07).</td><td>→ C-06</td></tr><tr><td>Workloads</td><td>P-WL</td><td>About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads.</td><td>→ C-22 (attest)</td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS).</td><td>← P-CUST; ← C-06; → C-05; → C-18 (tokens)</td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication.</td><td></td></tr><tr><td>API gateway</td><td>C-18</td><td>Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01).</td><td>← C-03; → C-15 (decision)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships.</td><td>← C-18; ← C-14</td></tr><tr><td>Token exchange</td><td>C-17</td><td>RFC 8693 token exchange and the transaction-token service for call chains and agents. In this chapter: Mints Txn-Tokens at the edge of the trust domain and issues JWT authorization grants for identity chaining to partners.</td><td></td></tr><tr><td>Service mesh</td><td>C-21</td><td>Fine-grained PEP and mutual TLS between services (Istio).</td><td>→ SVC; ← C-22</td></tr><tr><td>Microservices</td><td>SVC</td><td>Resource servers and business services: the final, object-level enforcement point.</td><td>← C-21; ← C-34</td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs. In this chapter: One trust domain across Regions (nested servers); JWT-SVIDs federate into other clouds with pinned subjects.</td><td>← P-WL; → C-21 (SVIDs); ← C-25</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys.</td><td>→ C-10</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Issues temporary AWS credentials and evaluates IAM policies for every AWS API call.</td><td>← C-23; ← C-09</td></tr><tr><td>Logging pipeline</td><td>C-38</td><td>OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema.</td><td>→ C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detection and correlation of identity threats.</td><td>← C-38; → C-30</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03. In this chapter: Push revocation (CAEP) to session holders; short lifetimes bound everything else (Table 47.3).</td><td>← C-29</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch47-where", {"nodes": {"P-EMP": {"t": "Employees", "s": "P-EMP", "d": "10,000 employees and contractors; workforce identities governed from the HR record."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million retail payment and lending customers; customer identities live in the CIAM plane."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)."}, "P-AGT": {"t": "AI agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads."}, "P-DEV": {"t": "Devices", "s": "P-DEV", "d": "About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Authentication risk signals for adaptive authentication and step-up."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy administration point: policy repository and CI pipeline that tests and signs policy bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship store (OpenFGA) for sharing and delegation relationships."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "RFC 8693 token exchange and the transaction-token service for call chains and agents. In this chapter: Mints Txn-Tokens at the edge of the trust domain and issues JWT authorization grants for identity chaining to partners."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Fine-grained PEP and mutual TLS between services (Istio)."}, "SVC": {"t": "Microservices", "s": "APIs", "d": "Resource servers and business services: the final, object-level enforcement point."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs. In this chapter: One trust domain across Regions (nested servers); JWT-SVIDs federate into other clouds with pinned subjects."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls and resource server for MCP."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Where enterprise agents run, each with its own workload identity."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: workforce federation from C-01 into AWS accounts."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues temporary AWS credentials and evaluates IAM policies for every AWS API call."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises Active Directory forest: directory and Kerberos KDC."}, "LEG": {"t": "Legacy apps", "s": "on-prem", "d": "Kerberos, LDAP and SAML applications in the data centres, reached through C-19."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged access: vault, just-in-time elevation and session recording for about 300 administrators."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "AWS Secrets Manager and a vault: secret storage and dynamic secrets."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root CA and issuing CAs; upstream authority for SPIRE."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody: HSM pair on premises and AWS KMS; dual control for root keys."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and correlation of identity threats."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03. In this chapter: Push revocation (CAEP) to session holders; short lifetimes bound everything else (Table 47.3)."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", ""], ["P-CUST>C-03", "P-CUST", "C-03", ""], ["P-PART>C-06", "P-PART", "C-06", ""], ["P-WL>C-22", "P-WL", "C-22", "attest"], ["C-11>C-01", "C-11", "C-01", ""], ["C-01>C-08", "C-01", "C-08", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-06>C-03", "C-06", "C-03", ""], ["C-03>C-05", "C-03", "C-05", ""], ["C-01>C-19", "C-01", "C-19", "tokens"], ["C-03>C-18", "C-03", "C-18", "tokens"], ["C-18>C-15", "C-18", "C-15", "decision"], ["C-14>C-15", "C-14", "C-15", ""], ["C-21>SVC", "C-21", "SVC", ""], ["C-22>C-21", "C-22", "C-21", "SVIDs"], ["C-35>C-34", "C-35", "C-34", ""], ["C-34>SVC", "C-34", "SVC", ""], ["C-23>C-10", "C-23", "C-10", ""], ["C-01>C-09", "C-01", "C-09", "federation into AWS"], ["C-09>C-10", "C-09", "C-10", ""], ["C-13>C-02", "C-13", "C-02", ""], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""]], "intro": "<strong>CD-1 · Enterprise identity ecosystem.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch47-where-a", "markerHl": "ch47-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 47.0 — Where distributed and multi-cloud identity sits in the enterprise identity ecosystem (CD-1).</em></p>
+<p>In canonical diagram CD-1, distributed identity is the set of paths by which identity crosses Enterprise One's internal boundaries. A request enters at the API gateway C-18 with a token from C-03 or C-07 (Chapter 45). Inside the runtime trust domain <code>prod.enterprise-one.example</code> (TB-4), services authenticate each other with SVIDs from SPIRE C-22 over the mesh C-21 (AF-12, AZ-06; Chapters 30–32, 36) and carry request context in transaction tokens minted by C-17. Across domains — a partner's API (TB-7) or another identity domain — C-17 performs token exchange and identity chaining (Chapter 15). Across AWS accounts (TB-5), workloads obtain role sessions from AWS IAM/STS C-10 through EKS Pod Identity C-23 (AF-10, AZ-07; Chapter 33); across clouds, workload identity federation trusts a token from Enterprise One's own issuers. Policies are authored centrally and evaluated close to each service by C-15 replicas (AP-06; Chapters 26–27). Revocation travels as CAEP and Enterprise One events through the Shared Signals hub C-30 (AZ-12; Chapter 40A). Every hop writes to the logging pipeline C-38 with a shared trace and transaction identifier, and SIEM/ITDR C-29 joins them (Chapter 53).</p>
+<h3 id="4722-before-you-read">47.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 15</strong> — token exchange, <code>act</code>, identity chaining.</li>
+<li><strong>Chapter 30</strong> — transaction tokens and service-to-service authorization (FS-05).</li>
+<li><strong>Chapter 32</strong> — SPIFFE trust domains and federation.</li>
+<li><strong>Chapter 33</strong> — cloud workload identity in AWS.</li>
+</ul>
+<h3 id="4723-key-terms">47.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity propagation</td>
+<td>Carrying who started a request, and who acted on it, across hops.</td>
+</tr>
+<tr>
+<td>Token propagation</td>
+<td>Forwarding or deriving tokens from hop to hop.</td>
+</tr>
+<tr>
+<td>Transaction token (Txn-Token)</td>
+<td>A short-lived, signed token carrying immutable request context inside one trust domain (draft-ietf-oauth-transaction-tokens).</td>
+</tr>
+<tr>
+<td>Identity chaining</td>
+<td>Obtaining a token in another domain from a token in this one via an authorization grant (draft-ietf-oauth-identity-chaining).</td>
+</tr>
+<tr>
+<td>Workload identity federation</td>
+<td>A cloud accepting another platform's workload token in exchange for short-lived local credentials.</td>
+</tr>
+<tr>
+<td>Confused deputy</td>
+<td>A privileged component tricked into using its privilege for a caller who lacks it.</td>
+</tr>
+<tr>
+<td>Staleness bound</td>
+<td>The maximum age of cached identity or policy data at the point of use.</td>
+</tr>
+<tr>
+<td>Revocation propagation delay</td>
+<td>Time from a revocation decision to the last enforcement point refusing.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.1 — Distributed identity terms.</em></p>
+<h2 id="473-mental-models">47.3 Mental models</h2>
+<h3 id="4731-identity-is-part-of-the-request-not-part-of-the-network">47.3.1 Identity is part of the request, not part of the network</h3>
+<p>Where a request came from (an internal subnet, a mesh, a VPC) says nothing about whose request it is. Identity travels as signed, audience-restricted data, checked at each hop.</p>
+<p><strong>Rule:</strong> every hop receives identity as a verifiable token and its own caller's authenticated identity — never as an unsigned header.</p>
+<h3 id="4732-each-hop-needs-exactly-the-authority-for-the-next-hop">47.3.2 Each hop needs exactly the authority for the next hop</h3>
+<p>A token that works everywhere is a skeleton key. Each hop should hold authority whose audience is the next service and whose content is the original request's — no wider.</p>
+<p><strong>Rule:</strong> derive, do not forward: exchange or mint per hop, narrowing audience and scope.</p>
+<h3 id="4733-every-cache-is-a-revocation-delay">47.3.3 Every cache is a revocation delay</h3>
+<p>JWT validity, introspection caches, JWKS caches, policy bundles, attribute caches and session caches each keep yesterday's truth for a while. The system's revocation delay is the longest of them on the path.</p>
+<p><strong>Rule:</strong> write down the staleness bound of every cache on a request path and sum them into the revocation SLO.</p>
+<h3 id="4734-federate-trust-do-not-copy-credentials">47.3.4 Federate trust, do not copy credentials</h3>
+<p>A secret copied into another account, cloud or partner is a second copy to protect, rotate and revoke. Federation lets the other side verify your platform's statement about your workload instead.</p>
+<p><strong>Rule:</strong> cross a trust boundary with a short-lived token the other side can verify, never with a stored key it must keep.</p>
+<h3 id="4735-consistency-is-chosen-per-decision">47.3.5 Consistency is chosen per decision</h3>
+<p>Distributed systems cannot be both always available and always consistent under partition. Identity is no exception: a payment approval needs fresh data; a product catalogue read does not.</p>
+<p><strong>Rule:</strong> classify each authorization decision by the staleness it can tolerate, and fail closed where it cannot.</p>
+<h2 id="474-mechanics">47.4 Mechanics</h2>
+<h3 id="4741-distributed-identity-architecture">47.4.1 Distributed identity architecture</h3>
+<p>Enterprise One separates three planes. The <strong>identity plane</strong> issues: C-01, C-03, C-07, C-17, SPIRE C-22, AWS STS C-10. The <strong>runtime plane</strong> verifies and enforces: C-18, mesh C-21, services, C-15 replicas. The <strong>signal plane</strong> propagates change: C-30, C-38, C-29. Distribution is achieved by giving the runtime plane everything it needs to verify locally — public keys, trust bundles, policy bundles, short-lived tokens — and by bounding how long that local copy may be trusted.</p>
+<h3 id="4742-identity-and-token-propagation-patterns">47.4.2 Identity and token propagation patterns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What travels</th>
+<th>Strength</th>
+<th>Weakness</th>
+<th>Use at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward the user's access token</td>
+<td>The client's token, unchanged</td>
+<td>Simple; subject preserved</td>
+<td>Audience too broad or replay anywhere it is accepted; services see full scopes</td>
+<td>Never beyond the first service</td>
+</tr>
+<tr>
+<td>Service identity only</td>
+<td>mTLS peer identity</td>
+<td>No user tokens inside</td>
+<td>Downstream cannot tell whose request it is; confused deputy</td>
+<td>Only for system jobs with no user</td>
+</tr>
+<tr>
+<td>Token exchange per hop (RFC 8693)</td>
+<td>A new token per audience with <code>sub</code> and <code>act</code></td>
+<td>Audience and scope narrowed; actor chain recorded</td>
+<td>AS call per hop; latency</td>
+<td>Crossing domains and partners (TB-7)</td>
+</tr>
+<tr>
+<td>Transaction token (Txn-Token)</td>
+<td>Signed request context inside the trust domain</td>
+<td>Immutable context; no user token inside; cheap to verify</td>
+<td>One trust domain only; draft standard</td>
+<td>Default inside <code>prod.enterprise-one.example</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.2 — Identity propagation patterns.</em></p>
+<p>In every pattern, the receiving service authenticates its <em>immediate</em> caller by SVID over mTLS and reads the <em>originating</em> context from a token. Two identities, two questions: "who is calling me?" (the peer) and "on whose behalf, for what?" (the context). Chapter 30's FS-05 walks one hop in full; this chapter is about many hops and many domains.</p>
+<h3 id="4743-cross-service-authorization">47.4.3 Cross-service authorization</h3>
+<p>At each service the decision combines both identities: the mesh authorization policy decides whether the peer may call this method at all (AZ-06), and the service decides whether this request context permits this action on this object (AZ-02). A ledger service asked by the payments service to post an entry checks that the caller is <code>spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api</code> and that the Txn-Token's context names a payment the customer authorized. Neither check is sufficient alone: the mesh check without context makes the payments service a confused deputy; the context check without peer authentication lets any workload replay a Txn-Token it observed.</p>
+<h3 id="4744-cross-account-trust">47.4.4 Cross-account trust</h3>
+<p>Within AWS (TB-5), cross-account access is a role in the target account whose trust policy names the source principal, with conditions. Two confused-deputy defences are standard. For third parties assuming a role on a customer's behalf, AWS documents the external ID: the third party generates a unique value per customer and the customer's trust policy requires it (<code>sts:ExternalId</code>), so another customer cannot make the third party assume your role. For AWS services acting on your resources, AWS recommends conditions on <code>aws:SourceArn</code>, <code>aws:SourceAccount</code>, <code>aws:SourceOrgID</code> or <code>aws:SourceOrgPaths</code>. Enterprise One's own workloads cross accounts with EKS Pod Identity sessions and session tags (Chapter 33); no IAM user keys exist for cross-account access (AP-04).</p>
+<h3 id="4745-multi-cloud-identity">47.4.5 Multi-cloud identity</h3>
+<p>Each major cloud accepts external workload tokens. Google Cloud's Workload Identity Federation accepts X.509 client certificates, AWS, Azure, Active Directory, deployment pipelines and any OIDC or SAML 2.0 provider; maps attributes with CEL expressions; restricts with attribute conditions (Google notes this prevents credentials meant for another platform being used, a confused-deputy defence); and exchanges the credential at its Security Token Service following OAuth 2.0 token exchange, with direct resource access preferred over service-account impersonation. Microsoft Entra workload identity federation lets a managed identity or app registration trust tokens from an external OIDC issuer — GitHub Actions, any Kubernetes cluster, Google Cloud, AWS and SPIFFE/SPIRE among the documented scenarios — whose <code>issuer</code>, <code>subject</code> and <code>audience</code> must match the federated credential exactly.</p>
+<p>Enterprise One uses this from AWS outwards today, with two trusts (Listing 58.1): Google Cloud trusts the AWS role of its regulatory-reporting workload, and Entra ID trusts that workload's EKS service-account token, whose federated credential names the exact subject <code>system:serviceaccount:reporting:reporting-export</code>. Presenting a JWT-SVID from SPIRE instead (its OIDC discovery document and keys published for the purpose; Chapter 32) is the same pattern with a SPIFFE ID as subject. The design rule is the same everywhere: the trusting side pins issuer, subject and audience, and never accepts "any workload from that issuer".</p>
+<h3 id="4746-multi-region-identity">47.4.6 Multi-region identity</h3>
+<p>With two Regions (E1-A2), identity must keep working when one is lost. Issuers publish keys that both Regions trust; tokens issued in Region A validate in Region B without a call back. SPIRE uses one trust domain with nested servers per Region, so SVIDs from <code>prod-a</code> and <code>prod-b</code> share a trust bundle (ADR-003, Chapter 32). Customer IdP availability across Regions — active-active or active-passive — is decided in Chapter 60; this chapter's requirement is that <em>validation</em> never depends on the other Region, and that <em>revocation</em> reaches both.</p>
+<h3 id="4747-distributed-policy-engines">47.4.7 Distributed policy engines</h3>
+<p>Policy is authored once in C-14 and distributed as signed bundles to C-15 replicas next to services (AP-06; Chapter 26). Data the policy needs — roles, relationships, account ownership — is either pushed with the bundle (bounded staleness, the bundle's refresh interval), fetched from a PIP at decision time (fresh, but a dependency), or carried in tokens (as fresh as the token). Relationship data from OpenFGA C-16 is queried live with a consistency preference where staleness matters (Chapter 24). Every decision logs the bundle revision so that a decision can be reproduced later.</p>
+<h3 id="4748-identity-caching-and-revocation-propagation">47.4.8 Identity caching and revocation propagation</h3>
+<p>Table 47.3 lists every cache on a typical Enterprise One request path and its bound.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cache</th>
+<th>Holds</th>
+<th>Bound (illustrative)</th>
+<th>Revocation reaches it by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JWT access token</td>
+<td>Claims until <code>exp</code></td>
+<td>5 min</td>
+<td>Expiry; CAEP-driven session end for the client</td>
+</tr>
+<tr>
+<td>Introspection cache</td>
+<td>Active result</td>
+<td>5 s for payment and administrative APIs, ≤ 30 s elsewhere; never past <code>exp</code></td>
+<td>Expiry</td>
+</tr>
+<tr>
+<td>JWKS cache</td>
+<td>Signing keys</td>
+<td>10 min; refetch on unknown <code>kid</code></td>
+<td>Key removal + expiry</td>
+</tr>
+<tr>
+<td>SVID</td>
+<td>Workload identity</td>
+<td>1 h, rotated at half-life</td>
+<td>Entry deletion + expiry; trust-bundle change</td>
+</tr>
+<tr>
+<td>Txn-Token</td>
+<td>Request context</td>
+<td>60 s</td>
+<td>Expiry (single request)</td>
+</tr>
+<tr>
+<td>Policy bundle</td>
+<td>Policies and pushed data</td>
+<td>60 s polling</td>
+<td>Next bundle</td>
+</tr>
+<tr>
+<td>Session (BFF, proxy)</td>
+<td>Sign-in state</td>
+<td>Until CAEP event or idle limit</td>
+<td>CAEP <code>session-revoked</code> (seconds)</td>
+</tr>
+<tr>
+<td>Cloud role session</td>
+<td>AWS credentials</td>
+<td>1 h</td>
+<td>Session revocation policy (deny by issue time)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.3 — Caches on the request path and their staleness bounds.</em></p>
+<p>Revocation propagation therefore has two speeds. <strong>Push</strong> — CAEP events through C-30 to session holders (BFFs, the access proxy, SaaS) — ends sessions in seconds. <strong>Pull</strong> — expiry of short-lived tokens and caches — bounds the rest by the longest lifetime on the path. Enterprise One's leaver objectives (one minute for CAEP receivers, fifteen minutes for all sessions and tokens; FS-08, Chapter 19) are exactly these two speeds.</p>
+<h3 id="4749-resilience">47.4.9 Resilience</h3>
+<p>Identity components fail like any other. The design principles: validation is local (keys and bundles cached, no issuer call per request); issuance is replicated per Region; caches refresh ahead of expiry and serve stale data only within stated bounds; and each enforcement point's behaviour when its dependency is down is documented (AP-07). Payment and privileged paths fail closed; low-risk reads may serve from cache. A circuit breaker in front of the PDP that "fails open to keep the site up" is a policy decision, not an engineering detail, and needs an owner's signature.</p>
+<h3 id="47410-identity-consistency">47.4.10 Identity consistency</h3>
+<p>Distributed identity data is eventually consistent: the HR system, the directory, the IdP, SCIM targets, relationship stores and policy bundles converge at different speeds. Three practices keep this safe. <strong>Monotonic revocation</strong>: removals propagate faster than grants (CAEP push for removals; normal provisioning for grants). <strong>Versioned decisions</strong>: tokens carry issuance time and decisions carry bundle revisions, so a stale decision can be recognised. <strong>Read-your-writes where it matters</strong>: after a sharing change, the service that made it queries the relationship store with a consistency token or at full consistency (Chapter 24, RR-03).</p>
+<h3 id="47411-distributed-tracing-and-audit-correlation">47.4.11 Distributed tracing and audit correlation</h3>
+<p>A trace identifier (W3C Trace Context <code>traceparent</code>, propagated by OpenTelemetry) joins spans; it is not a security identifier and can be forged by a caller. Audit correlation therefore uses identifiers that come from verified tokens: the Txn-Token's <code>txn</code> claim, the access token's <code>jti</code>, the exchanged token's <code>act</code> chain and the SVID of each peer. Enterprise One's logging schema (AP-08) records, at every hop: trace ID, <code>txn</code>, subject, actor chain, peer SPIFFE ID, decision and policy revision. C-29 joins on <code>txn</code>, using the trace ID only as a hint.</p>
+<h3 id="47412-cross-domain-chaining-and-transaction-tokens-in-practice">47.4.12 Cross-domain chaining and transaction tokens in practice</h3>
+<p>Inside the trust domain, C-17 mints a Txn-Token when the request enters (at the gateway or the first service) from the validated access token; every service verifies it and none can change it (Chapter 30). Leaving the domain — to a partner's fraud service — the payments service asks C-17 for a JWT authorization grant whose audience is the partner's authorization server; the partner AS validates it (issuer trusted, audience exactly itself, one-time use, subject mapped) and issues its own access token for its API (Chapter 15, Lab 50). The partner never sees an Enterprise One access token, and Enterprise One never holds a partner credential beyond its client authentication.</p>
+<h2 id="475-end-to-end-flows">47.5 End-to-end flows</h2>
+<h3 id="4751-a-request-across-domains-in-one-figure">47.5.1 A request across domains in one figure</h3>
+<p>Figure 47.1 is interactive in the HTML edition: inside one trust domain, across to a partner, and across clouds.</p>
+<figure class="ifig" id="fig-ch47-chain" aria-labelledby="fig-ch47-chain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 47.1</div><div class="ifig-title" id="fig-ch47-chain-t">Identity across hops: Txn-Tokens inside the trust domain, chaining to a partner, federation to another cloud</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the hops</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Inside the trust domain</button><button class="btn" type="button" data-mode="1" aria-pressed="false">To a partner</button><button class="btn" type="button" data-mode="2" aria-pressed="false">To another cloud</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Five columns: gateway or calling workload, token service, payments service, the next hop and the target. The first flow carries a transaction token with a service identity across services and Regions inside one trust domain. The second obtains a one-time JWT authorization grant from the token exchange service and redeems it at a partner&#x27;s authorization server. The third federates a SPIFFE workload identity into another cloud with a pinned subject."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch47-chain .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch47-chain .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch47-chain .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch47-chain .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch47-chain .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["gw", "Gateway / caller", "C-18 or workload"], ["tts", "Token service", "C-17 or SPIRE"], ["svc", "Service A", "payments"], ["far", "Next hop", "ledger, partner AS, cloud STS"], ["api", "Target", "ledger, partner API, cloud API"]], "modes": [[{"f": "gw", "t": "gw", "l": "validate customer access token (AZ-01)", "k": "1 Entry"}, {"f": "gw", "t": "tts", "l": "mint Txn-Token: txn, sub, scope, rctx, tctx", "k": "2 Txn-Token", "m": "{\"txn\":\"7f3c...\",\"sub\":\"cust-1\",\"scope\":\"payments:initiate\",\"aud\":\"prod.enterprise-one.example\",\n \"tctx\":{\"amount\":2000,\"payee_hash\":\"...\"}}  (illustrative)"}, {"f": "gw", "t": "svc", "l": "mTLS (gateway SVID) + Txn-Token", "k": "3 First hop", "d": "Two identities: the peer (SVID over mTLS) and the request context (Txn-Token). The customer's access token stops here."}, {"f": "svc", "t": "far", "l": "mTLS (payments SVID) + same Txn-Token, Region A -> B", "k": "4 Cross-Region hop", "d": "Same trust domain, nested SPIRE servers: the ledger in Region B validates with the shared bundle and cached keys, without calling Region A."}, {"f": "far", "t": "far", "l": "mesh: peer may POST /entries; policy: entry = tctx", "k": "5 Decide", "d": "Peer check alone would make payments a confused deputy; context check alone would let any workload replay an observed Txn-Token."}], [{"f": "svc", "t": "tts", "l": "token exchange: subject = Txn context, audience = partner AS", "k": "1 Ask for a grant", "d": "C-17 checks that payments may chain to this partner, for this scope."}, {"f": "tts", "t": "svc", "l": "JWT authorization grant (aud = FraudScore AS, one-time jti)", "k": "2 Grant"}, {"f": "svc", "t": "far", "l": "RFC 7523 jwt-bearer grant + mTLS client auth", "k": "3 Present", "warn": true, "d": "Attack point: a replayed or mis-addressed grant. The partner AS accepts it only if the issuer is trusted, the audience is exactly itself and the jti is unused."}, {"f": "far", "t": "svc", "l": "partner access token, 5 min, bound to the client certificate", "k": "4 Partner token"}, {"f": "svc", "t": "api", "l": "score request with partner token", "k": "5 Call", "d": "No Enterprise One access token or Txn-Token leaves the trust domain."}], [{"f": "gw", "t": "tts", "l": "workload fetches JWT-SVID (aud = Entra token exchange)", "k": "1 Own identity", "d": "The regulatory-reporting workload on EKS holds no secret for the other cloud."}, {"f": "gw", "t": "far", "l": "client_credentials with JWT-SVID as client assertion", "k": "2 Federate"}, {"f": "far", "t": "far", "l": "federated credential: issuer, subject (SPIFFE ID), audience must match", "k": "3 Check", "warn": true, "d": "Attack point: trusting a whole issuer. The credential pins one SPIFFE ID; any other workload from the same issuer is refused."}, {"f": "far", "t": "gw", "l": "access token for the reporting API (short-lived)", "k": "4 Local token"}, {"f": "gw", "t": "api", "l": "call the Microsoft-hosted reporting API", "k": "5 Call"}]], "play": "Play the hops"};
+    var root = document.getElementById("fig-ch47-chain"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 212, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 47.1 — Identity across hops: Txn-Tokens inside the trust domain, identity chaining to a partner, workload federation to another cloud. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Inside the trust domain</th>
+<th>To a partner (TB-7)</th>
+<th>To another cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Gateway validates access token</td>
+<td>Payments asks C-17 for a JWT grant (aud = partner AS)</td>
+<td>Workload fetches a JWT-SVID (aud = Entra)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C-17 mints Txn-Token (<code>txn</code>, <code>sub</code>, context)</td>
+<td>Partner AS validates issuer, audience, <code>jti</code> once, subject map</td>
+<td>Entra checks issuer, subject, audience of the federated credential</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Payments → ledger over mTLS (SVID) + Txn-Token</td>
+<td>Partner AS issues its own access token</td>
+<td>Entra issues an access token for the reporting API</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ledger: mesh policy (peer) + context policy</td>
+<td>Payments calls partner API</td>
+<td>Workload calls the API</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4752-propagation-designs-against-failures">47.5.2 Propagation designs against failures</h3>
+<p>Figure 47.2 compares four propagation designs.</p>
+<figure class="ifig" id="fig-ch47-propagation" aria-labelledby="fig-ch47-propagation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 47.2</div><div class="ifig-title" id="fig-ch47-propagation-t">Four identity-propagation designs against six distributed failures — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Propagation design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six distributed identity concerns evaluated for four designs: forwarding the user&#x27;s access token, service identity only, token exchange on every hop, and Enterprise One&#x27;s design of transaction tokens with workload identities inside the trust domain and exchange only at the edges. Only the last handles all six."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch47-propagation .controls, #fig-ch47-propagation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch47-propagation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch47-propagation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch47-propagation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch47-propagation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch47-propagation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch47-propagation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch47-propagation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch47-propagation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["A compromised internal service replays what it receives", "A downstream service must know the customer", "Confused deputy: service uses its own privilege for the caller", "A partner receives Enterprise One tokens", "Audit must join all hops of one payment", "Latency and AS dependency per hop"], "opts": [["Forward the user token", [["bad", "The same token works at every API that accepts its audience: replayable."], ["good", "The subject is there."], ["part", "The receiver knows the user, but nothing records which service acted."], ["bad", "The partner holds a token that may work at Enterprise One's APIs."], ["part", "jti joins hops, but intermediate actors are invisible."], ["good", "No extra calls."]]], ["Service identity only", [["part", "No user tokens to steal, but the service's own identity is powerful."], ["bad", "Lost: the ledger cannot tell whose payment this is."], ["bad", "Classic confused deputy: payments acts with its full privilege."], ["part", "Not applicable: partners see only service credentials."], ["bad", "Logs show services, not customers."], ["good", "No extra calls."]]], ["Exchange on every hop", [["part", "Each token is audience-bound to one hop; still a user token per hop."], ["good", "sub preserved; act records the chain."], ["good", "The AS narrows scope per hop."], ["good", "The partner gets its own token via chaining."], ["good", "act chain and jti join the hops."], ["bad", "An AS round-trip on every hop: latency and an availability dependency."]]], ["Txn-Token + SVID, exchange at edges", [["good", "Txn-Tokens are immutable, 60-second, single-request context; user tokens stop at the edge."], ["good", "sub and context in the Txn-Token."], ["good", "Peer check plus context check at every service."], ["good", "Identity chaining at the edge; nothing internal crosses."], ["good", "txn joins every hop; SPIFFE IDs identify each actor."], ["part", "One mint per request at the edge; exchanges only when leaving the domain."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "works"}, "sum": ["works", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch47-propagation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 47.2 — Four identity-propagation designs against six distributed failures. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Forward user token</th>
+<th>Service identity only</th>
+<th>Exchange per hop</th>
+<th>Txn-Token + SVID + exchange at edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compromised internal service replays tokens elsewhere</td>
+<td>Exposed</td>
+<td>Limited</td>
+<td>Limited</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Downstream needs to know the user</td>
+<td>Works</td>
+<td>Lost</td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Confused deputy</td>
+<td>Limited</td>
+<td>Exposed</td>
+<td>Blocked</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Partner receives Enterprise One tokens</td>
+<td>Exposed</td>
+<td>Not applicable</td>
+<td>Blocked</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Audit across hops</td>
+<td>Limited</td>
+<td>Exposed</td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>AS latency on every hop</td>
+<td>None</td>
+<td>None</td>
+<td>High</td>
+<td>Low (edges only)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4753-a-payment-crosses-regions-and-a-partner-a-complete-walkthrough">47.5.3 A payment crosses Regions and a partner: a complete walkthrough</h3>
+<p>A customer pays 2,000 EUR to a new payee at 10:02. The payments service runs in <code>prod-a</code> (Region A); because of a maintenance window, the ledger's write leader is in <code>prod-b</code> (Region B); a partner, FraudScore (an illustrative TB-7 partner), scores new-payee payments (flows AF-04, AF-12, AF-13; decisions AZ-01, AZ-02, AZ-06, AZ-11).</p>
+<ol>
+<li><strong>Entry (C-18, Region A).</strong> The app's DPoP-bound access token is validated at the gateway (Chapter 45). C-18 asks C-17 for a Txn-Token: <code>txn</code> = <code>7f3c…</code> (illustrative), <code>sub</code> = the customer, <code>scope</code> = <code>payments:initiate</code>, <code>rctx</code> with the client and source address, <code>tctx</code> with the payment's amount and payee hash, audience the trust domain, 60-second life.</li>
+<li><strong>Payments service (prod-a).</strong> It authenticates the gateway's SVID over mTLS (mesh policy, AZ-06), verifies the Txn-Token and asks the local C-15 replica (bundle revision 212) whether this customer may pay this payee: permit, subject to a fraud score for new payees.</li>
+<li><strong>Chaining to the partner (C-17 → FraudScore AS).</strong> The payments service requests from C-17 a JWT authorization grant whose audience is FraudScore's AS, carrying the customer's pseudonymous partner identifier (not the internal subject) and the scope <code>score:payment</code>. C-17 checks that the payments service may chain to this partner for this scope. FraudScore's AS validates the grant — issuer trusted, audience exactly itself, <code>jti</code> unused, subject mappable — and issues its own five-minute access token, bound to the payments service's mTLS client certificate.</li>
+<li><strong>Partner call.</strong> The payments service calls FraudScore's API with that token and the payment features; the response is a score of 0.12 (illustrative) and a signed response identifier.</li>
+<li><strong>Cross-Region hop (prod-a → prod-b).</strong> The payments service calls the ledger in <code>prod-b</code> over the mesh. Both clusters share the trust domain <code>prod.enterprise-one.example</code> (nested SPIRE servers), so the ledger authenticates the payments SVID with the same bundle. The Txn-Token travels unchanged; it validates in Region B with keys cached from C-17's JWKS — no call to Region A.</li>
+<li><strong>Ledger decision (prod-b).</strong> The mesh admits the payments service to <code>POST /entries</code> (AZ-06); the ledger's policy checks that the entry's amount and payee hash equal the Txn-Token's <code>tctx</code> (AZ-02). Permit; the entry is posted.</li>
+<li><strong>Records.</strong> Every hop logs <code>txn</code>, subject, peer SPIFFE ID, decision and bundle revision; the partner call logs the grant's <code>jti</code> and FraudScore's response identifier. C-29 joins them on <code>txn</code>.</li>
+<li><strong>Final state.</strong> One payment; no Enterprise One access token left the trust domain; the partner holds a five-minute token for its own API; the Txn-Token expired a minute later.</li>
+</ol>
+<p><strong>Failure branch — the customer's session is revoked mid-flight.</strong> At 10:02:30 C-05 flags the customer's account as taken over and C-03 revokes her sessions; C-30 emits CAEP <code>session-revoked</code>. The BFF and gateway drop the session in seconds (push). The payment already in flight is bounded by the Txn-Token's 60-second life and by the ledger's check that the Txn-Token is fresh; the five-minute DPoP access token on the attacker's phone is refused at the gateway because the gateway is a CAEP receiver and refuses tokens carrying the revoked session's identifier — Enterprise One's access tokens carry the session's <code>sid</code> for this purpose, a deployment choice rather than an RFC 9068 requirement (Chapter 40). The worst case is the sum Table 47.3 predicts: an in-flight request completes; no new one starts.</p>
+<p><strong>Failure branch — Region A is lost.</strong> At 10:05 Region A fails. Tokens and Txn-Tokens issued before the failure still validate in Region B (keys are cached and published in both Regions); new Txn-Tokens are minted by C-17's Region B replica. The JWKS cache's ten-minute bound is the reason key rotation is never performed during a Region failover (Chapter 60 owns the procedure).</p>
+<h2 id="476-failure-modes">47.6 Failure modes</h2>
+<h3 id="4761-operational-failure-modes">47.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key rotation during partition</td>
+<td>Region cannot fetch new JWKS</td>
+<td>Valid tokens refused</td>
+<td>Publish new keys before use; overlap periods; freeze rotation during failover</td>
+</tr>
+<tr>
+<td>Bundle distribution stalls</td>
+<td>Policy server unreachable</td>
+<td>Old policy keeps deciding</td>
+<td>Bundle age metric; fail closed for writes past a maximum age</td>
+</tr>
+<tr>
+<td>Clock skew between Regions</td>
+<td>NTP failure</td>
+<td>Short-lived tokens refused or accepted too long</td>
+<td>Monitored time sync; leeway ≤ 30 s</td>
+</tr>
+<tr>
+<td>Partner AS outage</td>
+<td>Partner failure</td>
+<td>Dependent flows stop</td>
+<td>Timeouts and documented fallback (manual review for new payees)</td>
+</tr>
+<tr>
+<td>Federation trust drift</td>
+<td>Issuer keys or subject format change</td>
+<td>Cross-cloud calls fail</td>
+<td>Monitor federation errors; pin by stable identifiers</td>
+</tr>
+<tr>
+<td>Revocation event loss</td>
+<td>SSF delivery failure</td>
+<td>Sessions outlive revocation until expiry</td>
+<td>Acknowledged delivery, retries, stream health checks (Chapter 40A)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.4 — Operational failure modes of distributed identity.</em></p>
+<h3 id="4762-common-mistakes">47.6.2 Common mistakes</h3>
+<ul>
+<li>Forwarding the customer's access token to every internal service and to partners.</li>
+<li>Trusting <code>X-User</code> headers inside the mesh.</li>
+<li>Cross-cloud trust that accepts any subject from an issuer (any repository, any cluster, any workload).</li>
+<li>Unbounded caches of introspection results or attributes.</li>
+<li>Treating trace IDs as proof of anything.</li>
+<li>A revocation SLO that ignores the longest-lived token on the path.</li>
+</ul>
+<h2 id="477-trade-offs">47.7 Trade-offs</h2>
+<h3 id="4771-decisions">47.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propagation inside the trust domain</td>
+<td>Forward token · service identity · exchange per hop · Txn-Token</td>
+<td>Txn-Token + SVID (default)</td>
+<td>Txn-Token service; draft standard</td>
+</tr>
+<tr>
+<td>Crossing to partners</td>
+<td>Share credentials · exchange · identity chaining</td>
+<td>Identity chaining with sender-constrained partner tokens</td>
+<td>Partner AS integration</td>
+</tr>
+<tr>
+<td>Cross-cloud</td>
+<td>Stored keys · workload identity federation</td>
+<td>Federation, pinned issuer/subject/audience</td>
+<td>Issuer availability; mapping design</td>
+</tr>
+<tr>
+<td>Policy data</td>
+<td>Pushed in bundles · fetched live · in tokens</td>
+<td>Bundles for slow-changing data; live for relationships and money</td>
+<td>Staleness vs dependency</td>
+</tr>
+<tr>
+<td>Token lifetime</td>
+<td>Long + revocation checks · short + no checks</td>
+<td>Short (≤ 5 min) with push revocation for sessions</td>
+<td>Refresh load</td>
+</tr>
+<tr>
+<td>Multi-region validation</td>
+<td>Call home · local keys</td>
+<td>Local keys in both Regions</td>
+<td>Key-distribution discipline</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.5 — Distributed identity decisions.</em></p>
+<h3 id="4772-comparison-with-alternatives">47.7.2 Comparison with alternatives</h3>
+<p>A service mesh alone provides peer identity and coarse policy but no request context (Chapter 36). An API gateway at every internal boundary centralises checks but adds hops and a single point of failure. Shared session stores across services recreate the monolith's session at network scale and its blast radius with it. GNAP (RFC 9635) offers a different delegation model but has no deployment base at Enterprise One's scale (Chapter 15).</p>
+<h3 id="4773-when-not-to-use-it">47.7.3 When not to use it</h3>
+<ul>
+<li><strong>Token exchange on every internal hop.</strong> Inside one trust domain use Txn-Tokens and SVIDs; an AS round-trip per hop adds latency and an availability dependency without adding authority information.</li>
+<li><strong>Transaction tokens across organisations.</strong> They are scoped to one trust domain; use identity chaining (RFC 8693 + JWT authorization grant) with the partner's own AS.</li>
+<li><strong>Workload identity federation that trusts a whole issuer.</strong> Pin subjects (repository and environment, namespace and service account, SPIFFE ID); if you cannot, use a dedicated issuer or keep the integration out of production.</li>
+<li><strong>Multi-cloud for its own sake.</strong> Every additional cloud is a new identity plane with its own policies and logs; when one cloud meets the need, federation to SaaS APIs is cheaper than running workloads in a second cloud.</li>
+<li><strong>Long-lived tokens with distributed revocation lists.</strong> A revocation list replicated to every service is a consistency problem you created; prefer short-lived tokens plus push revocation for sessions.</li>
+</ul>
+<h2 id="478-production-reality">47.8 Production reality</h2>
+<h3 id="4781-architecture-at-enterprise-one">47.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Inside <code>prod.enterprise-one.example</code>:</strong> SVIDs (1 h) over mTLS; Txn-Tokens (60 s) minted at the edge by C-17; C-15 replicas with signed bundles (60 s polling); OpenFGA for relationships.</li>
+<li><strong>Partners:</strong> identity chaining via C-17 with each partner's AS where supported; otherwise client credentials at C-07 with mTLS-bound tokens (AF-13; Chapter 34). No Enterprise One tokens leave the trust domain.</li>
+<li><strong>AWS accounts:</strong> EKS Pod Identity and session tags; SCPs and permission boundaries (Chapter 33). External-ID conditions on the few third-party roles.</li>
+<li><strong>Other clouds and SaaS APIs:</strong> workload identity federation from SPIRE JWT-SVIDs, pinned per SPIFFE ID; Entra for Microsoft-hosted APIs.</li>
+<li><strong>Signals:</strong> C-30 streams to the gateway, BFFs, access proxy and SaaS tenants.</li>
+</ul>
+<h3 id="4782-operations-and-monitoring">47.8.2 Operations and monitoring</h3>
+<p>Metrics: worst-case revocation delay measured weekly by a synthetic leaver (target ≤ 1 min for sessions, ≤ 15 min for everything); bundle age per replica; JWKS cache misses on unknown <code>kid</code>; Txn-Token verification failures by service; federation token exchanges by subject (an unknown subject is an incident); share of internal requests carrying a valid Txn-Token (target 100%); cross-Region validation errors during failover tests.</p>
+<h2 id="479-security">47.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Tokens and Txn-Tokens in flight; signing keys and trust bundles; federation configurations; policy bundles</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker in one compromised service; malicious or compromised partner or integration; insider with cloud console access</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Internal service APIs; token-exchange endpoints; federation trust configurations; integrations holding OAuth tokens</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 runtime; TB-5 accounts; TB-7 partners; cloud-to-cloud federation</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Token replay from a compromised service (Spoofing); confused deputy across accounts (Elevation of privilege); forged context headers (Tampering); over-broad federation (Spoofing); stolen integration tokens used for bulk export (Information disclosure — Section 47.10.3); stale-cache use after revocation (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Per-hop audience; Txn-Tokens; peer authentication; external IDs and source conditions; pinned federation subjects; short lifetimes; push revocation</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Unknown federation subjects; Txn-Token verification failures; bulk export from integration identities; revocation-delay probes (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke integration tokens and client registrations; rotate signing keys; tighten federation; replay audit by <code>txn</code> (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 47.6 — Distributed identity threat model.</em></p>
+<h2 id="4710-practice">47.10 Practice</h2>
+<h3 id="47101-practical-implementation">47.10.1 Practical implementation</h3>
+<p>There is no dedicated laboratory for this chapter. The mechanisms are in earlier labs: Txn-Token propagation over SVID mTLS (Lab 23), token exchange and identity chaining between two authorization servers (Lab 50), a PDP with signed bundles and fail modes (Lab 15), and SSF event delivery (Lab 39).</p>
+<h3 id="47102-exercises">47.10.2 Exercises</h3>
+<ol>
+<li>Combine Labs 23 and 50: a service receives a Txn-Token, then chains to Lab 50's AS B for a partner call. Assert that the partner never receives the Txn-Token or the user's access token.</li>
+<li>Fill in Table 47.3 for a request path you know, and compute its worst-case revocation delay.</li>
+<li>Write a Google Cloud attribute condition and an Entra federated credential that each accept exactly one GitHub Actions environment (or one SPIFFE ID) and nothing else.</li>
+<li>Extend Lab 15's PDP to log bundle revisions and write a script that replays a logged decision.</li>
+<li>Design a synthetic-leaver test that measures revocation propagation across both Regions.</li>
+</ol>
+<h3 id="47103-investigation">47.10.3 Investigation</h3>
+<p>Google Threat Intelligence Group and Mandiant attributed to UNC6395 a campaign that, from 8 August 2025 until at least 18 August, used compromised OAuth tokens associated with the Salesloft Drift integration to access customers' Salesforce instances, export data from objects such as Cases, Accounts, Users and Opportunities, and search it for further credentials such as AWS access keys, passwords and Snowflake-related access tokens; on 20 August Salesloft, with Salesforce, revoked all active access and refresh tokens for the Drift application, and on 28 August GTIG stated that the compromise was not exclusive to the Salesforce integration and advised treating every token stored in or connected to the Drift platform as potentially compromised. GTIG was also reported to be aware of more than 700 potentially affected organisations (secondary sources; the advisory itself gives no number). Analyse: where the integration's tokens sat in Table 47.2's terms (a third party holding long-lived delegated tokens to many organisations); what bounded the damage and what did not (revocation was a single global action, but only on 20 August, twelve days after the activity began); which controls from Sections 47.4.2–47.4.8 would have reduced the blast radius (sender-constrained tokens bound to the integration's infrastructure, per-customer token isolation, short-lived tokens obtained by exchange, IP restrictions, bulk-export detection on integration identities); and why secrets found inside exported business data turned one breach into many.</p>
+<h3 id="47104-architecture-challenge">47.10.4 Architecture challenge</h3>
+<p>Enterprise One acquires a lending company that runs on Google Cloud with its own Okta tenant and wants a customer to see loans and accounts in one app within six months. Design the identity integration: which side is the customer IdP; how services in each cloud call each other (federation, chaining, or Txn-Tokens across a joint trust domain); how policies and relationship data are shared; how revocation propagates in both directions; and how audit records are joined.</p>
+<h3 id="47105-review-questions">47.10.5 Review questions</h3>
+<ol>
+<li>What two identities does a receiving service check, and why both?</li>
+<li>Why should a Txn-Token not cross into a partner's domain?</li>
+<li>What does the AWS external ID prevent?</li>
+<li>Name four caches on a request path and the revocation each delays.</li>
+<li>Why is a trace ID not an audit identifier?</li>
+<li>What must a workload identity federation configuration pin?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Identity is part of the request: authenticate the peer, verify the context, at every hop.</li>
+<li>Derive authority per hop — Txn-Tokens inside the trust domain, exchange and chaining across domains — never forward a user token everywhere.</li>
+<li>Cross accounts and clouds with federation pinned to issuer, subject and audience; no stored keys.</li>
+<li>Every cache is a revocation delay: list them, bound them, and measure the sum.</li>
+<li>Push revocation for sessions, short lifetimes for everything else; fail closed where staleness is unacceptable.</li>
+<li>Correlate audit on verified identifiers (<code>txn</code>, <code>jti</code>, <code>act</code>, SPIFFE IDs), not on trace IDs.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>draft-ietf-oauth-transaction-tokens-11 and draft-ietf-oauth-identity-chaining-17 (work in progress).</li>
+<li>AWS IAM User Guide, <em>The confused deputy problem</em>.</li>
+<li>Google Cloud, <em>Workload Identity Federation</em>; Microsoft Learn, <em>Workload identity federation</em>.</li>
+<li>Google Threat Intelligence Group, <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em>, August 2025 (updated 28 August 2025).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>RFC 8693, <em>OAuth 2.0 Token Exchange</em>, January 2020 [RFC8693].</li>
+<li>IETF, <em>Transaction Tokens</em>, draft-ietf-oauth-transaction-tokens-11, July 2026, work in progress [I-D.oauth-transaction-tokens].</li>
+<li>IETF, <em>OAuth Identity and Authorization Chaining Across Domains</em>, draft-ietf-oauth-identity-chaining-17, July 2026, in RFC Editor queue [I-D.oauth-identity-chaining].</li>
+<li>AWS, <em>The confused deputy problem</em>, IAM User Guide, accessed 2026-11-23 [AWS-CONFUSED-DEPUTY].</li>
+<li>Google Cloud, <em>Workload Identity Federation</em>, accessed 2026-11-23 [GCP-WIF].</li>
+<li>Microsoft, <em>Workload identity federation</em>, Microsoft Learn, accessed 2026-11-23 [MS-WIF].</li>
+<li>Google Threat Intelligence Group, <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em>, cloud.google.com threat-intelligence blog, August 2025, updated 28 August 2025, accessed 2026-11-23 [GTIG-SALESLOFT-2025].</li>
+<li>Cloud Security Alliance (republishing Darktrace), <em>Unpacking the Salesloft Incident</em>, accessed 2026-11-23, citing Google Threat Intelligence Group [CSA-SALESLOFT-2025].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch46.html">← Chapter 46</a><a href="ch48.html">Chapter 48 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#471-why">47.1 Why</a><a href="#472-foundations">47.2 Foundations</a><a href="#473-mental-models">47.3 Mental models</a><a href="#474-mechanics">47.4 Mechanics</a><a href="#475-end-to-end-flows">47.5 End-to-end flows</a><a href="#476-failure-modes">47.6 Failure modes</a><a href="#477-trade-offs">47.7 Trade-offs</a><a href="#478-production-reality">47.8 Production reality</a><a href="#479-security">47.9 Security</a><a href="#4710-practice">47.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

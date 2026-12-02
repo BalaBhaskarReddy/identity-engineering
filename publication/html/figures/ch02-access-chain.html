@@ -1,0 +1,90 @@
+<figure class="ifig" id="fig-ch02-chain" aria-labelledby="fig-ch02-chain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 2.1</div><div class="ifig-title" id="fig-ch02-chain-t">The access chain — follow one payment approval, then remove a link</div></div>
+    <div class="controls"><button class="btn primary" type="button" data-act="play">Follow the request</button></div>
+  </div>
+  <div class="ifig-body">
+    <ol class="chain" aria-label="Five functions of the access chain"></ol>
+    <div class="controls breakrow" role="group" aria-label="Remove one link from the chain">
+      <span class="note" style="margin:0 6px 0 0">Remove a link:</span>
+    </div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch02-chain .chain { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; position: relative; }
+    @media (max-width: 760px) { #fig-ch02-chain .chain { grid-template-columns: 1fr; } }
+    #fig-ch02-chain .chain li { margin: 0; border: 1.5px solid var(--rule); border-radius: 10px; padding: 10px 10px 12px; background: var(--paper); position: relative;
+      transition: border-color 0.3s, background 0.3s, opacity 0.3s, transform 0.3s; font-size: 13px; line-height: 1.35; }
+    #fig-ch02-chain .chain li .n { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    #fig-ch02-chain .chain li .h { font-weight: 600; font-size: 14.5px; margin: 2px 0 4px; }
+    #fig-ch02-chain .chain li .q { color: var(--muted); }
+    #fig-ch02-chain .chain li .a { margin-top: 6px; font-family: var(--font-mono); font-size: 11.5px; }
+    #fig-ch02-chain .chain li.on { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+    #fig-ch02-chain .chain li.done { border-color: var(--accent); }
+    #fig-ch02-chain .chain li.gone { opacity: 0.35; border-style: dashed; border-color: var(--warn); }
+    #fig-ch02-chain .chain li.gone::after { content: "removed"; position: absolute; top: 8px; right: 8px; font-size: 10.5px; color: var(--warn); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch02-chain"), B = window.Book;
+    var L = [
+      { h: "Identification", q: "Who is claiming to act?", a: "claimed: asha@enterprise-one.example", c: "Workforce directory (C-01, C-02)",
+        d: "Asha presents an identifier. The directory resolves it to one principal, internal subject u-1001. Nothing has been proven yet.",
+        x: "With no identification, every request is anonymous. There is no subject to authenticate, authorize or hold accountable, so the approval endpoint is effectively public." },
+      { h: "Authentication", q: "Is the claimant really that principal?", a: "AAL3 · amr: pwd, hwk · 09:02Z", c: "Workforce IdP with hardware key (C-01, C-08)",
+        d: "Asha proves two distinct factors: her password and a phishing-resistant hardware security key bound to her account. The result is an event: subject, strength (AAL3), methods and time.",
+        x: "With no authentication, the claim is believed. Anyone who types Asha's identifier, or sends a header saying they are Asha, becomes Asha. This is spoofing." },
+      { h: "Authorization", q: "May this principal do this, here, now?", a: "permit · payments-policy/2026-11-12.2", c: "Policy decision point (C-15) with the payment record",
+        d: "The PDP evaluates role payments-approver and reads the payment record itself, not the request: Ravi initiated pay-77, so separation of duties holds, and the stored amount of 25,000 needs AAL3. Decision: permit.",
+        x: "With no authorization, every authenticated employee can approve, including Ravi approving his own payment. Authentication without authorization is elevation of privilege." },
+      { h: "Enforcement", q: "Is the decision applied to this request?", a: "PEP: access proxy + payments service", c: "Identity-aware proxy (C-19) and payments service",
+        d: "The enforcement point sits in the only path to the operation (complete mediation), applies the decision and fails closed if any step errors.",
+        x: "With no enforcement, the decision exists but is not applied. A caller who reaches the payments service directly, around the gateway, approves anyway. Decisions without enforcement are policy theatre." },
+      { h: "Accountability", q: "Can we later prove who did what?", a: "audit #4812 · chain head anchored", c: "Identity telemetry pipeline (C-38, C-29)",
+        d: "The record names subject, actor, authentication strength, decision, policy version and time, in a hash-chained log whose head is anchored outside the operators' control. Asha's approval is attributable.",
+        x: "With no accountability, the payment goes through but no one can show who approved it. Asha can deny it, insiders can act unseen, and audit obligations such as PCI DSS logging cannot be met." }
+    ];
+    var chain = root.querySelector(".chain"), panel = root.querySelector(".panel"), brk = root.querySelector(".breakrow");
+    var items = L.map(function (l, i) {
+      var li = document.createElement("li");
+      li.innerHTML = "<div class='n'>" + (i + 1) + "</div><div class='h'>" + l.h + "</div><div class='q'>" + l.q + "</div><div class='a'>" + l.a + "</div>";
+      chain.appendChild(li); return li;
+    });
+    var removed = -1, timer = null, playBtn = root.querySelector("[data-act=play]");
+    var none = document.createElement("button"); none.className = "btn"; none.type = "button"; none.textContent = "None"; none.setAttribute("aria-pressed", "true");
+    brk.appendChild(none);
+    var bb = L.map(function (l, i) {
+      var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = l.h; b.setAttribute("aria-pressed", "false");
+      b.onclick = function () { setRemoved(i); }; brk.appendChild(b); return b;
+    });
+    none.onclick = function () { setRemoved(-1); };
+    function setRemoved(i) {
+      stop(); removed = i;
+      none.setAttribute("aria-pressed", i === -1 ? "true" : "false");
+      bb.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      items.forEach(function (li, k) { li.classList.remove("on", "done"); li.classList.toggle("gone", k === i); });
+      if (i === -1) rest();
+      else panel.innerHTML = "<span class='k'>Without " + L[i].h.toLowerCase() + "</span>" + L[i].x;
+    }
+    function rest() {
+      panel.innerHTML = "<span class='k'>Scenario</span>Asha, a payments approver at Enterprise One, approves payment pay-77 for 25,000 that Ravi initiated. " +
+        "Five distinct functions must each succeed. Press <strong>Follow the request</strong>, or remove one link to see what breaks.";
+    }
+    function show(i) {
+      items.forEach(function (li, k) { li.classList.toggle("on", k === i); li.classList.toggle("done", k < i && k !== removed); });
+      if (i === removed) panel.innerHTML = "<span class='k'>" + (i + 1) + " · " + L[i].h + " — removed</span>" + L[i].x;
+      else panel.innerHTML = "<span class='k'>" + (i + 1) + " · " + L[i].h + " · " + L[i].c + "</span>" + L[i].d;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = "Follow the request"; }
+    playBtn.onclick = function () {
+      if (timer) { stop(); return; }
+      var i = 0; show(0); playBtn.textContent = "Pause";
+      timer = setInterval(function () {
+        i++; if (i < L.length) { show(i); if (i === removed) stop(); }
+        else { stop(); playBtn.textContent = "Follow again"; }
+      }, B.reducedMotion() ? 3500 : 2600);
+    };
+    rest();
+  })();
+  </script>
+</figure>

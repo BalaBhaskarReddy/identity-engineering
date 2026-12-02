@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13 — OAuth 2.0 Architecture and Fundamentals — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html" aria-current="page"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 13 — OAuth 2.0 Architecture and Fundamentals</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>OAuth 2.0 answers one question: how can a piece of software obtain limited access to an API on behalf of someone, without being given that person's password? Its answer — an authorization server that issues access tokens to clients, which present them to resource servers — now underpins API security, mobile apps, single-page applications, partner integrations, machine-to-machine calls and, in 2026, AI agents calling tools. It is a <em>framework</em> for delegated authorization, not an authentication protocol; OpenID Connect (Chapter 16) adds authentication on top.</p>
+<p>This chapter explains the four roles, the grants (authorization code, client credentials, device authorization, refresh), scopes and resources, access and refresh tokens, client registration and client authentication, authorization server metadata, and the token lifecycle. Chapter 14 hardens what is built here; Chapter 15 adds the advanced capabilities. Lab 05 implements an authorization server, a resource server and a client in-process.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Name OAuth's four roles and the trust each places in the others.</li>
+<li>Trace the authorization code flow with PKCE message by message, and say what each parameter protects.</li>
+<li>Choose the right grant for a client: authorization code, client credentials, device authorization, or an extension grant.</li>
+<li>Distinguish public from confidential clients and explain how each authenticates (or cannot).</li>
+<li>Explain access and refresh token lifecycles, including rotation and reuse detection.</li>
+<li>Explain why OAuth is delegation, not authentication.</li>
+</ol>
+<h2 id="131-why">13.1 Why</h2>
+<h3 id="1311-historical-background">13.1.1 Historical background</h3>
+<p>In the mid-2000s, web applications that wanted a user's data elsewhere — contacts, photos — asked for the user's password and logged in as them (the "password anti-pattern"). OAuth 1.0 emerged from a 2007 community effort and was published by the IETF as RFC 5849 (Informational, April 2010). It worked, but required clients to sign every request with a bespoke canonicalization, which developers found error-prone.</p>
+<p>OAuth 2.0 (RFC 6749, with bearer token usage in RFC 6750, both Proposed Standards, October 2012) replaced per-request signatures with TLS and bearer tokens and separated the authorization server from the resource server. It traded cryptographic simplicity for flexibility: many grants, optional features and few mandatory security mechanisms. A decade of attacks followed, and the security guidance accumulated in separate documents — PKCE (RFC 7636, 2015), the OAuth Security Best Current Practice (RFC 9700, BCP 240, January 2025), and OAuth 2.1, an Internet-Draft that consolidates them; revision -17 was dated 31 October 2026 and was still a working-group document, not yet sent to the IESG. Chapter 14 covers that history.</p>
+<h3 id="1312-problems-being-solved">13.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Delegation without password sharing</strong>: the user authenticates only to the authorization server; the client receives a token, never the password.</li>
+<li><strong>Limited access</strong>: scopes and resource indicators restrict what a token allows; tokens expire.</li>
+<li><strong>Revocable access</strong>: the user or the organisation can withdraw a client's access without changing the password.</li>
+<li><strong>Separation of concerns</strong>: one authorization server serves many APIs; APIs validate tokens instead of handling credentials.</li>
+<li><strong>Non-browser and non-human clients</strong>: devices without keyboards and services without users obtain tokens through dedicated grants.</li>
+</ul>
+<h2 id="132-foundations">13.2 Foundations</h2>
+<h3 id="1321-where-this-sits">13.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch13-where" aria-labelledby="fig-ch13-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 13.0</div><div class="ifig-title" id="fig-ch13-where-t">Where OAuth 2.0 sits in the authorization decision and enforcement architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where OAuth 2.0 sits in the authorization decision and enforcement architecture. Canonical diagram CD-5 (Authorization decision and enforcement architecture) with these components highlighted: Authorization server (C-03 · C-07); Caller (principal); Token exchange / TTS (C-17); API gateway (C-18); Service (resource server); Policy decision (C-15)."><defs><marker id="ch13-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch13-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PEPS"><rect x="208" y="16.8" width="154" height="406.5" rx="12"/><text x="220" y="33.8"><tspan x="220" dy="0">Policy</tspan><tspan x="220" dy="13">enforcement</tspan><tspan x="220" dy="13">points</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="410" y="22" width="160" height="251.2" rx="12"/><text x="422" y="39"><tspan x="422" dy="0">Authorization</tspan><tspan x="422" dy="13">platform</tspan></text></g><g class="gf-g" data-id="PIPS"><rect x="624" y="36.8" width="152" height="346.5" rx="12"/><text x="636" y="53.8"><tspan x="636" dy="0">Policy</tspan><tspan x="636" dy="13">information</tspan><tspan x="636" dy="13">points</tspan></text></g><g class="gf-e solid hl" data-id="C-03&gt;P-CALLER" data-from="C-03" data-to="P-CALLER" style="--d:210ms"><path d="M90,119 L90,218.8" marker-end="url(#ch13-where-a)"/><text x="90" y="169" text-anchor="middle">access token</text></g><g class="gf-e solid hl" data-id="P-CALLER&gt;C-18" data-from="P-CALLER" data-to="C-18" style="--d:210ms"><path d="M155,232 L177,232 Q185,232 185,224 L185,173 Q185,165 193,165 L220,165" marker-end="url(#ch13-where-a)"/><text x="185" y="204" text-anchor="middle">request + token</text></g><g class="gf-e solid hl" data-id="C-17&gt;P-CALLER" data-from="C-17" data-to="P-CALLER" style="--d:420ms"><path d="M90,361 L90,261.2" marker-end="url(#ch13-where-a)"/><text x="90" y="319" text-anchor="middle">narrowed token</text></g><g class="gf-e solid" data-id="C-19&gt;C-15" data-from="C-19" data-to="C-15" style="--d:280ms"><path d="M350,90 L376,90 Q384,90 384,98 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid hl" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:280ms"><path d="M350,165 L376,165 Q384,165 384,173 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;C-15" data-from="C-21" data-to="C-15" style="--d:280ms"><path d="M350,240 L384,240 L384,240 L422,240" marker-end="url(#ch13-where-a)"/><text x="402" y="234" text-anchor="middle">AuthZEN</text></g><g class="gf-e solid hl" data-id="SVC&gt;C-15" data-from="SVC" data-to="C-15" style="--d:350ms"><path d="M350,315 L376,315 Q384,315 384,307 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;C-15" data-from="C-34" data-to="C-15" style="--d:455ms"><path d="M350,390 L376,390 Q384,390 384,382 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:280ms"><path d="M490,119 L490,218.8" marker-end="url(#ch13-where-a)"/><text x="490" y="169" text-anchor="middle">signed bundles</text></g><g class="gf-e solid" data-id="C-11&gt;C-15" data-from="C-11" data-to="C-15" style="--d:280ms"><path d="M636,110 L608,110 Q600,110 600,118 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-16&gt;C-15" data-from="C-16" data-to="C-15" style="--d:280ms"><path d="M636,190 L608,190 Q600,190 600,198 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-05&gt;C-15" data-from="C-05" data-to="C-15" style="--d:315ms"><path d="M636,270 L608,270 Q600,270 600,262 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch13-where-a)"/><text x="600" y="304" text-anchor="middle">attributes</text></g><g class="gf-e solid" data-id="SOR&gt;C-15" data-from="SOR" data-to="C-15" style="--d:385ms"><path d="M636,350 L608,350 Q600,350 600,342 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch13-where-a)"/></g><g class="gf-e solid" data-id="C-15&gt;C-38" data-from="C-15" data-to="C-38" style="--d:490ms"><path d="M490,261.2 L490,378.8" marker-end="url(#ch13-where-a)"/><text x="490" y="334" text-anchor="middle">decisions</text></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:525ms"><path d="M490,421.2 L490,458.8" marker-end="url(#ch13-where-a)"/></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Authorization server (C-03 · C-07): Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)." style="--d:0ms"><rect class="gf-box" x="25" y="61" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="79.5" text-anchor="middle">Authorization</text><text class="gf-t" x="90" y="95" text-anchor="middle">server</text><text class="gf-id" x="90" y="111" text-anchor="middle">C-03 · C-07</text></g><g class="gf-n L-principal hl" data-id="P-CALLER" tabindex="0" role="button" aria-label="Caller (principal): A user&#x27;s client, a workload or an agent presenting a token." style="--d:210ms"><rect class="gf-box" x="25" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="237.2" text-anchor="middle">Caller</text><text class="gf-id" x="90" y="253.2" text-anchor="middle">principal</text></g><g class="gf-n L-idp hl" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange / TTS (C-17): Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)." style="--d:420ms"><rect class="gf-box" x="25" y="361" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="362" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="379.5" text-anchor="middle">Token exchange /</text><text class="gf-t" x="90" y="395" text-anchor="middle">TTS</text><text class="gf-id" x="90" y="411" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Workforce PEP for web applications (AZ-04, AZ-13)." style="--d:35ms"><rect class="gf-box" x="220" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="87.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="285" y="103.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse admission: token, audience, scope, client (AZ-01). Fails closed." style="--d:140ms"><rect class="gf-box" x="220" y="143.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="162.2" text-anchor="middle">API gateway</text><text class="gf-id" x="285" y="178.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Service-to-service policy on SPIFFE IDs (AZ-06)." style="--d:245ms"><rect class="gf-box" x="220" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="237.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="285" y="253.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="SVC" tabindex="0" role="button" aria-label="Service (resource server): Object-level business authorization (AZ-02) and data filtering." style="--d:350ms"><rect class="gf-box" x="220" y="293.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="294.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="312.2" text-anchor="middle">Service</text><text class="gf-id" x="285" y="328.2" text-anchor="middle">resource server</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool invocation (AZ-09); human approval for high-risk actions." style="--d:455ms"><rect class="gf-box" x="220" y="368.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="369.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="387.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="285" y="403.2" text-anchor="middle">C-34</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy administration (C-14): PAP: policy repository, review, tests and signed bundles (Ch 25)." style="--d:70ms"><rect class="gf-box" x="422" y="61" width="136" height="58" rx="8"/><rect class="gf-bar" x="423" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="490" y="79.5" text-anchor="middle">Policy</text><text class="gf-t" x="490" y="95" text-anchor="middle">administration</text><text class="gf-id" x="490" y="111" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations." style="--d:280ms"><rect class="gf-box" x="422" y="218.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="237.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="490" y="253.2" text-anchor="middle">C-15</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Roles, groups and entitlements (PIP)." style="--d:105ms"><rect class="gf-box" x="636" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="107.2" text-anchor="middle">IGA</text><text class="gf-id" x="700" y="123.2" text-anchor="middle">C-11</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)." style="--d:175ms"><rect class="gf-box" x="636" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="187.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="700" y="203.2" text-anchor="middle">C-16</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Session and transaction risk (PIP)." style="--d:315ms"><rect class="gf-box" x="636" y="248.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="249.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="267.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="700" y="283.2" text-anchor="middle">C-05</text></g><g class="gf-n L-enforce" data-id="SOR" tabindex="0" role="button" aria-label="Systems of record (PIP): Account ownership, classification, amounts (PIP)." style="--d:385ms"><rect class="gf-box" x="636" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="347.2" text-anchor="middle">Systems of record</text><text class="gf-id" x="700" y="363.2" text-anchor="middle">PIP</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Decision log (C-38): Logging pipeline: every decision with inputs and policy version." style="--d:490ms"><rect class="gf-box" x="422" y="378.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="397.2" text-anchor="middle">Decision log</text><text class="gf-id" x="490" y="413.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects denial spikes, unusual permits and policy drift." style="--d:525ms"><rect class="gf-box" x="422" y="458.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="459.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="477.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="490" y="493.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Authorization server</td><td>C-03</td><td>Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners). In this chapter: Authorization server: authorization and token endpoints, refresh-token families (Section 13.5.2).</td><td>→ P-CALLER (access token)</td></tr><tr><td>Caller</td><td>P-CALLER</td><td>A user&#x27;s client, a workload or an agent presenting a token. In this chapter: The OAuth client: mobile app (public), web BFF (confidential), partner system (C-07, AF-13).</td><td>← C-03; → C-18 (request + token); ← C-17</td></tr><tr><td>Token exchange / TTS</td><td>C-17</td><td>Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30). In this chapter: Token exchange for agents and service chains (Chapter 15).</td><td>→ P-CALLER (narrowed token)</td></tr><tr><td>API gateway</td><td>C-18</td><td>Coarse admission: token, audience, scope, client (AZ-01). Fails closed. In this chapter: Resource-server front door: validates tokens and enforces coarse scope and audience (AZ-01).</td><td>← P-CALLER; → C-15</td></tr><tr><td>Service</td><td>SVC</td><td>Object-level business authorization (AZ-02) and data filtering.</td><td>→ C-15</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations.</td><td>← C-19; ← C-18; ← C-21; ← SVC; ← C-34; ← C-14; ← C-11; ← C-16; ← C-05; ← SOR; → C-38 (decisions)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch13-where", {"nodes": {"C-03": {"t": "Authorization server", "s": "C-03 · C-07", "d": "Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners). In this chapter: Authorization server: authorization and token endpoints, refresh-token families (Section 13.5.2)."}, "P-CALLER": {"t": "Caller", "s": "principal", "d": "A user's client, a workload or an agent presenting a token. In this chapter: The OAuth client: mobile app (public), web BFF (confidential), partner system (C-07, AF-13)."}, "C-17": {"t": "Token exchange / TTS", "s": "C-17", "d": "Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30). In this chapter: Token exchange for agents and service chains (Chapter 15)."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Workforce PEP for web applications (AZ-04, AZ-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse admission: token, audience, scope, client (AZ-01). Fails closed. In this chapter: Resource-server front door: validates tokens and enforces coarse scope and audience (AZ-01)."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Service-to-service policy on SPIFFE IDs (AZ-06)."}, "SVC": {"t": "Service", "s": "resource server", "d": "Object-level business authorization (AZ-02) and data filtering."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool invocation (AZ-09); human approval for high-risk actions."}, "C-14": {"t": "Policy administration", "s": "C-14", "d": "PAP: policy repository, review, tests and signed bundles (Ch 25)."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Roles, groups and entitlements (PIP)."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Session and transaction risk (PIP)."}, "SOR": {"t": "Systems of record", "s": "PIP", "d": "Account ownership, classification, amounts (PIP)."}, "C-38": {"t": "Decision log", "s": "C-38", "d": "Logging pipeline: every decision with inputs and policy version."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects denial spikes, unusual permits and policy drift."}}, "edges": [["C-03>P-CALLER", "C-03", "P-CALLER", "access token"], ["P-CALLER>C-18", "P-CALLER", "C-18", "request + token"], ["C-17>P-CALLER", "C-17", "P-CALLER", "narrowed token"], ["C-19>C-15", "C-19", "C-15", ""], ["C-18>C-15", "C-18", "C-15", ""], ["C-21>C-15", "C-21", "C-15", "AuthZEN"], ["SVC>C-15", "SVC", "C-15", ""], ["C-34>C-15", "C-34", "C-15", ""], ["C-14>C-15", "C-14", "C-15", "signed bundles"], ["C-11>C-15", "C-11", "C-15", ""], ["C-16>C-15", "C-16", "C-15", ""], ["C-05>C-15", "C-05", "C-15", "attributes"], ["SOR>C-15", "SOR", "C-15", ""], ["C-15>C-38", "C-15", "C-38", "decisions"], ["C-38>C-29", "C-38", "C-29", ""]], "intro": "<strong>CD-5 · Authorization decision and enforcement architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch13-where-a", "markerHl": "ch13-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 13.0 — Where OAuth 2.0 sits in the authorization decision and enforcement architecture (CD-5).</em></p>
+<p>Figure 13.0 places OAuth where it belongs: at the entrance to the authorization architecture, not inside it. The authorization server — the customer IdP C-03 for customer apps, the M2M authorization server C-07 for partner systems across TB-7 — issues access tokens to a client (the caller) after the resource owner's consent or the client's own authentication, across TB-1 (Chapter 14 hardens that boundary). The client presents the token across TB-3 to the API gateway C-18, which validates it (Chapter 12A) and enforces the coarse decision AZ-01: valid token, right audience, right scope, known client (Chapter 45). The fine-grained decision — may this customer pay from this account — is not OAuth's: the service asks the policy decision service C-15 (AZ-02, Chapters 26, 27), using the token's claims only as inputs. Upstream, the user's authentication is Part II and OpenID Connect (Chapter 16) adds the identity layer OAuth lacks; sideways, token exchange at C-17 (Chapter 15) re-issues tokens for agents and service chains. Workload-to-workload calls inside TB-4 mostly do not use OAuth at all (Part V).</p>
+<h3 id="1322-before-you-read">13.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 2</strong> — authentication versus authorization, and the principal acting versus the principal on whose behalf.</li>
+<li><strong>Chapter 10</strong> — sessions, cookies and the browser as an untrusted courier.</li>
+<li><strong>Chapter 12A</strong> — JWT access tokens and their validation (Section 12A.4.6).</li>
+</ul>
+<h3 id="1323-key-terms">13.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource owner</td>
+<td>The entity that can grant access to a protected resource, usually the end user</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Software requesting access on the resource owner's behalf (or its own)</td>
+</tr>
+<tr>
+<td>Authorization server (AS)</td>
+<td>Authenticates the resource owner, obtains consent, issues tokens</td>
+</tr>
+<tr>
+<td>Resource server (RS)</td>
+<td>Hosts the protected API; accepts and validates access tokens</td>
+</tr>
+<tr>
+<td>Grant</td>
+<td>The credential a client exchanges for tokens (code, client credentials, device code, refresh token)</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>A string naming a permission the client requests (<code>accounts:read</code>)</td>
+</tr>
+<tr>
+<td>Access token / refresh token</td>
+<td>Credential for the RS / credential for obtaining new access tokens from the AS</td>
+</tr>
+<tr>
+<td>Public / confidential client</td>
+<td>Cannot keep a credential secret (mobile, SPA) / can (server-side)</td>
+</tr>
+<tr>
+<td>Redirect URI</td>
+<td>Where the AS sends the browser back with the authorization response</td>
+</tr>
+<tr>
+<td>PKCE</td>
+<td>Proof Key for Code Exchange: binds the code to the client instance that requested it</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 13.1 — Key terms — OAuth 2.0 Architecture and Fundamentals.</em></p>
+<h2 id="133-mental-models">13.3 Mental models</h2>
+<h3 id="1331-a-valet-key-not-a-master-key">13.3.1 A valet key, not a master key</h3>
+<p>OAuth gives the client a key that opens some doors for some time — not the owner's identity. The client can do what the token allows; it cannot become the user.</p>
+<p><strong>Rule:</strong> request the narrowest scope and audience, and expire tokens quickly.</p>
+<h3 id="1332-front-channel-for-consent-back-channel-for-tokens">13.3.2 Front channel for consent, back channel for tokens</h3>
+<p>The browser carries only short-lived, single-use artifacts (the authorization request and the code). Tokens travel on a direct TLS connection between client and AS.</p>
+<p><strong>Rule:</strong> nothing in the front channel should be valuable to whoever steals it; anything valuable travels in the back channel.</p>
+<h3 id="1333-the-authorization-server-is-the-only-party-that-knows-everything">13.3.3 The authorization server is the only party that knows everything</h3>
+<p>The RS sees a token, the client sees a code and tokens, the user sees a consent screen. Only the AS knows which user, which client, which consent and which grant produced a token.</p>
+<p><strong>Rule:</strong> decisions about issuing, refreshing and revoking belong at the AS; resource servers validate and authorize requests, nothing more.</p>
+<h3 id="1334-oauth-is-delegation-not-authentication">13.3.4 OAuth is delegation, not authentication</h3>
+<p>An access token tells an API that <em>a client</em> may act; it is not proof to the client of <em>who the user is</em>. A client that logs users in with an access token can be fooled by a token issued to another client.</p>
+<p><strong>Rule:</strong> to authenticate users, use OpenID Connect and validate an ID token (Chapter 16).</p>
+<h2 id="134-mechanics">13.4 Mechanics</h2>
+<h3 id="1341-architecture-and-roles">13.4.1 Architecture and roles</h3>
+<p>Figure 13.1 shows the four roles and the channels between them, with Enterprise One's components.</p>
+<figure class="ifig gf-fig" id="fig-ch13-mmd-1" aria-labelledby="fig-ch13-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 13.1</div><div class="ifig-title" id="fig-ch13-mmd-1-t">OAuth roles and channels at Enterprise One (AF-04)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 838 425" style="max-width:871.5px;margin:0 auto" role="img" aria-label="Diagram: OAuth roles and channels at Enterprise One (AF-04). Elements: Resource owner (customer); Browser or app (front channel); Authorization server C-03 Keycloak; C-18 API gateway; Resource server accounts API; Client mobile app"><defs><marker id="ch13-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch13-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="TB0"><rect x="12" y="25" width="146" height="278" rx="12"/><text x="24" y="42"><tspan x="24" dy="0">TB-0 / TB-1 edge</tspan></text></g><g class="gf-g" data-id="TB2C"><rect x="339.5" y="12" width="171" height="101" rx="12"/><text x="351.5" y="29"><tspan x="351.5" dy="0">TB-2C customer</tspan><tspan x="351.5" dy="13">identity plane</tspan></text></g><g class="gf-g" data-id="RT"><rect x="664" y="210" width="162" height="203" rx="12"/><text x="676" y="227"><tspan x="676" dy="0">Runtime plane</tspan><tspan x="676" dy="13">(tokens cross TB-3)</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="U" data-to="AS" style="--d:110ms"><path d="M144,77 L353.5,77" marker-end="url(#ch13-mmd-1-a)"/><text x="255" y="71" text-anchor="middle">authenticates, consents</text></g><g class="gf-e solid" data-id="e1" data-from="C" data-to="B" style="--d:110ms"><path d="M380,257 L145,257" marker-end="url(#ch13-mmd-1-a)"/><text x="263" y="242.5" text-anchor="middle">authorization request via</text><text x="263" y="255.5" text-anchor="middle">browser</text></g><g class="gf-e solid" data-id="e2" data-from="B" data-to="AS" style="--d:110ms"><path d="M65,243 L65,165 Q65,157 73,157 L367,157 Q375,157 375,149 L375,101" marker-end="url(#ch13-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="AS" data-to="B" style="--d:110ms"><path d="M395,101 L395,169 Q395,177 387,177 L113,177 Q105,177 105,185 L105,243" marker-end="url(#ch13-mmd-1-a)"/><text x="250" y="173" text-anchor="middle">code via redirect</text></g><g class="gf-e solid" data-id="e4" data-from="B" data-to="C" style="--d:110ms"><path d="M145,279 L380,279" marker-end="url(#ch13-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="C" data-to="AS" style="--d:110ms"><path d="M440,243 L440,101" marker-end="url(#ch13-mmd-1-a)"/><text x="367" y="202.5" text-anchor="middle">back channel: code +</text><text x="367" y="215.5" text-anchor="middle">PKCE verifier</text></g><g class="gf-e solid" data-id="e6" data-from="AS" data-to="C" style="--d:110ms"><path d="M467,101 L467,243" marker-end="url(#ch13-mmd-1-a)"/><text x="555" y="186" text-anchor="middle">access + refresh token</text></g><g class="gf-e solid" data-id="e7" data-from="C" data-to="GW" style="--d:220ms"><path d="M468.5,267 L678,267" marker-end="url(#ch13-mmd-1-a)"/><text x="573.2" y="264.5" text-anchor="middle">Authorization: Bearer or</text><text x="573.2" y="277.5" text-anchor="middle">DPoP</text></g><g class="gf-e solid" data-id="e8" data-from="GW" data-to="RS" style="--d:220ms"><path d="M745,283 L745,353" marker-end="url(#ch13-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e9" data-from="GW" data-to="AS" style="--d:220ms"><path d="M745,251 L745,85 Q745,77 737,77 L496.5,77" marker-end="url(#ch13-mmd-1-a)"/><text x="745" y="171" text-anchor="middle">JWKS (cached)</text></g><g class="gf-n" data-id="U" tabindex="0" role="button" aria-label="Resource owner (customer)" style="--d:0ms"><rect class="gf-box" x="26" y="53" width="118" height="48" rx="8"/><text class="gf-t" x="85" y="73" text-anchor="middle">Resource owner</text><text class="gf-t" x="85" y="88.5" text-anchor="middle">(customer)</text></g><g class="gf-n" data-id="B" tabindex="0" role="button" aria-label="Browser or app (front channel)" style="--d:0ms"><rect class="gf-box" x="28.5" y="243" width="113" height="48" rx="8"/><text class="gf-t" x="85" y="263" text-anchor="middle">Browser or app</text><text class="gf-t" x="85" y="278.5" text-anchor="middle">(front channel)</text></g><g class="gf-n" data-id="AS" tabindex="0" role="button" aria-label="Authorization server C-03 Keycloak" style="--d:110ms"><rect class="gf-box" x="353.5" y="53" width="143" height="48" rx="8"/><text class="gf-t" x="425" y="73" text-anchor="middle">Authorization server</text><text class="gf-t" x="425" y="88.5" text-anchor="middle">C-03 Keycloak</text></g><g class="gf-n" data-id="GW" tabindex="0" role="button" aria-label="C-18 API gateway" style="--d:220ms"><rect class="gf-box" x="678" y="251" width="134" height="32" rx="8"/><text class="gf-t" x="745" y="270.8" text-anchor="middle">C-18 API gateway</text></g><g class="gf-n" data-id="RS" tabindex="0" role="button" aria-label="Resource server accounts API" style="--d:220ms"><rect class="gf-box" x="685.5" y="353" width="119" height="48" rx="8"/><text class="gf-t" x="745" y="373" text-anchor="middle">Resource server</text><text class="gf-t" x="745" y="388.5" text-anchor="middle">accounts API</text></g><g class="gf-n" data-id="C" tabindex="0" role="button" aria-label="Client mobile app" style="--d:110ms"><rect class="gf-box" x="381.5" y="243" width="87" height="48" rx="8"/><text class="gf-t" x="425" y="263" text-anchor="middle">Client</text><text class="gf-t" x="425" y="278.5" text-anchor="middle">mobile app</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch13-mmd-1", {"nodes": {"U": {"t": "Resource owner (customer)", "s": "", "d": ""}, "B": {"t": "Browser or app (front channel)", "s": "", "d": ""}, "AS": {"t": "Authorization server C-03 Keycloak", "s": "", "d": ""}, "GW": {"t": "C-18 API gateway", "s": "", "d": ""}, "RS": {"t": "Resource server accounts API", "s": "", "d": ""}, "C": {"t": "Client mobile app", "s": "", "d": ""}}, "edges": [["e0", "U", "AS", "authenticates, consents"], ["e1", "C", "B", "authorization request via browser"], ["e2", "B", "AS", ""], ["e3", "AS", "B", "code via redirect"], ["e4", "B", "C", ""], ["e5", "C", "AS", "back channel: code + PKCE verifier"], ["e6", "AS", "C", "access + refresh token"], ["e7", "C", "GW", "Authorization: Bearer or DPoP"], ["e8", "GW", "RS", ""], ["e9", "GW", "AS", "JWKS (cached)"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch13-mmd-1-a", "markerHl": "ch13-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 13.1 — OAuth roles and channels at Enterprise One (AF-04): a protocol view of the components highlighted in Figure 13.0 (CD-5), which remains the architecture view. The browser is the front channel; the token request is a direct back channel; the gateway validates JWT access tokens with keys from the AS (Chapter 12A).</em></p>
+<h3 id="1342-client-types-and-registration">13.4.2 Client types and registration</h3>
+<p>RFC 6749 distinguishes <strong>confidential</strong> clients, which run on servers and can hold a credential, from <strong>public</strong> clients — native apps and browser applications — whose code and storage the user (or an attacker) can inspect. A mobile app's embedded secret is not a secret.</p>
+<p>Before using an AS, a client is <strong>registered</strong>: it receives a <code>client_id</code> and records its client type, redirect URIs, allowed grants and scopes, authentication method and keys. Registration is manual (an admin console or a partner onboarding process), via Dynamic Client Registration (RFC 7591, Chapter 15), or, in emerging deployments, through client ID metadata documents (Chapter 15). The registered redirect URIs are the AS's most important security setting: the AS sends codes only to URIs that match a registered value exactly.</p>
+<h3 id="1343-client-authentication">13.4.3 Client authentication</h3>
+<p>Confidential clients authenticate at the token endpoint. RFC 6749 defines <code>client_secret_basic</code> (HTTP Basic) and <code>client_secret_post</code>; OpenID Connect added <code>client_secret_jwt</code> and <code>private_key_jwt</code> (a JWT signed with the client's private key, RFC 7523 as updated by RFC 10070); RFC 8705 added mutual-TLS methods. Public clients do not authenticate; they rely on PKCE and exact redirect URIs. Chapter 14 explains why asymmetric methods (<code>private_key_jwt</code>, mTLS) are preferred: the AS stores only public keys, and a leaked log or database does not leak a usable credential.</p>
+<h3 id="1344-the-authorization-code-grant-with-pkce">13.4.4 The authorization code grant with PKCE</h3>
+<p>The authorization code grant is the default for any client acting for a user. Lab 05 implements it; Figure 13.2 animates it along with the other grants.</p>
+<ol>
+<li><strong>Authorization request (front channel).</strong> The client generates a random <code>state</code> and a random <strong>code verifier</strong>, computes the <strong>code challenge</strong> <code>BASE64URL(SHA-256(verifier))</code>, and redirects the browser to the authorization endpoint with <code>response_type=code</code>, <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code>, <code>code_challenge</code> and <code>code_challenge_method=S256</code>.</li>
+<li><strong>Authentication and consent.</strong> The AS authenticates the user (Part II) and, where required, asks for consent to the requested scopes.</li>
+<li><strong>Authorization response (front channel).</strong> The AS redirects to the registered <code>redirect_uri</code> with a short-lived, single-use <code>code</code>, the <code>state</code>, and the issuer <code>iss</code> (RFC 9207, Chapter 14).</li>
+<li><strong>Token request (back channel).</strong> The client checks <code>state</code> and <code>iss</code>, then POSTs <code>grant_type=authorization_code</code>, <code>code</code>, <code>redirect_uri</code> and <code>code_verifier</code> to the token endpoint, authenticating if confidential.</li>
+<li><strong>Token response.</strong> The AS checks that the code exists, is unexpired and unused, was issued to this client and redirect URI, and that the verifier hashes to the stored challenge. It returns an access token, its type and lifetime, and usually a refresh token.</li>
+</ol>
+<p>▲ <strong>Attack points.</strong> Step 1: an unregistered or loosely matched redirect URI sends the code to an attacker. Step 3: the code can leak through logs, <code>Referer</code> headers or a malicious app on the same device — PKCE makes a stolen code useless without the verifier. Step 4: a missing <code>state</code> check permits login CSRF. Chapter 14 consolidates these.</p>
+<div class="highlight"><pre><span></span><code><span class="err">GET /authorize?response_type=code&amp;client_id=mobile-app</span>
+<span class="err">  &amp;redirect_uri=https%3A%2F%2Fapp.enterprise-one.test%2Fcallback</span>
+<span class="err">  &amp;scope=accounts%3Aread&amp;state=Jb4X…&amp;resource=https%3A%2F%2Fapi.enterprise-one.test%2Faccounts</span>
+<span class="err">  &amp;code_challenge=E9Mel…&amp;code_challenge_method=S256 HTTP/1.1</span>
+<span class="err">Host: login.enterprise-one.test</span>
+
+<span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">302</span> <span class="ne">Found</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">https://app.enterprise-one.test/callback?code=SplxlO…&amp;state=Jb4X…</span>
+  <span class="l">&amp;iss=https%3A%2F%2Flogin.enterprise-one.test</span>
+</code></pre></div>
+<p><em>(line breaks for display only; all values illustrative — not real credentials)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_id</code>, <code>redirect_uri</code></td>
+<td>Which registered client; where the response may go (exact match)</td>
+</tr>
+<tr>
+<td><code>scope</code>, <code>resource</code></td>
+<td>What access, at which API (resource indicators, RFC 8707)</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>Client-side CSRF protection: ties the response to the browser session that started the request</td>
+</tr>
+<tr>
+<td><code>code_challenge</code>, <code>code_challenge_method</code></td>
+<td>PKCE: ties the code to the client instance holding the verifier</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Single-use, short-lived (Lab 05: 60 seconds, illustrative)</td>
+</tr>
+<tr>
+<td><code>iss</code></td>
+<td>Which AS produced the response (RFC 9207 mix-up defence)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 13.2 — The authorization code grant with PKCE.</em></p>
+<p>Listing 13.1 is Lab 05's token-endpoint handling of a code. Note the order: the code is marked used <em>before</em> any other check, so a second attempt fails even if the first was malformed, and a replay revokes the refresh-token family the code produced.</p>
+<p><em>Listing 13.1 — Redeeming an authorization code (excerpt of <code>labs/lab-05-oauth-code-pkce/src/oauth_lab.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_code_grant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">jkt</span><span class="p">):</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">codes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">code</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">code</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">now</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_grant"</span><span class="p">,</span> <span class="s2">"unknown or expired code"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">code</span><span class="p">[</span><span class="s2">"used"</span><span class="p">]:</span>                                          <span class="c1"># replay: revoke what the code produced</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">revoked_families</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">code</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"family"</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_grant"</span><span class="p">,</span> <span class="s2">"code already used; tokens from it revoked"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">code</span><span class="p">[</span><span class="s2">"used"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">code</span><span class="p">[</span><span class="s2">"client_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">client</span><span class="o">.</span><span class="n">client_id</span> <span class="ow">or</span> <span class="n">code</span><span class="p">[</span><span class="s2">"redirect_uri"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"redirect_uri"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_grant"</span><span class="p">,</span> <span class="s2">"code was issued to another client or redirect_uri"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">s256</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code_verifier"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span> <span class="n">code</span><span class="p">[</span><span class="s2">"challenge"</span><span class="p">]):</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_grant"</span><span class="p">,</span> <span class="s2">"PKCE verification failed"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_issue</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">code</span><span class="p">[</span><span class="s2">"user"</span><span class="p">],</span> <span class="n">code</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">],</span> <span class="n">code</span><span class="p">[</span><span class="s2">"resource"</span><span class="p">],</span> <span class="n">now</span><span class="p">,</span> <span class="n">jkt</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="1345-other-grants">13.4.5 Other grants</h3>
+<ul>
+<li><strong>Client credentials.</strong> A confidential client authenticates and receives a token for itself; there is no user. Used for machine-to-machine calls (AF-13, Chapter 34).</li>
+<li><strong>Device authorization grant</strong> (RFC 8628). A device without a browser or keyboard (a TV, a CLI) requests a <code>device_code</code> and a short <code>user_code</code>; the user enters the code on another device at a <code>verification_uri</code>; the device polls the token endpoint, receiving <code>authorization_pending</code> and, if it polls faster than the <code>interval</code>, <code>slow_down</code>. ▲ <strong>Attack point:</strong> an attacker can start a device flow and persuade a victim to enter the code ("device code phishing"); restrict the grant to clients that need it and show the client's identity clearly on the verification page.</li>
+<li><strong>Refresh token grant.</strong> The client exchanges a refresh token for a new access token, optionally with a narrower scope, never a wider one.</li>
+<li><strong>Extension grants.</strong> JWT and SAML bearer assertions (RFC 7523, RFC 7522), token exchange (RFC 8693) and CIBA use the same token endpoint with their own <code>grant_type</code> URIs (Chapters 15 and 20).</li>
+<li><strong>Deprecated grants.</strong> The implicit grant returned tokens in the URL fragment; the resource owner password credentials grant gave the client the user's password. RFC 9700 says clients SHOULD NOT use the implicit grant (§2.1.2) and the password grant MUST NOT be used (§2.4); OAuth 2.1 removes both (Chapter 14).</li>
+</ul>
+<h3 id="1346-scopes-resources-and-access-tokens">13.4.6 Scopes, resources and access tokens</h3>
+<p>A <strong>scope</strong> is a space-separated list of strings whose meaning is defined by the AS and the APIs, not by OAuth. The AS may grant fewer scopes than requested and must then say so in the token response. Scopes describe <em>kinds</em> of access; they are poor at expressing <em>specific</em> access ("pay 120 EUR to this payee"), which is what Rich Authorization Requests address (Chapter 15). The <code>resource</code> parameter (RFC 8707) names the API the token is for, so the AS can set <code>aud</code> and the RS can refuse tokens meant for others.</p>
+<p>An <strong>access token</strong> is either a JWT (RFC 9068, Chapter 12A) or an opaque reference that the RS resolves by introspection (RFC 7662). RFC 6750 defines how to present a bearer token — <code>Authorization: Bearer &lt;token&gt;</code> — and the RS's error responses in a <code>WWW-Authenticate</code> header: <code>invalid_request</code>, <code>invalid_token</code> and <code>insufficient_scope</code>. Bearer means whoever holds the token may use it; Chapter 14 adds sender-constraining.</p>
+<h3 id="1347-refresh-tokens">13.4.7 Refresh tokens</h3>
+<p>A <strong>refresh token</strong> is presented only to the AS. It lets the client keep access after the short-lived access token expires, without involving the user again. Because it is long-lived and powerful, RFC 9700 §2.2.2 requires refresh tokens for public clients to be either sender-constrained or <strong>rotated</strong>: each use returns a new refresh token and invalidates the old one, and if an old one is ever presented again — by the client or by a thief — the AS revokes the whole family (RFC 9700 §4.14). Refresh tokens also end when the user's session or consent ends, when the user is disabled, or after an absolute lifetime.</p>
+<h3 id="1348-authorization-server-metadata">13.4.8 Authorization server metadata</h3>
+<p>Clients discover an AS's endpoints and capabilities from its metadata document at <code>/.well-known/oauth-authorization-server</code> (RFC 8414): <code>issuer</code>, <code>authorization_endpoint</code>, <code>token_endpoint</code>, <code>jwks_uri</code>, supported grants, scopes, PKCE methods and client authentication methods, and extensions such as <code>pushed_authorization_request_endpoint</code>. The <code>issuer</code> value must be identical to the issuer identifier from which the metadata URL was built — RFC 8414 inserts the well-known string between the host and any path component — which prevents one AS from impersonating another in metadata. OpenID Connect discovery (Chapter 16) is the same idea at <code>/.well-known/openid-configuration</code>; protected resources publish their own metadata (RFC 9728, Chapter 15).</p>
+<h2 id="135-end-to-end-flows">13.5 End-to-end flows</h2>
+<h3 id="1351-the-grants-step-by-step">13.5.1 The grants step by step</h3>
+<p>Figure 13.2 plays the authorization code flow with PKCE, the device authorization grant and the client credentials grant. Attack points are marked in the panel.</p>
+<figure class="ifig" id="fig-ch13-grants" aria-labelledby="fig-ch13-grants-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 13.2</div><div class="ifig-title" id="fig-ch13-grants-t">OAuth grants step by step — choose a grant</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the grant</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Authorization code + PKCE</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Device grant</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Client credentials</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 350" role="img" aria-label="Four columns: browser, client, authorization server and resource server. The authorization code flow sends an authorization request through the browser, returns a single-use code to the registered redirect URI, and exchanges the code and PKCE verifier for tokens on a back channel. The device grant and client credentials grant are shown as alternatives."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch13-grants .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch13-grants .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch13-grants .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch13-grants .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch13-grants .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["u", "Browser / user", "front channel"], ["c", "Client", "mobile app"], ["as", "Authorization server", "C-03"], ["rs", "Resource server", "C-18 + API"]], "modes": [[{"f": "c", "t": "c", "l": "state, code_verifier, challenge", "k": "1 Prepare", "d": "The client creates a random state and a random code verifier, and computes code_challenge = BASE64URL(SHA-256(verifier)). It keeps both for this transaction."}, {"f": "c", "t": "u", "l": "302 to /authorize", "k": "2 Authorization request", "d": "The client sends the browser to the authorization endpoint with client_id, redirect_uri, scope, resource, state and the code challenge (S256). Everything here is visible to the browser.", "m": "GET /authorize?response_type=code&client_id=mobile-app&redirect_uri=https://app.enterprise-one.test/callback\n  &scope=accounts:read&state=Jb4X…&code_challenge=E9Mel…&code_challenge_method=S256"}, {"f": "u", "t": "as", "l": "GET /authorize", "k": "3 Check request", "warn": true, "d": "The AS must refuse an unknown client or a redirect_uri that is not an exact registered match — without redirecting. A loose match would let an attacker receive the code."}, {"f": "as", "t": "as", "l": "authenticate, consent", "k": "4 Authenticate", "d": "The AS authenticates the user (passkey, Part II) and asks for consent if the client is not pre-approved. OAuth does not say how; that is the AS's business."}, {"f": "as", "t": "u", "l": "302 redirect_uri?code&state&iss", "k": "5 Authorization response", "warn": true, "d": "A single-use code valid for about a minute (illustrative), the state, and iss (RFC 9207). The code can leak through logs, Referer headers or a malicious app on the device; PKCE makes it useless without the verifier.", "m": "Location: https://app.enterprise-one.test/callback?code=SplxlO…&state=Jb4X…&iss=https://login.enterprise-one.test"}, {"f": "u", "t": "c", "l": "callback", "k": "6 Client checks", "d": "The client checks that state matches the transaction it started (CSRF) and that iss is the AS it sent the user to (mix-up). Only then does it redeem the code."}, {"f": "c", "t": "as", "l": "POST /token code + verifier", "k": "7 Token request", "d": "Back channel, direct TLS. grant_type=authorization_code, code, redirect_uri, code_verifier. A confidential client also authenticates (Chapter 14).", "m": "POST /token\ngrant_type=authorization_code&code=SplxlO…&redirect_uri=…&code_verifier=dBjftJeZ…"}, {"f": "as", "t": "as", "l": "one-time, client, redirect, PKCE", "k": "8 Verify grant", "d": "Code exists, unexpired, unused (mark used first), issued to this client and redirect URI, SHA-256(verifier) equals the stored challenge. A replayed code revokes the tokens it produced."}, {"f": "as", "t": "c", "l": "access + refresh token", "k": "9 Tokens", "d": "An access token (JWT, typ at+jwt, aud = the accounts API, five minutes) and a rotating refresh token for this client only.", "m": "{\"access_token\":\"eyJ…\",\"token_type\":\"Bearer\",\"expires_in\":300,\"refresh_token\":\"8xLOx…\",\"scope\":\"accounts:read\"}"}, {"f": "c", "t": "rs", "l": "GET /accounts Bearer …", "k": "10 Use", "d": "The resource server validates the token (Chapter 12A): signature, iss, aud, typ, exp, then scope. Bearer: whoever holds it can use it — Chapter 14 binds it to a key."}], [{"f": "c", "t": "as", "l": "POST /device_authorization", "k": "1 Start", "d": "An input-constrained device (TV, CLI) asks for a device code. No browser on this device.", "m": "{\"device_code\":\"GmRhm…\",\"user_code\":\"WDJB-MJHT\",\"verification_uri\":\"https://login.enterprise-one.test/device\",\"interval\":5}"}, {"f": "c", "t": "u", "l": "show user_code + URL", "k": "2 Display", "warn": true, "d": "The device shows the short user code and the verification URL. Attack point: an attacker can start a flow and trick a victim into entering the attacker's code (device code phishing)."}, {"f": "u", "t": "as", "l": "enter code, authenticate, approve", "k": "3 Second device", "d": "On a phone or laptop, the user signs in and approves. The verification page must show which client is asking."}, {"f": "c", "t": "as", "l": "POST /token (device_code)", "k": "4 Poll", "d": "The device polls no faster than interval seconds. Too early: authorization_pending. Too fast: slow_down (add five seconds)."}, {"f": "as", "t": "c", "l": "tokens", "k": "5 Tokens", "d": "After approval, the next poll returns tokens."}], [{"f": "c", "t": "as", "l": "POST /token client_credentials", "k": "1 Authenticate", "d": "A confidential client authenticates (Private Key JWT or mTLS, Chapter 14) and asks for a token for itself. There is no user and no front channel."}, {"f": "as", "t": "c", "l": "access token (sub = client)", "k": "2 Token", "d": "Scope limited to what the client is registered for; no refresh token is needed — the client simply asks again."}, {"f": "c", "t": "rs", "l": "call API", "k": "3 Use", "d": "Machine-to-machine call (AF-13). Chapter 34 covers workload identity alternatives to static client keys."}]], "play": "Play the grant"};
+    var root = document.getElementById("fig-ch13-grants"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 342, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 13.2 — OAuth grants: authorization code with PKCE, device authorization and client credentials. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grant</th>
+<th>Front channel</th>
+<th>Back channel</th>
+<th>User present</th>
+<th>Client authenticates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization code + PKCE</td>
+<td>Authorization request; code returned to redirect URI</td>
+<td>Code + verifier → tokens</td>
+<td>Yes, same device</td>
+<td>Confidential: yes; public: no (PKCE)</td>
+</tr>
+<tr>
+<td>Device authorization</td>
+<td>User enters <code>user_code</code> on a second device</td>
+<td>Device polls with <code>device_code</code></td>
+<td>Yes, second device</td>
+<td>Usually public</td>
+</tr>
+<tr>
+<td>Client credentials</td>
+<td>None</td>
+<td>Client authenticates → token</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Refresh</td>
+<td>None</td>
+<td>Refresh token → new tokens</td>
+<td>No</td>
+<td>As for the original grant</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="1352-token-lifecycle">13.5.2 Token lifecycle</h3>
+<p>Figure 13.3 shows the life of a refresh-token family at Enterprise One: issued with the first access token, rotated on every use, and revoked as a whole on reuse, logout, user disablement or administrative action.</p>
+<figure class="ifig gf-fig" id="fig-ch13-mmd-2" aria-labelledby="fig-ch13-mmd-2-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 13.3</div><div class="ifig-title" id="fig-ch13-mmd-2-t">Refresh-token family lifecycle (Lab 05 implements rotation and reuse detection)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 880 430" style="max-width:915.2px;margin:0 auto" role="img" aria-label="State diagram of a refresh-token family: created Active when the code is redeemed; Active to Rotated when a refresh is used; Rotated back to Active when the new token is current; Rotated to Revoked when an old token is presented again; Active to Revoked on logout, user disablement, consent withdrawal or RFC 7009 revocation; Active to Expired at the absolute lifetime. Revoked and Expired are final."><defs><marker id="ch13-mmd-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch13-mmd-2-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="start" data-to="Active" style="--d:229ms"><path d="M50,150 L155,150" marker-end="url(#ch13-mmd-2-a)"/><text x="98" y="117.5" text-anchor="middle">code redeemed</text><text x="98" y="130.5" text-anchor="middle">(family created)</text></g><g class="gf-e solid" data-id="e1" data-from="Active" data-to="Rotated" style="--d:560ms"><path d="M190,127 L190,58 Q190,50 198,50 L485,50" marker-end="url(#ch13-mmd-2-a)"/><text x="340" y="42" text-anchor="middle">refresh used, new token issued</text></g><g class="gf-e solid" data-id="e2" data-from="Rotated" data-to="Active" style="--d:560ms"><path d="M485,72 L278,72 Q270,72 270,80 L270,127" marker-end="url(#ch13-mmd-2-a)"/><text x="385" y="94" text-anchor="middle">new token in family is current</text></g><g class="gf-e solid warn" data-id="e3" data-from="Rotated" data-to="Revoked" style="--d:560ms"><path d="M560,83 L560,227" marker-end="url(#ch13-mmd-2-a)"/><text x="640" y="147.5" text-anchor="middle">old token presented again</text><text x="640" y="160.5" text-anchor="middle">(reuse)</text></g><g class="gf-e solid" data-id="e4" data-from="Active" data-to="Revoked" style="--d:560ms"><path d="M260,173 L260,242 Q260,250 268,250 L485,250" marker-end="url(#ch13-mmd-2-a)"/><text x="380" y="219.5" text-anchor="middle">logout, user disabled, consent</text><text x="380" y="232.5" text-anchor="middle">withdrawn, RFC 7009 revocation</text></g><g class="gf-e solid" data-id="e5" data-from="Active" data-to="Expired" style="--d:229ms"><path d="M200,173 L200,307" marker-end="url(#ch13-mmd-2-a)"/><text x="128" y="244" text-anchor="middle">absolute lifetime reached</text></g><g class="gf-e solid" data-id="e6" data-from="Revoked" data-to="end1" style="--d:820ms"><path d="M635,250 L808,250" marker-end="url(#ch13-mmd-2-a)"/></g><g class="gf-e solid" data-id="e7" data-from="Expired" data-to="end2" style="--d:560ms"><path d="M305,330 L372,330 Q380,330 380,338 L380,392 Q380,400 388,400 L548,400" marker-end="url(#ch13-mmd-2-a)"/></g><g class="gf-e solid" data-id="e8" data-from="Revoked" data-to="end2" style="--d:560ms"><path d="M560,273 L560,388" marker-end="url(#ch13-mmd-2-a)"/></g><g class="gf-n" data-id="start" tabindex="0" role="button" aria-label="" style="--d:40ms"><circle class="gf-dot" cx="40" cy="150" r="10"/></g><g class="gf-n" data-id="Active" tabindex="0" role="button" aria-label="Active" style="--d:229ms"><rect class="gf-box" x="155" y="127" width="150" height="46" rx="23"/><text class="gf-t" x="230" y="153.8" text-anchor="middle">Active</text></g><g class="gf-n" data-id="Rotated" tabindex="0" role="button" aria-label="Rotated" style="--d:560ms"><rect class="gf-box" x="485" y="37" width="150" height="46" rx="23"/><text class="gf-t" x="560" y="63.8" text-anchor="middle">Rotated</text></g><g class="gf-n warn" data-id="Revoked" tabindex="0" role="button" aria-label="Revoked" style="--d:560ms"><rect class="gf-box" x="485" y="227" width="150" height="46" rx="23"/><text class="gf-t" x="560" y="253.8" text-anchor="middle">Revoked</text></g><g class="gf-n" data-id="Expired" tabindex="0" role="button" aria-label="Expired" style="--d:229ms"><rect class="gf-box" x="155" y="307" width="150" height="46" rx="23"/><text class="gf-t" x="230" y="333.8" text-anchor="middle">Expired</text></g><g class="gf-n" data-id="end1" tabindex="0" role="button" aria-label="" style="--d:820ms"><circle class="gf-box" cx="820" cy="250" r="12"/><circle class="gf-dot" cx="820" cy="250" r="8"/></g><g class="gf-n" data-id="end2" tabindex="0" role="button" aria-label="" style="--d:560ms"><circle class="gf-box" cx="560" cy="400" r="12"/><circle class="gf-dot" cx="560" cy="400" r="8"/></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch13-mmd-2", {"nodes": {"start": {"t": "Start", "s": "", "d": ""}, "Active": {"t": "Active", "s": "", "d": "The family's current refresh token can be used once."}, "Rotated": {"t": "Rotated", "s": "", "d": "The presented token was exchanged; a new token in the same family is issued and becomes current."}, "Revoked": {"t": "Revoked", "s": "", "d": "The whole family is invalid: every token in it, including the newest, is refused."}, "Expired": {"t": "Expired", "s": "", "d": "The family's absolute lifetime has passed; the user must authenticate again."}, "end1": {"t": "End", "s": "", "d": ""}, "end2": {"t": "End", "s": "", "d": ""}}, "edges": [["e0", "start", "Active", "code redeemed (family created)"], ["e1", "Active", "Rotated", "refresh used, new token issued"], ["e2", "Rotated", "Active", "new token in family is current"], ["e3", "Rotated", "Revoked", "old token presented again (reuse)"], ["e4", "Active", "Revoked", "logout, user disabled, consent withdrawn, RFC 7009 revocation"], ["e5", "Active", "Expired", "absolute lifetime reached"], ["e6", "Revoked", "end1", ""], ["e7", "Expired", "end2", ""], ["e8", "Revoked", "end2", ""]], "intro": "Hover over or tap a state to see its meaning and transitions. Reuse of an old token (amber) revokes the whole family.", "hl": false, "marker": "ch13-mmd-2-a", "markerHl": "ch13-mmd-2-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 13.3 — Refresh-token family lifecycle (Lab 05 implements rotation and reuse detection). Access tokens already issued stay valid until they expire, which is why their lifetime is short.</em></p>
+<h3 id="1353-the-web-banking-bff-calls-an-api-a-complete-walkthrough">13.5.3 The web banking BFF calls an API: a complete walkthrough</h3>
+<p>Section 13.4.4 gave the code grant's steps in isolation. Here the same grant runs between Enterprise One's components, for the web banking backend-for-frontend — a confidential client — calling the accounts API (flows AF-04, AZ-01, AZ-02). The mobile app's version, with PAR and DPoP, is flagship scenario FS-04 in Chapter 14; refresh-token <em>compromise</em> is FS-09 in Chapter 10.</p>
+<ol>
+<li><strong>Start.</strong> A customer opens web banking. The BFF (client <code>web-banking-bff</code>, registered as code with one exact HTTPS redirect URI, Section 13.8.1) generates <code>state</code> and a PKCE verifier, stores both in its server-side session, and redirects the browser to the customer authorization server C-03 with <code>response_type=code</code>, its <code>client_id</code>, <code>redirect_uri</code>, <code>scope=accounts:read payments:write</code>, <code>resource</code> naming the accounts API, <code>state</code> and the S256 code challenge.</li>
+<li><strong>Authentication and consent.</strong> C-03 authenticates the customer with her passkey (Chapter 8, FS-02). The BFF is a pre-approved first-party client, so no consent screen is shown (Section 13.7.1); for a third-party client C-03 would ask, and record the grant.</li>
+<li><strong>Code.</strong> C-03 redirects to the registered URI with a single-use code valid for seconds, the <code>state</code> and its <code>iss</code> (RFC 9207).</li>
+<li><strong>Redemption.</strong> The BFF checks <code>state</code> against its session and <code>iss</code> against C-03's issuer, then calls the token endpoint over the back channel with the code, redirect URI and verifier, authenticating itself with <code>private_key_jwt</code> (Chapter 14). C-03 marks the code used <em>first</em>, then checks client, redirect URI, expiry and that the verifier hashes to the challenge (Listing 13.1). It returns a five-minute access token for the accounts API and refresh token RT-1, creating token family F.</li>
+<li><strong>The call.</strong> The browser asks the BFF for the account list; the BFF, holding the tokens server-side (the browser holds only its <code>__Host-</code> cookie, Chapter 10), calls the API with the access token.</li>
+<li><strong>Coarse enforcement.</strong> The API gateway C-18 validates the token (Chapter 12A) and enforces AZ-01: audience is the accounts API, scope includes <code>accounts:read</code>, the client is known and enabled.</li>
+<li><strong>Fine-grained decision.</strong> The accounts service asks the policy decision service C-15 whether subject <code>sub</code> may read account <code>ac-7731</code>; C-15 permits because she owns it (AZ-02, Chapter 27). OAuth's scope said the <em>client</em> may read accounts; only C-15 says <em>which</em> accounts this <em>user</em> may read.</li>
+<li><strong>Refresh.</strong> Five minutes later the BFF presents RT-1 with its client authentication; C-03 issues a new access token and RT-2 in family F and marks RT-1 used (Figure 13.3).</li>
+<li><strong>End.</strong> The customer signs out. The BFF deletes its session and calls C-03's revocation endpoint for RT-2 (RFC 7009, Chapter 15); family F moves to <em>Revoked</em>. The last access token expires within its five minutes.</li>
+<li><strong>Records.</strong> C-03 logs code issuance, redemption, each rotation and the revocation with family and client identifiers; C-18 and the service log validations and decisions; all reach SIEM/ITDR C-29 through the logging pipeline C-38 (Section 13.8.2).</li>
+</ol>
+<p><strong>Failure branch — a stolen code.</strong> The code from step 3 leaks: an analytics script on the callback page sends the full URL, code included, to a third party. An attacker tries to redeem it. Without the BFF's verifier and its private key for <code>private_key_jwt</code>, the request fails client authentication and the PKCE check. Suppose instead the attacker is faster than the BFF and, against a weaker configuration, succeeds: when the BFF then redeems the same code, C-03 finds it already used, refuses, and — as RFC 6749 recommends and Listing 13.1 implements — revokes the token family the first redemption produced, so the attacker's tokens die too. The customer sees a failed sign-in and retries; C-29 sees a code-replay event, which is never a client bug for a confidential client and is investigated (Section 13.8.2). The fix for the root cause is outside OAuth: no third-party script on the callback page.</p>
+<h2 id="136-failure-modes">13.6 Failure modes</h2>
+<h3 id="1361-operational-failure-modes">13.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redirect URI mismatch after a deployment</td>
+<td>App moved to a new domain or path</td>
+<td>Users cannot sign in</td>
+<td>Register new URIs before release; staged rollout</td>
+</tr>
+<tr>
+<td>Rotation race</td>
+<td>Two app threads refresh concurrently; the second uses a rotated token</td>
+<td>Family revoked, user signed out</td>
+<td>Serialise refresh in the client; short grace period for exact duplicates</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>AS and RS clocks differ</td>
+<td>Fresh tokens rejected</td>
+<td>NTP; leeway</td>
+</tr>
+<tr>
+<td>AS outage</td>
+<td>Single region or database failure</td>
+<td>No new tokens; refresh fails; APIs survive until tokens expire</td>
+<td>Multi-zone AS; cached JWKS at RS; graceful client retry</td>
+</tr>
+<tr>
+<td>Consent or scope drift</td>
+<td>APIs add scopes clients do not request</td>
+<td><code>insufficient_scope</code> errors</td>
+<td>Versioned scope catalogue; client onboarding checks</td>
+</tr>
+<tr>
+<td>Device grant polling floods</td>
+<td>Clients ignore <code>interval</code></td>
+<td>AS load</td>
+<td><code>slow_down</code>, rate limiting per client</td>
+</tr>
+<tr>
+<td>Token bloat</td>
+<td>Scopes and claims grow</td>
+<td>Header limits exceeded</td>
+<td>Coarse scopes, claims by reference, RAR for detail</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 13.3 — Operational failure modes — OAuth 2.0 Architecture and Fundamentals.</em></p>
+<h3 id="1362-common-mistakes">13.6.2 Common mistakes</h3>
+<ul>
+<li>Using OAuth access tokens as proof of login (Section 13.3.4).</li>
+<li>Prefix or wildcard redirect URI matching.</li>
+<li>Shipping a client secret in a mobile or browser app.</li>
+<li>Skipping PKCE for confidential clients (RFC 9700 §2.1.1: public clients MUST use it; it is RECOMMENDED for confidential clients).</li>
+<li>Long-lived bearer access tokens and non-rotating refresh tokens for public clients.</li>
+<li>One scope for everything ("api").</li>
+<li>Resource servers that do not check audience.</li>
+<li>Treating a refresh token as an API credential, or sending it to resource servers.</li>
+</ul>
+<h2 id="137-trade-offs">13.7 Trade-offs</h2>
+<h3 id="1371-decisions">13.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grant for a user-facing client</td>
+<td>Authorization code + PKCE · device grant</td>
+<td>Code + PKCE whenever a browser is available on the device; device grant only for input-constrained devices</td>
+<td>Device grant phishing exposure</td>
+</tr>
+<tr>
+<td>Browser application architecture</td>
+<td>Tokens in the browser · backend-for-frontend</td>
+<td>BFF for sensitive data (RFC 10017, Chapter 46)</td>
+<td>Server component</td>
+</tr>
+<tr>
+<td>Token format</td>
+<td>JWT · opaque</td>
+<td>See Section 12A.7.1</td>
+<td>Revocation versus latency</td>
+</tr>
+<tr>
+<td>Access-token lifetime</td>
+<td>5 · 15 · 60 minutes</td>
+<td>Short for payments and partners; longer only with sender-constraining</td>
+<td>Refresh traffic</td>
+</tr>
+<tr>
+<td>Refresh tokens for public clients</td>
+<td>Rotation · sender-constrained (DPoP) · none</td>
+<td>Both rotation and DPoP for Enterprise One's mobile app</td>
+<td>Client complexity</td>
+</tr>
+<tr>
+<td>Consent</td>
+<td>Always · first use · pre-approved (first-party)</td>
+<td>Pre-approve first-party apps; always ask for third parties</td>
+<td>Consent fatigue</td>
+</tr>
+<tr>
+<td>Scope granularity</td>
+<td>Coarse · fine · RAR</td>
+<td>Coarse scopes plus RAR for transactions</td>
+<td>Catalogue governance</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 13.4 — Design decisions — OAuth 2.0 Architecture and Fundamentals.</em></p>
+<h3 id="1372-comparison-with-alternatives">13.7.2 Comparison with alternatives</h3>
+<p>API keys identify an application but carry no user, no scope negotiation and no expiry; they remain common for server-to-server calls and are replaced by client credentials or workload identity (Part V). SAML bearer assertions (Chapter 12) authenticate users to web applications but do not delegate API access. The Grant Negotiation and Authorization Protocol (GNAP, RFC 9635) redesigns delegation with key-bound requests from the start; it is a Proposed Standard with little deployment (Chapter 15). OAuth's advantage is ecosystem: every platform, gateway and library speaks it.</p>
+<h3 id="1373-when-not-to-use-it">13.7.3 When not to use it</h3>
+<p>OAuth 2.0 is the default for delegated API access. It is regularly used where it does not belong:</p>
+<ul>
+<li><strong>As an authentication protocol.</strong> An access token tells an API that a client may act; it does not tell the client who the user is, for which audience the token was meant, or when the user authenticated. Signing users in with "whatever the userinfo endpoint returned for this token" is how token-substitution attacks work. Use OpenID Connect, whose ID token is addressed to the client (Chapter 16).</li>
+<li><strong>For every machine-to-machine call.</strong> OAuth is not universal for machines; Chapter 34 makes the full correction. Inside a trust domain, mutual TLS with SPIFFE identities authenticates both ends without a token service in the path (Chapters 30–32); for cloud APIs, native workload federation (EKS Pod Identity, IAM Roles Anywhere) issues the cloud's own credentials (Chapter 33); for request integrity across intermediaries, HTTP Message Signatures (RFC 9421) may fit better. Client credentials earn their place at organisational boundaries such as partner APIs (AF-13).</li>
+<li><strong>For a first-party, server-rendered application talking to its own backend.</strong> If the browser only ever talks to one server that renders pages and holds the data, a hardened session cookie is the whole answer; adding an authorization server, tokens and refresh flows adds moving parts without adding a trust boundary (Chapter 10).</li>
+<li><strong>The device authorization grant where a browser is available.</strong> It exists for input-constrained devices; elsewhere it invites device-code phishing, in which a victim is talked into entering an attacker's <code>user_code</code> (Section 13.7.1). Use the code flow with PKCE.</li>
+<li><strong>The implicit grant and the resource owner password credentials grant.</strong> RFC 9700 says clients should not use the implicit grant and the password grant must not be used (Section 13.4.5); neither has a remaining legitimate use at Enterprise One.</li>
+<li><strong>JWT access tokens by reflex.</strong> Self-contained tokens trade revocation, size and claim privacy for local validation; for third-party clients and sensitive claims, opaque tokens with introspection are often better (Section 12A.7.3 makes the full argument).</li>
+</ul>
+<h2 id="138-production-reality">13.8 Production reality</h2>
+<h3 id="1381-architecture-at-enterprise-one">13.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Customer apps (AF-04, C-03, TB-1).</strong> The mobile app is a public client using the authorization code flow with PKCE, PAR and DPoP (Chapter 14); the web banking front end uses a BFF with a confidential client. Access tokens last five minutes; refresh tokens rotate, are DPoP-bound for the mobile app and have an absolute lifetime of 30 days (illustrative).</li>
+<li><strong>Partner systems (AF-13, C-07, TB-7).</strong> Partners use client credentials with <code>private_key_jwt</code> or mTLS client authentication and receive sender-constrained tokens (AP-05).</li>
+<li><strong>APIs (C-18, TB-3).</strong> The gateway validates tokens (Chapter 12A) and enforces coarse scope and audience (AZ-01); services make fine-grained decisions (Part IV).</li>
+<li><strong>Registration.</strong> Clients are registered as code: a reviewed configuration per client with redirect URIs, grants, scopes and keys; production redirect URIs must be HTTPS or claimed app links.</li>
+<li><strong>Delegation for agents.</strong> Agents acting for employees or customers obtain tokens through token exchange at C-17 (Chapter 15), never by reusing the user's tokens.</li>
+</ul>
+<h3 id="1382-operations-and-monitoring">13.8.2 Operations and monitoring</h3>
+<p>Monitor token issuance per client and grant, authorization errors by code (<code>invalid_grant</code>, <code>invalid_client</code>), refresh-token reuse events (each is either a client bug or theft), device-grant starts per client, consent grants and withdrawals, and token-endpoint latency. Third-party integrations need an inventory: which client holds which scopes for which users, and who owns it — the Salesloft Drift incident (Section 13.10.3) shows why.</p>
+<h2 id="139-security">13.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Authorization codes, access and refresh tokens, client credentials, users' consent decisions</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Malicious websites and apps; network attackers on the client side; compromised third-party integrations; malicious clients</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Authorization endpoint (redirect URI, parameters), redirect handlers, token endpoint, resource server APIs, client token storage</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-1 (edge to identity endpoints), TB-3 (identity plane to runtime), TB-7 (partners)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Code interception (Spoofing); open redirect to steal codes (Spoofing); login CSRF (Tampering); token theft from storage or third parties (Spoofing); scope escalation on refresh (Elevation of privilege); device code phishing (Spoofing)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Exact redirect URIs; PKCE S256; <code>state</code>; one-time short codes; refresh rotation; short access tokens; audience restriction; client authentication; least-scope consent</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Refresh reuse events; anomalous token use (new IP ranges, volume); per-integration data-access baselines (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke tokens per client or per user (RFC 7009); disable client; rotate client credentials (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 13.5 — Security considerations — OAuth 2.0 Architecture and Fundamentals.</em></p>
+<p>Chapter 14 turns these controls into a hardened profile and adds the attacks that motivated each.</p>
+<h2 id="1310-practice">13.10 Practice</h2>
+<h3 id="13101-practical-implementation-lab-05">13.10.1 Practical implementation: Lab 05</h3>
+<p>Lab 05 (<code>labs/lab-05-oauth-code-pkce/</code>) contains an in-process AS, an RS and a public client. Its 13 core tests (<code>tests/test_core.py</code>) cover the authorization code flow with PKCE, exact redirect matching (including a path-traversal variant), refusal of <code>plain</code> PKCE and unregistered scopes, a stolen code without its verifier, one-time codes with family revocation on replay, <code>state</code> checking, refresh rotation and reuse detection, scope narrowing on refresh, audience, scope and expiry at the RS, client credentials for confidential clients only, and the device grant's <code>authorization_pending</code> and <code>slow_down</code> responses. Chapter 14 adds the hardening tests. The recorded deviation: the plan used Spring Authorization Server or Keycloak with Java clients; this version is Python so every check is visible. Run <code>make test</code>.</p>
+<h3 id="13102-exercises">13.10.2 Exercises</h3>
+<ol>
+<li>Draw the authorization code flow for Enterprise One's web banking BFF (a confidential client). What changes compared with the mobile app?</li>
+<li>Add an <code>expires_at</code> absolute lifetime to refresh-token families in Lab 05 and a test that a 31-day-old family is refused.</li>
+<li>Design the scope catalogue for Enterprise One's customer APIs (accounts, cards, payments, statements). Which actions need RAR rather than scopes?</li>
+<li>Write the AS metadata document Enterprise One's C-03 should publish, and explain each capability it advertises.</li>
+<li>A partner asks for the password grant "because our batch job has no browser". What do you offer instead?</li>
+</ol>
+<h3 id="13103-investigation">13.10.3 Investigation</h3>
+<p>Between 8 and 18 August 2025, the threat actor tracked as UNC6395 used OAuth access and refresh tokens stolen from the Salesloft Drift integration to query and export data from many organisations' Salesforce instances, then searched the data for credentials such as AWS access keys; on 20 August Salesloft and Salesforce revoked all of the integration's tokens (Google Threat Intelligence Group). Using Google's report, answer: which party held the tokens and why the customers' own MFA did not help; which OAuth properties (bearer, long-lived refresh tokens, broad scopes) made the theft valuable; which controls from this chapter and Chapter 14 (sender-constraining, scope minimisation, IP restrictions, per-integration monitoring) would have limited it; and what an inventory of third-party OAuth grants at Enterprise One must contain.</p>
+<h3 id="13104-architecture-challenge">13.10.4 Architecture challenge</h3>
+<p>Enterprise One wants to open its account-information APIs to licensed third-party providers (aggregators), as required by open-banking regulation in several of its markets. Design the OAuth architecture: client onboarding and registration, the grant and client authentication methods, consent capture and storage, scope or RAR design for account access, token lifetimes and refresh policy, the user's dashboard for withdrawing consent, and the revocation path when a provider is compromised. Chapter 20 revisits the design with FAPI 2.0.</p>
+<h3 id="13105-review-questions">13.10.5 Review questions</h3>
+<ol>
+<li>What are the four OAuth roles, and which of them does the user authenticate to?</li>
+<li>What does PKCE protect against that <code>state</code> does not, and vice versa?</li>
+<li>Why must redirect URIs match exactly?</li>
+<li>Why are refresh tokens rotated for public clients, and what does reuse detection achieve?</li>
+<li>Why is an access token not proof of the user's identity to the client?</li>
+<li>When is the device authorization grant appropriate, and what is its main risk?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>OAuth delegates limited API access to clients; it does not authenticate users — that is OpenID Connect's job.</li>
+<li>Use the authorization code flow with PKCE for every user-facing client, with exact redirect URIs and <code>state</code>.</li>
+<li>Keep valuable artifacts in the back channel; front-channel artifacts must be short-lived and single-use.</li>
+<li>Access tokens are short-lived and audience-restricted; refresh tokens go only to the AS and rotate.</li>
+<li>Inventory third-party grants: every token is a standing delegation someone must own.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 6749 §4.1 and §10 — the code grant and the original security considerations, still worth reading alongside RFC 9700.</li>
+<li>RFC 9700, <em>Best Current Practice for OAuth 2.0 Security</em> — §2 is a one-page checklist of what is now required.</li>
+<li>draft-ietf-oauth-v2-1 — how the pieces consolidate into a single framework.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF, RFC 6749 <em>The OAuth 2.0 Authorization Framework</em> [RFC6749]; RFC 6750 <em>Bearer Token Usage</em> [RFC6750] — Proposed Standards, October 2012.</li>
+<li>IETF, RFC 7636 <em>Proof Key for Code Exchange (PKCE)</em> [RFC7636]; RFC 8628 <em>OAuth 2.0 Device Authorization Grant</em> [RFC8628]; RFC 8414 <em>Authorization Server Metadata</em> [RFC8414]; RFC 8707 <em>Resource Indicators</em> [RFC8707].</li>
+<li>IETF, RFC 9700 <em>Best Current Practice for OAuth 2.0 Security</em>, BCP 240 [RFC9700]; draft-ietf-oauth-v2-1-17, <em>The OAuth 2.1 Authorization Framework</em>, Internet-Draft (WG), work in progress [I-D.oauth-v2-1].</li>
+<li>IETF, RFC 5849 <em>The OAuth 1.0 Protocol</em>, Informational [RFC5849].</li>
+<li>Google Threat Intelligence Group, <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em>, August 2025 [GTIG-UNC6395].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch12a.html">← Chapter 12A</a><a href="ch14.html">Chapter 14 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#131-why">13.1 Why</a><a href="#132-foundations">13.2 Foundations</a><a href="#133-mental-models">13.3 Mental models</a><a href="#134-mechanics">13.4 Mechanics</a><a href="#135-end-to-end-flows">13.5 End-to-end flows</a><a href="#136-failure-modes">13.6 Failure modes</a><a href="#137-trade-offs">13.7 Trade-offs</a><a href="#138-production-reality">13.8 Production reality</a><a href="#139-security">13.9 Security</a><a href="#1310-practice">13.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

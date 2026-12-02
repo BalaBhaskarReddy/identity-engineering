@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 40 — Continuous Authentication and Authorization — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html" aria-current="page"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VI · Zero Trust Architecture</div><h1>Chapter 40 — Continuous Authentication and Authorization</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Most access decisions are made once — at sign-in — and then cached for hours in a session cookie, an access token or a refresh token. Everything that happens afterwards — the laptop's endpoint protection stops, the account is disabled, the session cookie is stolen and replayed from another continent, the user's risk rises — is invisible to the decision until the cache expires. Continuous authentication and authorization close that gap: decisions are re-evaluated when their inputs change, and the outcome may be to continue, to limit, to ask for stronger authentication, or to end the session.</p>
+<p>This chapter explains continuous access evaluation as two mechanisms working together — bounded lifetimes and change signals — and the inputs that drive it: contextual identity, risk, device posture, location and behaviour. It covers how re-evaluation is triggered, how outcomes are expressed in protocols (RFC 9470 step-up challenges, <code>invalid_token</code>, claims challenges), how Microsoft's Continuous Access Evaluation and the OpenID CAEP events apply the idea, and what can go wrong: signals that are late, wrong, forged or ignored. Lab 28 builds a device-aware policy with four outcomes in OPA; Lab 29 re-evaluates live sessions on CAEP-shaped events. The investigation analyses the October 2023 compromise of Okta's support system, in which stolen session tokens were replayed against customers.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain why a token or session is a cached decision and how its lifetime bounds staleness.</li>
+<li>Describe the triggers, inputs and outcomes of session re-evaluation.</li>
+<li>Use device posture, risk, location and behavioural context as policy inputs with freshness limits.</li>
+<li>Express re-evaluation outcomes in protocols: RFC 9470 challenges, token invalidation, re-authentication.</li>
+<li>Map CAEP event types to the decisions they should trigger.</li>
+<li>Design continuous evaluation that fails safely when signals are late, missing or forged.</li>
+</ol>
+<h2 id="401-why">40.1 Why</h2>
+<h3 id="4011-historical-background">40.1.1 Historical background</h3>
+<p>The first answer to stale sessions was time: idle and absolute timeouts (Chapter 10) and short access-token lifetimes with refresh tokens (Chapter 13). Time bounds staleness but trades it against user friction and load: a 5-minute token means the IdP is asked every 5 minutes, and a 12-hour session means a disabled account works for up to 12 hours.</p>
+<p>The second answer was <strong>risk-based authentication</strong> at sign-in (Chapter 7): the IdP considers device, location and behaviour before issuing a session, and asks for more when something looks wrong. Its limit is that it evaluates once.</p>
+<p>The third answer, now standardised in pieces, is <strong>change-driven re-evaluation</strong>. Microsoft's Continuous Access Evaluation (CAE) in Entra ID has resource providers such as Exchange Online, SharePoint Online and Teams react to <em>critical events</em> — the account deleted or disabled, the password changed or reset, MFA enabled, all refresh tokens revoked by an administrator, high user risk detected — and enforce IP-location policy themselves; in exchange, tokens for CAE-capable sessions can live up to 28 hours, and Microsoft documents that event propagation can take up to 15 minutes while IP-location enforcement is instant. The OpenID Foundation standardised the cross-vendor version: the <strong>Continuous Access Evaluation Profile (CAEP) 1.0</strong>, an OpenID Final Specification of 29 August 2025, defines events such as session revoked, credential change and device compliance change, carried over the <strong>Shared Signals Framework</strong> (Chapter 40A). On the protocol side, <strong>RFC 9470</strong> (September 2023) gave resource servers a standard way to say "this token's authentication is not strong or fresh enough".</p>
+<h3 id="4012-problems-being-solved">40.1.2 Problems being solved</h3>
+<ul>
+<li><strong>The revocation gap</strong>: disabled accounts, revoked credentials and ended employment that keep working until tokens expire.</li>
+<li><strong>Stolen session replay</strong>: a valid session used from another device or network (R-01, R-03).</li>
+<li><strong>Posture drift</strong>: a device compliant at sign-in and compromised an hour later.</li>
+<li><strong>Binary outcomes</strong>: every change treated as a sign-out (users learn to ignore it) or as nothing.</li>
+<li><strong>Lifetime versus friction</strong>: short lifetimes alone cost user experience and IdP capacity.</li>
+</ul>
+<h2 id="402-foundations">40.2 Foundations</h2>
+<h3 id="4021-where-this-sits">40.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch40-where" aria-labelledby="fig-ch40-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40.0</div><div class="ifig-title" id="fig-ch40-where-t">Where continuous authentication and authorization sit in the Zero Trust reference architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 470" style="max-width:936px;margin:0 auto" role="img" aria-label="Where continuous authentication and authorization sit in the Zero Trust reference architecture. Canonical diagram CD-7 (Zero Trust reference architecture) with these components highlighted: Identity management (C-01 · C-03 · C-11); Device posture (C-31); Policy engine (C-15 (PE)); Policy administrator (C-01 · C-03 · istiod); Activity logs (C-38); Threat intelligence / SIEM (C-29 · C-30); Subject on device (P-EMP · P-DEV); Policy enforcement (C-19 · C-18 · C-21)."><defs><marker id="ch40-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch40-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="IN1"><rect x="18" y="12" width="164" height="271.2" rx="12"/><text x="30" y="29"><tspan x="30" dy="0">Inputs: identity,</tspan><tspan x="30" dy="13">device, PKI</tspan></text></g><g class="gf-g hl" data-id="CP"><rect x="363" y="62.8" width="174" height="180.5" rx="12"/><text x="375" y="79.8"><tspan x="375" dy="0">Control plane</tspan></text></g><g class="gf-g hl" data-id="IN2"><rect x="718" y="19.8" width="164" height="271.2" rx="12"/><text x="730" y="36.8"><tspan x="730" dy="0">Inputs: policy,</tspan><tspan x="730" dy="13">logs, threats</tspan></text></g><g class="gf-g hl" data-id="DP"><rect x="18" y="372.8" width="864" height="80.5" rx="12"/><text x="30" y="389.8"><tspan x="30" dy="0">Data plane</tspan></text></g><g class="gf-e solid hl" data-id="C-01&gt;C-15" data-from="C-01" data-to="C-15" style="--d:35ms"><path d="M170,80 L292,80 Q300,80 300,88 L300,102 Q300,110 308,110 L375,110" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid hl" data-id="C-31&gt;C-15" data-from="C-31" data-to="C-15" style="--d:105ms"><path d="M170,165 L292,165 Q300,165 300,157 L300,118 Q300,110 308,110 L375,110" marker-end="url(#ch40-where-a)"/><text x="300" y="179" text-anchor="middle">inputs</text></g><g class="gf-e solid" data-id="C-25&gt;C-15" data-from="C-25" data-to="C-15" style="--d:210ms"><path d="M170,250 L292,250 Q300,250 300,242 L300,118 Q300,110 308,110 L375,110" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:70ms"><path d="M730,80 L608,80 Q600,80 600,88 L600,102 Q600,110 592,110 L525,110" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-15" data-from="C-38" data-to="C-15" style="--d:140ms"><path d="M730,165 L608,165 Q600,165 600,157 L600,118 Q600,110 592,110 L525,110" marker-end="url(#ch40-where-a)"/><text x="600" y="179" text-anchor="middle">inputs</text></g><g class="gf-e solid hl" data-id="C-29&gt;C-15" data-from="C-29" data-to="C-15" style="--d:245ms"><path d="M730,250 L608,250 Q600,250 600,242 L600,118 Q600,110 592,110 L525,110" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid hl" data-id="C-15&gt;ZT-PA" data-from="C-15" data-to="ZT-PA" style="--d:175ms"><path d="M450,131.2 L450,188.8" marker-end="url(#ch40-where-a)"/><text x="450" y="164" text-anchor="middle">decision</text></g><g class="gf-e dotted hl" data-id="ZT-PA&gt;C-19" data-from="ZT-PA" data-to="C-19" style="--d:350ms"><path d="M450,231.2 L450,398.8" marker-end="url(#ch40-where-a)"/><text x="450" y="334" text-anchor="middle">allow, revoke session</text></g><g class="gf-e solid" data-id="P-SUBJ&gt;EDGE" data-from="P-SUBJ" data-to="EDGE" style="--d:315ms"><path d="M170,420 L215,420" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid" data-id="EDGE&gt;C-19" data-from="EDGE" data-to="C-19" style="--d:350ms"><path d="M345,420 L375,420" marker-end="url(#ch40-where-a)"/></g><g class="gf-e solid" data-id="C-19&gt;RES" data-from="C-19" data-to="RES" style="--d:385ms"><path d="M525,420 L730,420" marker-end="url(#ch40-where-a)"/><text x="650" y="407.5" text-anchor="middle">only path to the</text><text x="650" y="420.5" text-anchor="middle">resource</text></g><g class="gf-e dotted hl" data-id="C-19&gt;C-38" data-from="C-19" data-to="C-38" style="--d:350ms"><path d="M525,430 L692,430 Q700,430 700,422 L700,180 Q700,172 708,172 L730,172" marker-end="url(#ch40-where-a)"/><text x="700" y="304" text-anchor="middle">logs</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Identity management (C-01 · C-03 · C-11): Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to." style="--d:0ms"><rect class="gf-box" x="30" y="51" width="140" height="58" rx="8"/><rect class="gf-bar" x="31" y="52" width="4" height="56" rx="2"/><text class="gf-t" x="100" y="69.5" text-anchor="middle">Identity</text><text class="gf-t" x="100" y="85" text-anchor="middle">management</text><text class="gf-id" x="100" y="101" text-anchor="middle">C-01 · C-03 · C-11</text></g><g class="gf-n L-machine hl" data-id="C-31" tabindex="0" role="button" aria-label="Device posture (C-31): Continuous diagnostics and mitigation: UEM compliance and attestation (C-31)." style="--d:105ms"><rect class="gf-box" x="30" y="143.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="162.2" text-anchor="middle">Device posture</text><text class="gf-id" x="100" y="178.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="PKI (C-25): Certificates for devices, workloads and TLS (C-25)." style="--d:210ms"><rect class="gf-box" x="30" y="228.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="229.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="247.2" text-anchor="middle">PKI</text><text class="gf-id" x="100" y="263.2" text-anchor="middle">C-25</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy engine (C-15 (PE)): Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15)." style="--d:35ms"><rect class="gf-box" x="375" y="88.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Policy engine</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-15 (PE)</text></g><g class="gf-n L-idp hl" data-id="ZT-PA" tabindex="0" role="button" aria-label="Policy administrator (C-01 · C-03 · istiod): Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session." style="--d:175ms"><rect class="gf-box" x="375" y="188.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="189.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="207.2" text-anchor="middle">Policy administrator</text><text class="gf-id" x="450" y="223.2" text-anchor="middle">C-01 · C-03 · istiod</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Data access policy (C-14): Policies authored and governed centrally (C-14)." style="--d:70ms"><rect class="gf-box" x="730" y="58.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="77.2" text-anchor="middle">Data access policy</text><text class="gf-id" x="800" y="93.2" text-anchor="middle">C-14</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Activity logs (C-38): Access and decision logs (C-38)." style="--d:140ms"><rect class="gf-box" x="730" y="143.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="162.2" text-anchor="middle">Activity logs</text><text class="gf-id" x="800" y="178.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="Threat intelligence / SIEM (C-29 · C-30): Detections and threat context (C-29) and shared signals (C-30)." style="--d:245ms"><rect class="gf-box" x="730" y="221" width="140" height="58" rx="8"/><rect class="gf-bar" x="731" y="222" width="4" height="56" rx="2"/><text class="gf-t" x="800" y="239.5" text-anchor="middle">Threat intelligence /</text><text class="gf-t" x="800" y="255" text-anchor="middle">SIEM</text><text class="gf-id" x="800" y="271" text-anchor="middle">C-29 · C-30</text></g><g class="gf-n L-principal hl" data-id="P-SUBJ" tabindex="0" role="button" aria-label="Subject on device (P-EMP · P-DEV): An employee on a managed device, a customer, a workload or an agent." style="--d:280ms"><rect class="gf-box" x="30" y="398.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="417.2" text-anchor="middle">Subject on device</text><text class="gf-id" x="100" y="433.2" text-anchor="middle">P-EMP · P-DEV</text></g><g class="gf-n L-enforce" data-id="EDGE" tabindex="0" role="button" aria-label="Edge filtering (TB-0 perimeter): CDN, WAF, DDoS protection and rate limiting at TB-0: perimeter controls that Zero Trust keeps." style="--d:315ms"><rect class="gf-box" x="215" y="398.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="417.2" text-anchor="middle">Edge filtering</text><text class="gf-id" x="280" y="433.2" text-anchor="middle">TB-0 perimeter</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Policy enforcement (C-19 · C-18 · C-21): PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up." style="--d:350ms"><rect class="gf-box" x="375" y="398.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="417.2" text-anchor="middle">Policy enforcement</text><text class="gf-id" x="450" y="433.2" text-anchor="middle">C-19 · C-18 · C-21</text></g><g class="gf-n L-enforce" data-id="RES" tabindex="0" role="button" aria-label="Enterprise resource (apps · APIs · data): Applications, APIs and data, reachable only through a PEP." style="--d:385ms"><rect class="gf-box" x="730" y="398.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="417.2" text-anchor="middle">Enterprise resource</text><text class="gf-id" x="800" y="433.2" text-anchor="middle">apps · APIs · data</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Identity management</td><td>C-01</td><td>Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to.</td><td>→ C-15</td></tr><tr><td>Device posture</td><td>C-31</td><td>Continuous diagnostics and mitigation: UEM compliance and attestation (C-31). In this chapter: Device posture changes (compliance, EDR health, patch age) become new inputs mid-session (Lab 28).</td><td>→ C-15 (inputs)</td></tr><tr><td>Policy engine</td><td>C-15</td><td>Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15).</td><td>← C-01; ← C-31; ← C-25; ← C-14; ← C-38; ← C-29; → ZT-PA (decision)</td></tr><tr><td>Policy administrator</td><td>ZT-PA</td><td>Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session. In this chapter: Re-evaluates live sessions on a signal and tears down, limits or challenges them (Lab 29).</td><td>← C-15; → C-19 (allow, revoke session)</td></tr><tr><td>Activity logs</td><td>C-38</td><td>Access and decision logs (C-38).</td><td>→ C-15 (inputs); ← C-19</td></tr><tr><td>Threat intelligence / SIEM</td><td>C-29</td><td>Detections and threat context (C-29) and shared signals (C-30). In this chapter: Risk and threat signals re-open decisions that were already made.</td><td>→ C-15</td></tr><tr><td>Subject on device</td><td>P-SUBJ</td><td>An employee on a managed device, a customer, a workload or an agent.</td><td>→ EDGE</td></tr><tr><td>Policy enforcement</td><td>C-19</td><td>PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up.</td><td>← ZT-PA; ← EDGE; → RES (only path to the resource); → C-38 (logs)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch40-where", {"nodes": {"C-01": {"t": "Identity management", "s": "C-01 · C-03 · C-11", "d": "Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to."}, "C-31": {"t": "Device posture", "s": "C-31", "d": "Continuous diagnostics and mitigation: UEM compliance and attestation (C-31). In this chapter: Device posture changes (compliance, EDR health, patch age) become new inputs mid-session (Lab 28)."}, "C-25": {"t": "PKI", "s": "C-25", "d": "Certificates for devices, workloads and TLS (C-25)."}, "C-15": {"t": "Policy engine", "s": "C-15 (PE)", "d": "Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15)."}, "ZT-PA": {"t": "Policy administrator", "s": "C-01 · C-03 · istiod", "d": "Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session. In this chapter: Re-evaluates live sessions on a signal and tears down, limits or challenges them (Lab 29)."}, "C-14": {"t": "Data access policy", "s": "C-14", "d": "Policies authored and governed centrally (C-14)."}, "C-38": {"t": "Activity logs", "s": "C-38", "d": "Access and decision logs (C-38)."}, "C-29": {"t": "Threat intelligence / SIEM", "s": "C-29 · C-30", "d": "Detections and threat context (C-29) and shared signals (C-30). In this chapter: Risk and threat signals re-open decisions that were already made."}, "P-SUBJ": {"t": "Subject on device", "s": "P-EMP · P-DEV", "d": "An employee on a managed device, a customer, a workload or an agent."}, "EDGE": {"t": "Edge filtering", "s": "TB-0 perimeter", "d": "CDN, WAF, DDoS protection and rate limiting at TB-0: perimeter controls that Zero Trust keeps."}, "C-19": {"t": "Policy enforcement", "s": "C-19 · C-18 · C-21", "d": "PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up."}, "RES": {"t": "Enterprise resource", "s": "apps · APIs · data", "d": "Applications, APIs and data, reachable only through a PEP."}}, "edges": [["C-01>C-15", "C-01", "C-15", ""], ["C-31>C-15", "C-31", "C-15", "inputs"], ["C-25>C-15", "C-25", "C-15", ""], ["C-14>C-15", "C-14", "C-15", ""], ["C-38>C-15", "C-38", "C-15", "inputs"], ["C-29>C-15", "C-29", "C-15", ""], ["C-15>ZT-PA", "C-15", "ZT-PA", "decision"], ["ZT-PA>C-19", "ZT-PA", "C-19", "allow, revoke session"], ["P-SUBJ>EDGE", "P-SUBJ", "EDGE", ""], ["EDGE>C-19", "EDGE", "C-19", ""], ["C-19>RES", "C-19", "RES", "only path to the resource"], ["C-19>C-38", "C-19", "C-38", "logs"]], "intro": "<strong>CD-7 · Zero Trust reference architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch40-where-a", "markerHl": "ch40-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 40.0 — Where continuous authentication and authorization sit in the Zero Trust reference architecture (CD-7).</em></p>
+<p>Continuous evaluation is the loop in canonical diagram CD-7 that runs <em>after</em> the first decision. Its inputs change: device posture from device management C-31 (Chapter 31A), user and session risk from the risk engine C-05 and detections in SIEM/ITDR C-29 (Chapter 55), account state and authentication strength from the workforce IdP C-01 and the customer IdP C-03 (Part II). When one changes, the policy administrator asks the policy engine C-15 again (Chapter 38), and the enforcement points — the access proxy C-19 for workforce applications, the API gateway C-18 for APIs (Chapter 45), CAE-capable SaaS applications — continue, limit, challenge or end the session. Changes travel between organisations and products as CAEP events over the Shared Signals hub C-30 (Chapter 40A); the outcome is decision AZ-12 (continuous session re-evaluation). Sessions and tokens themselves are Chapter 10's and Chapter 13's; the reference walkthrough of a compromised refresh token is flagship FS-09 (Section 10.5.3), and the leaver's revocation is FS-08 (Section 19.5.4). Decisions and their reasons go to C-38 and C-29.</p>
+<h3 id="4022-before-you-read">40.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 7</strong> — risk-based and step-up authentication; RFC 9470.</li>
+<li><strong>Chapter 10</strong> — sessions, logout, FS-09.</li>
+<li><strong>Chapter 13</strong> — access and refresh token lifetimes.</li>
+<li><strong>Chapter 38</strong> — PE, PA, PEP; the trust algorithm.</li>
+<li><strong>Chapter 31A</strong> — device identity and posture.</li>
+</ul>
+<h3 id="4023-key-terms">40.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continuous access evaluation</td>
+<td>Re-evaluating an access decision during a session when its inputs change, not only at sign-in.</td>
+</tr>
+<tr>
+<td>Critical event</td>
+<td>A change that should end or re-evaluate sessions promptly (disablement, credential change, high risk).</td>
+</tr>
+<tr>
+<td>Contextual identity</td>
+<td>The subject's identity together with the device, network, location, time and behaviour of the request.</td>
+</tr>
+<tr>
+<td>Risk level</td>
+<td>A categorical assessment (low, medium, high) of user, session or device risk from a risk engine.</td>
+</tr>
+<tr>
+<td>Device posture</td>
+<td>The security state of a device as reported by device management: managed, compliant, encrypted, patched, protected, attested.</td>
+</tr>
+<tr>
+<td>Re-evaluation trigger</td>
+<td>An event or observation that causes a PEP or PA to ask for a new decision.</td>
+</tr>
+<tr>
+<td>Step-up</td>
+<td>A request for stronger or fresher authentication without ending the session (RFC 9470).</td>
+</tr>
+<tr>
+<td>Claims challenge</td>
+<td>A resource's response telling the client to obtain a new token satisfying additional requirements (Microsoft CAE term).</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Ending a session or invalidating tokens before their expiry.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.1 — Continuous evaluation terms.</em></p>
+<h2 id="403-mental-models">40.3 Mental models</h2>
+<h3 id="4031-a-token-is-a-cached-decision">40.3.1 A token is a cached decision</h3>
+<p>An access token, a session cookie and a SAML assertion each record a decision and carry it forward. Their lifetime is the decision's staleness budget: the longest period during which the world can change without the decision noticing.</p>
+<p><strong>Rule:</strong> set every lifetime as an explicit staleness budget for the resource's risk, and shorten it wherever no signal path exists.</p>
+<h3 id="4032-re-evaluate-on-change-not-on-a-timer">40.3.2 Re-evaluate on change, not on a timer</h3>
+<p>Re-evaluating every minute is expensive and still a minute late; re-evaluating when an input changes is cheap and immediate. Timers remain the backstop for changes nobody signals.</p>
+<p><strong>Rule:</strong> drive re-evaluation by events, and keep lifetimes as the backstop for missed events.</p>
+<h3 id="4033-not-every-change-is-a-sign-out">40.3.3 Not every change is a sign-out</h3>
+<p>A higher risk level may call for proof of presence, an unhealthy device for browser-only access, a disabled account for termination. Four outcomes — continue, limit, step up, end — let policy be proportionate.</p>
+<p><strong>Rule:</strong> give policy at least four outcomes, and reserve session termination for changes that no re-authentication can fix.</p>
+<h3 id="4034-a-signal-is-an-input-not-a-verdict">40.3.4 A signal is an input, not a verdict</h3>
+<p>A risk engine's "high" and a transmitter's "not compliant" are claims from another system, with their own error rates and delays. The receiver's policy decides what they mean for its resources.</p>
+<p><strong>Rule:</strong> treat every signal as a policy input with a source, a timestamp and a trust level, never as a command to obey blindly.</p>
+<h3 id="4035-the-newest-fact-wins">40.3.5 The newest fact wins</h3>
+<p>Events arrive late, out of order and twice. A delayed "compliant" must not undo a newer "not compliant".</p>
+<p><strong>Rule:</strong> order signals by the time the event occurred, per subject and type, and make processing idempotent.</p>
+<h2 id="404-mechanics">40.4 Mechanics</h2>
+<h3 id="4041-continuous-access-evaluation">40.4.1 Continuous access evaluation</h3>
+<p>Continuous evaluation combines two mechanisms:</p>
+<ol>
+<li><strong>Bounded lifetimes</strong>: sessions and tokens expire and must be renewed, and renewal is a new decision. This needs no cooperation from anyone and catches everything, late.</li>
+<li><strong>Change signals</strong>: when an input changes, the system that notices it tells the systems that hold cached decisions, and those re-evaluate. This is fast but only as complete as the signal paths.</li>
+</ol>
+<p>Signals can be <strong>pushed</strong> to the enforcement point (CAEP events, Chapter 40A), or <strong>observed</strong> by it — the resource notices that the request comes from a new IP address, or that the token's <code>auth_time</code> is older than a credential change it knows about. Microsoft CAE uses both: critical events are pushed from Entra ID to the resource provider, while IP-location policy is evaluated by the resource provider on each request. When a resource rejects a not-yet-expired token, a CAE-aware client receives a claims challenge, goes back to Entra ID with its refresh token, and Entra ID re-evaluates all conditions before issuing a new token. The same pattern — reject with a machine-readable reason, client returns to the authorization server, new decision — is what RFC 9470 standardises for authentication strength (Section 40.4.8).</p>
+<h3 id="4042-contextual-identity">40.4.2 Contextual identity</h3>
+<p>Identity alone answers "who". Context answers "who, on what, from where, how, when": the device and its posture; the network and its reputation; the location; the time; the authentication method and its age (<code>acr</code>, <code>amr</code>, <code>auth_time</code>); and the pattern of recent behaviour. Each context attribute needs a <strong>source</strong> (device management, the proxy's view of the connection, the IdP, the risk engine) and a <strong>freshness limit</strong>. Context the client reports about itself — "I am compliant", "I am in the office" — is not a source; Lab 28's PEP ignores client posture claims and its test proves it.</p>
+<h3 id="4043-risk-based-access">40.4.3 Risk-based access</h3>
+<p>A risk engine (C-05) combines signals — impossible travel, anonymising networks, credential-stuffing patterns, leaked-credential matches, unusual access patterns — into a risk assessment of a user, a session or a device. Enterprise One consumes it as a <strong>level</strong> (low, medium, high), which is also how CAEP's <code>risk-level-change</code> event carries it, with <code>principal</code> values such as <code>USER</code>, <code>DEVICE</code> and <code>SESSION</code> and a recommended <code>risk_reason</code>. Levels map to outcomes in policy: in Lab 28, medium risk asks for step-up on sensitive and privileged resources and high risk denies everywhere. Using the level as one criterion rather than as the decision keeps outcomes explainable (Chapter 38, Section 38.4.4).</p>
+<h3 id="4044-device-posture">40.4.4 Device posture</h3>
+<p>Device posture is the most frequently changing input. Lab 28's policy requires, for sensitive resources, a managed and compliant device with an encrypted disk, healthy endpoint protection and operating-system patches no older than a per-tier limit, plus hardware attestation for privileged access; posture older than four hours counts as unknown (illustrative). The policy produces four effects, chosen in order:</p>
+<p><em>Listing 40.1 — Device-aware policy: effect chosen in order deny → step-up → limited → allow (excerpt of <code>labs/lab-28-device-aware-access/policy/device.rego</code>; Rego v1, OPA 1.22.4; teaching policy).</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">effect</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"deny"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="n">deny_reasons</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"step_up"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="n">step_up_reasons</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"limited"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">tier</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"standard"</span>
+<span class="w">    </span><span class="n">count</span><span class="p">(</span><span class="n">posture_reasons</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span>
+<span class="p">}</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"allow"</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">deny_reasons</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">effect</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"deny"</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">step_up_reasons</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">effect</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"step_up"</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">posture_reasons</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">effect</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"limited"</span>
+
+<span class="k">else</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">set</span><span class="p">()</span>
+</code></pre></div>
+<p>Writing this policy exposed a typical bug: a lookup of the required assurance level for an unknown resource tier made the <em>whole decision</em> undefined, which a careless PEP could read as "no objection". The fix keeps the decision defined, and the PEP treats an undefined decision as deny in any case (Lab 28 README).</p>
+<h3 id="4045-location-and-behavioural-context">40.4.5 Location and behavioural context</h3>
+<p><strong>Location</strong> usually means the IP address seen by the enforcement point, mapped to named network ranges or geography. It is a weak signal for granting (addresses are easily borrowed through proxies) but a useful one for <em>lowering</em> trust: a session that moves between distant locations faster than travel allows, or appears on an anonymising network, is suspicious. Microsoft documents that only IP-based named locations are enforced in real time by CAE resources — not country locations or MFA trusted IPs — and that a strict location enforcement mode — in public preview when checked — removes a tolerance for mismatched IP views between Entra ID and the resource. <strong>Behavioural context</strong> — typing rhythm, navigation patterns, transaction patterns — can detect takeover within a session, but it is probabilistic, expensive and privacy-sensitive; Enterprise One uses transaction patterns for customer payments (fraud operations) and does not monitor workforce behaviour biometrically (Section 40.7.3).</p>
+<h3 id="4046-session-re-evaluation">40.4.6 Session re-evaluation</h3>
+<p>A re-evaluation needs a <strong>trigger</strong>, the <strong>current inputs</strong> and the <strong>cached decision's identity</strong> (which session, which tokens). Triggers at Enterprise One are: a CAEP event about the subject, device or session; a change observed by the PEP (new IP address, new device); a request for a more sensitive resource or action; and expiry. Where re-evaluation happens matters:</p>
+<ul>
+<li><strong>At the IdP or authorization server</strong>, at refresh time: cheap, centralised, but late by up to the access-token lifetime.</li>
+<li><strong>At the PEP or resource</strong>, on each request: immediate, but every PEP must receive signals and hold policy.</li>
+</ul>
+<p>Enterprise One does both: C-01 and C-03 refuse refresh after critical events; C-19, C-18 and CAE-capable SaaS act on events immediately. Two implementation rules come from Lab 29. <strong>Credential change invalidates sessions authenticated before it</strong>, not those after — a not-before time per subject. <strong>Events are ordered by <code>event_timestamp</code></strong> per subject and type, so a delayed older event is ignored rather than applied over a newer one. Listing 40.2 shows how Lab 29 maps policy effects to protocol responses.</p>
+<p><em>Listing 40.2 — Re-evaluation outcomes as protocol responses (excerpt of <code>labs/lab-29-session-reevaluation/src/cae.py</code>; Python 3.13; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_reevaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">why</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_evaluate</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="n">now</span><span class="p">,</span> <span class="s2">"sid"</span><span class="p">:</span> <span class="n">sid</span><span class="p">,</span> <span class="s2">"what"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"re-evaluate: </span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">],</span> <span class="s2">"reasons"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"reasons"</span><span class="p">]})</span>
+    <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"deny"</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ended"</span>
+        <span class="k">return</span> <span class="mi">401</span><span class="p">,</span> <span class="p">{</span><span class="s2">"WWW-Authenticate"</span><span class="p">:</span> <span class="s1">'Bearer error="invalid_token", error_description="access re-evaluated: denied"'</span><span class="p">,</span>
+                     <span class="s2">"reasons"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"reasons"</span><span class="p">]}</span>
+    <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"step_up"</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"step_up"</span>
+        <span class="k">return</span> <span class="mi">401</span><span class="p">,</span> <span class="p">{</span><span class="s2">"WWW-Authenticate"</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'Bearer error="insufficient_user_authentication", acr_values="</span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s2">"acr_values"</span><span class="p">]</span><span class="si">}</span><span class="s1">"'</span><span class="p">,</span>
+                     <span class="s2">"reasons"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"reasons"</span><span class="p">]}</span>
+    <span class="n">s</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="mi">200</span><span class="p">,</span> <span class="p">{</span><span class="s2">"effect"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]}</span>
+</code></pre></div>
+<h3 id="4047-dynamic-authorization">40.4.7 Dynamic authorization</h3>
+<p>Re-evaluating sessions is one form of dynamic authorization; the other is <strong>per-request</strong> evaluation, where the PEP asks the PDP on every request (or caches decisions for seconds). Per-request evaluation makes every input change effective at the next request without any signal, at the cost of PDP latency and capacity (Chapter 27). A middle path, used by Enterprise One's API gateway, caches decisions keyed on subject, resource and action for a short time and flushes the cache for a subject when a signal about that subject arrives. Claims inside tokens are the slowest-changing form: CAEP's <code>token-claims-change</code> event lets an issuer tell receivers that a claim — a group membership, a role — has a new value before the token expires.</p>
+<h3 id="4048-identity-risk-signals">40.4.8 Identity risk signals</h3>
+<p>CAEP 1.0 defines eight event types; Table 40.2 lists them with the decision Enterprise One's receivers take. The common optional claims are <code>event_timestamp</code>, <code>initiating_entity</code> (<code>admin</code>, <code>user</code>, <code>policy</code>, <code>system</code>), <code>reason_admin</code> and <code>reason_user</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CAEP event</th>
+<th>Event-specific claims</th>
+<th>Enterprise One receiver decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session-revoked</code></td>
+<td>none</td>
+<td>End matching sessions; reject tokens issued for them</td>
+</tr>
+<tr>
+<td><code>token-claims-change</code></td>
+<td><code>claims</code> (new values)</td>
+<td>Re-evaluate with the new claims; refresh cached decisions</td>
+</tr>
+<tr>
+<td><code>credential-change</code></td>
+<td><code>credential_type</code>, <code>change_type</code> (<code>create</code>, <code>revoke</code>, <code>update</code>, <code>delete</code>)</td>
+<td>On revoke/update/delete: end sessions authenticated before the change</td>
+</tr>
+<tr>
+<td><code>assurance-level-change</code></td>
+<td><code>namespace</code>, <code>current_level</code>, optional <code>previous_level</code>, <code>change_direction</code></td>
+<td>Re-evaluate; on decrease, step up where the resource requires the higher level</td>
+</tr>
+<tr>
+<td><code>device-compliance-change</code></td>
+<td><code>previous_status</code>, <code>current_status</code> (<code>compliant</code>, <code>not-compliant</code>)</td>
+<td>Re-evaluate device-dependent sessions; deny or limit</td>
+</tr>
+<tr>
+<td><code>session-established</code></td>
+<td>optional <code>fp_ua</code>, <code>acr</code>, <code>amr</code>, <code>ext_id</code></td>
+<td>Record; correlate for impossible travel</td>
+</tr>
+<tr>
+<td><code>session-presented</code></td>
+<td>optional <code>fp_ua</code>, <code>ext_id</code></td>
+<td>Record; detect use of a session from a new user agent</td>
+</tr>
+<tr>
+<td><code>risk-level-change</code></td>
+<td><code>principal</code>, <code>current_level</code> (<code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>), optional <code>previous_level</code>, recommended <code>risk_reason</code></td>
+<td>Re-evaluate; medium → step-up for sensitive resources; high → end</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.2 — CAEP 1.0 event types and Enterprise One receiver decisions.</em></p>
+<p>RISC 1.0, published the same day, covers account-level events — account disabled or purged, credential compromise, identifier changed or recycled, recovery activated — and deprecates its own <code>sessions-revoked</code> in favour of CAEP's <code>session-revoked</code> (Chapter 40A).</p>
+<h3 id="4049-continuous-trust-assessment">40.4.9 Continuous trust assessment</h3>
+<p>Treating trust as continuous means accepting that it decays: an authentication becomes older, posture reports age, risk assessments go stale. Enterprise One's policies express decay as limits — <code>auth_time</code> within eight hours for workforce applications, posture within four hours, AAL3 authentication within 15 minutes for payment approvals (illustrative) — so that a session's trust falls below the resource's requirement at a predictable time, and the PEP asks for exactly what is missing. A trust <em>score</em> that rises and falls continuously is attractive on slides and hard to operate: users cannot tell what lowered it, and auditors cannot tell why an action was allowed.</p>
+<h3 id="40410-policy-enforcement-revocation-and-re-authentication">40.4.10 Policy enforcement, revocation and re-authentication</h3>
+<p>PEPs express the outcomes in protocol terms:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Workforce web (C-19)</th>
+<th>API (C-18, resource servers)</th>
+<th>Effect on the IdP side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continue</td>
+<td>Serve the request</td>
+<td>Serve the request</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Limit</td>
+<td>Browser-only mode, no downloads</td>
+<td>Read-only scopes honoured, writes refused (403)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Step up</td>
+<td>Redirect to the IdP with <code>acr_values</code> or <code>max_age</code> (OIDC)</td>
+<td>401 with <code>WWW-Authenticate: Bearer error="insufficient_user_authentication"</code> and <code>acr_values</code> and/or <code>max_age</code> (RFC 9470)</td>
+<td>IdP authenticates at the requested level; new token with new <code>acr</code> and <code>auth_time</code></td>
+</tr>
+<tr>
+<td>End</td>
+<td>Delete the session; next request starts sign-in</td>
+<td>401 with <code>error="invalid_token"</code></td>
+<td>Refresh tokens revoked; CAEP <code>session-revoked</code> sent to other receivers</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.3 — Re-evaluation outcomes in protocol terms.</em></p>
+<p>The RFC 9470 challenge carries what the client needs to succeed: the client does not guess, it asks the authorization server for a token at the stated <code>acr_values</code> or with authentication no older than <code>max_age</code> seconds.</p>
+<h2 id="405-end-to-end-flows">40.5 End-to-end flows</h2>
+<h3 id="4051-the-step-up-round-trip">40.5.1 The step-up round trip</h3>
+<p>Figure 40.1 shows the RFC 9470 round trip after a re-evaluation decides that fresher authentication is needed.</p>
+<figure class="ifig gf-fig" id="fig-ch40-mmd-1" aria-labelledby="fig-ch40-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40.1</div><div class="ifig-title" id="fig-ch40-mmd-1-t">Step-up after re-evaluation: the risk engine&#x27;s medium-risk signal makes the resource ask the policy again</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 597" role="img" aria-label="Sequence diagram: Step-up after re-evaluation: the risk engine&#x27;s medium-risk signal makes the resource ask the policy again. Participants: Browser / client, Resource server (PEP), Policy C-15, IdP / AS C-01, Risk engine C-05."><defs><marker id="ch40-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch40-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="102.8" y1="57" x2="102.8" y2="591"/><line class="sq-life" x1="276.4" y1="57" x2="276.4" y2="591"/><line class="sq-life" x1="450" y1="57" x2="450" y2="591"/><line class="sq-life" x1="623.6" y1="57" x2="623.6" y2="591"/><line class="sq-life" x1="797.2" y1="57" x2="797.2" y2="591"/><g class="sq-head"><rect x="22" y="10" width="161.6" height="47" rx="9"/><text class="sq-hn" x="102.8" y="37.2" text-anchor="middle">Browser / client</text></g><g class="sq-head"><rect x="195.6" y="10" width="161.6" height="47" rx="9"/><text class="sq-hn" x="276.4" y="30.5" text-anchor="middle">Resource server</text><text class="sq-hs" x="276.4" y="46" text-anchor="middle">PEP</text></g><g class="sq-head"><rect x="369.2" y="10" width="161.6" height="47" rx="9"/><text class="sq-hn" x="450" y="37.2" text-anchor="middle">Policy C-15</text></g><g class="sq-head"><rect x="542.8" y="10" width="161.6" height="47" rx="9"/><text class="sq-hn" x="623.6" y="37.2" text-anchor="middle">IdP / AS C-01</text></g><g class="sq-head"><rect x="716.4" y="10" width="161.6" height="47" rx="9"/><text class="sq-hn" x="797.2" y="37.2" text-anchor="middle">Risk engine C-05</text></g><g class="sq-i sq-m" data-step="0" data-x1="797.2" data-x2="276.4" data-y="102.5"><text class="sq-l" x="536.8" y="93" text-anchor="middle">CAEP risk-level-change (USER, MEDIUM) via hub C-30</text><line x1="797.2" y1="102.5" x2="277.9" y2="102.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="1" data-x1="276.4" data-x2="450" data-y="153.5"><text class="sq-l" x="363.2" y="130.5" text-anchor="middle">re-evaluate session (risk medium,</text><text class="sq-l" x="363.2" y="144" text-anchor="middle">sensitive)</text><line x1="276.4" y1="153.5" x2="448.5" y2="153.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="2" data-x1="450" data-x2="276.4" data-y="204.5"><text class="sq-l" x="363.2" y="181.5" text-anchor="middle">step_up, acr_values aal2, max_age</text><text class="sq-l" x="363.2" y="195" text-anchor="middle">0</text><line x1="450" y1="204.5" x2="277.9" y2="204.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="3" data-x1="102.8" data-x2="276.4" data-y="242"><text class="sq-l" x="189.6" y="232.5" text-anchor="middle">GET /approvals (access token)</text><line x1="102.8" y1="242" x2="274.9" y2="242" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m warn dotted" data-step="4" data-x1="276.4" data-x2="102.8" data-y="306.5"><text class="sq-l" x="189.6" y="270" text-anchor="middle">401</text><text class="sq-l" x="189.6" y="283.5" text-anchor="middle">insufficient_user_authentication,</text><text class="sq-l" x="189.6" y="297" text-anchor="middle">acr_values, max_age</text><line x1="276.4" y1="306.5" x2="104.3" y2="306.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="5" data-x1="102.8" data-x2="623.6" data-y="344"><text class="sq-l" x="363.2" y="334.5" text-anchor="middle">authorization request with acr_values and max_age</text><line x1="102.8" y1="344" x2="622.1" y2="344" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="6" data-x1="623.6" data-x2="102.8" data-y="381.5"><text class="sq-l" x="363.2" y="372" text-anchor="middle">passkey ceremony (user present)</text><line x1="623.6" y1="381.5" x2="104.3" y2="381.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="7" data-x1="623.6" data-x2="102.8" data-y="419"><text class="sq-l" x="363.2" y="409.5" text-anchor="middle">new access token (acr, fresh auth_time)</text><line x1="623.6" y1="419" x2="104.3" y2="419" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="8" data-x1="102.8" data-x2="276.4" data-y="456.5"><text class="sq-l" x="189.6" y="447" text-anchor="middle">GET /approvals (new token)</text><line x1="102.8" y1="456.5" x2="274.9" y2="456.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="9" data-x1="276.4" data-x2="450" data-y="494"><text class="sq-l" x="363.2" y="484.5" text-anchor="middle">evaluate (fresh auth_time)</text><line x1="276.4" y1="494" x2="448.5" y2="494" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="10" data-x1="450" data-x2="276.4" data-y="531.5"><text class="sq-l" x="363.2" y="522" text-anchor="middle">allow</text><line x1="450" y1="531.5" x2="277.9" y2="531.5" marker-end="url(#ch40-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="11" data-x1="276.4" data-x2="102.8" data-y="569"><text class="sq-l" x="189.6" y="559.5" text-anchor="middle">200 OK</text><line x1="276.4" y1="569" x2="104.3" y2="569" marker-end="url(#ch40-mmd-1-a)"/></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch40-mmd-1", {"steps": [{"k": "Message 1", "d": "Risk engine C-05 → Resource server: CAEP risk-level-change (USER, MEDIUM) via hub C-30", "w": false}, {"k": "Message 2", "d": "Resource server → Policy C-15: re-evaluate session (risk medium, sensitive)", "w": false}, {"k": "Message 3", "d": "Policy C-15 → Resource server: step_up, acr_values aal2, max_age 0", "w": false}, {"k": "Message 4", "d": "Browser / client → Resource server: GET /approvals (access token)", "w": false}, {"k": "Message 5", "d": "Resource server → Browser / client: 401 insufficient_user_authentication, acr_values, max_age", "w": true}, {"k": "Message 6", "d": "Browser / client → IdP / AS C-01: authorization request with acr_values and max_age", "w": false}, {"k": "Message 7", "d": "IdP / AS C-01 → Browser / client: passkey ceremony (user present)", "w": false}, {"k": "Message 8", "d": "IdP / AS C-01 → Browser / client: new access token (acr, fresh auth_time)", "w": false}, {"k": "Message 9", "d": "Browser / client → Resource server: GET /approvals (new token)", "w": false}, {"k": "Message 10", "d": "Resource server → Policy C-15: evaluate (fresh auth_time)", "w": false}, {"k": "Message 11", "d": "Policy C-15 → Resource server: allow", "w": false}, {"k": "Message 12", "d": "Resource server → Browser / client: 200 OK", "w": false}], "intro": "12 steps between 5 participants. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 40.1 — Step-up after re-evaluation: the risk engine's medium-risk signal makes the resource ask the policy again; the RFC 9470 challenge tells the client exactly what the authorization server must provide.</em></p>
+<h3 id="4052-two-changes-in-a-live-session">40.5.2 Two changes in a live session</h3>
+<p>Figure 40.2 is interactive in the HTML edition: a device falls out of compliance, and separately the user's risk rises.</p>
+<figure class="ifig" id="fig-ch40-reevaluation" aria-labelledby="fig-ch40-reevaluation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40.2</div><div class="ifig-title" id="fig-ch40-reevaluation-t">Continuous evaluation in a live session — a device falls out of compliance, then risk rises</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the session</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Device falls out of compliance</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Risk rises</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: user and device, the application acting as enforcement point, the identity provider, the policy and the signal sources. In the first flow a device-compliance event makes the application re-evaluate and end the session. In the second a medium risk signal produces an RFC 9470 step-up challenge, the user re-authenticates and the request resumes."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch40-reevaluation .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch40-reevaluation .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch40-reevaluation .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch40-reevaluation .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch40-reevaluation .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["usr", "User + device", "laptop, browser"], ["rs", "Application / API", "PEP, CAE-aware"], ["idp", "IdP / AS", "C-01"], ["pdp", "Policy", "C-15, device-aware"], ["sig", "Signal sources", "UEM C-31, risk C-05"]], "modes": [[{"f": "usr", "t": "rs", "l": "request with access token (AAL2, device LT-4411)", "k": "1 Normal use", "d": "The session was admitted at sign-in: managed, compliant laptop, AAL2, low risk."}, {"f": "sig", "t": "rs", "l": "device-compliance-change: not-compliant", "k": "2 Signal", "warn": true, "d": "Endpoint protection stops on the laptop. Device management emits a CAEP event to its receivers (Chapter 40A)."}, {"f": "rs", "t": "pdp", "l": "re-evaluate session: posture changed", "k": "3 Re-evaluate", "d": "The application does not wait for the token to expire: it asks the policy again with current posture."}, {"f": "pdp", "t": "rs", "l": "deny: endpoint protection is not healthy", "k": "4 Decision"}, {"f": "rs", "t": "usr", "l": "401 invalid_token - session ended", "k": "5 Enforce", "d": "The next request fails. The user sees why and what to do: restore endpoint protection, then sign in again."}, {"f": "usr", "t": "idp", "l": "sign-in after remediation", "k": "6 Recovery", "d": "Once device management reports compliance, a new sign-in and a new evaluation succeed. The old session stays dead."}], [{"f": "usr", "t": "rs", "l": "request with access token", "k": "1 Normal use", "d": "Same session as before."}, {"f": "sig", "t": "rs", "l": "risk-level-change: USER MEDIUM", "k": "2 Signal", "warn": true, "d": "The risk engine sees the session used from a new network shortly after an unusual sign-in attempt elsewhere."}, {"f": "rs", "t": "pdp", "l": "re-evaluate: risk medium, sensitive app", "k": "3 Re-evaluate"}, {"f": "pdp", "t": "rs", "l": "step_up, acr_values=aal2 (fresh)", "k": "4 Decision", "d": "Medium risk on a sensitive application: not a sign-out, but proof that the user is present."}, {"f": "rs", "t": "usr", "l": "401 error=\"insufficient_user_authentication\"", "k": "5 Challenge", "d": "RFC 9470 challenge with acr_values (and max_age). The client knows exactly what to ask the IdP for.", "m": "WWW-Authenticate: Bearer error=\"insufficient_user_authentication\",\n  error_description=\"fresh authentication required\", acr_values=\"aal2\", max_age=\"0\""}, {"f": "usr", "t": "idp", "l": "re-authenticate with passkey", "k": "6 Step-up", "d": "The user approves with the device-bound passkey; the IdP issues a new token with a fresh auth_time."}, {"f": "usr", "t": "rs", "l": "retry with the new token", "k": "7 Resume", "d": "The policy now allows; if the risk engine had said HIGH, the decision would have been deny and the IdP would have revoked the session."}]], "play": "Play the session"};
+    var root = document.getElementById("fig-ch40-reevaluation"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 40.2 — Continuous evaluation in a live session: a device falls out of compliance, then risk rises. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Device falls out of compliance</th>
+<th>Risk rises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Request with access token (AAL2, managed laptop)</td>
+<td>Request with access token</td>
+</tr>
+<tr>
+<td>2</td>
+<td>UEM: device-compliance-change, not-compliant</td>
+<td>Risk engine: risk-level-change USER MEDIUM</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Application re-evaluates with current posture</td>
+<td>Application re-evaluates: risk medium, sensitive app</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Policy: deny, endpoint protection is not healthy</td>
+<td>Policy: step-up, fresh authentication</td>
+</tr>
+<tr>
+<td>5</td>
+<td>401 invalid_token — session ended</td>
+<td>401 insufficient_user_authentication with acr_values</td>
+</tr>
+<tr>
+<td>6</td>
+<td>After remediation, a new sign-in and evaluation succeed</td>
+<td>User re-authenticates with a passkey; request resumes</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4053-a-hijacked-workforce-session-is-detected-mid-session-a-complete-walkthrough">40.5.3 A hijacked workforce session is detected mid-session: a complete walkthrough</h3>
+<p>An infostealer on a treasury analyst's home computer — a personal machine she once used to read email in a browser — copies her workforce session cookie for the access proxy. The scenario shows each component's part in continuous evaluation (AZ-12).</p>
+<ol>
+<li><strong>Normal session (C-01, C-19).</strong> At 08:50 she signs in on her managed laptop with a passkey (AF-01). C-01 emits a CAEP <code>session-established</code> event with <code>acr</code> and <code>amr</code> to the hub C-30; C-19 creates a proxy session bound to her laptop's device certificate.</li>
+<li><strong>Replay attempt (C-19).</strong> At 09:20 the attacker replays the stolen cookie from a hosting provider's network abroad. C-19 never sees the cookie: the attacker's machine has no client certificate from the device CA, so the TLS handshake fails before any HTTP request is sent, because C-19 requires device certificates (Chapter 39). <em>This replay ends here.</em></li>
+<li><strong>The cookie that worked.</strong> The same infostealer also captured a token for a SaaS collaboration application that does not require device certificates. The attacker uses it at 09:22. The SaaS tenant records a session use from a new user agent and network and, as a CAEP transmitter, emits <code>session-presented</code> with the user-agent fingerprint to C-30.</li>
+<li><strong>Risk assessment (C-05, C-29).</strong> The risk engine C-05 correlates the <code>session-established</code> at 08:50 from her home city with the <code>session-presented</code> at 09:22 from another continent: impossible travel for one subject, from a hosting network. It raises her risk to HIGH and emits <code>risk-level-change</code> (<code>principal</code> <code>USER</code>, <code>risk_reason</code> impossible travel) to C-30; SIEM/ITDR C-29 opens an incident.</li>
+<li><strong>Re-evaluation at the IdP (C-01 → C-15).</strong> C-01 receives the event, asks the policy engine C-15, which denies at high risk; C-01 revokes her refresh tokens and sessions and transmits CAEP <code>session-revoked</code> for her to every receiver (Chapter 40A).</li>
+<li><strong>Re-evaluation at the receivers.</strong> The SaaS tenant ends the attacker's session at the next request. C-19 ends her own proxy session too; the API gateway C-18 flushes cached decisions for her and rejects tokens issued before the event. Enterprise One's objective for receivers is one minute from event to enforcement (illustrative, FS-08).</li>
+<li><strong>Recovery for the legitimate user.</strong> On her laptop, the next request goes to sign-in. Because her risk is high, C-01 requires a fresh passkey authentication and a help-desk-verified confirmation before lowering it (Chapter 11's recovery rules); the incident responder confirms the home computer as the source.</li>
+<li><strong>Records (C-38 → C-29).</strong> The events (<code>session-established</code>, <code>session-presented</code>, <code>risk-level-change</code>, <code>session-revoked</code>), each receiver's action and its latency, and C-15's decisions with reasons are joined in C-29 by subject and <code>txn</code>. The latency of each receiver is a reported metric.</li>
+</ol>
+<p><strong>Failure branch — the receiver that does not listen, and the false alarm.</strong> Suppose the SaaS application in step 3 neither transmitted nor received CAEP events. Then step 4 would lack the <code>session-presented</code> evidence, and step 6 could not end the attacker's session there: the stolen token would work until it expired or the application's own session limit ended it (Microsoft Entra ID's default access-token lifetime for clients without CAE is one hour). Enterprise One's controls for such applications are bounded lifetimes (a contract requirement for session limits), conditional access at C-01 so that refresh requires a managed device, and preferring applications that are CAEP receivers in procurement. The opposite failure is the <strong>false positive</strong>: her company VPN exits abroad one morning, and impossible travel fires. At <em>medium</em> risk the policy asks for step-up, not termination, and she passes with her passkey; only <em>high</em> risk ends sessions. Calibrating the risk engine so that medium is common and high is rare is what keeps users from learning to ignore re-authentication.</p>
+<h2 id="406-failure-modes">40.6 Failure modes</h2>
+<h3 id="4061-operational-failure-modes">40.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signal delay</td>
+<td>Queues, polling intervals, transmitter outage</td>
+<td>Revocation slower than the objective</td>
+<td>Measure event-to-enforcement latency; lifetimes as backstop; stream verification (Chapter 40A)</td>
+</tr>
+<tr>
+<td>Out-of-order events</td>
+<td>Retries, parallel paths</td>
+<td>Older state overwrites newer</td>
+<td>Order by <code>event_timestamp</code> per subject and type (Lab 29)</td>
+</tr>
+<tr>
+<td>Signal storm</td>
+<td>Risk engine misfire, mass event</td>
+<td>Mass sign-outs</td>
+<td>Rate limits per transmitter; medium → step-up rather than end; kill switch per event type</td>
+</tr>
+<tr>
+<td>Undefined decisions</td>
+<td>Policy bug, missing input</td>
+<td>PEP treats "no answer" as allow</td>
+<td>Undefined = deny; tests for unknown inputs (Lab 28)</td>
+</tr>
+<tr>
+<td>Prompt fatigue</td>
+<td>Every change triggers re-authentication</td>
+<td>Users approve without thinking, or complain until policy is relaxed</td>
+<td>Four outcomes; step-up only where the resource needs it</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Receiver and transmitter clocks differ</td>
+<td>Credential-change cut-offs misapplied</td>
+<td>NTP; tolerance on not-before comparisons</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.4 — Operational failure modes of continuous evaluation.</em></p>
+<h3 id="4062-common-mistakes">40.6.2 Common mistakes</h3>
+<ul>
+<li>Long-lived tokens justified by "we have CAE" while most receivers do not support it.</li>
+<li>Trusting device posture reported by the client.</li>
+<li>Ending sessions on every risk change, or never.</li>
+<li>Re-evaluating only at refresh time, so access tokens outlive revocation.</li>
+<li>Not re-checking <code>auth_time</code> and <code>acr</code> after a credential change.</li>
+<li>No monitoring of the signal paths themselves.</li>
+</ul>
+<h2 id="407-trade-offs">40.7 Trade-offs</h2>
+<h3 id="4071-decisions">40.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staleness control</td>
+<td>Short lifetimes only · lifetimes + signals</td>
+<td>Signals where receivers support them; short lifetimes where they do not</td>
+<td>Signal infrastructure versus IdP load and friction</td>
+</tr>
+<tr>
+<td>Re-evaluation point</td>
+<td>At refresh (IdP) · at each request (PEP) · both</td>
+<td>Both for sensitive resources; refresh-only for low-risk SaaS</td>
+<td>PEP signal handling</td>
+</tr>
+<tr>
+<td>Outcomes</td>
+<td>Allow/deny · four outcomes</td>
+<td>Four outcomes for interactive users</td>
+<td>Policy and UX design</td>
+</tr>
+<tr>
+<td>Risk input</td>
+<td>Score · level · none</td>
+<td>Level as one criterion</td>
+<td>Risk engine calibration</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Grant on location · lower trust on location · ignore</td>
+<td>Lower trust only (impossible travel, anonymisers)</td>
+<td>False positives from VPN egress</td>
+</tr>
+<tr>
+<td>Event ordering</td>
+<td>Arrival order · event time</td>
+<td>Event time with per-type watermarks</td>
+<td>State per subject and type</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.5 — Continuous evaluation decisions.</em></p>
+<h3 id="4072-comparison-with-alternatives">40.7.2 Comparison with alternatives</h3>
+<p>Short lifetimes alone are simple and universal but trade staleness against friction. Per-request PDP calls make every change effective at the next request without signals, at PDP cost. Proof-of-possession (DPoP, mTLS-bound tokens, DBSC; Chapters 10 and 14) makes stolen tokens useless off the device — it addresses replay, not revocation, and complements continuous evaluation rather than replacing it. Vendor CAE implementations work well inside one ecosystem; CAEP over SSF extends the same idea across vendors.</p>
+<h3 id="4073-when-not-to-use-it">40.7.3 When not to use it</h3>
+<p>Continuous evaluation is the right default for interactive access to sensitive resources. It is the wrong choice, or needs a different form, in these situations:</p>
+<ul>
+<li><strong>Continuous behavioural monitoring of the workforce where law or works agreements limit it.</strong> Keystroke dynamics and activity surveillance raise privacy and labour-law questions in many jurisdictions. Use event-driven re-evaluation on security signals (device, credential, risk from authentication events) instead, and document the decision.</li>
+<li><strong>Low-risk applications with frequent prompts.</strong> Re-authentication prompts on every network change for a wiki teach users to approve prompts reflexively. Use longer staleness budgets and reserve step-up for sensitive resources and actions.</li>
+<li><strong>Offline and intermittently connected clients.</strong> Field devices, aircraft systems and branch kiosks cannot receive signals or reach the IdP reliably. Use bounded offline lifetimes, device-bound credentials and local policy, and revoke on reconnection.</li>
+<li><strong>Service-to-service calls.</strong> Workloads have no behavioural baseline worth scoring, and their "sessions" are seconds. Use short-lived, attested credentials (Chapters 32–33) and per-call authorization; revoke by rotating trust, not by risk events.</li>
+<li><strong>Receivers that cannot act on events.</strong> Sending events to applications that ignore them creates false assurance. Shorten their token and session lifetimes, and put them behind a PEP that can act (C-19), until they can.</li>
+<li><strong>Risk scores as the sole basis for regulated decisions.</strong> Payment approvals and access to customer data need explainable criteria. Use the risk level as one input with step-up, not as an automatic allow or deny.</li>
+</ul>
+<h2 id="408-production-reality">40.8 Production reality</h2>
+<h3 id="4081-architecture-at-enterprise-one">40.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Lifetimes:</strong> workforce access tokens 10 minutes, proxy sessions 30–60 minutes by sensitivity, <code>auth_time</code> limit 8 hours; customer tokens per Chapter 13 (illustrative values).</li>
+<li><strong>Signals:</strong> C-01, C-03, C-31, C-05 and C-11 transmit through C-30; C-19, C-18, the customer BFFs and CAE-capable SaaS receive (Chapter 40A).</li>
+<li><strong>Policy:</strong> device-aware and risk-aware rules in C-15 (Lab 28 pattern); four outcomes; medium risk → step-up, high → end.</li>
+<li><strong>IdP side:</strong> refresh refused after critical events; refresh tokens revoked on high risk; Microsoft Entra ID's CAE enabled for Microsoft 365 workloads, with strict location enforcement evaluated for the operations tenant.</li>
+<li><strong>Ordering and idempotence:</strong> receivers keep per-subject, per-type watermarks (Lab 29 pattern).</li>
+</ul>
+<h3 id="4082-operations-and-monitoring">40.8.2 Operations and monitoring</h3>
+<p>Monitor event-to-enforcement latency per receiver (objective one minute, illustrative); events received but not acted on; step-up prompts per user per week; the proportion of medium versus high risk; sessions surviving a <code>session-revoked</code> (should be zero at receivers); and decisions taken with stale posture. Exercise the loop weekly with a synthetic user whose device is marked non-compliant.</p>
+<h2 id="409-security">40.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Sessions and tokens; signal channels; the risk engine; device posture data; policy</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Session thieves (infostealers, AiTM); attackers who forge or suppress signals; insiders who tune risk rules</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Stolen cookies and tokens; signal endpoints; risk engine inputs; device management</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-0 (client ↔ PEP); TB-3 (identity plane ↔ runtime); transmitter ↔ receiver</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Session replay from another device (Spoofing); forged <code>session-revoked</code> to sign out users (Denial of service); forged "compliant" to readmit a device (Spoofing); suppressed signals keep a stolen session alive (Repudiation/Elevation); poisoning risk inputs (Tampering)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Device-bound sessions; signed and validated signals (Chapter 40A); posture from systems of record; four outcomes; event-time ordering</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Impossible travel; <code>session-presented</code> from new agents; event latency and loss monitoring</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke sessions and refresh tokens; reset risk after verified recovery (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 40.6 — Continuous evaluation threat model.</em></p>
+<h2 id="4010-practice">40.10 Practice</h2>
+<h3 id="40101-practical-implementation-labs-28-and-29">40.10.1 Practical implementation: Labs 28 and 29</h3>
+<p><strong>Lab 28</strong> (<code>labs/lab-28-device-aware-access/</code>) is a device-aware policy in Rego with four effects, reasons and RFC 9470 <code>acr_values</code>, evaluated by the real OPA binary from a device-management inventory; 8 Rego and 8 Python tests, including stale posture, client claims ignored and engine failure. <strong>Lab 29</strong> (<code>labs/lab-29-session-reevaluation/</code>) is a resource server that re-evaluates live sessions with Lab 28's policy on CAEP-shaped events and IP changes, returns <code>invalid_token</code> or RFC 9470 challenges, resumes after step-up, applies credential-change cut-offs and ignores delayed older events; 8 tests. The inventory is illustrative and events are in-process (signed SETs over HTTPS are Lab 39). Run <code>make tools</code> and <code>make test</code> in each.</p>
+<h3 id="40102-exercises">40.10.2 Exercises</h3>
+<ol>
+<li>Add a <code>limited</code> mode to Lab 29's resource server that refuses writes but serves reads, and a test.</li>
+<li>Extend Lab 28 with network context: anonymising network → step-up for sensitive tiers. Where does the "anonymising" attribute come from, and how fresh must it be?</li>
+<li>Implement <code>token-claims-change</code> in Lab 29: a group removed from the user must take effect at the next request.</li>
+<li>Measure: generate 10,000 events in Lab 29 with random delays and verify that the final state equals the state from in-order processing.</li>
+<li>Write Enterprise One's policy for when medium risk becomes high: which signals, which combinations, which false positives you accept.</li>
+</ol>
+<h3 id="40103-investigation">40.10.3 Investigation</h3>
+<p>Okta's root-cause analysis of 3 November 2023 states that a threat actor had unauthorized access to its customer support case management system between 28 September and 17 October 2023, viewing files associated with 134 customers — less than 1% of its customers — some of which were HTTP archive (HAR) files containing session tokens; the actor used those tokens to hijack legitimate Okta sessions of five customers. The actor used a service account stored in the support system whose credentials had been saved to an employee's personal Google profile in Chrome on an Okta-managed laptop. 1Password reported suspicious activity on 29 September and BeyondTrust on 2 October, later providing an IP address that helped Okta identify the compromised account. Okta's remediation included disabling the service account, blocking personal Google profiles in Chrome on managed laptops, new detection rules, and session token binding based on network location for Okta administrators, who must re-authenticate when a network change is detected. Analyse: which of this chapter's mechanisms — device-bound sessions, location-based re-evaluation, <code>session-presented</code> signals, impossible-travel risk, step-up for administrative actions — would have stopped or shortened each hijack; why the fix was applied to <em>administrator</em> sessions first; what "network change" binding trades off (Section 40.4.5); why two customers detected the activity before the provider; and how CAEP events between Okta and its customers (Chapter 40A) could carry the signals both sides saw. Connect the case to Chapter 38's investigation: the credentials Cloudflare failed to rotate came from this incident.</p>
+<h3 id="40104-architecture-challenge">40.10.4 Architecture challenge</h3>
+<p>Enterprise One's customer mobile app holds DPoP-bound tokens (Chapter 14) and its web channel uses a BFF (Chapter 10). Design continuous evaluation for customers: which signals exist (fraud scores, device integrity attestations, credential changes, account recovery), where re-evaluation happens (C-03 at refresh, the gateway C-18, the payments service), which outcomes apply to which actions (view balance, add payee, pay), how step-up is presented in the app, how false positives are kept low enough not to harm conversion, and what the fraud team sees.</p>
+<h3 id="40105-review-questions">40.10.5 Review questions</h3>
+<ol>
+<li>Why is a token a cached decision, and what does its lifetime bound?</li>
+<li>Name the two mechanisms of continuous evaluation and what each catches.</li>
+<li>Which critical events does Microsoft CAE evaluate, and what does it trade for them?</li>
+<li>Name the eight CAEP 1.0 event types.</li>
+<li>What does an RFC 9470 challenge carry, and why does that matter?</li>
+<li>Why must events be ordered by event time rather than arrival?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Sessions and tokens are cached decisions; lifetimes are staleness budgets and the backstop for missed signals.</li>
+<li>Re-evaluate on change: device posture, risk, credentials, location — each from a system of record, with freshness limits.</li>
+<li>Four outcomes — continue, limit, step up, end — keep policy proportionate; RFC 9470 tells clients exactly what to fix.</li>
+<li>CAEP 1.0 standardises the change events; receivers decide what they mean, in event-time order, idempotently.</li>
+<li>Continuous evaluation is only as complete as its receivers: where they cannot act, shorten lifetimes or put a PEP in front.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OpenID Foundation, <em>OpenID Continuous Access Evaluation Profile 1.0</em>, Final, 29 August 2025.</li>
+<li>RFC 9470, <em>OAuth 2.0 Step Up Authentication Challenge Protocol</em>, September 2023.</li>
+<li>Microsoft Learn, <em>Continuous access evaluation</em> (Microsoft Entra), accessed 2026-11-23.</li>
+<li>Okta, "Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation", 3 November 2023.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OpenID Foundation, <em>OpenID Continuous Access Evaluation Profile 1.0</em>, OpenID Final, 29 August 2025 [OIDF-CAEP].</li>
+<li>OpenID Foundation, <em>OpenID RISC Profile Specification 1.0</em>, OpenID Final, 29 August 2025 [OIDF-RISC].</li>
+<li>IETF RFC 9470, <em>OAuth 2.0 Step Up Authentication Challenge Protocol</em>, Proposed Standard, September 2023 [RFC9470].</li>
+<li>Microsoft, <em>Continuous access evaluation</em>, Microsoft Learn, accessed 2026-11-23 [MS-CAE].</li>
+<li>Okta, <em>Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation</em>, 3 November 2023 [OKTA-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch39.html">← Chapter 39</a><a href="ch40a.html">Chapter 40A →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#401-why">40.1 Why</a><a href="#402-foundations">40.2 Foundations</a><a href="#403-mental-models">40.3 Mental models</a><a href="#404-mechanics">40.4 Mechanics</a><a href="#405-end-to-end-flows">40.5 End-to-end flows</a><a href="#406-failure-modes">40.6 Failure modes</a><a href="#407-trade-offs">40.7 Trade-offs</a><a href="#408-production-reality">40.8 Production reality</a><a href="#409-security">40.9 Security</a><a href="#4010-practice">40.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

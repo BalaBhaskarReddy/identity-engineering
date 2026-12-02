@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19 — SCIM and Identity Provisioning — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html" aria-current="page"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 19 — SCIM and Identity Provisioning</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Federation (Chapters 12–17) answers "who is this user right now?" at sign-in. It does not create the account in the application beforehand, update it when the person changes role, or — most importantly — remove it when they leave. Accounts that exist without a matching person, and permissions that outlive the job that justified them, are among the most common findings in audits and post-incident reviews.</p>
+<p>The <strong>System for Cross-domain Identity Management (SCIM) 2.0</strong> standardises provisioning over HTTP and JSON: a schema for users and groups, a REST protocol to create, read, update, delete and search them, filtering, PATCH, bulk operations and discovery endpoints. This chapter explains SCIM's architecture and protocol, the provisioning, deprovisioning and synchronisation patterns built on it, and the security of provisioning channels, which hold the keys to every account. Lab 46 implements a SCIM service provider and an HR-driven joiner-mover-leaver sync.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe SCIM's roles, resources, schemas and endpoints.</li>
+<li>Write SCIM filters and PATCH requests, and interpret SCIM errors.</li>
+<li>Design joiner, mover and leaver flows from an authoritative source to applications.</li>
+<li>Explain why deprovisioning must also end sessions and tokens, not only accounts.</li>
+<li>Secure a provisioning channel: authentication, authorization, input handling and monitoring.</li>
+</ol>
+<h2 id="191-why">19.1 Why</h2>
+<h3 id="1911-historical-background">19.1.1 Historical background</h3>
+<p>Before SCIM, provisioning meant per-application connectors: LDAP writes, CSV uploads, proprietary APIs, or the Service Provisioning Markup Language (SPML, OASIS Standards 1.0 in 2003 and 2.0 in 2006), which saw limited adoption. As SaaS spread, SCIM began in 2011 as "Simple Cloud Identity Management" with a lightweight JSON schema and REST API; the IETF published <strong>SCIM 2.0</strong> in September 2015 as RFC 7642 (concepts, Informational), RFC 7643 (core schema) and RFC 7644 (protocol), both Proposed Standards. It became the provisioning interface of workforce IdPs and SaaS applications. The IETF SCIM working group reopened in the 2020s: <strong>cursor-based pagination</strong> was published as RFC 9865 (Proposed Standard, October 2025), updating RFC 7643 and RFC 7644; a <strong>SCIM profile for Security Event Tokens</strong> (RFC 9967) and <strong>device schema extensions</strong> (RFC 9944), both Proposed Standards, followed in May 2026.</p>
+<p>Deprovisioning failures keep making news. In December 2021 a former employee of Cash App Investing downloaded reports containing information on about 8.2 million customers, which the employee had regularly accessed in their previous role, after the employment had ended (Block, Inc. Form 8-K, April 2022).</p>
+<h3 id="1912-problems-being-solved">19.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Accounts before first use</strong>: applications need the account, its attributes and groups before (or at) first sign-in.</li>
+<li><strong>Changes propagate</strong>: names, departments, managers and roles change; applications must follow.</li>
+<li><strong>Timely removal</strong>: leavers lose access everywhere, promptly and verifiably.</li>
+<li><strong>One interface instead of hundreds</strong> of connectors.</li>
+<li><strong>Auditability</strong>: who was provisioned where, when and why.</li>
+</ul>
+<h2 id="192-foundations">19.2 Foundations</h2>
+<h3 id="1921-where-this-sits">19.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch19-where" aria-labelledby="fig-ch19-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 19.0</div><div class="ifig-title" id="fig-ch19-where-t">Where SCIM and provisioning sit in the human identity lifecycle</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 500" style="max-width:936px;margin:0 auto" role="img" aria-label="Where SCIM and provisioning sit in the human identity lifecycle. Canonical diagram CD-2 (Human identity lifecycle) with these components highlighted: 1 Creation (step 1); 3 Enrollment (step 3); 4 Credential issuance (step 4); 6 Authorization (step 6); 11 Revocation (step 11); 12 Suspension (step 12); 13 Termination (step 13); HR system (C-12); IGA (C-11); Workforce IdP (C-01); MFA, passkeys (C-08); Employee (P-EMP); SCIM services (C-37); Apps and SaaS (300 apps); Directory (AD) (C-02); Shared Signals (C-30)."><defs><marker id="ch19-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch19-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="STEPS"><rect x="2" y="9" width="896" height="180" rx="12"/><text x="14" y="26"><tspan x="14" dy="0">The fourteen lifecycle steps</tspan></text></g><g class="gf-g hl" data-id="SYS"><rect x="8" y="210.8" width="894" height="280.5" rx="12"/><text x="20" y="227.8"><tspan x="20" dy="0">Systems that perform the steps at Enterprise One</tspan></text></g><g class="gf-e solid" data-id="LS-01&gt;LS-02" data-from="LS-01" data-to="LS-02" style="--d:35ms"><path d="M130,64 L140,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-02&gt;LS-03" data-from="LS-02" data-to="LS-03" style="--d:70ms"><path d="M256,64 L266,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="LS-03&gt;LS-04" data-from="LS-03" data-to="LS-04" style="--d:105ms"><path d="M382,64 L392,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-04&gt;LS-05" data-from="LS-04" data-to="LS-05" style="--d:140ms"><path d="M508,64 L518,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-05&gt;LS-06" data-from="LS-05" data-to="LS-06" style="--d:175ms"><path d="M634,64 L644,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-06&gt;LS-07" data-from="LS-06" data-to="LS-07" style="--d:210ms"><path d="M760,64 L770,64" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-07&gt;LS-08" data-from="LS-07" data-to="LS-08" style="--d:455ms"><path d="M828,85.2 L828,119" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-08&gt;LS-09" data-from="LS-08" data-to="LS-09" style="--d:455ms"><path d="M770,148 L760,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-09&gt;LS-10" data-from="LS-09" data-to="LS-10" style="--d:420ms"><path d="M644,148 L634,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-10&gt;LS-11" data-from="LS-10" data-to="LS-11" style="--d:385ms"><path d="M518,148 L508,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="LS-11&gt;LS-12" data-from="LS-11" data-to="LS-12" style="--d:350ms"><path d="M392,148 L382,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="LS-12&gt;LS-13" data-from="LS-12" data-to="LS-13" style="--d:315ms"><path d="M266,148 L256,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="LS-13&gt;LS-14" data-from="LS-13" data-to="LS-14" style="--d:280ms"><path d="M140,148 L130,148" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:525ms"><path d="M140,278 L205,278" marker-end="url(#ch19-where-a)"/><text x="172" y="252" text-anchor="middle">joiner, mover, leaver</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:560ms"><path d="M325,278 L395,278" marker-end="url(#ch19-where-a)"/><text x="360" y="252" text-anchor="middle">accounts, groups</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:700ms"><path d="M265,299.2 L265,346.8" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="C-37&gt;APPS" data-from="C-37" data-to="APPS" style="--d:735ms"><path d="M325,368 L395,368" marker-end="url(#ch19-where-a)"/><text x="360" y="364" text-anchor="middle">SCIM</text></g><g class="gf-e solid hl" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:735ms"><path d="M455,299.2 L455,346.8" marker-end="url(#ch19-where-a)"/><text x="455" y="327" text-anchor="middle">SSO</text></g><g class="gf-e solid hl" data-id="P-EMP&gt;C-08" data-from="P-EMP" data-to="C-08" style="--d:630ms"><path d="M770,278 L705,278" marker-end="url(#ch19-where-a)"/><text x="738" y="252" text-anchor="middle">enrol, verify</text></g><g class="gf-e solid hl" data-id="C-08&gt;C-01" data-from="C-08" data-to="C-01" style="--d:595ms"><path d="M585,278 L515,278" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid hl" data-id="C-02&gt;C-01" data-from="C-02" data-to="C-01" style="--d:770ms"><path d="M645,347 L645,330 Q645,322 637,322 L498,322 Q490,322 490,314 L490,299" marker-end="url(#ch19-where-a)"/><text x="567" y="326" text-anchor="middle">sync</text></g><g class="gf-e dotted" data-id="APPS&gt;C-15" data-from="APPS" data-to="C-15" style="--d:805ms"><path d="M515,376 L532,376 Q540,376 540,384 L540,404 Q540,412 548,412 L822,412 Q830,412 830,404 L830,389" marker-end="url(#ch19-where-a)"/><text x="700" y="416" text-anchor="middle">access evaluation</text></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:840ms"><path d="M80,389.2 L80,436.8" marker-end="url(#ch19-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:875ms"><path d="M140,464 L205,464" marker-end="url(#ch19-where-a)"/></g><g class="gf-e dotted hl" data-id="C-11&gt;C-30" data-from="C-11" data-to="C-30" style="--d:875ms"><path d="M205,290 L180,290 Q172,290 172,298 L172,442 Q172,450 180,450 L205,450" marker-end="url(#ch19-where-a)"/><text x="172" y="412" text-anchor="middle">leaver</text></g><g class="gf-e solid hl" data-id="C-30&gt;APPS" data-from="C-30" data-to="APPS" style="--d:875ms"><path d="M325,458 L447,458 Q455,458 455,450 L455,389.2" marker-end="url(#ch19-where-a)"/><text x="400" y="454" text-anchor="middle">session revoked</text></g><g class="gf-e dotted" data-id="APPS&gt;C-38" data-from="APPS" data-to="C-38" style="--d:735ms"><path d="M405,389 L405,395.5 Q405,402 398.5,402 L158,402 Q150,402 150,394 L150,373 Q150,368 145,368 L140,368" marker-end="url(#ch19-where-a)"/><text x="300" y="406" text-anchor="middle">events</text></g><g class="gf-n L-gov hl" data-id="LS-01" tabindex="0" role="button" aria-label="1 Creation (step 1): HR creates the worker record (C-12); IGA creates the identity (C-11)." style="--d:0ms"><rect class="gf-box" x="14" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="61.2" text-anchor="middle">1 Creation</text><text class="gf-id" x="72" y="77.2" text-anchor="middle">step 1</text></g><g class="gf-n L-gov" data-id="LS-02" tabindex="0" role="button" aria-label="2 Proofing (step 2): Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)." style="--d:35ms"><rect class="gf-box" x="140" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="61.2" text-anchor="middle">2 Proofing</text><text class="gf-id" x="198" y="77.2" text-anchor="middle">step 2</text></g><g class="gf-n L-gov hl" data-id="LS-03" tabindex="0" role="button" aria-label="3 Enrollment (step 3): The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)." style="--d:70ms"><rect class="gf-box" x="266" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="61.2" text-anchor="middle">3 Enrollment</text><text class="gf-id" x="324" y="77.2" text-anchor="middle">step 3</text></g><g class="gf-n L-gov hl" data-id="LS-04" tabindex="0" role="button" aria-label="4 Credential issuance (step 4): Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)." style="--d:105ms"><rect class="gf-box" x="392" y="35" width="116" height="58" rx="8"/><rect class="gf-bar" x="393" y="36" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="53.5" text-anchor="middle">4 Credential</text><text class="gf-t" x="450" y="69" text-anchor="middle">issuance</text><text class="gf-id" x="450" y="85" text-anchor="middle">step 4</text></g><g class="gf-n L-gov" data-id="LS-05" tabindex="0" role="button" aria-label="5 Authentication (step 5): The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)." style="--d:140ms"><rect class="gf-box" x="518" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="61.2" text-anchor="middle">5 Authentication</text><text class="gf-id" x="576" y="77.2" text-anchor="middle">step 5</text></g><g class="gf-n L-gov hl" data-id="LS-06" tabindex="0" role="button" aria-label="6 Authorization (step 6): Entitlements come from IGA-governed roles and from policy (C-11, C-15)." style="--d:175ms"><rect class="gf-box" x="644" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="61.2" text-anchor="middle">6 Authorization</text><text class="gf-id" x="702" y="77.2" text-anchor="middle">step 6</text></g><g class="gf-n L-gov" data-id="LS-07" tabindex="0" role="button" aria-label="7 Delegation (step 7): Approvals and agents act with bounded, recorded delegation (C-17)." style="--d:210ms"><rect class="gf-box" x="770" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="828" y="61.2" text-anchor="middle">7 Delegation</text><text class="gf-id" x="828" y="77.2" text-anchor="middle">step 7</text></g><g class="gf-n L-gov" data-id="LS-08" tabindex="0" role="button" aria-label="8 Access evaluation (step 8): Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)." style="--d:455ms"><rect class="gf-box" x="770" y="119" width="116" height="58" rx="8"/><rect class="gf-bar" x="771" y="120" width="4" height="56" rx="2"/><text class="gf-t" x="828" y="137.5" text-anchor="middle">8 Access</text><text class="gf-t" x="828" y="153" text-anchor="middle">evaluation</text><text class="gf-id" x="828" y="169" text-anchor="middle">step 8</text></g><g class="gf-n L-gov" data-id="LS-09" tabindex="0" role="button" aria-label="9 Monitoring (step 9): Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)." style="--d:420ms"><rect class="gf-box" x="644" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="145.2" text-anchor="middle">9 Monitoring</text><text class="gf-id" x="702" y="161.2" text-anchor="middle">step 9</text></g><g class="gf-n L-gov" data-id="LS-10" tabindex="0" role="button" aria-label="10 Rotation (step 10): Credentials and keys are rotated on schedule and after incidents (C-08, C-26)." style="--d:385ms"><rect class="gf-box" x="518" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="145.2" text-anchor="middle">10 Rotation</text><text class="gf-id" x="576" y="161.2" text-anchor="middle">step 10</text></g><g class="gf-n L-gov hl" data-id="LS-11" tabindex="0" role="button" aria-label="11 Revocation (step 11): Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)." style="--d:350ms"><rect class="gf-box" x="392" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="393" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="145.2" text-anchor="middle">11 Revocation</text><text class="gf-id" x="450" y="161.2" text-anchor="middle">step 11</text></g><g class="gf-n L-gov hl" data-id="LS-12" tabindex="0" role="button" aria-label="12 Suspension (step 12): Access is suspended during leave or an investigation (C-11, C-01)." style="--d:315ms"><rect class="gf-box" x="266" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="145.2" text-anchor="middle">12 Suspension</text><text class="gf-id" x="324" y="161.2" text-anchor="middle">step 12</text></g><g class="gf-n L-gov hl" data-id="LS-13" tabindex="0" role="button" aria-label="13 Termination (step 13): Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)." style="--d:280ms"><rect class="gf-box" x="140" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="145.2" text-anchor="middle">13 Termination</text><text class="gf-id" x="198" y="161.2" text-anchor="middle">step 13</text></g><g class="gf-n L-gov" data-id="LS-14" tabindex="0" role="button" aria-label="14 Audit (step 14): Evidence of who had which access, and who used it, is retained (C-29, C-11)." style="--d:245ms"><rect class="gf-box" x="14" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="145.2" text-anchor="middle">14 Audit</text><text class="gf-id" x="72" y="161.2" text-anchor="middle">step 14</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)." style="--d:490ms"><rect class="gf-box" x="20" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="275.2" text-anchor="middle">HR system</text><text class="gf-id" x="80" y="291.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications." style="--d:525ms"><rect class="gf-box" x="205" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="275.2" text-anchor="middle">IGA</text><text class="gf-id" x="265" y="291.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers." style="--d:560ms"><rect class="gf-box" x="395" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="275.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="455" y="291.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Enrolment and verification of device-bound passkeys and other authenticators." style="--d:595ms"><rect class="gf-box" x="585" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="275.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="645" y="291.2" text-anchor="middle">C-08</text></g><g class="gf-n L-principal actor hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): The person whose identity this is." style="--d:630ms"><rect class="gf-box" x="770" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="275.2" text-anchor="middle">Employee</text><text class="gf-id" x="830" y="291.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging (C-38): Logging pipeline: collects events from the IdP, applications and PDP in a common schema." style="--d:665ms"><rect class="gf-box" x="20" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="365.2" text-anchor="middle">Logging</text><text class="gf-id" x="80" y="381.2" text-anchor="middle">C-38</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Pushes create, update and deactivate operations to applications and SaaS." style="--d:700ms"><rect class="gf-box" x="205" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="365.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="265" y="381.2" text-anchor="middle">C-37</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Apps and SaaS (300 apps): Relying parties and SCIM service providers holding local accounts and sessions." style="--d:735ms"><rect class="gf-box" x="395" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="365.2" text-anchor="middle">Apps and SaaS</text><text class="gf-id" x="455" y="381.2" text-anchor="middle">300 apps</text></g><g class="gf-n L-idp hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01." style="--d:770ms"><rect class="gf-box" x="585" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="365.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="645" y="381.2" text-anchor="middle">C-02</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Evaluates entitlements and attributes at access time." style="--d:805ms"><rect class="gf-box" x="770" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="365.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="830" y="381.2" text-anchor="middle">C-15</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Monitors use of the identity; detects anomalies and stale access." style="--d:840ms"><rect class="gf-box" x="20" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="455.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="80" y="471.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Sends CAEP session-revoked and credential-change events to relying parties." style="--d:875ms"><rect class="gf-box" x="205" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="455.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="265" y="471.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>1 Creation</td><td>LS-01</td><td>HR creates the worker record (C-12); IGA creates the identity (C-11).</td><td>→ LS-02</td></tr><tr><td>3 Enrollment</td><td>LS-03</td><td>The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01).</td><td>← LS-02; → LS-04</td></tr><tr><td>4 Credential issuance</td><td>LS-04</td><td>Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31).</td><td>← LS-03; → LS-05</td></tr><tr><td>6 Authorization</td><td>LS-06</td><td>Entitlements come from IGA-governed roles and from policy (C-11, C-15).</td><td>← LS-05; → LS-07</td></tr><tr><td>11 Revocation</td><td>LS-11</td><td>Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01).</td><td>← LS-10; → LS-12</td></tr><tr><td>12 Suspension</td><td>LS-12</td><td>Access is suspended during leave or an investigation (C-11, C-01).</td><td>← LS-11; → LS-13</td></tr><tr><td>13 Termination</td><td>LS-13</td><td>Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02).</td><td>← LS-12; → LS-14</td></tr><tr><td>HR system</td><td>C-12</td><td>Authoritative source for workers: hire, change and termination events (joiner, mover, leaver). In this chapter: Authoritative source: hire, change and termination events (Section 19.8.1).</td><td>→ C-11 (joiner, mover, leaver)</td></tr><tr><td>IGA</td><td>C-11</td><td>Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: Computes birthright and requested access, provisions internal applications through C-37.</td><td>← C-12; → C-01 (accounts, groups); → C-37; → C-30 (leaver)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers. In this chapter: Provisions SCIM-capable SaaS and IAM Identity Center (IdP push).</td><td>← C-11; → APPS (SSO); ← C-08; ← C-02</td></tr><tr><td>MFA, passkeys</td><td>C-08</td><td>Enrolment and verification of device-bound passkeys and other authenticators.</td><td>← P-EMP; → C-01</td></tr><tr><td>Employee</td><td>P-EMP</td><td>The person whose identity this is.</td><td>→ C-08 (enrol, verify)</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Pushes create, update and deactivate operations to applications and SaaS.</td><td>← C-11; → APPS (SCIM)</td></tr><tr><td>Apps and SaaS</td><td>APPS</td><td>Relying parties and SCIM service providers holding local accounts and sessions.</td><td>← C-37; ← C-01; → C-15 (access evaluation); ← C-30; → C-38 (events)</td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01.</td><td>→ C-01 (sync)</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>Sends CAEP session-revoked and credential-change events to relying parties. In this chapter: Leaver: CAEP session-revoked events alongside SCIM deactivation.</td><td>← C-29; ← C-11; → APPS (session revoked)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch19-where", {"nodes": {"LS-01": {"t": "1 Creation", "s": "step 1", "d": "HR creates the worker record (C-12); IGA creates the identity (C-11)."}, "LS-02": {"t": "2 Proofing", "s": "step 2", "d": "Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)."}, "LS-03": {"t": "3 Enrollment", "s": "step 3", "d": "The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)."}, "LS-04": {"t": "4 Credential issuance", "s": "step 4", "d": "Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)."}, "LS-05": {"t": "5 Authentication", "s": "step 5", "d": "The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)."}, "LS-06": {"t": "6 Authorization", "s": "step 6", "d": "Entitlements come from IGA-governed roles and from policy (C-11, C-15)."}, "LS-07": {"t": "7 Delegation", "s": "step 7", "d": "Approvals and agents act with bounded, recorded delegation (C-17)."}, "LS-08": {"t": "8 Access evaluation", "s": "step 8", "d": "Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)."}, "LS-09": {"t": "9 Monitoring", "s": "step 9", "d": "Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)."}, "LS-10": {"t": "10 Rotation", "s": "step 10", "d": "Credentials and keys are rotated on schedule and after incidents (C-08, C-26)."}, "LS-11": {"t": "11 Revocation", "s": "step 11", "d": "Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)."}, "LS-12": {"t": "12 Suspension", "s": "step 12", "d": "Access is suspended during leave or an investigation (C-11, C-01)."}, "LS-13": {"t": "13 Termination", "s": "step 13", "d": "Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)."}, "LS-14": {"t": "14 Audit", "s": "step 14", "d": "Evidence of who had which access, and who used it, is retained (C-29, C-11)."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Authoritative source for workers: hire, change and termination events (joiner, mover, leaver). In this chapter: Authoritative source: hire, change and termination events (Section 19.8.1)."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: Computes birthright and requested access, provisions internal applications through C-37."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers. In this chapter: Provisions SCIM-capable SaaS and IAM Identity Center (IdP push)."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Enrolment and verification of device-bound passkeys and other authenticators."}, "P-EMP": {"t": "Employee", "s": "P-EMP", "d": "The person whose identity this is."}, "C-38": {"t": "Logging", "s": "C-38", "d": "Logging pipeline: collects events from the IdP, applications and PDP in a common schema."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Pushes create, update and deactivate operations to applications and SaaS."}, "APPS": {"t": "Apps and SaaS", "s": "300 apps", "d": "Relying parties and SCIM service providers holding local accounts and sessions."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Evaluates entitlements and attributes at access time."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Monitors use of the identity; detects anomalies and stale access."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Sends CAEP session-revoked and credential-change events to relying parties. In this chapter: Leaver: CAEP session-revoked events alongside SCIM deactivation."}}, "edges": [["LS-01>LS-02", "LS-01", "LS-02", ""], ["LS-02>LS-03", "LS-02", "LS-03", ""], ["LS-03>LS-04", "LS-03", "LS-04", ""], ["LS-04>LS-05", "LS-04", "LS-05", ""], ["LS-05>LS-06", "LS-05", "LS-06", ""], ["LS-06>LS-07", "LS-06", "LS-07", ""], ["LS-07>LS-08", "LS-07", "LS-08", ""], ["LS-08>LS-09", "LS-08", "LS-09", ""], ["LS-09>LS-10", "LS-09", "LS-10", ""], ["LS-10>LS-11", "LS-10", "LS-11", ""], ["LS-11>LS-12", "LS-11", "LS-12", ""], ["LS-12>LS-13", "LS-12", "LS-13", ""], ["LS-13>LS-14", "LS-13", "LS-14", ""], ["C-12>C-11", "C-12", "C-11", "joiner, mover, leaver"], ["C-11>C-01", "C-11", "C-01", "accounts, groups"], ["C-11>C-37", "C-11", "C-37", ""], ["C-37>APPS", "C-37", "APPS", "SCIM"], ["C-01>APPS", "C-01", "APPS", "SSO"], ["P-EMP>C-08", "P-EMP", "C-08", "enrol, verify"], ["C-08>C-01", "C-08", "C-01", ""], ["C-02>C-01", "C-02", "C-01", "sync"], ["APPS>C-15", "APPS", "C-15", "access evaluation"], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-11>C-30", "C-11", "C-30", "leaver"], ["C-30>APPS", "C-30", "APPS", "session revoked"], ["APPS>C-38", "APPS", "C-38", "events"]], "intro": "<strong>CD-2 · Human identity lifecycle.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch19-where-a", "markerHl": "ch19-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 19.0 — Where SCIM and provisioning sit in the human identity lifecycle (CD-2).</em></p>
+<p>Figure 19.0 highlights the provisioning spine of the human lifecycle. Identities originate in the HR system C-12 (creation, step 1) and flow through the IGA platform C-11, which computes birthright and approved access (authorization, step 6) and creates accounts in the workforce IdP C-01 and, where on-premises applications need them, Active Directory C-02 (Chapters 18, 44). From there SCIM carries accounts and group memberships outward: C-01 pushes to SCIM-capable SaaS and to AWS IAM Identity Center C-09 (Chapter 33), and C-11 pushes to internal applications through SCIM services C-37 (Section 19.5.2). Enrollment and credential issuance (steps 3–4) happen at the IdP with MFA and passkey services C-08 (Chapters 8, 11); termination (steps 11–13) travels as SCIM deactivation and, in parallel, as CAEP <code>session-revoked</code> events through the Shared Signals hub C-30 (Chapter 40A). What SCIM carries is state — <code>active</code>, attributes, memberships — not sessions or tokens, which is why the leaver needs both channels. This chapter owns two flagship scenarios: the joiner (FS-01) and the leaver (FS-08); Chapter 41 extends both into full lifecycle management and Chapter 42 into governance.</p>
+<h3 id="1922-before-you-read">19.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 2</strong> — the identity lifecycle and accountability.</li>
+<li><strong>Chapter 13</strong> — OAuth bearer tokens, which usually protect SCIM endpoints.</li>
+<li><strong>Chapter 17</strong> — JIT provisioning in federation, the alternative and complement to SCIM.</li>
+</ul>
+<h3 id="1923-key-terms">19.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCIM client</td>
+<td>The party that pushes changes (an IdP or IGA system)</td>
+</tr>
+<tr>
+<td>SCIM service provider</td>
+<td>The party that hosts resources (an application exposing <code>/Users</code>, <code>/Groups</code>)</td>
+</tr>
+<tr>
+<td>Resource / resource type</td>
+<td>A User, Group or extension object; described at <code>/ResourceTypes</code></td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Attribute definitions (<code>urn:ietf:params:scim:schemas:core:2.0:User</code>, enterprise extension)</td>
+</tr>
+<tr>
+<td><code>id</code> / <code>externalId</code></td>
+<td>Service-provider-assigned identifier / the client's identifier for the resource</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>Query expression (<code>userName eq "ada@example.com"</code>)</td>
+</tr>
+<tr>
+<td>PatchOp</td>
+<td>Partial update with <code>add</code>, <code>replace</code>, <code>remove</code> operations</td>
+</tr>
+<tr>
+<td>Joiner / mover / leaver (JML)</td>
+<td>The lifecycle events that provisioning implements</td>
+</tr>
+<tr>
+<td>Authoritative source</td>
+<td>The system whose records define who should have accounts (usually HR)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.1 — Key terms — SCIM and Identity Provisioning.</em></p>
+<h2 id="193-mental-models">19.3 Mental models</h2>
+<h3 id="1931-provisioning-is-the-lifecycle-federation-is-the-moment">19.3.1 Provisioning is the lifecycle; federation is the moment</h3>
+<p>Federation decides at sign-in; provisioning decides whether an account and its permissions should exist at all, including when nobody signs in.</p>
+<p><strong>Rule:</strong> for anything that matters after a person leaves — API keys, shared data, scheduled jobs, offline access — provisioning, not federation, must remove it.</p>
+<h3 id="1932-the-source-of-truth-flows-one-way">19.3.2 The source of truth flows one way</h3>
+<p>HR (or a contract system) says who works here; the IGA system decides what they should have; SCIM tells applications. When applications become sources of identity, drift follows.</p>
+<p><strong>Rule:</strong> identities and entitlements flow from the authoritative source outward; changes made directly in applications are reconciled back or reverted.</p>
+<h3 id="1933-deprovisioning-is-not-finished-when-the-account-is-disabled">19.3.3 Deprovisioning is not finished when the account is disabled</h3>
+<p>A disabled account may still have live sessions, refresh tokens, personal access tokens and delegated grants.</p>
+<p><strong>Rule:</strong> a leaver event must disable the account and revoke its sessions and tokens in the same operation.</p>
+<h3 id="1934-the-provisioning-channel-is-a-privileged-channel">19.3.4 The provisioning channel is a privileged channel</h3>
+<p>A SCIM token can create administrators in an application.</p>
+<p><strong>Rule:</strong> protect SCIM credentials like administrator credentials: scoped, short-lived where possible, monitored, and never shared across applications.</p>
+<h2 id="194-mechanics">19.4 Mechanics</h2>
+<h3 id="1941-scim-architecture-and-endpoints">19.4.1 SCIM architecture and endpoints</h3>
+<p>SCIM is a REST protocol over HTTPS with JSON bodies (<code>application/scim+json</code>). A service provider exposes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/Users</code>, <code>/Groups</code></td>
+<td>Create (POST), search (GET with <code>filter</code>), read, replace (PUT), modify (PATCH), delete</td>
+</tr>
+<tr>
+<td><code>/Me</code></td>
+<td>The authenticated subject's own resource</td>
+</tr>
+<tr>
+<td><code>/Bulk</code></td>
+<td>Several operations in one request, with <code>bulkId</code> cross-references</td>
+</tr>
+<tr>
+<td><code>/.search</code></td>
+<td>Search via POST, keeping filters out of URLs and logs</td>
+</tr>
+<tr>
+<td><code>/ServiceProviderConfig</code>, <code>/ResourceTypes</code>, <code>/Schemas</code></td>
+<td>Discovery: supported features, resource types and attribute definitions</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.2 — SCIM architecture and endpoints.</em></p>
+<p>Authentication is not fixed by SCIM; in practice OAuth bearer tokens (often long-lived, issued by the application to the IdP) or mutual TLS.</p>
+<h3 id="1942-schemas-users-groups-and-extensions">19.4.2 Schemas: Users, Groups and extensions</h3>
+<p>The <strong>core User schema</strong> (RFC 7643) defines <code>userName</code> (unique, required), <code>name</code> (with <code>givenName</code>, <code>familyName</code>), <code>displayName</code>, <code>emails</code>, <code>phoneNumbers</code>, <code>active</code>, <code>title</code>, <code>preferredLanguage</code>, <code>groups</code> (read-only, derived from group membership) and others; the <strong>enterprise extension</strong> adds <code>employeeNumber</code>, <code>department</code>, <code>costCenter</code>, <code>organization</code>, <code>division</code> and <code>manager</code>. The <strong>Group schema</strong> has <code>displayName</code> and <code>members</code>. Every resource carries <code>schemas</code>, a server-assigned <code>id</code>, an optional <code>externalId</code> (the client's key — Lab 46 uses the HR employee number), and <code>meta</code> (<code>resourceType</code>, <code>created</code>, <code>lastModified</code>, <code>location</code>, <code>version</code> as an ETag). Attribute characteristics — mutability (<code>readOnly</code>, <code>readWrite</code>, <code>immutable</code>, <code>writeOnly</code>), returned, uniqueness, case-exactness — are published in <code>/Schemas</code> and decide what clients may change.</p>
+<h3 id="1943-filters-sorting-and-pagination">19.4.3 Filters, sorting and pagination</h3>
+<p>The <code>filter</code> parameter supports <code>eq</code>, <code>ne</code>, <code>co</code>, <code>sw</code>, <code>ew</code>, <code>pr</code>, <code>gt</code>, <code>ge</code>, <code>lt</code>, <code>le</code>, logical <code>and</code>, <code>or</code>, <code>not</code>, grouping, sub-attribute paths (<code>name.familyName</code>) and value filters on multi-valued attributes (<code>emails[type eq "work"]</code>). String comparisons follow the attribute's <code>caseExact</code> setting; <code>userName</code> is case-insensitive. Results come as a <code>ListResponse</code> with <code>totalResults</code>, <code>startIndex</code> (1-based) and <code>itemsPerPage</code>; index pagination is unstable when data changes between pages, which RFC 9865's cursors address. Filters are input from the client: the service provider must parse them, not translate them by string concatenation into SQL or LDAP (Lab 46 parses into a tree; Chapter 18's LDAP injection is the warning).</p>
+<h3 id="1944-patch-and-bulk">19.4.4 PATCH and Bulk</h3>
+<p><strong>PATCH</strong> carries a <code>PatchOp</code> message: a list of operations, each with <code>op</code> (<code>add</code>, <code>replace</code>, <code>remove</code>), an optional <code>path</code> and a <code>value</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"schemas"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"urn:ietf:params:scim:api:messages:2.0:PatchOp"</span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"Operations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"remove"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"members[value eq \"2819c223-7f76-453a-919d-413861904646\"]"</span><span class="p">}</span>
+<span class="w"> </span><span class="p">]}</span>
+</code></pre></div>
+<p><em>(two illustrative operations; the second applies to a Group)</em></p>
+<p>PATCH avoids sending whole resources and avoids clobbering concurrent changes; with <code>If-Match</code> and the resource's ETag, a stale update fails with 412. <strong>Bulk</strong> sends many operations in one request; <code>bulkId</code> lets later operations reference resources created earlier in the same request, <code>failOnErrors</code> stops after a number of errors, and the service provider advertises <code>maxOperations</code> and <code>maxPayloadSize</code>, refusing larger requests with 413.</p>
+<h3 id="1945-errors">19.4.5 Errors</h3>
+<p>Errors use the <code>Error</code> message with an HTTP status and, for 400, a <code>scimType</code>: <code>invalidFilter</code>, <code>tooMany</code>, <code>uniqueness</code> (with 409), <code>mutability</code>, <code>invalidSyntax</code>, <code>invalidPath</code>, <code>noTarget</code>, <code>invalidValue</code>, <code>invalidVers</code>, <code>sensitive</code> (the complete list in RFC 7644 §3.12). Clients must handle 409 on create (the account exists — find and link it rather than retry) and 412 on update (re-read and re-apply).</p>
+<h2 id="195-end-to-end-flows">19.5 End-to-end flows</h2>
+<h3 id="1951-provisioning-deprovisioning-and-synchronisation">19.5.1 Provisioning, deprovisioning and synchronisation</h3>
+<p>Figure 19.1 shows Enterprise One's provisioning architecture; Figure 19.2 steps through joiner, mover and leaver.</p>
+<figure class="ifig gf-fig" id="fig-ch19-mmd-1" aria-labelledby="fig-ch19-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 19.1</div><div class="ifig-title" id="fig-ch19-mmd-1-t">Provisioning at Enterprise One (TB-2W)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 722.9 412" style="max-width:751.8px;margin:0 auto" role="img" aria-label="Diagram: Provisioning at Enterprise One (TB-2W). Elements: C-12 HR system (authoritative source); C-11 IGA policy, approvals, roles; C-01 Entra ID (workforce IdP); SaaS apps (SCIM service providers); C-37 internal SCIM services; C-09 IAM Identity Center; C-30 Shared Signals (CAEP session-revoked)"><defs><marker id="ch19-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch19-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="HR" data-to="IGA" style="--d:110ms"><path d="M497.1,60 L497.1,65.2 C497.1,70.3 497.1,80.7 497.1,90.8 C497.1,101 497.1,111 497.1,121" marker-end="url(#ch19-mmd-1-a)"/><text x="497.1" y="95" text-anchor="middle">hire, change, terminate</text></g><g class="gf-e solid" data-id="e1" data-from="IGA" data-to="IDP" style="--d:220ms"><path d="M417.1,158 L365.7,166 C314.4,174 211.7,190 160.4,204.2 C109.1,218.3 109.1,230.7 109.1,243" marker-end="url(#ch19-mmd-1-a)"/><text x="109.1" y="210" text-anchor="middle">accounts and groups</text></g><g class="gf-e solid" data-id="e2" data-from="IDP" data-to="SAAS" style="--d:330ms"><path d="M85.1,291 L80.1,296.2 C75.1,301.3 65.1,311.7 119.7,324 C174.4,336.3 293.7,350.7 413.1,365" marker-end="url(#ch19-mmd-1-a)"/><text x="55.1" y="326" text-anchor="middle">SCIM 2.0 push</text></g><g class="gf-e solid" data-id="e3" data-from="IGA" data-to="INT" style="--d:220ms"><path d="M417.1,169 L396.2,175.2 C375.4,181.3 333.7,193.7 312.9,207.3 C292.1,221 292.1,236 292.1,251" marker-end="url(#ch19-mmd-1-a)"/><text x="292.1" y="210" text-anchor="middle">SCIM 2.0 push</text></g><g class="gf-e solid" data-id="e4" data-from="IDP" data-to="AWS" style="--d:330ms"><path d="M150.1,291 L158.9,296.2 C167.7,301.3 185.4,311.7 183.2,323.2 C181.1,334.7 159.1,347.3 137.1,360" marker-end="url(#ch19-mmd-1-a)"/><text x="203.1" y="326" text-anchor="middle">SCIM / federation</text></g><g class="gf-e solid" data-id="e5" data-from="IGA" data-to="SSF" style="--d:220ms"><path d="M498.1,169 L498.2,175.2 C498.4,181.3 498.7,193.7 498.9,206 C499.1,218.3 499.1,230.7 499.1,243" marker-end="url(#ch19-mmd-1-a)"/><text x="499.1" y="203.5" text-anchor="middle">leaver: revoke sessions</text><text x="499.1" y="216.5" text-anchor="middle">and tokens</text></g><g class="gf-e solid" data-id="e6" data-from="SSF" data-to="SAAS" style="--d:330ms"><path d="M499.1,291 L499.1,296.2 C499.1,301.3 499.1,311.7 499.1,321.8 C499.1,332 499.1,342 499.1,352" marker-end="url(#ch19-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e7" data-from="SAAS" data-to="IGA" style="--d:330ms"><path d="M568,352 L582.7,347 C597.4,342 626.7,332 641.4,317.8 C656,303.7 656,285.3 656.1,266 C656,246.7 656,226.3 640.1,210 C624,193.7 592,181.3 560,169" marker-end="url(#ch19-mmd-1-a)"/><text x="656" y="264.5" text-anchor="middle">reconciliation reads</text><text x="656" y="277.5" text-anchor="middle">(GET /Users)</text></g><g class="gf-n" data-id="HR" tabindex="0" role="button" aria-label="C-12 HR system (authoritative source)" style="--d:0ms"><rect class="gf-box" x="422.6" y="12" width="149" height="48" rx="8"/><text class="gf-t" x="497.1" y="32" text-anchor="middle">C-12 HR system</text><text class="gf-t" x="497.1" y="47.5" text-anchor="middle">(authoritative source)</text></g><g class="gf-n" data-id="IGA" tabindex="0" role="button" aria-label="C-11 IGA policy, approvals, roles" style="--d:110ms"><rect class="gf-box" x="417.1" y="121" width="160" height="48" rx="8"/><text class="gf-t" x="497.1" y="141" text-anchor="middle">C-11 IGA</text><text class="gf-t" x="497.1" y="156.5" text-anchor="middle">policy, approvals, roles</text></g><g class="gf-n" data-id="IDP" tabindex="0" role="button" aria-label="C-01 Entra ID (workforce IdP)" style="--d:220ms"><rect class="gf-box" x="50.1" y="243" width="118" height="48" rx="8"/><text class="gf-t" x="109.1" y="263" text-anchor="middle">C-01 Entra ID</text><text class="gf-t" x="109.1" y="278.5" text-anchor="middle">(workforce IdP)</text></g><g class="gf-n" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS apps (SCIM service providers)" style="--d:330ms"><rect class="gf-box" x="413.1" y="352" width="172" height="48" rx="8"/><text class="gf-t" x="499.1" y="372" text-anchor="middle">SaaS apps</text><text class="gf-t" x="499.1" y="387.5" text-anchor="middle">(SCIM service providers)</text></g><g class="gf-n" data-id="INT" tabindex="0" role="button" aria-label="C-37 internal SCIM services" style="--d:220ms"><rect class="gf-box" x="195.6" y="251" width="193" height="32" rx="8"/><text class="gf-t" x="292.1" y="270.8" text-anchor="middle">C-37 internal SCIM services</text></g><g class="gf-n" data-id="AWS" tabindex="0" role="button" aria-label="C-09 IAM Identity Center" style="--d:330ms"><rect class="gf-box" x="20.6" y="360" width="177" height="32" rx="8"/><text class="gf-t" x="109.1" y="379.8" text-anchor="middle">C-09 IAM Identity Center</text></g><g class="gf-n" data-id="SSF" tabindex="0" role="button" aria-label="C-30 Shared Signals (CAEP session-revoked)" style="--d:220ms"><rect class="gf-box" x="417.1" y="243" width="164" height="48" rx="8"/><text class="gf-t" x="499.1" y="263" text-anchor="middle">C-30 Shared Signals</text><text class="gf-t" x="499.1" y="278.5" text-anchor="middle">(CAEP session-revoked)</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch19-mmd-1", {"nodes": {"HR": {"t": "C-12 HR system (authoritative source)", "s": "", "d": ""}, "IGA": {"t": "C-11 IGA policy, approvals, roles", "s": "", "d": ""}, "IDP": {"t": "C-01 Entra ID (workforce IdP)", "s": "", "d": ""}, "SAAS": {"t": "SaaS apps (SCIM service providers)", "s": "", "d": ""}, "INT": {"t": "C-37 internal SCIM services", "s": "", "d": ""}, "AWS": {"t": "C-09 IAM Identity Center", "s": "", "d": ""}, "SSF": {"t": "C-30 Shared Signals (CAEP session-revoked)", "s": "", "d": ""}}, "edges": [["e0", "HR", "IGA", "hire, change, terminate"], ["e1", "IGA", "IDP", "accounts and groups"], ["e2", "IDP", "SAAS", "SCIM 2.0 push"], ["e3", "IGA", "INT", "SCIM 2.0 push"], ["e4", "IDP", "AWS", "SCIM / federation"], ["e5", "IGA", "SSF", "leaver: revoke sessions and tokens"], ["e6", "SSF", "SAAS", ""], ["e7", "SAAS", "IGA", "reconciliation reads (GET /Users)"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch19-mmd-1-a", "markerHl": "ch19-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 19.1 — Provisioning at Enterprise One (TB-2W): the data flows between the components highlighted in Figure 19.0 (CD-2), which remains the architecture view. Identities flow outward from HR through IGA and the IdP; reconciliation flows back; leaver events also travel as revocation signals.</em></p>
+<p><strong>Joiner.</strong> HR creates a record; IGA computes birthright access (department groups); SCIM creates the user (<code>externalId</code> = employee number) and adds group memberships before the first day. <strong>Mover.</strong> A department change replaces attributes and, critically, <em>removes</em> the old department's groups — the step most often missed, producing privilege creep. <strong>Leaver.</strong> On termination the user is deactivated (<code>active: false</code>) in every application, sessions and tokens are revoked, group memberships are removed, and deletion follows after the retention period. <strong>Synchronisation</strong> runs continuously or periodically; it must be <strong>idempotent</strong> (running twice changes nothing) and <strong>reconciling</strong> (reading application state back and correcting drift). Lab 46's <code>HrSync</code> (Listing 19.1) implements this loop.</p>
+<p><em>Listing 19.1 — HR-driven joiner-mover-leaver reconciliation (excerpt of <code>labs/lab-46-scim-jml/src/scim_lab.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hr_records</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+    <span class="n">actions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">hr_records</span><span class="p">:</span>
+        <span class="n">user</span><span class="p">,</span> <span class="n">dept_group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">]),</span> <span class="sa">f</span><span class="s2">"dept-</span><span class="si">{</span><span class="n">rec</span><span class="p">[</span><span class="s1">'department'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"terminated"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">user</span> <span class="ow">and</span> <span class="n">user</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"PATCH"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"/Users/</span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span>
+                               <span class="p">{</span><span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">PATCH</span><span class="p">],</span> <span class="s2">"Operations"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"replace"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"active"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]})</span>
+                <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"groups"</span><span class="p">,</span> <span class="p">[]):</span>                      <span class="c1"># leaver: remove every membership, not only deactivate</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"PATCH"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"/Groups/</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'value'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="p">{</span><span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">PATCH</span><span class="p">],</span> <span class="s2">"Operations"</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"remove"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'members[value eq "</span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="si">}</span><span class="s1">"]'</span><span class="p">}]})</span>
+                <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"leaver"</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">]))</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">user</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">user</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span> <span class="s2">"/Users"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="p">{</span>
+                <span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">USER</span><span class="p">,</span> <span class="n">ENTERPRISE</span><span class="p">],</span> <span class="s2">"userName"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"email"</span><span class="p">],</span> <span class="s2">"externalId"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">],</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"givenName"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"given"</span><span class="p">],</span> <span class="s2">"familyName"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]},</span> <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="n">ENTERPRISE</span><span class="p">:</span> <span class="p">{</span><span class="s2">"employeeNumber"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">],</span> <span class="s2">"department"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"department"</span><span class="p">]}})</span>
+            <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"joiner"</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">]))</span>
+        <span class="k">elif</span> <span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ENTERPRISE</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"department"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"department"</span><span class="p">]:</span>
+            <span class="n">old</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"dept-</span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="n">ENTERPRISE</span><span class="p">][</span><span class="s1">'department'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"PATCH"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"/Users/</span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="p">{</span><span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">PATCH</span><span class="p">],</span> <span class="s2">"Operations"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"replace"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ENTERPRISE</span><span class="si">}</span><span class="s2">:department"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"department"</span><span class="p">]}]})</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_group</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"PATCH"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"/Groups/</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="p">{</span><span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">PATCH</span><span class="p">],</span> <span class="s2">"Operations"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"remove"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'members[value eq "</span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="si">}</span><span class="s1">"]'</span><span class="p">}]})</span>
+            <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"mover"</span><span class="p">,</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"employeeNumber"</span><span class="p">]))</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_group</span><span class="p">(</span><span class="n">dept_group</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">==</span> <span class="n">user</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"members"</span><span class="p">,</span> <span class="p">[])):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sp</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="s2">"PATCH"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"/Groups/</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="p">{</span><span class="s2">"schemas"</span><span class="p">:</span> <span class="p">[</span><span class="n">PATCH</span><span class="p">],</span> <span class="s2">"Operations"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"add"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">:</span> <span class="s2">"members"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"value"</span><span class="p">:</span> <span class="n">user</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]}]}]})</span>
+    <span class="k">return</span> <span class="n">actions</span>
+</code></pre></div>
+<figure class="ifig" id="fig-ch19-jml" aria-labelledby="fig-ch19-jml-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 19.2</div><div class="ifig-title" id="fig-ch19-jml-t">Joiner, mover and leaver as SCIM operations — choose an event</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the event</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Joiner</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Mover</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Leaver</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Four columns: HR system, IGA, application and identity provider with shared signals. A joiner is created by SCIM POST and added to the department group. A mover has attributes replaced, the old group removed and the new group added. A leaver is deactivated, sessions and tokens are revoked and a CAEP event is sent."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch19-jml .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch19-jml .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch19-jml .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch19-jml .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch19-jml .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["hr", "HR system", "C-12 source"], ["iga", "IGA", "C-11 policy"], ["app", "Application", "SCIM service provider"], ["idp", "IdP / signals", "C-01, C-30"]], "modes": [[{"f": "hr", "t": "iga", "l": "new hire E100, start date", "k": "1 Hire", "d": "HR records the hire. HR is the authoritative source: no account exists without an HR (or contract) record."}, {"f": "iga", "t": "iga", "l": "birthright access: dept-treasury", "k": "2 Policy", "d": "IGA computes birthright access from department and role, and queues requests for anything else."}, {"f": "iga", "t": "app", "l": "POST /Users (externalId E100)", "k": "3 Create", "d": "The SCIM client creates the user with externalId = employee number, enterprise attributes and active: true.", "m": "POST /Users\n{\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\",\"urn:…:enterprise:2.0:User\"],\n \"userName\":\"ada@enterprise-one.example\",\"externalId\":\"E100\",\"active\":true,…}"}, {"f": "app", "t": "iga", "l": "201 Created (id, meta.version)", "k": "4 Response", "d": "The service provider assigns id and returns meta with location and ETag. The client stores the id for later PATCH calls."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{dept} add member", "k": "5 Groups", "d": "Membership in the department group grants birthright access in the application."}], [{"f": "hr", "t": "iga", "l": "E100 moves treasury → risk", "k": "1 Change", "d": "A department change in HR."}, {"f": "iga", "t": "app", "l": "PATCH /Users replace department", "k": "2 Update", "d": "Attributes follow the source; If-Match with the stored ETag avoids overwriting concurrent changes."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{old} remove member", "k": "3 Remove old access", "warn": true, "d": "Attack point (by omission): the step most often missed. Without it, movers accumulate access from every past role — privilege creep."}, {"f": "iga", "t": "app", "l": "PATCH /Groups/{new} add member", "k": "4 Add new access", "d": "Birthright access for the new department."}, {"f": "iga", "t": "iga", "l": "review non-birthright access", "k": "5 Review", "d": "Requested access from the old role goes to its owner for review (Chapter 42)."}], [{"f": "hr", "t": "iga", "l": "E100 terminated", "k": "1 Termination", "d": "HR records the termination, ideally before the last day ends."}, {"f": "iga", "t": "app", "l": "PATCH active: false", "k": "2 Deactivate", "d": "Deactivate in every application; deletion follows after the retention period."}, {"f": "iga", "t": "idp", "l": "revoke sessions and refresh tokens", "k": "3 Revoke", "warn": true, "d": "Attack point: a disabled account may still have live sessions, refresh tokens or personal access tokens. Revocation must happen in the same operation."}, {"f": "idp", "t": "app", "l": "CAEP session-revoked event", "k": "4 Signal", "d": "Applications subscribed to Shared Signals end sessions immediately instead of at expiry (Chapter 40A)."}, {"f": "app", "t": "iga", "l": "reconciliation: no orphan", "k": "5 Verify", "d": "Reconciliation reads confirm no active account remains without an HR record; the evidence is kept per leaver and application."}]], "play": "Play the event"};
+    var root = document.getElementById("fig-ch19-jml"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 212, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 19.2 — Joiner, mover and leaver as SCIM operations. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>HR → IGA</th>
+<th>SCIM operations to each application</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joiner</td>
+<td>New record, start date</td>
+<td><code>POST /Users</code> (externalId, enterprise attributes); <code>PATCH /Groups/{id}</code> add member</td>
+<td>Credentials and passkey enrolment (Chapter 11)</td>
+</tr>
+<tr>
+<td>Mover</td>
+<td>Department or manager change</td>
+<td><code>PATCH /Users/{id}</code> replace department; <code>PATCH /Groups/{old}</code> remove member; <code>PATCH /Groups/{new}</code> add member</td>
+<td>Access review of non-birthright access (Chapter 42)</td>
+</tr>
+<tr>
+<td>Leaver</td>
+<td>Termination</td>
+<td><code>PATCH /Users/{id}</code> <code>active: false</code>; remove memberships; later <code>DELETE</code></td>
+<td>Revoke sessions, refresh tokens, PATs; CAEP event; transfer ownership of data and jobs</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="1952-integration-patterns">19.5.2 Integration patterns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IdP push</td>
+<td>The workforce IdP provisions SaaS apps via SCIM</td>
+<td>Standard SaaS with SCIM support</td>
+</tr>
+<tr>
+<td>IGA push</td>
+<td>The IGA platform provisions directly, including non-SSO apps</td>
+<td>Applications needing approvals and fine-grained entitlements</td>
+</tr>
+<tr>
+<td>JIT plus SCIM deprovisioning</td>
+<td>Accounts created at first federated login; SCIM (or events) only to disable</td>
+<td>Apps that support JIT but limited SCIM</td>
+</tr>
+<tr>
+<td>Inbound SCIM</td>
+<td>HR or a partner pushes identities into Enterprise One's IdP</td>
+<td>HR-driven workforce provisioning; B2B partners managing their users</td>
+</tr>
+<tr>
+<td>Reconciliation-only</td>
+<td>Periodic reads to detect orphaned accounts</td>
+<td>Apps without write APIs; audit</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.3 — Integration patterns.</em></p>
+<h3 id="1953-flagship-scenario-fs-01-a-new-employee-joins-a-complete-walkthrough">19.5.3 Flagship scenario FS-01 — a new employee joins: a complete walkthrough</h3>
+<p>This is the book's reference walkthrough of a joiner, from the HR record to the first sign-in (flagship scenario FS-01, lifecycle flow LF-01); Chapter 41 extends it. Each step names the Enterprise One component that acts, what crosses and what is recorded.</p>
+<ol>
+<li><strong>The hire (creation).</strong> HR records a new treasury operations analyst in the HR system C-12: employee number <code>E-104233</code>, start date, department, manager, contract type. The record's creation emits a hire event to the IGA platform C-11. HR is authoritative for <em>whether</em> she should exist; nothing downstream invents her.</li>
+<li><strong>Identity and birthright access (authorization).</strong> C-11 creates her identity record, links it to the HR record and her manager, and computes birthright access from policy: the all-staff group and the <code>dept-treasury-ops</code> group. It checks separation-of-duty rules before granting anything (Chapter 22). Requests for anything beyond birthright — for example the payment-approver role — will go through an approval workflow later (AZ-04, Chapter 42).</li>
+<li><strong>Accounts.</strong> C-11 creates her account in the workforce IdP C-01 ahead of the start date, with no credential and sign-in blocked until then; because her role uses on-premises reporting, it also creates her Active Directory C-02 account, which synchronises into C-01 (Chapter 44).</li>
+<li><strong>Provisioning outward.</strong> C-01 pushes her to the SCIM-capable SaaS applications her groups are assigned to — <code>POST /Users</code> with <code>externalId</code> = <code>E-104233</code> and the enterprise extension attributes, then <code>PATCH /Groups/{id}</code> to add her — and to AWS IAM Identity Center C-09. C-11 pushes her to internal applications through SCIM services C-37 (Listing 19.1). Each service provider returns its own <code>id</code>, which C-11 records for later updates.</li>
+<li><strong>Proofing and enrollment (day one).</strong> She reports on site. HR verifies her identity documents in person at IAL2, and the proofing session ends with authenticators bound (Chapter 11, Sections 11.5.1 and 11.8): on her managed laptop, already enrolled in device management C-31, she registers a device-bound passkey through MFA and passkey services C-08, then a second passkey on her phone, as Enterprise One requires two (Chapter 8, Section 8.5.3; Chapter 6, Section 6.5.2). C-01 unblocks sign-in.</li>
+<li><strong>First sign-in.</strong> She opens an internal application behind the access proxy C-19. C-01 authenticates her with the new passkey and issues an ID token carrying her group claims (AF-01; Chapter 16, Section 16.5.3). The application maps <code>dept-treasury-ops</code> to its own role and lets her in. The access exists because steps 2–4 put it there, not because she asked on the day.</li>
+<li><strong>Records.</strong> The hire event, C-11's birthright decision with the policy that produced it, every SCIM operation and response, the proofing outcome, both passkey registrations and the first sign-in go through the logging pipeline C-38 to SIEM/ITDR C-29, and C-11 keeps the evidence that each entitlement had a reason — what an auditor will ask for in the next access review (Chapter 42).</li>
+</ol>
+<p><strong>Failure branch — the day-one workaround.</strong> One SaaS application's SCIM endpoint returns HTTP 429 and then 500 during step 4; C-01 retries and then marks the provisioning job failed. On day one she cannot use the treasury dashboard, her manager escalates, and an application administrator creates a local account for her by hand with the dashboard's "power user" role "to unblock her". The account is outside IGA: no approval, no separation-of-duty check, and — because it was created locally with a different user name — it will not be deactivated by SCIM when she leaves. Enterprise One's controls: provisioning failures alert the application owner and C-11 rather than waiting for a ticket; the nightly reconciliation (Section 19.8.1) reads every SCIM-capable application and reports accounts without an HR link and entitlements without an approval, so the hand-made account surfaces within a day; and application administrators are themselves reviewed for local account creation. The first control is the one that fails in practice — the reason reconciliation, not provisioning, is the safety net.</p>
+<h3 id="1954-flagship-scenario-fs-08-an-employee-leaves-and-access-is-revoked-everywhere-a-complete-walkthrough">19.5.4 Flagship scenario FS-08 — an employee leaves and access is revoked everywhere: a complete walkthrough</h3>
+<p>This is the book's reference walkthrough of a leaver (flagship scenario FS-08, lifecycle flow LF-03, revocation decision AZ-12); Chapter 41 extends it and Chapter 40A covers the signals in depth. A relationship manager resigns; her last day ends at 17:00.</p>
+<ol>
+<li><strong>Termination (trigger).</strong> At 17:00 the HR system C-12 sets her status to terminated and emits the event to C-11. For a dismissal the effective time would be immediate and the same steps would start at once.</li>
+<li><strong>Disable at the source of sign-in.</strong> C-11 starts the leaver workflow: it disables her accounts in C-01 and C-02. New sign-ins now fail everywhere C-01 or C-02 is the IdP.</li>
+<li><strong>End what already exists.</strong> Disabling an account does not end existing sessions or tokens. C-01 revokes her refresh tokens and sign-in sessions; the customer and partner planes are not involved because she has no identities there (AP-02). The access proxy C-19 and every relying party that receives Shared Signals get a CAEP <code>session-revoked</code> event through C-30 and end her sessions (Chapter 10, Section 10.8.1). Enterprise One's objectives (illustrative): sessions at receivers of the event end within one minute of it (Chapter 10, Section 10.8.1), and all of a leaver's sessions and tokens, including those bounded only by expiry, within 15 minutes (Chapter 28, Section 28.8.1).</li>
+<li><strong>Deprovision everywhere.</strong> C-01 pushes <code>PATCH /Users/{id}</code> with <code>active: false</code> to every SCIM-capable SaaS application and to IAM Identity Center C-09; C-11 does the same to internal applications through C-37, then removes her group memberships (Listing 19.1, Figure 19.2). Accounts are deactivated, not deleted, so their audit trails and data survive (Section 19.7.1).</li>
+<li><strong>Delegations, grants and credentials that are not sessions.</strong> C-11's leaver checklist revokes what SCIM and session revocation do not reach: delegations held by agents acting for her at the token exchange service C-17 (Chapter 28); OAuth grants she gave to integrations inside SaaS tenants (Chapter 17, Section 17.5.3, failure branch); personal access tokens; and any PAM C-13 credential she had checked out, which PAM rotates (Chapter 43). AWS role sessions she obtained earlier expire within their configured session duration (Chapter 33).</li>
+<li><strong>Devices and ownership.</strong> Device management C-31 retires her laptop and revokes its device certificate (Chapter 31A). Non-human identities, jobs and data she owned are reassigned to her manager (Chapter 3, Section 3.5.3).</li>
+<li><strong>Reconciliation and evidence.</strong> That night, reconciliation reads every SCIM-capable application and confirms that her accounts are inactive; C-11 produces a report of applications without SCIM for manual removal, with an owner and a deadline (Section 19.8.1). The timestamps of steps 1–6 for each system are kept as evidence against the one-hour deactivation SLA (illustrative), which auditors test.</li>
+<li><strong>Final state.</strong> No sign-in path, no live session, no active account in any governed application, no standing delegation, no owned credential — and a record that proves it.</li>
+</ol>
+<p><strong>Failure branch — the application nobody connected.</strong> A reporting tool used by her former team was set up years ago with local accounts and no SCIM; it is on the manual-removal report of step 7, but the owner is on leave. Two days after leaving she signs in with her local password from home and downloads customer reports she had accessed routinely in her previous role — the shape of the Cash App Investing incident of 2021 (Section 19.1.1). Every control in steps 2–5 worked and none applied, because the application was outside both SSO and provisioning. Enterprise One's response is structural, not procedural: applications with customer data must federate to C-01 and support SCIM deprovisioning (or sit behind C-19) before they go live; the manual-removal report escalates past an absent owner after 24 hours; and C-29 alerts on any successful sign-in by an identity whose HR status is terminated, wherever the log comes from.</p>
+<h2 id="196-failure-modes">19.6 Failure modes</h2>
+<h3 id="1961-operational-failure-modes">19.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provisioning token expired or revoked</td>
+<td>Long-lived token rotated on one side only</td>
+<td>Silent stop of all provisioning, including leavers</td>
+<td>Monitor provisioning success per app; alert on 401</td>
+</tr>
+<tr>
+<td>Partial SCIM support</td>
+<td>App ignores PATCH paths or group endpoints</td>
+<td>Memberships not removed</td>
+<td>Conformance tests before onboarding; reconciliation</td>
+</tr>
+<tr>
+<td>Matching failures</td>
+<td><code>userName</code> changed, no <code>externalId</code></td>
+<td>Duplicate accounts</td>
+<td>Stable <code>externalId</code>; match before create</td>
+</tr>
+<tr>
+<td>Rate limits</td>
+<td>Bulk joiner waves (reorganisations)</td>
+<td>Delays; partial updates</td>
+<td>Backoff; batching; priority for leavers</td>
+</tr>
+<tr>
+<td>HR data errors</td>
+<td>Wrong termination date or department</td>
+<td>Premature removal or wrong access</td>
+<td>Validation rules; grace and approval for mass changes</td>
+</tr>
+<tr>
+<td>Leaver not propagated</td>
+<td>App outside SCIM (no API, shadow IT)</td>
+<td>Orphaned accounts</td>
+<td>Reconciliation and access reviews; SSO-only access paths</td>
+</tr>
+<tr>
+<td>Session survives deactivation</td>
+<td>App does not end sessions on <code>active: false</code></td>
+<td>Leaver keeps working until session ends</td>
+<td>Revocation hook; CAEP; short sessions</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.4 — Operational failure modes — SCIM and Identity Provisioning.</em></p>
+<h3 id="1962-common-mistakes">19.6.2 Common mistakes</h3>
+<ul>
+<li>Treating federation as a substitute for deprovisioning.</li>
+<li>Movers that add the new access without removing the old.</li>
+<li>Matching users by e-mail or display name.</li>
+<li>One SCIM token reused across applications, stored in a wiki.</li>
+<li>Allowing the SCIM client to set privileged roles in applications without policy.</li>
+<li>Concatenating filter values into database queries.</li>
+<li>No monitoring that provisioning is still running.</li>
+</ul>
+<h2 id="197-trade-offs">19.7 Trade-offs</h2>
+<h3 id="1971-decisions">19.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account creation</td>
+<td>SCIM pre-provisioning · JIT</td>
+<td>SCIM where access must exist or end independently of sign-in</td>
+<td>Integration per app</td>
+</tr>
+<tr>
+<td>Provisioner</td>
+<td>IdP · IGA</td>
+<td>IGA for apps with entitlements needing approval and review; IdP for birthright SaaS</td>
+<td>IGA licences and connectors</td>
+</tr>
+<tr>
+<td>Deactivate vs delete</td>
+<td><code>active: false</code> then delete · immediate delete</td>
+<td>Deactivate first (audit, data ownership), delete after retention</td>
+<td>Data retention handling</td>
+</tr>
+<tr>
+<td>Push vs pull</td>
+<td>Push (SCIM) · reconciliation reads · events</td>
+<td>Push plus periodic reconciliation</td>
+<td>Read access to apps</td>
+</tr>
+<tr>
+<td>Channel authentication</td>
+<td>Long-lived bearer token · OAuth client credentials · mTLS</td>
+<td>Client credentials with short tokens or mTLS where the app supports it</td>
+<td>App support varies</td>
+</tr>
+<tr>
+<td>Pagination</td>
+<td>Index · cursor (RFC 9865)</td>
+<td>Cursor for large, changing directories</td>
+<td>Service-provider support</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.5 — Design decisions — SCIM and Identity Provisioning.</em></p>
+<h3 id="1972-comparison-with-alternatives">19.7.2 Comparison with alternatives</h3>
+<p>LDAP synchronisation and proprietary connectors predate SCIM and still serve on-premises applications (Chapter 18). JIT provisioning through federation (Chapter 17) needs no API but cannot deprovision. Shared Signals (Chapter 40A) complement SCIM: SCIM changes state, CAEP and RISC announce events — session revoked, credential changed — that receivers act on immediately. RFC 9967 also lets SCIM itself emit provisioning changes as Security Event Tokens.</p>
+<h3 id="1973-when-not-to-use-it">19.7.3 When not to use it</h3>
+<p>SCIM is the right interface for keeping accounts in step with an authoritative source. It is the wrong tool, or not enough, in these situations:</p>
+<ul>
+<li><strong>As the revocation mechanism.</strong> SCIM changes the account's state; it does not end the sessions, access tokens, refresh tokens, personal access tokens or OAuth grants that already exist. A leaver deactivated by SCIM can keep working in an open session for hours. Pair deactivation with session and token revocation at the IdP and CAEP events (Section 19.5.4).</li>
+<li><strong>Applications that only need federated sign-in and hold no per-user state worth governing.</strong> For a low-risk portal, just-in-time accounts created at first federated sign-in, plus SCIM or events only to disable, avoid an integration with little benefit (Section 19.5.2, "JIT plus SCIM deprovisioning").</li>
+<li><strong>Fine-grained entitlements inside complex applications.</strong> SCIM's Group resource carries memberships, not an application's internal permission model. Where entitlements need approval, separation-of-duty checks and certification, provision through IGA connectors and govern them in IGA (Chapter 42); use SCIM groups only for coarse roles.</li>
+<li><strong>Inbound SCIM from partners without verified domains and scoped tokens.</strong> A partner that can create users in your IdP can create anyone, including users in your own domain. Restrict inbound provisioning to the partner's namespace and authenticate it with mTLS or short-lived OAuth tokens, not long-lived bearer tokens (Section 19.7.1).</li>
+<li><strong>HR as an authoritative source for non-employees.</strong> Contractors, service accounts and agents are not in HR; forcing them into it creates fake employees. Use the vendor-management system with mandatory end dates for contractors and owner-of-record registries for non-human identities (Chapters 3, 29).</li>
+<li><strong>Immediate deletion on termination.</strong> It destroys audit evidence, orphans data and jobs the leaver owned, and makes rehire and legal hold harder. Deactivate first, transfer ownership, delete after the retention period (Section 19.7.1).</li>
+</ul>
+<h2 id="198-production-reality">19.8 Production reality</h2>
+<h3 id="1981-architecture-at-enterprise-one">19.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Authoritative source (C-12).</strong> The HR system drives joiners, movers and leavers for employees; contractors come from the vendor-management system with mandatory end dates.</li>
+<li><strong>IGA (C-11).</strong> Computes birthright and requested access, runs approvals and reviews (Chapter 42), and provisions internal applications through SCIM services (C-37).</li>
+<li><strong>IdP push (C-01).</strong> Entra ID provisions SCIM-capable SaaS applications and IAM Identity Center (C-09); each application has its own provisioning credential, stored in the secrets manager and rotated.</li>
+<li><strong>Leavers.</strong> Termination triggers deactivation in every SCIM-connected application within 15 minutes and the end of every session within one minute (illustrative targets, Section 47.8.2), session and refresh-token revocation at the IdPs, CAEP session-revoked events through C-30, and a report of accounts in non-SCIM applications for manual removal.</li>
+<li><strong>Reconciliation.</strong> Nightly reads of all SCIM-capable applications detect accounts without an HR record (orphans) and entitlements without an approval.</li>
+</ul>
+<h3 id="1982-operations-and-monitoring">19.8.2 Operations and monitoring</h3>
+<p>Per application: provisioning success and error rates, time from HR event to completion (especially leavers), drift found by reconciliation, accounts with privileged roles created outside IGA, and SCIM token age. Treat a provisioning outage for an application as a security incident if leavers are pending.</p>
+<h2 id="199-security">19.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Provisioning credentials; identity data (personal data); group memberships that grant access</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers who steal a SCIM token; malicious or compromised IdP/IGA administrators; leavers; insiders editing HR data</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>SCIM endpoints of every application; IdP/IGA provisioning configuration; HR feeds</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2W (workforce plane); SaaS boundaries</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Rogue administrator creation with a stolen token (Elevation of privilege); data harvesting via broad GET (Information disclosure); filter injection (Tampering / Information disclosure); suppressing leaver events (Elevation of privilege); HR record tampering to create accounts (Spoofing)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Per-app scoped credentials, mTLS or short-lived tokens; service-provider authorization on which attributes and roles the client may set; parsed filters; HR change approvals; least privilege for provisioning admins</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Provisioning audit logs; alerts on privileged-role creation via SCIM; reconciliation drift; leaver SLA breaches (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Rotate provisioning credentials; replay HR state; remove rogue accounts; revoke sessions (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 19.6 — Security considerations — SCIM and Identity Provisioning.</em></p>
+<h2 id="1910-practice">19.10 Practice</h2>
+<h3 id="19101-practical-implementation-lab-46">19.10.1 Practical implementation: Lab 46</h3>
+<p>Lab 46 (<code>labs/lab-46-scim-jml/</code>) implements a SCIM service provider and an HR sync client using only the Python standard library. Its 16 tests cover creation with <code>meta</code> and ETags, case-insensitive uniqueness, client attempts to set <code>id</code> or <code>groups</code>, 401 and 403, filter operators and logic including extension attributes, an injection attempt that stays a literal, malformed filters returning <code>invalidFilter</code>, pagination, deactivation triggering session revocation, stale ETags, read-only attributes in PATCH and PUT, group membership changes and cleanup on delete, non-existent members, Bulk with <code>bulkId</code> references and its size limit, and an idempotent joiner-mover-leaver cycle in which the mover loses the old department's group. The SCIM service runs in-process; Chapter 41 extends this lab. Run <code>make test</code>.</p>
+<h3 id="19102-exercises">19.10.2 Exercises</h3>
+<ol>
+<li>Add <code>/ServiceProviderConfig</code> to Lab 46, advertising PATCH, Bulk limits, filter <code>maxResults</code> and supported authentication schemes.</li>
+<li>Implement RFC 9865-style cursor pagination in Lab 46's list endpoint and explain the consistency it gives over <code>startIndex</code>.</li>
+<li>Add a policy to the service provider so that the SCIM client may not add members to groups marked privileged. Where should that policy live?</li>
+<li>Write the leaver runbook for an application that supports SCIM deactivation but does not end active sessions.</li>
+<li>Design reconciliation for 200 SaaS applications: frequency, matching rules, what counts as drift, and who acts on it.</li>
+</ol>
+<h3 id="19103-investigation">19.10.3 Investigation</h3>
+<p>Read Block, Inc.'s Form 8-K of April 2022 on the Cash App Investing incident: a former employee downloaded reports with information on about 8.2 million current and former customers on 10 December 2021, reports they had regularly accessed in their past job, after employment had ended. Using only the filing's facts and this chapter, identify which lifecycle controls (leaver deprovisioning, session and token revocation, access to reporting systems outside SSO, reconciliation, monitoring of bulk downloads) would each have prevented or detected the download, and which evidence an auditor would ask for to show that such controls operate.</p>
+<h3 id="19104-architecture-challenge">19.10.4 Architecture challenge</h3>
+<p>Enterprise One must prove to its regulator that every leaver loses access to all 250 business applications within four hours, including 60 applications without SCIM. Design the provisioning and evidence architecture: which applications are provisioned by the IdP, by IGA or by events; how non-SCIM applications are covered (SSO-only access, connectors, manual tasks with deadlines); how sessions and tokens are revoked; and how the evidence (per leaver, per application, timestamps) is produced and retained.</p>
+<h3 id="19105-review-questions">19.10.5 Review questions</h3>
+<ol>
+<li>What are SCIM's main endpoints and what does each do?</li>
+<li>What is the difference between <code>id</code> and <code>externalId</code>, and which should the client use for matching?</li>
+<li>Why must a mover flow remove access as well as add it?</li>
+<li>What must happen besides <code>active: false</code> when someone leaves?</li>
+<li>Why must a service provider parse filters rather than concatenate them into queries?</li>
+<li>What does RFC 9865 add to SCIM?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Provisioning is the lifecycle; federation is only the moment of sign-in.</li>
+<li>Identities flow from the authoritative source outward; reconcile drift back.</li>
+<li>Movers remove old access; leavers lose accounts, sessions and tokens together.</li>
+<li>SCIM credentials are administrator credentials: scope, rotate and monitor them.</li>
+<li>Parse SCIM filters and enforce attribute mutability on the service provider.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 7644 §3 — the SCIM protocol operations, filters, PATCH and errors that Lab 46 implements.</li>
+<li>RFC 7643 §4 and §8 — the User, Group and enterprise schemas with worked JSON examples.</li>
+<li>Block, Inc., Form 8-K (April 2022) — a short primary account of what a missed leaver costs.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF, RFC 7642 <em>SCIM: Definitions, Overview, Concepts, and Requirements</em>, Informational [RFC7642]; RFC 7643 <em>SCIM: Core Schema</em> [RFC7643]; RFC 7644 <em>SCIM: Protocol</em> [RFC7644].</li>
+<li>IETF, RFC 9865 <em>Cursor-Based Pagination of SCIM Resources</em>, Proposed Standard, October 2025 [RFC9865].</li>
+<li>IETF, RFC 9967 <em>SCIM Profile for Security Event Tokens</em>, Proposed Standard, May 2026 [RFC9967]; RFC 9944 <em>Device Schema Extensions to the SCIM Model</em>, Proposed Standard, May 2026 [RFC9944].</li>
+<li>IETF SCIM working group documents, https://datatracker.ietf.org/wg/scim/documents/ [IETF-SCIM-WG].</li>
+<li>Block, Inc., Form 8-K, April 2022 (Cash App Investing incident) [BLOCK-8K-2022].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch18.html">← Chapter 18</a><a href="ch20.html">Chapter 20 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#191-why">19.1 Why</a><a href="#192-foundations">19.2 Foundations</a><a href="#193-mental-models">19.3 Mental models</a><a href="#194-mechanics">19.4 Mechanics</a><a href="#195-end-to-end-flows">19.5 End-to-end flows</a><a href="#196-failure-modes">19.6 Failure modes</a><a href="#197-trade-offs">19.7 Trade-offs</a><a href="#198-production-reality">19.8 Production reality</a><a href="#199-security">19.9 Security</a><a href="#1910-practice">19.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

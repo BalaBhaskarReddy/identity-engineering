@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch16-signin" aria-labelledby="fig-ch16-signin-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 16.1</div><div class="ifig-title" id="fig-ch16-signin-t">OpenID Connect sign-in — choose a flow</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the sign-in</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Authorization code flow</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Implicit flow (historical)</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Three columns: browser, relying party and OpenID Provider. In the authorization code flow the RP sends an authentication request with nonce, receives a code through the browser, redeems it on the back channel for an ID token and access token, validates the ID token and creates a session keyed by issuer and subject. The historical implicit flow returned tokens in the URL fragment."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch16-signin .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch16-signin .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch16-signin .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch16-signin .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch16-signin .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["u", "Browser", "user"], ["rp", "Relying party", "web banking BFF"], ["op", "OpenID Provider", "C-03"]], "modes": [[{"f": "rp", "t": "op", "l": "discovery + JWKS (cached)", "k": "1 Bootstrap", "d": "Once, not per login: the RP fetches /.well-known/openid-configuration, checks issuer equals the configured value exactly, and caches the JWKS."}, {"f": "rp", "t": "u", "l": "302 /authorize scope=openid", "k": "2 Authentication request", "d": "scope=openid profile, nonce (per request), state, PKCE challenge, acr_values, optionally max_age. Pushed via PAR at Enterprise One.", "m": "GET /authorize?response_type=code&client_id=web-banking&scope=openid%20profile\n  &redirect_uri=…&state=af0i…&nonce=n-0S6…&code_challenge=…&code_challenge_method=S256&acr_values=aal2"}, {"f": "u", "t": "op", "l": "authenticate (passkey)", "k": "3 Authenticate", "d": "The OP authenticates the user, records auth_time, acr and amr, and creates its own OP session (sid)."}, {"f": "op", "t": "u", "l": "302 redirect_uri?code&state&iss", "k": "4 Code", "d": "Only a code returns through the browser."}, {"f": "u", "t": "rp", "l": "callback", "k": "5 Response checks", "d": "state and iss checked before anything else (Chapter 14)."}, {"f": "rp", "t": "op", "l": "POST /token code + verifier", "k": "6 Token request", "d": "Back channel; the BFF authenticates with private_key_jwt."}, {"f": "op", "t": "rp", "l": "id_token + access_token", "k": "7 Tokens", "d": "The ID token is for the RP (aud = web-banking); the access token is for UserInfo and APIs.", "m": "{\"iss\":\"https://login.enterprise-one.test\",\"sub\":\"pw-8f3a…\",\"aud\":\"web-banking\",\"exp\":…,\"iat\":…,\n \"auth_time\":…,\"nonce\":\"n-0S6…\",\"acr\":\"aal2\",\"amr\":[\"hwk\",\"user\"],\"sid\":\"sid-1\",\"at_hash\":\"77QmUP…\"}"}, {"f": "rp", "t": "rp", "l": "validate (Listing 16.1)", "k": "8 Validate", "warn": true, "d": "Attack point: iss exact, aud contains client and azp if several, signature with cached key, exp and iat, nonce equals the request's, acr and auth_time meet policy, at_hash binds the access token. Skipping nonce or aud lets injected or foreign tokens in."}, {"f": "rp", "t": "u", "l": "session cookie, account = (iss, sub)", "k": "9 Session", "d": "The RP creates its own session (Chapter 10), indexed by sid for back-channel logout. The account key is (iss, sub), never e-mail."}], [{"f": "rp", "t": "u", "l": "302 /authorize response_type=id_token token", "k": "1 Request", "d": "Historical: tokens requested directly from the authorization endpoint."}, {"f": "u", "t": "op", "l": "authenticate", "k": "2 Authenticate", "d": "As before."}, {"f": "op", "t": "u", "l": "302 …#id_token=…&access_token=…", "k": "3 Tokens in the fragment", "warn": true, "d": "Attack point: tokens in the URL fragment reach browser history, scripts on the page and, through open redirects, attackers. No client authentication, no PKCE, no refresh tokens."}, {"f": "u", "t": "u", "l": "JavaScript validates", "k": "4 Browser validates", "d": "The SPA validates the ID token itself. RFC 9700 discourages this flow; RFC 10017 recommends a BFF or code flow with PKCE instead."}]], "play": "Play the sign-in"};
+    var root = document.getElementById("fig-ch16-signin"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

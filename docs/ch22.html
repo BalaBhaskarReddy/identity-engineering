@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22 — Role-Based Access Control — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html" aria-current="page"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IV · Authorization Engineering</div><h1>Chapter 22 — Role-Based Access Control</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Role-based access control (RBAC) is the most widely deployed authorization model in enterprises. Instead of granting permissions to people one at a time, an organisation defines <strong>roles</strong> that correspond to job functions, grants permissions to roles, and assigns people to roles. When someone joins, moves or leaves, administrators change role assignments, not thousands of individual permissions. RBAC also gives auditors a vocabulary for one of their oldest controls: <strong>separation of duties</strong>.</p>
+<p>This chapter develops RBAC from its standard definition (ANSI/INCITS 359): core RBAC, sessions, role hierarchies and static and dynamic separation of duty. It then turns to how RBAC is actually run — groups in identity providers, business and application roles, governance — and to its limits: role explosion, and the fact that separation of duties on <em>roles</em> is not separation of duties on <em>transactions</em>. Lab 10 implements the model with tests, including the limitation.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Define users, roles, permissions, user and permission assignment, and sessions, and explain default deny in RBAC.</li>
+<li>Explain role hierarchies and how inheritance interacts with constraints.</li>
+<li>Distinguish static from dynamic separation of duty, and both from object-level separation of duties.</li>
+<li>Map identity-provider groups to application roles safely.</li>
+<li>Design an enterprise role model (business and application roles) and recognise role explosion and role creep.</li>
+<li>Decide when RBAC is sufficient and when attributes or relationships are needed.</li>
+</ol>
+<h2 id="221-why">22.1 Why</h2>
+<h3 id="2211-historical-background">22.1.1 Historical background</h3>
+<p>Operating systems had groups long before RBAC had a name, but groups collect <em>users</em>; nothing says what a group may do or forbids conflicting memberships. In 1992 David Ferraiolo and Richard Kuhn of NIST described role-based access control for commercial and civilian systems, where access follows job function rather than clearance or ownership. Sandhu and colleagues generalised it in the RBAC96 family of models, and the strands were unified as the NIST RBAC model, published as the American National Standard ANSI INCITS 359-2004 and revised as INCITS 359-2012. The standard is organised in four components: <strong>Core RBAC</strong>, <strong>Hierarchical RBAC</strong>, <strong>Static Separation of Duty (SSD)</strong> and <strong>Dynamic Separation of Duty (DSD)</strong> relations.</p>
+<p>RBAC became the backbone of enterprise directories (groups), databases (<code>GRANT role TO user</code>), ERP systems, cloud platforms (Kubernetes <code>Role</code> and <code>RoleBinding</code>; cloud IAM roles) and identity governance products. Its popularity also exposed its weaknesses: organisations with thousands of roles, roles that encode resources ("approver-branch-12"), and auditors discovering that the roles which looked separate on paper were held by the same people.</p>
+<h3 id="2212-problems-being-solved">22.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Administration at scale</strong> — assign a person to a function once, not hundreds of permissions to each person.</li>
+<li><strong>Least privilege by job function</strong> — a teller gets a teller's permissions and nothing else.</li>
+<li><strong>Separation of duties</strong> — no single person can both initiate and approve, or both approve and audit.</li>
+<li><strong>Auditability</strong> — "who can approve payments?" has an answer: the members of the approver role.</li>
+<li><strong>Joiner, mover, leaver</strong> — changes of job change role assignments (Chapter 19).</li>
+</ul>
+<h2 id="222-foundations">22.2 Foundations</h2>
+<h3 id="2221-where-this-sits">22.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch22-where" aria-labelledby="fig-ch22-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 22.0</div><div class="ifig-title" id="fig-ch22-where-t">Where role-based access control sits in the human identity lifecycle</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 500" style="max-width:936px;margin:0 auto" role="img" aria-label="Where role-based access control sits in the human identity lifecycle. Canonical diagram CD-2 (Human identity lifecycle) with these components highlighted: 6 Authorization (step 6); 12 Suspension (step 12); 13 Termination (step 13); HR system (C-12); IGA (C-11); Workforce IdP (C-01); Employee (P-EMP); SCIM services (C-37); Apps and SaaS (300 apps); Policy decision (C-15)."><defs><marker id="ch22-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch22-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="STEPS"><rect x="2" y="9" width="896" height="180" rx="12"/><text x="14" y="26"><tspan x="14" dy="0">The fourteen lifecycle steps</tspan></text></g><g class="gf-g hl" data-id="SYS"><rect x="8" y="210.8" width="894" height="280.5" rx="12"/><text x="20" y="227.8"><tspan x="20" dy="0">Systems that perform the steps at Enterprise One</tspan></text></g><g class="gf-e solid" data-id="LS-01&gt;LS-02" data-from="LS-01" data-to="LS-02" style="--d:35ms"><path d="M130,64 L140,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-02&gt;LS-03" data-from="LS-02" data-to="LS-03" style="--d:70ms"><path d="M256,64 L266,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-03&gt;LS-04" data-from="LS-03" data-to="LS-04" style="--d:105ms"><path d="M382,64 L392,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-04&gt;LS-05" data-from="LS-04" data-to="LS-05" style="--d:140ms"><path d="M508,64 L518,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-05&gt;LS-06" data-from="LS-05" data-to="LS-06" style="--d:175ms"><path d="M634,64 L644,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-06&gt;LS-07" data-from="LS-06" data-to="LS-07" style="--d:210ms"><path d="M760,64 L770,64" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-07&gt;LS-08" data-from="LS-07" data-to="LS-08" style="--d:455ms"><path d="M828,85.2 L828,119" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-08&gt;LS-09" data-from="LS-08" data-to="LS-09" style="--d:455ms"><path d="M770,148 L760,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-09&gt;LS-10" data-from="LS-09" data-to="LS-10" style="--d:420ms"><path d="M644,148 L634,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-10&gt;LS-11" data-from="LS-10" data-to="LS-11" style="--d:385ms"><path d="M518,148 L508,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-11&gt;LS-12" data-from="LS-11" data-to="LS-12" style="--d:350ms"><path d="M392,148 L382,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid hl" data-id="LS-12&gt;LS-13" data-from="LS-12" data-to="LS-13" style="--d:315ms"><path d="M266,148 L256,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="LS-13&gt;LS-14" data-from="LS-13" data-to="LS-14" style="--d:280ms"><path d="M140,148 L130,148" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:525ms"><path d="M140,278 L205,278" marker-end="url(#ch22-where-a)"/><text x="172" y="252" text-anchor="middle">joiner, mover, leaver</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:560ms"><path d="M325,278 L395,278" marker-end="url(#ch22-where-a)"/><text x="360" y="252" text-anchor="middle">accounts, groups</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:700ms"><path d="M265,299.2 L265,346.8" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid hl" data-id="C-37&gt;APPS" data-from="C-37" data-to="APPS" style="--d:735ms"><path d="M325,368 L395,368" marker-end="url(#ch22-where-a)"/><text x="360" y="364" text-anchor="middle">SCIM</text></g><g class="gf-e solid hl" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:735ms"><path d="M455,299.2 L455,346.8" marker-end="url(#ch22-where-a)"/><text x="455" y="327" text-anchor="middle">SSO</text></g><g class="gf-e solid" data-id="P-EMP&gt;C-08" data-from="P-EMP" data-to="C-08" style="--d:630ms"><path d="M770,278 L705,278" marker-end="url(#ch22-where-a)"/><text x="738" y="252" text-anchor="middle">enrol, verify</text></g><g class="gf-e solid" data-id="C-08&gt;C-01" data-from="C-08" data-to="C-01" style="--d:595ms"><path d="M585,278 L515,278" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="C-02&gt;C-01" data-from="C-02" data-to="C-01" style="--d:770ms"><path d="M645,347 L645,330 Q645,322 637,322 L498,322 Q490,322 490,314 L490,299" marker-end="url(#ch22-where-a)"/><text x="567" y="326" text-anchor="middle">sync</text></g><g class="gf-e dotted hl" data-id="APPS&gt;C-15" data-from="APPS" data-to="C-15" style="--d:805ms"><path d="M515,376 L532,376 Q540,376 540,384 L540,404 Q540,412 548,412 L822,412 Q830,412 830,404 L830,389" marker-end="url(#ch22-where-a)"/><text x="700" y="416" text-anchor="middle">access evaluation</text></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:840ms"><path d="M80,389.2 L80,436.8" marker-end="url(#ch22-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:875ms"><path d="M140,464 L205,464" marker-end="url(#ch22-where-a)"/></g><g class="gf-e dotted" data-id="C-11&gt;C-30" data-from="C-11" data-to="C-30" style="--d:875ms"><path d="M205,290 L180,290 Q172,290 172,298 L172,442 Q172,450 180,450 L205,450" marker-end="url(#ch22-where-a)"/><text x="172" y="412" text-anchor="middle">leaver</text></g><g class="gf-e solid" data-id="C-30&gt;APPS" data-from="C-30" data-to="APPS" style="--d:875ms"><path d="M325,458 L447,458 Q455,458 455,450 L455,389.2" marker-end="url(#ch22-where-a)"/><text x="400" y="454" text-anchor="middle">session revoked</text></g><g class="gf-e dotted" data-id="APPS&gt;C-38" data-from="APPS" data-to="C-38" style="--d:735ms"><path d="M405,389 L405,395.5 Q405,402 398.5,402 L158,402 Q150,402 150,394 L150,373 Q150,368 145,368 L140,368" marker-end="url(#ch22-where-a)"/><text x="300" y="406" text-anchor="middle">events</text></g><g class="gf-n L-gov" data-id="LS-01" tabindex="0" role="button" aria-label="1 Creation (step 1): HR creates the worker record (C-12); IGA creates the identity (C-11)." style="--d:0ms"><rect class="gf-box" x="14" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="61.2" text-anchor="middle">1 Creation</text><text class="gf-id" x="72" y="77.2" text-anchor="middle">step 1</text></g><g class="gf-n L-gov" data-id="LS-02" tabindex="0" role="button" aria-label="2 Proofing (step 2): Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)." style="--d:35ms"><rect class="gf-box" x="140" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="61.2" text-anchor="middle">2 Proofing</text><text class="gf-id" x="198" y="77.2" text-anchor="middle">step 2</text></g><g class="gf-n L-gov" data-id="LS-03" tabindex="0" role="button" aria-label="3 Enrollment (step 3): The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)." style="--d:70ms"><rect class="gf-box" x="266" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="61.2" text-anchor="middle">3 Enrollment</text><text class="gf-id" x="324" y="77.2" text-anchor="middle">step 3</text></g><g class="gf-n L-gov" data-id="LS-04" tabindex="0" role="button" aria-label="4 Credential issuance (step 4): Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)." style="--d:105ms"><rect class="gf-box" x="392" y="35" width="116" height="58" rx="8"/><rect class="gf-bar" x="393" y="36" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="53.5" text-anchor="middle">4 Credential</text><text class="gf-t" x="450" y="69" text-anchor="middle">issuance</text><text class="gf-id" x="450" y="85" text-anchor="middle">step 4</text></g><g class="gf-n L-gov" data-id="LS-05" tabindex="0" role="button" aria-label="5 Authentication (step 5): The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)." style="--d:140ms"><rect class="gf-box" x="518" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="61.2" text-anchor="middle">5 Authentication</text><text class="gf-id" x="576" y="77.2" text-anchor="middle">step 5</text></g><g class="gf-n L-gov hl" data-id="LS-06" tabindex="0" role="button" aria-label="6 Authorization (step 6): Entitlements come from IGA-governed roles and from policy (C-11, C-15)." style="--d:175ms"><rect class="gf-box" x="644" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="61.2" text-anchor="middle">6 Authorization</text><text class="gf-id" x="702" y="77.2" text-anchor="middle">step 6</text></g><g class="gf-n L-gov" data-id="LS-07" tabindex="0" role="button" aria-label="7 Delegation (step 7): Approvals and agents act with bounded, recorded delegation (C-17)." style="--d:210ms"><rect class="gf-box" x="770" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="828" y="61.2" text-anchor="middle">7 Delegation</text><text class="gf-id" x="828" y="77.2" text-anchor="middle">step 7</text></g><g class="gf-n L-gov" data-id="LS-08" tabindex="0" role="button" aria-label="8 Access evaluation (step 8): Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)." style="--d:455ms"><rect class="gf-box" x="770" y="119" width="116" height="58" rx="8"/><rect class="gf-bar" x="771" y="120" width="4" height="56" rx="2"/><text class="gf-t" x="828" y="137.5" text-anchor="middle">8 Access</text><text class="gf-t" x="828" y="153" text-anchor="middle">evaluation</text><text class="gf-id" x="828" y="169" text-anchor="middle">step 8</text></g><g class="gf-n L-gov" data-id="LS-09" tabindex="0" role="button" aria-label="9 Monitoring (step 9): Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)." style="--d:420ms"><rect class="gf-box" x="644" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="145.2" text-anchor="middle">9 Monitoring</text><text class="gf-id" x="702" y="161.2" text-anchor="middle">step 9</text></g><g class="gf-n L-gov" data-id="LS-10" tabindex="0" role="button" aria-label="10 Rotation (step 10): Credentials and keys are rotated on schedule and after incidents (C-08, C-26)." style="--d:385ms"><rect class="gf-box" x="518" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="145.2" text-anchor="middle">10 Rotation</text><text class="gf-id" x="576" y="161.2" text-anchor="middle">step 10</text></g><g class="gf-n L-gov" data-id="LS-11" tabindex="0" role="button" aria-label="11 Revocation (step 11): Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)." style="--d:350ms"><rect class="gf-box" x="392" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="393" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="145.2" text-anchor="middle">11 Revocation</text><text class="gf-id" x="450" y="161.2" text-anchor="middle">step 11</text></g><g class="gf-n L-gov hl" data-id="LS-12" tabindex="0" role="button" aria-label="12 Suspension (step 12): Access is suspended during leave or an investigation (C-11, C-01)." style="--d:315ms"><rect class="gf-box" x="266" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="145.2" text-anchor="middle">12 Suspension</text><text class="gf-id" x="324" y="161.2" text-anchor="middle">step 12</text></g><g class="gf-n L-gov hl" data-id="LS-13" tabindex="0" role="button" aria-label="13 Termination (step 13): Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)." style="--d:280ms"><rect class="gf-box" x="140" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="145.2" text-anchor="middle">13 Termination</text><text class="gf-id" x="198" y="161.2" text-anchor="middle">step 13</text></g><g class="gf-n L-gov" data-id="LS-14" tabindex="0" role="button" aria-label="14 Audit (step 14): Evidence of who had which access, and who used it, is retained (C-29, C-11)." style="--d:245ms"><rect class="gf-box" x="14" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="145.2" text-anchor="middle">14 Audit</text><text class="gf-id" x="72" y="161.2" text-anchor="middle">step 14</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)." style="--d:490ms"><rect class="gf-box" x="20" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="275.2" text-anchor="middle">HR system</text><text class="gf-id" x="80" y="291.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications." style="--d:525ms"><rect class="gf-box" x="205" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="275.2" text-anchor="middle">IGA</text><text class="gf-id" x="265" y="291.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers." style="--d:560ms"><rect class="gf-box" x="395" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="275.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="455" y="291.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Enrolment and verification of device-bound passkeys and other authenticators." style="--d:595ms"><rect class="gf-box" x="585" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="275.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="645" y="291.2" text-anchor="middle">C-08</text></g><g class="gf-n L-principal actor hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): The person whose identity this is." style="--d:630ms"><rect class="gf-box" x="770" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="275.2" text-anchor="middle">Employee</text><text class="gf-id" x="830" y="291.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging (C-38): Logging pipeline: collects events from the IdP, applications and PDP in a common schema." style="--d:665ms"><rect class="gf-box" x="20" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="365.2" text-anchor="middle">Logging</text><text class="gf-id" x="80" y="381.2" text-anchor="middle">C-38</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Pushes create, update and deactivate operations to applications and SaaS." style="--d:700ms"><rect class="gf-box" x="205" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="365.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="265" y="381.2" text-anchor="middle">C-37</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Apps and SaaS (300 apps): Relying parties and SCIM service providers holding local accounts and sessions." style="--d:735ms"><rect class="gf-box" x="395" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="365.2" text-anchor="middle">Apps and SaaS</text><text class="gf-id" x="455" y="381.2" text-anchor="middle">300 apps</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01." style="--d:770ms"><rect class="gf-box" x="585" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="365.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="645" y="381.2" text-anchor="middle">C-02</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Evaluates entitlements and attributes at access time." style="--d:805ms"><rect class="gf-box" x="770" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="365.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="830" y="381.2" text-anchor="middle">C-15</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Monitors use of the identity; detects anomalies and stale access." style="--d:840ms"><rect class="gf-box" x="20" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="455.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="80" y="471.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Sends CAEP session-revoked and credential-change events to relying parties." style="--d:875ms"><rect class="gf-box" x="205" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="455.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="265" y="471.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>6 Authorization</td><td>LS-06</td><td>Entitlements come from IGA-governed roles and from policy (C-11, C-15).</td><td>← LS-05; → LS-07</td></tr><tr><td>12 Suspension</td><td>LS-12</td><td>Access is suspended during leave or an investigation (C-11, C-01).</td><td>← LS-11; → LS-13</td></tr><tr><td>13 Termination</td><td>LS-13</td><td>Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02).</td><td>← LS-12; → LS-14</td></tr><tr><td>HR system</td><td>C-12</td><td>Authoritative source for workers: hire, change and termination events (joiner, mover, leaver).</td><td>→ C-11 (joiner, mover, leaver)</td></tr><tr><td>IGA</td><td>C-11</td><td>Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: Business roles, SSD rules and approvals; sourced from HR (AZ-04).</td><td>← C-12; → C-01 (accounts, groups); → C-37; → C-30 (leaver)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers. In this chapter: Application roles as governed groups; group identifiers in tokens.</td><td>← C-11; → APPS (SSO); ← C-08; ← C-02</td></tr><tr><td>Employee</td><td>P-EMP</td><td>The person whose identity this is.</td><td>→ C-08 (enrol, verify)</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Pushes create, update and deactivate operations to applications and SaaS.</td><td>← C-11; → APPS (SCIM)</td></tr><tr><td>Apps and SaaS</td><td>APPS</td><td>Relying parties and SCIM service providers holding local accounts and sessions.</td><td>← C-37; ← C-01; → C-15 (access evaluation); ← C-30; → C-38 (events)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>Evaluates entitlements and attributes at access time. In this chapter: Object-level separation of duties and AAL for AZ-13.</td><td>← APPS</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch22-where", {"nodes": {"LS-01": {"t": "1 Creation", "s": "step 1", "d": "HR creates the worker record (C-12); IGA creates the identity (C-11)."}, "LS-02": {"t": "2 Proofing", "s": "step 2", "d": "Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)."}, "LS-03": {"t": "3 Enrollment", "s": "step 3", "d": "The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)."}, "LS-04": {"t": "4 Credential issuance", "s": "step 4", "d": "Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)."}, "LS-05": {"t": "5 Authentication", "s": "step 5", "d": "The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)."}, "LS-06": {"t": "6 Authorization", "s": "step 6", "d": "Entitlements come from IGA-governed roles and from policy (C-11, C-15)."}, "LS-07": {"t": "7 Delegation", "s": "step 7", "d": "Approvals and agents act with bounded, recorded delegation (C-17)."}, "LS-08": {"t": "8 Access evaluation", "s": "step 8", "d": "Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)."}, "LS-09": {"t": "9 Monitoring", "s": "step 9", "d": "Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)."}, "LS-10": {"t": "10 Rotation", "s": "step 10", "d": "Credentials and keys are rotated on schedule and after incidents (C-08, C-26)."}, "LS-11": {"t": "11 Revocation", "s": "step 11", "d": "Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)."}, "LS-12": {"t": "12 Suspension", "s": "step 12", "d": "Access is suspended during leave or an investigation (C-11, C-01)."}, "LS-13": {"t": "13 Termination", "s": "step 13", "d": "Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)."}, "LS-14": {"t": "14 Audit", "s": "step 14", "d": "Evidence of who had which access, and who used it, is retained (C-29, C-11)."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: Business roles, SSD rules and approvals; sourced from HR (AZ-04)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers. In this chapter: Application roles as governed groups; group identifiers in tokens."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Enrolment and verification of device-bound passkeys and other authenticators."}, "P-EMP": {"t": "Employee", "s": "P-EMP", "d": "The person whose identity this is."}, "C-38": {"t": "Logging", "s": "C-38", "d": "Logging pipeline: collects events from the IdP, applications and PDP in a common schema."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Pushes create, update and deactivate operations to applications and SaaS."}, "APPS": {"t": "Apps and SaaS", "s": "300 apps", "d": "Relying parties and SCIM service providers holding local accounts and sessions."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Evaluates entitlements and attributes at access time. In this chapter: Object-level separation of duties and AAL for AZ-13."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Monitors use of the identity; detects anomalies and stale access."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Sends CAEP session-revoked and credential-change events to relying parties."}}, "edges": [["LS-01>LS-02", "LS-01", "LS-02", ""], ["LS-02>LS-03", "LS-02", "LS-03", ""], ["LS-03>LS-04", "LS-03", "LS-04", ""], ["LS-04>LS-05", "LS-04", "LS-05", ""], ["LS-05>LS-06", "LS-05", "LS-06", ""], ["LS-06>LS-07", "LS-06", "LS-07", ""], ["LS-07>LS-08", "LS-07", "LS-08", ""], ["LS-08>LS-09", "LS-08", "LS-09", ""], ["LS-09>LS-10", "LS-09", "LS-10", ""], ["LS-10>LS-11", "LS-10", "LS-11", ""], ["LS-11>LS-12", "LS-11", "LS-12", ""], ["LS-12>LS-13", "LS-12", "LS-13", ""], ["LS-13>LS-14", "LS-13", "LS-14", ""], ["C-12>C-11", "C-12", "C-11", "joiner, mover, leaver"], ["C-11>C-01", "C-11", "C-01", "accounts, groups"], ["C-11>C-37", "C-11", "C-37", ""], ["C-37>APPS", "C-37", "APPS", "SCIM"], ["C-01>APPS", "C-01", "APPS", "SSO"], ["P-EMP>C-08", "P-EMP", "C-08", "enrol, verify"], ["C-08>C-01", "C-08", "C-01", ""], ["C-02>C-01", "C-02", "C-01", "sync"], ["APPS>C-15", "APPS", "C-15", "access evaluation"], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-11>C-30", "C-11", "C-30", "leaver"], ["C-30>APPS", "C-30", "APPS", "session revoked"], ["APPS>C-38", "APPS", "C-38", "events"]], "intro": "<strong>CD-2 · Human identity lifecycle.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch22-where-a", "markerHl": "ch22-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 22.0 — Where role-based access control sits in the human identity lifecycle (CD-2).</em></p>
+<p>Figure 22.0 highlights where roles are born, carried and used. Business roles are defined and assigned in the IGA platform C-11, driven by job data from the HR system C-12 and governed by approvals, separation-of-duty rules and access reviews (Chapters 19, 42). Application roles are realised as governed groups in the workforce IdP C-01, provisioned to SCIM-capable applications through C-37, and carried as group identifiers in ID and access tokens (Chapters 16, 19). Applications map those groups to their own roles and enforce them (AZ-04); for decisions that need more than a role — the initiator of <em>this</em> payment, the AAL of <em>this</em> session — the payments service asks the policy decision service C-15, which uses the role as one attribute among several (AZ-13; Chapters 23, 27). Privileged roles are not assigned standing at all: they are eligible assignments activated just in time through PAM C-13 (Chapter 43). Movers and leavers change roles through the same chain in reverse (lifecycle steps 12–13; FS-08 in Chapter 19).</p>
+<h3 id="2222-before-you-read">22.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 21</strong> — the four-input request; RBAC answers it using only the subject's roles and the permission's (action, resource type).</li>
+<li><strong>Chapter 19</strong> — provisioning and the joiner–mover–leaver process that maintains role assignments.</li>
+<li><strong>Chapter 2, Figure 2.1</strong> — the AZ-13 payment approval scenario used again here.</li>
+</ul>
+<h3 id="2223-key-terms">22.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role</td>
+<td>A named job function that bundles permissions</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td>An approval to perform an operation on one or more objects (operation, object)</td>
+</tr>
+<tr>
+<td>User assignment (UA)</td>
+<td>The many-to-many relation between users and roles</td>
+</tr>
+<tr>
+<td>Permission assignment (PA)</td>
+<td>The many-to-many relation between permissions and roles</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>A user's activation of a subset of their assigned roles</td>
+</tr>
+<tr>
+<td>Role hierarchy</td>
+<td>A partial order in which senior roles inherit the permissions of junior roles</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>Static separation of duty: constraints on which roles a user may be <em>assigned</em> together</td>
+</tr>
+<tr>
+<td>DSD</td>
+<td>Dynamic separation of duty: constraints on which roles a user may <em>activate</em> together in one session</td>
+</tr>
+<tr>
+<td>Business role / application role</td>
+<td>A role in the organisation's language (for example "payments operations analyst") versus a role an application understands</td>
+</tr>
+<tr>
+<td>Role explosion</td>
+<td>Growth of the role count because roles encode attributes such as location or resource</td>
+</tr>
+<tr>
+<td>Role creep</td>
+<td>Accumulation of roles over a career because movers keep old roles</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 22.1 — RBAC terms.</em></p>
+<h2 id="223-mental-models">22.3 Mental models</h2>
+<h3 id="2231-a-role-is-a-job-function-not-a-person-or-a-resource">22.3.1 A role is a job function, not a person or a resource</h3>
+<p>Roles describe what someone does ("approve payments"), not who they are ("Asha's role") and not what they act on ("approver for account 4711"). A role that names a resource is an access control list in disguise and leads directly to role explosion.</p>
+<p><strong>Rule:</strong> name roles after job functions; when the role name needs a resource or a location in it, the distinction belongs in an attribute or relationship instead.</p>
+<h3 id="2232-two-administrative-acts-two-owners">22.3.2 Two administrative acts, two owners</h3>
+<p>RBAC separates <em>what a role may do</em> (permission assignment, owned by the application or resource owner) from <em>who holds the role</em> (user assignment, owned by the business and governed by IGA). Most RBAC failures are one owner doing the other's job: an application team assigning users directly, or a manager adding permissions to a role to help one person.</p>
+<p><strong>Rule:</strong> resource owners define roles and their permissions; the business assigns people to roles through governed processes; neither edits the other.</p>
+<h3 id="2233-separation-of-duty-on-roles-is-not-separation-of-duty-on-transactions">22.3.3 Separation of duty on roles is not separation of duty on transactions</h3>
+<p>SSD and DSD forbid holding or activating conflicting roles. They do not know which payment a person initiated. An employee who legitimately holds both initiator and approver roles (allowed in a small team with DSD) can initiate a payment on Monday and approve it on Tuesday in a different session. The regulatory control — "the approver is not the initiator <em>of this payment</em>" — needs the payment record.</p>
+<p><strong>Rule:</strong> enforce role-level separation of duty with SSD or DSD, and transaction-level separation of duty with a check that reads the transaction.</p>
+<h3 id="2234-a-group-is-a-set-of-users-a-role-is-a-set-of-permissions-bound-to-users">22.3.4 A group is a set of users; a role is a set of permissions bound to users</h3>
+<p>Directory groups are an implementation of user assignment, nothing more. Treating group <em>names</em> as roles, letting users create groups, or letting nested groups flow unchecked into applications turns the directory into an uncontrolled policy store.</p>
+<p><strong>Rule:</strong> map only governed groups, by immutable identifier, to application roles — never by display name.</p>
+<h2 id="224-mechanics">22.4 Mechanics</h2>
+<h3 id="2241-core-rbac">22.4.1 Core RBAC</h3>
+<p>Core RBAC is a handful of sets and relations: USERS, ROLES, OPS (operations), OBS (objects), PRMS (permissions, each an operation on an object), UA ⊆ USERS × ROLES, PA ⊆ PRMS × ROLES, and SESSIONS. Each session belongs to one user and activates a subset of that user's roles. An access check asks whether any <em>active</em> role of the session holds the permission; if none does, the answer is deny. The standard also specifies administrative functions (add and delete users and roles, assign and deassign), supporting system functions (create session, add and drop active roles, check access) and review functions (assigned users of a role, assigned roles of a user) with optional advanced review of role, user and session permissions (<code>AssignUser</code>, <code>DeassignUser</code>, <code>CreateSession</code>, <code>AddActiveRole</code>, <code>CheckAccess</code>, <code>AssignedUsers</code> and so on).</p>
+<p>Two details matter in practice. <strong>Sessions and least privilege:</strong> activating only the roles a task needs lets an administrator browse with a viewer role and elevate only when necessary — the conceptual ancestor of just-in-time elevation (Chapters 28 and 43). <strong>Revocation:</strong> when a role is deassigned while a session has it active, the standard leaves the outcome to the implementation — wait for the session to end, terminate it, or inactivate the role. Waiting leaves a live session with power it should no longer have, so for privileged roles an implementation should inactivate the role or end the session. Lab 10 inactivates the role in every active session and tests that the session loses the role's permissions at once.</p>
+<h3 id="2242-role-hierarchies">22.4.2 Role hierarchies</h3>
+<p>A role hierarchy is a partial order: if <code>payments-supervisor</code> is senior to <code>payments-approver</code>, supervisors inherit every approver permission and are counted as members of the approver role. The standard distinguishes <strong>general</strong> hierarchies (any partial order, multiple inheritance) from <strong>limited</strong> hierarchies (a tree-like restriction: a role may have several immediate seniors but at most one immediate junior). Hierarchies remove duplication — every role inherits <code>employee</code> — but they also make permissions harder to see: an assignment's effective permissions are the union over the whole closure.</p>
+<p>Figure 22.1 shows Enterprise One's payments-operations roles, used in Lab 10.</p>
+<figure class="ifig gf-fig" id="fig-ch22-mmd-1" aria-labelledby="fig-ch22-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 22.1</div><div class="ifig-title" id="fig-ch22-mmd-1-t">The payments-operations role hierarchy of Lab 10 (arrows point from senior to junior role; seniors inherit)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 360 382" style="max-width:374.4px;margin:0 auto" role="img" aria-label="Diagram: The payments-operations role hierarchy of Lab 10 (arrows point from senior to junior role; seniors inherit). Elements: employee read intranet; payments-viewer read payment; payments-initiator create payment; payments-approver approve payment; payments-supervisor; auditor read audit-log"><defs><marker id="ch22-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch22-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="VIEW" data-to="EMP" style="--d:110ms"><path d="M74.5,104 L74.5,100.3 C74.5,96.7 74.5,89.3 74.5,82 C74.5,74.7 74.5,67.3 74.5,60" marker-end="url(#ch22-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="INIT" data-to="VIEW" style="--d:330ms"><path d="M89.5,322 L85.8,317 C82.2,312 74.8,302 71.2,287.8 C67.5,273.7 67.5,255.3 67.5,237.2 C67.5,219 67.5,201 68.2,186.8 C68.8,172.7 70.2,162.3 71.5,152" marker-end="url(#ch22-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="APPR" data-to="VIEW" style="--d:220ms"><path d="M183.5,213 L172.7,208 C161.8,203 140.2,193 125.2,182.8 C110.2,172.7 101.8,162.3 93.5,152" marker-end="url(#ch22-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="SUP" data-to="APPR" style="--d:330ms"><path d="M274.5,330 L274.5,323.7 C274.5,317.3 274.5,304.7 270.8,293.2 C267.2,281.7 259.8,271.3 252.5,261" marker-end="url(#ch22-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e4" data-from="APPR" data-to="AUD" style="--d:220ms"><path d="M247.5,213 L250.3,208 C253.2,203 258.8,193 261.7,182.8 C264.5,172.7 264.5,162.3 264.5,152"/><text x="264.5" y="187" text-anchor="middle">SSD: never both</text></g><g class="gf-e dotted" data-id="e5" data-from="INIT" data-to="APPR" style="--d:330ms"><path d="M126.5,322 L130.7,317 C134.8,312 143.2,302 155,291.8 C166.8,281.7 182.2,271.3 197.5,261"/><text x="151.5" y="296" text-anchor="middle">DSD: not in one session</text></g><g class="gf-n" data-id="EMP" tabindex="0" role="button" aria-label="employee read intranet" style="--d:0ms"><rect class="gf-box" x="25" y="12" width="99" height="48" rx="8"/><text class="gf-t" x="74.5" y="32" text-anchor="middle">employee</text><text class="gf-t" x="74.5" y="47.5" text-anchor="middle">read intranet</text></g><g class="gf-n" data-id="VIEW" tabindex="0" role="button" aria-label="payments-viewer read payment" style="--d:110ms"><rect class="gf-box" x="12" y="104" width="125" height="48" rx="8"/><text class="gf-t" x="74.5" y="124" text-anchor="middle">payments-viewer</text><text class="gf-t" x="74.5" y="139.5" text-anchor="middle">read payment</text></g><g class="gf-n" data-id="INIT" tabindex="0" role="button" aria-label="payments-initiator create payment" style="--d:330ms"><rect class="gf-box" x="40.5" y="322" width="132" height="48" rx="8"/><text class="gf-t" x="106.5" y="342" text-anchor="middle">payments-initiator</text><text class="gf-t" x="106.5" y="357.5" text-anchor="middle">create payment</text></g><g class="gf-n" data-id="APPR" tabindex="0" role="button" aria-label="payments-approver approve payment" style="--d:220ms"><rect class="gf-box" x="166.5" y="213" width="136" height="48" rx="8"/><text class="gf-t" x="234.5" y="233" text-anchor="middle">payments-approver</text><text class="gf-t" x="234.5" y="248.5" text-anchor="middle">approve payment</text></g><g class="gf-n" data-id="SUP" tabindex="0" role="button" aria-label="payments-supervisor" style="--d:330ms"><rect class="gf-box" x="201" y="330" width="147" height="32" rx="8"/><text class="gf-t" x="274.5" y="349.8" text-anchor="middle">payments-supervisor</text></g><g class="gf-n" data-id="AUD" tabindex="0" role="button" aria-label="auditor read audit-log" style="--d:110ms"><rect class="gf-box" x="212.5" y="104" width="104" height="48" rx="8"/><text class="gf-t" x="264.5" y="124" text-anchor="middle">auditor</text><text class="gf-t" x="264.5" y="139.5" text-anchor="middle">read audit-log</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch22-mmd-1", {"nodes": {"EMP": {"t": "employee read intranet", "s": "", "d": ""}, "VIEW": {"t": "payments-viewer read payment", "s": "", "d": ""}, "INIT": {"t": "payments-initiator create payment", "s": "", "d": ""}, "APPR": {"t": "payments-approver approve payment", "s": "", "d": ""}, "SUP": {"t": "payments-supervisor", "s": "", "d": ""}, "AUD": {"t": "auditor read audit-log", "s": "", "d": ""}}, "edges": [["e0", "VIEW", "EMP", ""], ["e1", "INIT", "VIEW", ""], ["e2", "APPR", "VIEW", ""], ["e3", "SUP", "APPR", ""], ["e4", "APPR", "AUD", "SSD: never both"], ["e5", "INIT", "APPR", "DSD: not in one session"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch22-mmd-1-a", "markerHl": "ch22-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 22.1 — The payments-operations role hierarchy of Lab 10 (arrows point from senior to junior role; seniors inherit). Dotted lines are separation-of-duty constraints: approver and auditor may never be assigned together (SSD, which also catches supervisors through inheritance); initiator and approver may be held together but not activated in one session (DSD).</em></p>
+<p>▲ <strong>Attack point.</strong> A hierarchy edit is a permission grant. Adding <code>ops-lead</code> as senior to <code>payments-approver</code> silently makes every ops lead an approver — and, if an ops lead is also an auditor, silently violates SSD. Lab 10 re-checks SSD whenever the hierarchy changes and leaves the hierarchy unchanged when the edit is refused.</p>
+<h3 id="2243-constraints-static-and-dynamic-separation-of-duty">22.4.3 Constraints: static and dynamic separation of duty</h3>
+<p>An <strong>SSD</strong> relation is a pair (role set, n): no user may be <em>assigned</em> n or more roles from the set, counting inherited roles. It is checked when roles are assigned and when the hierarchy changes. It matches controls like "approvers are never auditors". A <strong>DSD</strong> relation has the same shape but constrains roles <em>activated in one session</em>. It suits small teams where people must sometimes do both jobs, just not at once. Other constraints found in products and the literature include cardinality (at most two emergency administrators), prerequisite roles (only viewers may become approvers) and temporal constraints (Chapter 28).</p>
+<p>Listing 22.1 shows Lab 10's activation function, which enforces DSD over the closure of the proposed active roles, and the AZ-13 check that adds what RBAC cannot express.</p>
+<p><em>Listing 22.1 — Role activation with dynamic separation of duty, and object-level separation of duty for approvals (excerpt of <code>labs/lab-10-rbac/src/rbac_lab.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">activate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">authorized_roles</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">user</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">RbacError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">user</span><span class="si">}</span><span class="s2"> is not authorized for </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">proposed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">closure</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">active</span> <span class="o">|</span> <span class="p">{</span><span class="n">role</span><span class="p">}))</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dsd</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">proposed</span> <span class="o">&amp;</span> <span class="n">c</span><span class="o">.</span><span class="n">roles</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">c</span><span class="o">.</span><span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">RbacError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"activating </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> violates dynamic separation of duty </span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">active</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">may_approve</span><span class="p">(</span><span class="n">rbac</span><span class="p">:</span> <span class="n">Rbac</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="n">Session</span><span class="p">,</span> <span class="n">payment</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""AZ-13 core: RBAC permission plus the object-level SoD that RBAC cannot express. Payment comes from the record."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rbac</span><span class="o">.</span><span class="n">check_access</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s2">"approve"</span><span class="p">,</span> <span class="s2">"payment"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"no active role grants approve on payment"</span>
+    <span class="k">if</span> <span class="n">payment</span><span class="p">[</span><span class="s2">"initiator"</span><span class="p">]</span> <span class="o">==</span> <span class="n">s</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"initiator may not approve own payment (object-level separation of duty)"</span>
+    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"permitted by role and object-level separation of duty"</span>
+</code></pre></div>
+<h3 id="2244-users-groups-and-the-identity-provider">22.4.4 Users, groups and the identity provider</h3>
+<p>In practice, user assignment is stored as directory or IdP <strong>groups</strong> and delivered to applications as a <code>groups</code> or <code>roles</code> claim in tokens (Chapters 13 and 16), or looked up at run time. Four rules keep this safe:</p>
+<ol>
+<li><strong>Map by immutable identifier.</strong> Group display names can be duplicated or renamed; Lab 10's <code>roles_from_groups()</code> maps only object identifiers listed in a governed mapping and ignores everything else.</li>
+<li><strong>Allowlist, do not pass through.</strong> Applications accept only the groups they have mapped. An unknown group grants nothing.</li>
+<li><strong>Bound the claim.</strong> Users in hundreds of groups produce oversized tokens; IdPs truncate or replace the list with a reference (behaviour is vendor-specific). Filter the claim per application or look groups up server side.</li>
+<li><strong>Mind freshness.</strong> A group claim is a snapshot taken at token issuance; removal takes effect only when the token expires or the session is re-evaluated (Chapter 40A).</li>
+</ol>
+<p>Nested groups are convenient for administration and dangerous for review: a membership three levels deep is invisible in most consoles. Enterprise One allows nesting only inside IGA-managed business roles.</p>
+<h3 id="2245-static-and-dynamic-rbac">22.4.5 Static and dynamic RBAC</h3>
+<p>"Static" and "dynamic" are used in two senses. In the standard they qualify separation of duty (SSD and DSD above). In practice they also describe <em>how role membership is decided</em>: <strong>static</strong> membership is an explicit assignment recorded in UA; <strong>dynamic</strong> membership is computed from attributes ("everyone with department = payments and employment status = active is a payments-viewer"), as in rule-based or dynamic groups in IdPs. Dynamic membership reduces administrative work and stale assignments, at the price of moving the real policy into attribute rules — a step towards ABAC (Chapter 23) that must be governed like policy.</p>
+<h3 id="2246-enterprise-rbac">22.4.6 Enterprise RBAC</h3>
+<p>Large organisations use two tiers:</p>
+<ul>
+<li><strong>Application roles</strong> are defined by each application in its own terms (<code>payments-approver</code> in the payments console; <code>ClusterRole</code> in Kubernetes).</li>
+<li><strong>Business roles</strong> are defined by the organisation ("Payments Operations Analyst, Mumbai") and bundle application roles across systems. IGA (C-11) assigns business roles from HR data and requests, provisions the underlying groups (Chapter 19) and certifies them periodically (Chapter 42).</li>
+</ul>
+<p>Roles are engineered <strong>top-down</strong> (from job descriptions and processes) or <strong>bottom-up</strong> by <strong>role mining</strong> (clustering existing permissions to propose roles). Bottom-up mining reproduces whatever excess access exists today; top-down design misses real work. Most programmes combine both and accept a residue of individually requested access, reviewed more often.</p>
+<p><strong>RBAC limitations</strong> follow directly from the model's four inputs: RBAC uses only the subject's roles and a permission's operation and object. It cannot see resource attributes (owner, amount, classification), context (time, device, AAL) or relationships (this customer's adviser). Encoding those in role names causes <strong>role explosion</strong>: 400 branches × 12 functions needs 4,800 roles if branch is in the role, 12 if branch is an attribute (Lab 10). The remedy is not more roles but combining RBAC with attributes and relationships at the PDP (Chapters 23–24).</p>
+<h2 id="225-end-to-end-flows">22.5 End-to-end flows</h2>
+<h3 id="2251-from-hire-to-approval-a-complete-walkthrough">22.5.1 From hire to approval: a complete walkthrough</h3>
+<p>A new payments analyst, Li, joins, approves payments, and later moves to treasury (lifecycle flows LF-01 and LF-02; decisions AZ-04 and AZ-13). Each step names the component that acts.</p>
+<ol>
+<li><strong>Role assignment.</strong> The HR system C-12 records the hire; the IGA platform C-11 assigns the business role <em>Payments Operations Analyst</em> by policy, because it is the birthright role for that job code (FS-01, Chapter 19). The business role contains the application roles <code>payments-initiator</code> and <code>payments-approver</code>; the team is small, so a dynamic separation-of-duty (DSD) rule, not a static one, governs the pair. C-11 checks the static rules (SSD) first — Li holds no auditor role — and records the assignment with its reason.</li>
+<li><strong>Groups.</strong> C-11 adds Li to the two governed groups in the workforce IdP C-01 that realise those application roles.</li>
+<li><strong>Sign-in.</strong> Li signs in to the payments operations console behind the access proxy C-19 (Chapter 16). The ID and access tokens carry the group identifiers; the console maps them, through a governed map from group identifiers to roles (Section 22.4.4; Lab 10's <code>roles_from_groups</code>).</li>
+<li><strong>Session activation (DSD).</strong> The console activates only <code>payments-initiator</code> for Li's initiating work. To approve, Li switches mode, which ends the initiator activation: the DSD rule allows holding both roles but never activating both in one session.</li>
+<li><strong>Object-level decision.</strong> When Li approves payment <code>pay-889</code>, the payments service calls the policy decision service C-15, which checks the approver role, the session's AAL and — reading the payment record — that Li is not its initiator (AZ-13; Chapter 21, Section 21.5.2). RBAC answered <em>what kind of user is Li</em>; the PDP answers <em>may Li approve this payment</em>.</li>
+<li><strong>Move.</strong> Li transfers to treasury (LF-02). C-12 records the change; C-11 removes the old business role and with it both groups, assigns the treasury role, and — because removal matters as much as addition — verifies the removal in its next reconciliation. C-01's next tokens no longer carry the payments groups; active sessions are re-evaluated on the change event (Chapter 40A).</li>
+<li><strong>Review and records.</strong> Every assignment, activation, decision and removal is logged; the quarterly access review shows Li's managers the roles Li holds with their reasons (Chapter 42), and the SoD catalogue reports violations weekly (Section 22.8.1).</li>
+</ol>
+<p><strong>Failure branch — a well-meant hierarchy edit.</strong> To simplify administration, an administrator adds <code>ops-lead</code> as senior to <code>payments-approver</code> (the edit the attack point in Section 22.4.2 warns about) — but two operations leads also hold <code>auditor</code> for a quarterly control review, and an SSD rule forbids auditor and approver together. Without a check, the edit would silently give those two auditors approval rights: effective permissions changed for people nobody reassigned. Lab 10 re-checks every existing assignment against SSD when a hierarchy edge is added, refuses the edit, and leaves the hierarchy unchanged (Section 22.4.2; Lab 10, <code>add_inheritance</code>). In production, IGA must run the same check on role-model changes, and the access review shows effective (inherited) roles, not only direct ones — otherwise reviewers approve what they can see while the hierarchy grants what they cannot.</p>
+<h3 id="2252-comparing-separation-of-duty-controls">22.5.2 Comparing separation-of-duty controls</h3>
+<p>Figure 22.2 compares four levels of separation-of-duty control against six situations auditors ask about.</p>
+<figure class="ifig" id="fig-ch22-sod" aria-labelledby="fig-ch22-sod-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 22.2</div><div class="ifig-title" id="fig-ch22-sod-t">Separation-of-duty controls against six audit questions — choose a control</div></div>
+    <div class="controls"><span role="group" aria-label="Separation-of-duty control" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Four separation-of-duty designs: none, static SoD, dynamic SoD, and dynamic SoD plus object-level checks at the policy decision point. Only the last stops an initiator approving their own payment in a later session; none stops collusion."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch22-sod .controls, #fig-ch22-sod .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch22-sod .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch22-sod .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch22-sod .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch22-sod .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch22-sod .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch22-sod .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch22-sod .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch22-sod .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Auditor is also an approver", "Initiate and approve in one session", "Initiate Monday, approve own payment Tuesday", "Hierarchy edit makes an auditor a supervisor", "Two colleagues collude", "Only one approver on duty (emergency)"], "opts": [["No SoD", [["bad", "Nothing stops one person holding both roles."], ["bad", "Same person, same session, both steps."], ["bad", "Same person, two days, both steps."], ["bad", "Edits to the hierarchy are not checked."], ["bad", "Two people can always agree to defraud."], ["part", "Anyone available can approve; no evidence that it was an emergency."]]], ["Static SoD (assignment)", [["good", "Assignment refused, including through inherited roles."], ["good", "If initiator and approver are an SSD pair, no one holds both."], ["part", "Blocked only if no one may ever hold both roles, which small teams cannot afford."], ["good", "Blocked if SSD is re-checked when the hierarchy changes (Lab 10 does)."], ["bad", "SoD separates duties between people; it cannot stop two of them colluding."], ["bad", "Strict SSD leaves no approver; teams invent shared accounts. Needs a break-glass role."]]], ["Dynamic SoD (activation)", [["bad", "DSD constrains sessions, so an auditor-approver can exist and switch hats."], ["good", "Activating approver while initiator is active is refused."], ["bad", "Two sessions, each legal: RBAC sees roles, not the payment."], ["bad", "Assignments are not re-checked; only activation is."], ["bad", "Not addressed."], ["good", "A cover analyst holds both roles and uses one at a time."]]], ["DSD + object-level check at the PDP", [["good", "Keep SSD for this pair: approvers are never auditors."], ["good", "Refused by DSD, and again by the object check."], ["good", "C-15 reads the payment record: initiator == subject, so deny (AZ-13)."], ["good", "SSD re-check on hierarchy edits, plus PDP-side role checks per request."], ["part", "Not prevented, but limited: four-eyes above a threshold, and decision logs feed collusion analytics."], ["part", "A break-glass role with time limit, alert and post-use review; the object check still applies."]]]], "tags": {"bad": "not prevented", "part": "partial", "good": "control holds"}, "sum": ["control holds", "partial", "not prevented"]};
+    var root = document.getElementById("fig-ch22-sod"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 22.2 — Separation-of-duty controls compared: none, static (SSD), dynamic (DSD), and DSD plus object-level checks at the PDP. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>No SoD</th>
+<th>SSD</th>
+<th>DSD</th>
+<th>DSD + object-level at PDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auditor is also an approver</td>
+<td>Allowed</td>
+<td>Blocked</td>
+<td>Allowed</td>
+<td>Blocked (SSD kept for this pair)</td>
+</tr>
+<tr>
+<td>Initiate and approve in one session</td>
+<td>Allowed</td>
+<td>Blocked (if both roles conflict)</td>
+<td>Blocked</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Initiate Monday, approve own payment Tuesday</td>
+<td>Allowed</td>
+<td>Blocked only if no one may hold both</td>
+<td>Allowed</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Hierarchy edit makes an auditor an approver</td>
+<td>Allowed</td>
+<td>Blocked if re-checked</td>
+<td>Allowed</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Two colleagues collude</td>
+<td>Allowed</td>
+<td>Not addressed</td>
+<td>Not addressed</td>
+<td>Limited: detection, four-eyes above threshold</td>
+</tr>
+<tr>
+<td>Only one approver on duty (emergency)</td>
+<td>Allowed</td>
+<td>Blocked (needs break-glass)</td>
+<td>Allowed with DSD</td>
+<td>Break-glass role with extra logging</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="226-failure-modes">22.6 Failure modes</h2>
+<h3 id="2261-operational-failure-modes">22.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role explosion</td>
+<td>Roles encode branch, product or resource</td>
+<td>Thousands of roles nobody can review</td>
+<td>Attributes for scope; roles for function only</td>
+</tr>
+<tr>
+<td>Role creep</td>
+<td>Movers keep previous roles</td>
+<td>Toxic combinations, excess access</td>
+<td>Mover recertification (LF-02); time-limited assignments</td>
+</tr>
+<tr>
+<td>Stale group claims</td>
+<td>Long-lived tokens or sessions</td>
+<td>Removed users keep access</td>
+<td>Short tokens, session re-evaluation on change events</td>
+</tr>
+<tr>
+<td>Claim overflow</td>
+<td>Users in many groups</td>
+<td>Truncated claims, failed logins, or missing roles</td>
+<td>Filter groups per app; server-side lookup</td>
+</tr>
+<tr>
+<td>Orphan roles</td>
+<td>Applications retired, roles left</td>
+<td>Unknown access paths, noise in reviews</td>
+<td>Role ownership, usage telemetry, expiry</td>
+</tr>
+<tr>
+<td>SoD drift</td>
+<td>Hierarchy or role-content edits</td>
+<td>Violations no one notices</td>
+<td>Re-check SSD on every change; periodic SoD report</td>
+</tr>
+<tr>
+<td>Break-glass abuse</td>
+<td>Emergency role used routinely</td>
+<td>Controls bypassed</td>
+<td>Alert on every use; time limit; post-use review</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 22.2 — Operational failure modes of RBAC.</em></p>
+<h3 id="2262-common-mistakes">22.6.2 Common mistakes</h3>
+<ul>
+<li>Checking <code>role == "admin"</code> in code instead of checking a permission; every new role then needs code changes.</li>
+<li>Roles that name resources or locations.</li>
+<li>Mapping groups by display name, or accepting any group in the token.</li>
+<li>Treating role-level SoD as transaction-level SoD.</li>
+<li>Granting a permission to a role "temporarily" for one person.</li>
+<li>Self-service group creation in the same directory that feeds application roles.</li>
+<li>Forgetting that the right to assign roles is itself privileged and needs its own RBAC and SoD.</li>
+</ul>
+<h2 id="227-trade-offs">22.7 Trade-offs</h2>
+<h3 id="2271-decisions">22.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role granularity</td>
+<td>Few broad roles · many narrow roles</td>
+<td>Broad for stable job functions; narrow only for sensitive operations</td>
+<td>Over-privilege · administration and review effort</td>
+</tr>
+<tr>
+<td>Scope (branch, tenant, product)</td>
+<td>In the role name · as an attribute</td>
+<td>Attribute whenever the scope has more than a handful of values</td>
+<td>ABAC needed in the PDP</td>
+</tr>
+<tr>
+<td>Where roles live</td>
+<td>IdP groups in tokens · application database · IGA + PDP lookup</td>
+<td>Tokens for coarse, stable roles; PDP lookup for sensitive or volatile ones</td>
+<td>Freshness · integration effort</td>
+</tr>
+<tr>
+<td>Hierarchy</td>
+<td>Flat · general hierarchy</td>
+<td>Hierarchy for shared baselines (employee, viewer); keep it shallow</td>
+<td>Hidden effective permissions</td>
+</tr>
+<tr>
+<td>SoD</td>
+<td>SSD · DSD · object-level</td>
+<td>SSD for auditor/approver; DSD for small teams; object-level for every four-eyes control on transactions</td>
+<td>Staffing flexibility · PDP check per transaction</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Static assignment · dynamic (attribute rule)</td>
+<td>Dynamic for broad baselines; static and approved for privileged roles</td>
+<td>Rules become policy to govern</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 22.3 — RBAC design decisions.</em></p>
+<h3 id="2272-comparison-with-alternatives">22.7.2 Comparison with alternatives</h3>
+<p>ACLs are exact per object and unmanageable across an organisation. ABAC (Chapter 23) handles scope, context and resource attributes without new roles, but its policies are harder to review for "who can do X". ReBAC (Chapter 24) handles ownership, sharing and hierarchies of resources. RBAC remains the right model for job functions and the easiest for auditors; modern designs use roles as <em>one attribute</em> of the subject inside an ABAC or ReBAC policy.</p>
+<h3 id="2273-when-not-to-use-it">22.7.3 When not to use it</h3>
+<p><strong>RBAC is not obsolete.</strong> This is the misconception the chapter most needs to correct. Most entitlements in an enterprise are still best expressed as roles: they follow job functions that HR already records, they can be reviewed by a manager who understands the job, and an auditor can answer "who can approve payments?" by listing role members — a question that attribute and relationship policies make hard to answer (Section 22.7.2). Enterprise One's workforce access (AZ-04) is role-based and will remain so; ABAC and ReBAC are added where roles run out, and roles stay as an attribute inside those policies.</p>
+<p><strong>Where roles run out — use something else:</strong></p>
+<ul>
+<li><strong>Ownership and sharing of individual objects.</strong> "The customer who owns this account" or "the adviser this customer invited" is not a role; a role per account is role explosion. Use relationships (ReBAC, Chapter 24) or an owner attribute (Chapter 23).</li>
+<li><strong>Scope with many values.</strong> <code>teller-branch-0412</code> multiplied by hundreds of branches is a naming scheme, not a model. Keep the role (<code>teller</code>) and express the branch as an attribute checked by the PDP (Table 22.3).</li>
+<li><strong>Context.</strong> Device posture, time, network zone, authentication strength and risk change per request; roles do not. Use ABAC conditions (Chapter 23) for "only from a managed device" or "AAL3 above 25,000 EUR".</li>
+<li><strong>Transaction-level separation of duties.</strong> SSD and DSD constrain role assignments and sessions; they cannot see that <em>this</em> payment was initiated by <em>this</em> approver yesterday. Use an object-level check at the PDP (Figure 22.2, last column).</li>
+<li><strong>Dynamic membership for privileged roles.</strong> Attribute-driven ("everyone in department X") membership is fine for baselines and dangerous for privilege: a data error grants administration silently. Privileged roles are assigned explicitly, approved, and activated just in time (Section 22.8.1).</li>
+<li><strong>Deep hierarchies.</strong> Each level hides effective permissions from reviewers and lets one edit propagate privilege widely (Section 22.5.1, failure branch). Keep hierarchies shallow.</li>
+</ul>
+<h2 id="228-production-reality">22.8 Production reality</h2>
+<h3 id="2281-architecture-at-enterprise-one">22.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>AZ-04 workforce entitlements.</strong> Business roles in IGA (C-11), sourced from HR (C-12); application roles as governed Entra ID groups (C-01); applications map group object identifiers to roles.</li>
+<li><strong>Privileged roles</strong> are never standing: they are eligible assignments activated just in time through PAM (C-13, Chapter 43).</li>
+<li><strong>AZ-13 payment approval</strong> uses RBAC for the approver role, DSD inside the operations console, and C-15 for object-level SoD and AAL; it fails closed (AP-07).</li>
+<li><strong>SoD catalogue.</strong> Every SSD and DSD rule has an owner and a control reference; violations are reported weekly to risk.</li>
+</ul>
+<h3 id="2282-operations-and-monitoring">22.8.2 Operations and monitoring</h3>
+<p>Track roles per user (distribution and outliers), roles with no use in 90 days, permissions granted but never exercised (from decision logs), SoD violations detected and resolved, certification completion and revocation rates, break-glass activations, and the time from HR leaver event to removal of the last group membership.</p>
+<h2 id="229-security">22.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Role definitions, assignments, group memberships, SoD rules</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Insiders accumulating access; administrators abusing assignment rights; attackers with directory write access</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>IGA requests, directory and group administration, hierarchy edits, token group claims, application role tables</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2W (workforce identity plane), TB-8 (privileged administration)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Self-assignment by an administrator (Elevation of privilege); group named like a privileged group (Spoofing); hierarchy edit granting approver rights (Elevation); stale group claim after leaving (Elevation); initiator approving own payment (Repudiation / fraud)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>SoD on assignment rights; immutable-ID mapping; SSD re-check on hierarchy changes; object-level SoD at the PDP; JIT for privileged roles</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Alerts on privileged group changes; SoD reports; unused-access analytics</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Remove assignments and sessions; recertify affected roles; review decisions made under the excess access</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 22.4 — RBAC threat model.</em></p>
+<h2 id="2210-practice">22.10 Practice</h2>
+<h3 id="22101-practical-implementation-lab-10">22.10.1 Practical implementation: Lab 10</h3>
+<p>Lab 10 (<code>labs/lab-10-rbac/</code>) implements core RBAC with sessions, a general role hierarchy with cycle detection, SSD checked on assignment and on hierarchy changes, DSD on activation, revocation that reaches live sessions, refused hierarchy edits that leave no trace, a governed group-to-role mapping and the object-level approval check. Its 14 tests include the limitation of Section 22.3.3: pure RBAC permits Li to approve her own payment in a later session; <code>may_approve()</code> refuses it. The RBAC engine is a teaching implementation of the INCITS 359 model. Run <code>make test</code>.</p>
+<h3 id="22102-exercises">22.10.2 Exercises</h3>
+<ol>
+<li>Add a cardinality constraint (at most two users in <code>payments-supervisor</code>) to Lab 10 and test it.</li>
+<li>Add a prerequisite-role constraint: only users authorized for <code>payments-viewer</code> may be assigned <code>payments-approver</code>.</li>
+<li>Model 400 branches with branch as an attribute and write the policy that replaces 4,800 roles.</li>
+<li>Write the review query "who can approve payments, and through which assignment or inheritance path?".</li>
+<li>Design a break-glass role for AZ-13 with time limit, alerting and post-use review.</li>
+</ol>
+<h3 id="22103-investigation">22.10.3 Investigation</h3>
+<p>In January 2008 Société Générale disclosed a loss of about 4.9 billion euros from unauthorised positions built by a trader, Jérôme Kerviel, who had previously worked in the bank's middle office and, according to the bank's reports, used his knowledge of control timing — closing fictitious positions just before controls would flag them and replacing them with new ones. In July 2008 the French banking regulator, the Commission bancaire, reprimanded the bank and fined it 4 million euros for internal-control failings. Using the bank's published reports and press coverage, analyse: which separation-of-duty principle the move from middle to front office strained; why role-level SoD would not have caught the scheme; which object-level controls (on trades, confirmations and limits) were needed; and how decision and audit evidence should be designed so that cancelled-and-replaced transactions are visible as a pattern.</p>
+<h3 id="22104-architecture-challenge">22.10.4 Architecture challenge</h3>
+<p>Enterprise One's retail network has 400 branches, 12 job functions and frequent temporary cover between nearby branches. Today it has 5,300 roles. Design the replacement: which distinctions stay as roles, which become attributes or relationships, how temporary cover is granted and expires, how SoD is preserved, how the migration avoids a period in which either too much or too little access is granted, and what evidence auditors will receive.</p>
+<h3 id="22105-review-questions">22.10.5 Review questions</h3>
+<ol>
+<li>What are the four components of the ANSI RBAC standard?</li>
+<li>The standard lets an implementation choose what deassignment does to active sessions. Which choice should a privileged role use, and why?</li>
+<li>How do inherited roles interact with SSD, and why must SSD be re-checked on hierarchy changes?</li>
+<li>Give a control that SSD enforces and one only DSD can provide.</li>
+<li>Why can RBAC not enforce "the approver is not the initiator of this payment"?</li>
+<li>What are the risks of mapping IdP group names to application roles?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Roles are job functions bundling permissions; users get roles, never permissions directly.</li>
+<li>Hierarchies remove duplication but hide effective permissions; every hierarchy edit is a grant.</li>
+<li>SSD constrains assignment, DSD constrains activation; neither constrains a transaction.</li>
+<li>Map only governed groups by immutable ID; group claims are snapshots.</li>
+<li>When roles need resources or locations in their names, add attributes or relationships rather than roles.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>D. Ferraiolo, R. Sandhu, S. Gavrila, D. R. Kuhn, R. Chandramouli, <em>Proposed NIST standard for role-based access control</em>, ACM TISSEC 4(3), 2001 — the model behind ANSI INCITS 359.</li>
+<li>R. Sandhu et al., <em>Role-Based Access Control Models</em>, IEEE Computer, 1996 — RBAC96.</li>
+<li>NIST RBAC project pages (csrc.nist.gov) — history and economic studies of RBAC.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>ANSI INCITS 359-2004, <em>Information Technology — Role Based Access Control</em>; revised as INCITS 359-2012 [INCITS-359].</li>
+<li>D. Ferraiolo, D. R. Kuhn, <em>Role-Based Access Controls</em>, 15th National Computer Security Conference, 1992 [Ferraiolo1992RBAC].</li>
+<li>Société Générale, reports of the Special Committee of the Board and General Inspection on the 2008 trading loss, 2008 [SOCGEN-2008].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch21.html">← Chapter 21</a><a href="ch23.html">Chapter 23 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#221-why">22.1 Why</a><a href="#222-foundations">22.2 Foundations</a><a href="#223-mental-models">22.3 Mental models</a><a href="#224-mechanics">22.4 Mechanics</a><a href="#225-end-to-end-flows">22.5 End-to-end flows</a><a href="#226-failure-modes">22.6 Failure modes</a><a href="#227-trade-offs">22.7 Trade-offs</a><a href="#228-production-reality">22.8 Production reality</a><a href="#229-security">22.9 Security</a><a href="#2210-practice">22.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

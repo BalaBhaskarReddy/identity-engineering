@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch17-topologies" aria-labelledby="fig-ch17-topologies-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 17.2</div><div class="ifig-title" id="fig-ch17-topologies-t">Federation topologies compared — choose a topology</div></div>
+    <div class="controls"><span role="group" aria-label="Topology" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Bilateral, broker (hub and spoke) and multilateral federation compared on six properties: onboarding, compromise of a central element, key rollover, ending one partner, per-partner policy and protocol translation."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch17-topologies .controls, #fig-ch17-topologies .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch17-topologies .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch17-topologies .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch17-topologies .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch17-topologies .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch17-topologies .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch17-topologies .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch17-topologies .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch17-topologies .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Onboarding a new partner", "Compromise of the central element", "Key rollover", "Ending one partner", "Per-partner policy", "Protocol translation"], "opts": [["Bilateral", [["bad", "Every SP configures every IdP it accepts: n x m relationships to create, test and maintain."], ["good", "No central element to compromise; a breach stays within one relationship."], ["part", "Each relationship rolls keys separately; easy to miss one."], ["bad", "Removing a partner means finding and changing every SP that trusts it."], ["part", "Policy lives in each SP; consistent only by discipline."], ["bad", "None: both sides must speak the same protocol."]]], ["Broker (hub and spoke)", [["good", "One relationship at the hub per partner; applications trust only the broker."], ["bad", "The broker's key or admin console is a master key to every downstream application: tier-0."], ["part", "Per partner, but in one place with one set of tooling and alerts."], ["good", "Disable at the hub; sessions and tokens can be ended centrally (Lab 08)."], ["good", "Domains, attribute release, role allowlists and assurance caps enforced consistently."], ["good", "SAML or OIDC upstream, OIDC downstream; legacy protocols contained at the edge."]]], ["Multilateral (aggregate)", [["good", "The federation operator vets and registers a member once for everyone."], ["bad", "A forged or compromised aggregate signature affects every member that consumes it."], ["good", "Members publish new keys in their metadata; aggregates propagate them on refresh."], ["part", "The operator removes the entity; each member is safe only after its next verified refresh."], ["part", "Entity categories and attribute bundles; little room for bilateral exceptions."], ["bad", "None: members must support the federation's protocol profile."]]]], "tags": {"good": "strength", "part": "trade-off", "bad": "weakness"}, "sum": ["strengths", "trade-offs", "weaknesses"]};
+    var root = document.getElementById("fig-ch17-topologies"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

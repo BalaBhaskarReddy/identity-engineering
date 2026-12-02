@@ -1,0 +1,15 @@
+flowchart TD
+    T["Token arrives with header kid and alg"] --> I{"Issuer is one this resource server trusts?"}
+    I -- no --> R1["Reject"]
+    I -- yes --> K{"kid found in that issuer's current JWKS?"}
+    K -- no --> F["Refresh JWKS once, with rate limit"]
+    F --> K2{"kid found now?"}
+    K2 -- no --> R2["Reject"]
+    K2 -- yes --> A
+    K -- yes --> A{"alg equals the algorithm registered for this key?"}
+    A -- no --> R3["Reject: never let the token choose"]
+    A -- yes --> S{"Signature valid?"}
+    S -- no --> R4["Reject"]
+    S -- yes --> C{"aud, exp, nbf, and binding checks pass?"}
+    C -- no --> R5["Reject"]
+    C -- yes --> OK["Accept and pass claims to the decision point"]

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 — Passwords and Passwordless Authentication — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html" aria-current="page"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part II · Modern Authentication Engineering</div><h1>Chapter 6 — Passwords and Passwordless Authentication</h1><div class="meta"><span class="chip">Standards checked 2026-11-13</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Passwords are still the most common authenticator and the most attacked. Microsoft reports that over 97 percent of the identity attacks it observed in its 2025 reporting year originated from mass password-guessing attempts [MS-MDDR-2025]. This chapter does two things. It sets out how to handle passwords correctly where they remain: storage, policy, screening and defences against guessing at scale. It then explains how to architect a move away from them — passwordless authentication — without opening new weaknesses in recovery. Lab 02 implements every rule.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Store passwords with a memory-hard, salted password hashing function at current parameters, and migrate legacy hashes.</li>
+<li>Apply the NIST SP 800-63B-4 password rules and explain why they replaced composition rules and forced rotation.</li>
+<li>Defend against credential stuffing and password spraying without enabling lockout abuse.</li>
+<li>Screen passwords against breach corpora without disclosing them.</li>
+<li>Design a passwordless architecture and the recovery path it needs.</li>
+</ol>
+<h2 id="61-why">6.1 Why</h2>
+<h3 id="611-historical-background">6.1.1 Historical background</h3>
+<p>Early systems stored passwords in clear or encrypted. Morris and Thompson's 1979 paper on Unix password security introduced the core ideas still in use: hash rather than encrypt, add a salt, and make the function deliberately slow. Purpose-built password hashing functions followed: bcrypt (1999), PBKDF2 (PKCS #5, now RFC 8018), scrypt (2009; RFC 7914) and Argon2, winner of the Password Hashing Competition in 2015 (RFC 9106, 2021).</p>
+<p>Policy moved the other way. Composition rules and 90-day rotation spread in the 2000s. They produced predictable patterns ("Summer2026!") and more resets, and research and breach data showed little security benefit. NIST SP 800-63-3 (2017) dropped both. SP 800-63-4 (2025) made the change normative and raised the single-factor minimum to 15 characters.</p>
+<h3 id="612-problems-being-solved">6.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Offline cracking after a breach.</strong> Fast hashes let an attacker test billions of guesses per second against stolen records.</li>
+<li><strong>Reuse.</strong> Users reuse passwords; one breach feeds credential stuffing everywhere.</li>
+<li><strong>Spraying.</strong> A few common passwords tried against many accounts slip under per-account limits.</li>
+<li><strong>Policy that backfires.</strong> Composition and rotation rules make passwords more predictable, not less.</li>
+</ul>
+<h2 id="62-foundations">6.2 Foundations</h2>
+<h3 id="621-where-this-sits">6.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch06-where" aria-labelledby="fig-ch06-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 6.0</div><div class="ifig-title" id="fig-ch06-where-t">Where passwords and passwordless methods sit in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where passwords and passwordless methods sit in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Person (P-EMP · P-CUST); Authenticator (FIDO2 · OTP); Browser or app (client); Workforce IdP (C-01); Customer IdP (C-03); Credential store (C-04); MFA, passkeys (C-08); Proofing, recovery (IAL)."><defs><marker id="ch06-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch06-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid hl" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch06-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid hl" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch06-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch06-where-a)"/></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch06-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid hl" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch06-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch06-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch06-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch06-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch06-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch06-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch06-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch06-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch06-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal hl" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal hl" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce hl" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov hl" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Person</td><td>P-USER</td><td>An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator.</td><td>→ AUTHN (gesture, PIN, biometric)</td></tr><tr><td>Authenticator</td><td>AUTHN</td><td>Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows.</td><td>← P-USER; → PLAT (keys held in); → CLIENT (CTAP, platform API)</td></tr><tr><td>Browser or app</td><td>CLIENT</td><td>The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens.</td><td>← AUTHN; → C-01; → C-03 (authentication request)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Verifier and OpenID Provider for employees (AF-01, AF-02).</td><td>← CLIENT; → C-08 (verify); → RP (ID token, SAML assertion)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Throttling, breach screening and uniform failures (Figure 6.1).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>Credential store</td><td>C-04</td><td>Stores public keys, password hashes and authenticator metadata; never secrets in clear. In this chapter: Argon2id password records with a pepper key in C-26 (Section 6.4.1).</td><td>← C-03</td></tr><tr><td>MFA, passkeys</td><td>C-08</td><td>Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance.</td><td>← C-01; ← C-03</td></tr><tr><td>Proofing, recovery</td><td>REC</td><td>Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Where passwordless rollouts succeed or fail (Section 6.5.2).</td><td></td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch06-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Throttling, breach screening and uniform failures (Figure 6.1)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear. In this chapter: Argon2id password records with a pepper key in C-26 (Section 6.4.1)."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Where passwordless rollouts succeed or fail (Section 6.5.2)."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch06-where-a", "markerHl": "ch06-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 6.0 — Where passwords and passwordless methods sit in the authentication architecture (CD-3).</em></p>
+<p>Figure 6.0 highlights the part of the authentication architecture where a typed secret, or its replacement, is checked. The claimant's authenticator is a password (with an OTP device for AAL2) or a passwordless method; the verifier is the customer IdP C-03 for customers, holding Argon2id records in the customer identity store C-04 with the pepper key in HSM/KMS C-26 (Chapter 4A), or the vendor-operated workforce IdP C-01, where passwords are a fallback only (AP-03). The second factor and passkeys are verified through MFA and passkey services C-08 (Chapters 7, 8). Downstream, the verifier's result becomes an assertion and a session exactly as in Chapter 5 (Chapters 10, 16); the guessing defences of Section 6.4.4 feed failure events through the logging pipeline C-38 to SIEM/ITDR C-29, where spraying and stuffing are detected (Chapter 53). The side door is recovery (Chapter 11): whatever a user falls back to when a password is forgotten or a passkey is lost is, in practice, the strongest thing an attacker has to beat.</p>
+<h3 id="622-before-you-read">6.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — hash functions, salts, memory-hard key derivation (Argon2id, scrypt) and HMAC.</li>
+<li><strong>Chapter 5</strong> — authenticator types and AAL; a password is a single-factor "memorized secret".</li>
+</ul>
+<h3 id="623-key-terms">6.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password hashing function</td>
+<td>A deliberately slow, salted function for storing password verifiers: Argon2id, scrypt, bcrypt, PBKDF2</td>
+</tr>
+<tr>
+<td>Salt</td>
+<td>A unique random value stored with each hash, so equal passwords produce different records and precomputation fails</td>
+</tr>
+<tr>
+<td>Pepper</td>
+<td>A secret added to every password before hashing, kept outside the database (for example in a KMS), so a stolen database alone cannot be cracked</td>
+</tr>
+<tr>
+<td>Credential stuffing</td>
+<td>Trying username–password pairs leaked from other services</td>
+</tr>
+<tr>
+<td>Password spraying</td>
+<td>Trying a few common passwords against many accounts</td>
+</tr>
+<tr>
+<td>Blocklist</td>
+<td>Passwords the verifier refuses: common, context-specific (product or company name) and breached values</td>
+</tr>
+<tr>
+<td>k-anonymity range query</td>
+<td>A lookup that sends only a short hash prefix and receives all suffixes sharing it, so the service never learns the password</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.1 — Key terms — Passwords and Passwordless Authentication.</em></p>
+<h2 id="63-mental-models">6.3 Mental models</h2>
+<h3 id="631-the-verifier-stores-a-puzzle-not-the-password">6.3.1 The verifier stores a puzzle, not the password</h3>
+<p>What sits in the database is the output of a deliberately slow, salted, memory-hard function. A breach gives attackers a puzzle per user; the cost of the function sets how many guesses per second they get.</p>
+<p><strong>Rule:</strong> tune the hash so an offline attacker pays heavily per guess, and add a pepper kept outside the database.</p>
+<h3 id="632-two-attackers-two-defences">6.3.2 Two attackers, two defences</h3>
+<p>The online attacker guesses through the login form and is stopped by throttling; the offline attacker has stolen the hashes and is slowed only by the hash cost and the password's strength.</p>
+<p><strong>Rule:</strong> throttle online, slow offline — and screen out passwords both attackers try first (breached and common lists).</p>
+<h3 id="633-length-beats-rules">6.3.3 Length beats rules</h3>
+<p>Composition rules produce <code>Password1!</code>; length and blocklists produce passwords attackers do not try early.</p>
+<p><strong>Rule:</strong> require length, screen against breached passwords, and impose no composition or periodic-change rules.</p>
+<h3 id="634-passwordless-means-no-shared-secret-anywhere">6.3.4 Passwordless means no shared secret anywhere</h3>
+<p>"Passwordless" that emails a magic link or texts a code still relies on a secret delivered over another channel. True passwordless (passkeys) removes the shared secret entirely.</p>
+<p><strong>Rule:</strong> judge a passwordless design by what an attacker must steal or relay, not by whether the user types something.</p>
+<h2 id="64-mechanics">6.4 Mechanics</h2>
+<h3 id="641-storing-passwords">6.4.1 Storing passwords</h3>
+<p>Store a verifier, never the password: the output of a password hashing function, with its salt and parameters. The choice of function, by OWASP's Password Storage Cheat Sheet:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Use</th>
+<th>Minimum parameters (OWASP)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Argon2id</td>
+<td>Default for new systems</td>
+<td>m = 19 MiB, t = 2, p = 1 (or an equivalent memory–time trade-off)</td>
+<td>Memory-hard; RFC 9106</td>
+</tr>
+<tr>
+<td>scrypt</td>
+<td>When Argon2id is unavailable</td>
+<td>N = 2^17, r = 8, p = 1</td>
+<td>Memory-hard; RFC 7914</td>
+</tr>
+<tr>
+<td>bcrypt</td>
+<td>Legacy systems</td>
+<td>Work factor 10 or more</td>
+<td>Inputs beyond 72 bytes are ignored</td>
+</tr>
+<tr>
+<td>PBKDF2-HMAC-SHA-256</td>
+<td>Where FIPS 140 validation is required</td>
+<td>600,000 iterations</td>
+<td>Not memory-hard; RFC 8018, NIST SP 800-132</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.2 — Storing passwords.</em></p>
+<p>RFC 9106 itself recommends far larger settings where hardware allows (2 GiB with one pass, or 64 MiB with three passes and four lanes); OWASP's figures are minimums. Benchmark on production hardware and choose the highest cost the sign-in latency budget allows. Store records in a self-describing format, such as the PHC string <code>$argon2id$v=19$m=19456,t=2,p=1$&lt;salt&gt;$&lt;hash&gt;</code>, so parameters can be raised later.</p>
+<p>A <strong>pepper</strong> adds a second secret. Lab 02 applies it as an HMAC before hashing, with the key held in key custody (C-26), so a database dump alone cannot be attacked offline. Rotating a pepper requires rehashing at sign-in, like any parameter change.</p>
+<p><strong>Migration.</strong> Do not force a mass reset to change algorithms. Verify the old record at the next successful sign-in, then replace it with a new one (Lab 02 does this for PBKDF2 and scrypt). For records of users who never return, wrap the old hash inside the new function (hash the legacy hash) and verify through both.</p>
+<h3 id="642-password-policy-under-nist-sp-800-63b-4">6.4.2 Password policy under NIST SP 800-63B-4</h3>
+<ul>
+<li><strong>Length:</strong> at least 15 characters when the password is the only factor, at least 8 when it is used in multi-factor authentication. Verifiers should accept at least 64 characters.</li>
+<li><strong>No composition rules</strong> and <strong>no periodic changes</strong>. Force a change only on evidence of compromise.</li>
+<li><strong>Blocklist screening</strong> against common, expected and breached values, with a reason the user can act on.</li>
+<li><strong>All printable characters and spaces,</strong> with Unicode normalization so the same password typed on different keyboards verifies.</li>
+<li><strong>No hints and no knowledge-based questions</strong> ("first pet").</li>
+<li><strong>Password managers and autofill</strong> must be allowed, and pasting should be, because they make long, unique passwords practical.</li>
+<li><strong>Rate limiting</strong> of failed attempts.</li>
+</ul>
+<p>Listing 6.1 shows the policy check in Lab 02. It has no composition rule: length, blocklist, username and breach screening carry the weight.</p>
+<p><em>Listing 6.1 — New-password policy (excerpt of <code>labs/lab-02-password-auth/src/pwauth.py</code>; Python 3.13, <code>cryptography</code> 50.0.1; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_new_password</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">used_with_mfa</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                       <span class="n">blocklist</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">breached</span><span class="p">:</span> <span class="s2">"BreachChecker | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise PolicyError with a user-facing reason; no composition rules (NIST SP 800-63B-4)."""</span>
+    <span class="c1"># Normalise once and run every check on the same string (review: length was checked on NFKC, the rest on raw).</span>
+    <span class="n">normalised</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">normalised</span><span class="p">)</span>
+    <span class="n">minimum</span> <span class="o">=</span> <span class="n">MIN_LEN_WITH_MFA</span> <span class="k">if</span> <span class="n">used_with_mfa</span> <span class="k">else</span> <span class="n">MIN_LEN_SINGLE_FACTOR</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PolicyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"use at least </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> characters"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">MAX_LEN_ACCEPTED</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PolicyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"use at most </span><span class="si">{</span><span class="n">MAX_LEN_ACCEPTED</span><span class="si">}</span><span class="s2"> characters"</span><span class="p">)</span>
+    <span class="n">folded</span> <span class="o">=</span> <span class="n">normalised</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="n">username</span><span class="p">)</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">folded</span> <span class="ow">in</span> <span class="n">blocklist</span> <span class="ow">or</span> <span class="p">(</span><span class="n">name</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">folded</span><span class="p">):</span>  <span class="c1"># an empty username would match every password</span>
+        <span class="k">raise</span> <span class="n">PolicyError</span><span class="p">(</span><span class="s2">"this password is too common or contains your username"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">breached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">breached</span><span class="o">.</span><span class="n">is_breached</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="n">normalised</span><span class="p">,</span> <span class="n">password</span><span class="p">))):</span>
+        <span class="k">raise</span> <span class="n">PolicyError</span><span class="p">(</span><span class="s2">"this password has appeared in a data breach; choose another"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="643-breached-password-screening">6.4.3 Breached-password screening</h3>
+<p>Screening against breach corpora stops the passwords attackers try first. To check without disclosing the password, the Pwned Passwords range API takes the first five hexadecimal characters of the SHA-1 hash and returns every hash suffix that shares the prefix, with counts; the client compares locally. Padding of responses can be requested, so response size does not reveal how many suffixes matched. An organization can also host the corpus itself. Lab 02 uses an offline range source and checks that only prefixes leave the verifier.</p>
+<h3 id="644-defending-against-guessing-at-scale">6.4.4 Defending against guessing at scale</h3>
+<p>Credential stuffing and spraying evade per-account limits by spreading guesses. Combine:</p>
+<ul>
+<li><strong>Per-account throttling</strong> with exponential delay after a few failures, never permanent lockout (Chapter 5, Section 5.6.1).</li>
+<li><strong>Per-source budgets</strong> across accounts, by IP address, network, device fingerprint or client, to slow spraying (Lab 02 throttles one source after 20 failures across 25 accounts).</li>
+<li><strong>Breach screening at sign-in,</strong> not only at password change, with a forced reset when a current password appears in a new corpus.</li>
+<li><strong>Uniform failures,</strong> and a dummy hash computation for unknown accounts so timing does not reveal which accounts exist.</li>
+<li><strong>Risk signals and MFA</strong> for anomalous attempts (Chapter 7), and detection of spraying patterns (Chapter 53).</li>
+</ul>
+<figure class="ifig gf-fig" id="fig-ch06-mmd-1" aria-labelledby="fig-ch06-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 6.1</div><div class="ifig-title" id="fig-ch06-mmd-1-t">Password verification at Enterprise One&#x27;s customer IdP (C-03, TB-2C)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 595.5 867" style="max-width:619.3px;margin:0 auto" role="img" aria-label="Diagram: Password verification at Enterprise One&#x27;s customer IdP (C-03, TB-2C). Elements: Sign-in attempt; Within account and source budgets?; Generic &#x27;try later&#x27;; log; Account exists?; Verify against a dummy hash; Generic failure; count failure; Password verifies?; Password now in a breach corpus?; Require change after MFA; Record uses current parameters?; Rehash with Argon2id; Continue to the next factor or session"><defs><marker id="ch06-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch06-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="A" data-to="T" style="--d:110ms"><path d="M178,44 L178,47.7 C178,51.3 178,58.7 178,66 C178,73.3 178,80.7 178,88" marker-end="url(#ch06-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="T" data-to="X" style="--d:220ms"><path d="M144.5,150.3 L135.1,157.4 C125.7,164.5 106.8,178.8 97.4,193.1 C88,207.3 88,221.7 88,236" marker-end="url(#ch06-mmd-1-a)"/><text x="88" y="197" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e2" data-from="T" data-to="L" style="--d:220ms"><path d="M211.5,150.3 L220.9,157.4 C230.3,164.5 249.2,178.8 258.6,190.9 C268,203 268,213 268,223" marker-end="url(#ch06-mmd-1-a)"/><text x="268" y="197" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e3" data-from="L" data-to="D" style="--d:330ms"><path d="M234,268 L218.5,275.4 C203,282.7 172,297.3 156.5,311.8 C141,326.3 141,340.7 141,355" marker-end="url(#ch06-mmd-1-a)"/><text x="141" y="316" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e4" data-from="D" data-to="F" style="--d:440ms"><path d="M141,387 L141,394.3 C141,401.7 141,416.3 142.5,432.2 C144,448 147,465 150,482" marker-end="url(#ch06-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="L" data-to="V" style="--d:330ms"><path d="M298.4,269.4 L310.9,276.5 C323.3,283.6 348.1,297.8 360.6,309.9 C373,322 373,332 373,342" marker-end="url(#ch06-mmd-1-a)"/><text x="373" y="316" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e6" data-from="V" data-to="F" style="--d:440ms"><path d="M339.3,388.6 L325.8,395.6 C312.2,402.7 285.1,416.9 258.2,432.4 C231.3,448 204.7,465 178,482" marker-end="url(#ch06-mmd-1-a)"/><text x="258" y="435" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e7" data-from="V" data-to="B" style="--d:440ms"><path d="M380.9,397.3 L382.6,402.9 C384.3,408.5 387.6,419.8 389.3,430.4 C391,441 391,451 391,461" marker-end="url(#ch06-mmd-1-a)"/><text x="391" y="435" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e8" data-from="B" data-to="R" style="--d:550ms"><path d="M354.8,522.4 L344,529.6 C333.2,536.9 311.6,551.5 300.8,567.2 C290,583 290,600 290,617" marker-end="url(#ch06-mmd-1-a)"/><text x="290" y="570" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e9" data-from="B" data-to="H" style="--d:550ms"><path d="M427.4,522.3 L438.4,529.6 C449.3,536.9 471.1,551.4 482.1,563.7 C493,576 493,586 493,596" marker-end="url(#ch06-mmd-1-a)"/><text x="493" y="570" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e10" data-from="H" data-to="U" style="--d:660ms"><path d="M470.7,660.6 L465.3,667.3 C459.8,674 448.9,687.5 443.5,699.3 C438,711 438,721 438,731" marker-end="url(#ch06-mmd-1-a)"/><text x="438" y="705" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e11" data-from="U" data-to="S" style="--d:770ms"><path d="M438,763 L438,766.7 C438,770.3 438,777.7 442.5,785 C447,792.3 456,799.7 465,807" marker-end="url(#ch06-mmd-1-a)"/></g><g class="gf-e solid" data-id="e12" data-from="H" data-to="S" style="--d:770ms"><path d="M515.3,660.6 L520.7,667.3 C526.2,674 537.1,687.5 542.5,701.9 C548,716.3 548,731.7 548,745.7 C548,759.7 548,772.3 543.7,782.3 C539.3,792.3 530.7,799.7 522,807" marker-end="url(#ch06-mmd-1-a)"/><text x="548" y="751" text-anchor="middle">yes</text></g><g class="gf-n" data-id="A" tabindex="0" role="button" aria-label="Sign-in attempt" style="--d:0ms"><rect class="gf-box" x="121" y="12" width="114" height="32" rx="8"/><text class="gf-t" x="178" y="31.8" text-anchor="middle">Sign-in attempt</text></g><g class="gf-n decision" data-id="T" tabindex="0" role="button" aria-label="Within account and source budgets?" style="--d:110ms"><polygon class="gf-box" points="178,88 284,125 178,162 72,125"/><text class="gf-t" x="178" y="121" text-anchor="middle">Within account and source</text><text class="gf-t" x="178" y="136.5" text-anchor="middle">budgets?</text></g><g class="gf-n" data-id="X" tabindex="0" role="button" aria-label="Generic &#x27;try later&#x27;; log" style="--d:220ms"><rect class="gf-box" x="12" y="236" width="152" height="32" rx="8"/><text class="gf-t" x="88" y="255.8" text-anchor="middle">Generic &#x27;try later&#x27;; log</text></g><g class="gf-n decision" data-id="L" tabindex="0" role="button" aria-label="Account exists?" style="--d:220ms"><polygon class="gf-box" points="268,223 344,252 268,281 192,252"/><text class="gf-t" x="268" y="255.8" text-anchor="middle">Account exists?</text></g><g class="gf-n" data-id="D" tabindex="0" role="button" aria-label="Verify against a dummy hash" style="--d:330ms"><rect class="gf-box" x="44" y="355" width="194" height="32" rx="8"/><text class="gf-t" x="141" y="374.8" text-anchor="middle">Verify against a dummy hash</text></g><g class="gf-n" data-id="F" tabindex="0" role="button" aria-label="Generic failure; count failure" style="--d:440ms"><rect class="gf-box" x="57.5" y="482" width="191" height="32" rx="8"/><text class="gf-t" x="153" y="501.8" text-anchor="middle">Generic failure; count failure</text></g><g class="gf-n decision" data-id="V" tabindex="0" role="button" aria-label="Password verifies?" style="--d:330ms"><polygon class="gf-box" points="373,342 458.5,371 373,400 287.5,371"/><text class="gf-t" x="373" y="374.8" text-anchor="middle">Password verifies?</text></g><g class="gf-n decision" data-id="B" tabindex="0" role="button" aria-label="Password now in a breach corpus?" style="--d:440ms"><polygon class="gf-box" points="391,461 497,498 391,535 285,498"/><text class="gf-t" x="391" y="494" text-anchor="middle">Password now in a breach</text><text class="gf-t" x="391" y="509.5" text-anchor="middle">corpus?</text></g><g class="gf-n" data-id="R" tabindex="0" role="button" aria-label="Require change after MFA" style="--d:550ms"><rect class="gf-box" x="202" y="617" width="176" height="32" rx="8"/><text class="gf-t" x="290" y="636.8" text-anchor="middle">Require change after MFA</text></g><g class="gf-n decision" data-id="H" tabindex="0" role="button" aria-label="Record uses current parameters?" style="--d:550ms"><polygon class="gf-box" points="493,596 580.5,633 493,670 405.5,633"/><text class="gf-t" x="493" y="629" text-anchor="middle">Record uses current</text><text class="gf-t" x="493" y="644.5" text-anchor="middle">parameters?</text></g><g class="gf-n" data-id="U" tabindex="0" role="button" aria-label="Rehash with Argon2id" style="--d:660ms"><rect class="gf-box" x="362" y="731" width="152" height="32" rx="8"/><text class="gf-t" x="438" y="750.8" text-anchor="middle">Rehash with Argon2id</text></g><g class="gf-n" data-id="S" tabindex="0" role="button" aria-label="Continue to the next factor or session" style="--d:770ms"><rect class="gf-box" x="402.5" y="807" width="181" height="48" rx="8"/><text class="gf-t" x="493" y="827" text-anchor="middle">Continue to the next factor</text><text class="gf-t" x="493" y="842.5" text-anchor="middle">or session</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch06-mmd-1", {"nodes": {"A": {"t": "Sign-in attempt", "s": "", "d": ""}, "T": {"t": "Within account and source budgets?", "s": "", "d": ""}, "X": {"t": "Generic 'try later'; log", "s": "", "d": ""}, "L": {"t": "Account exists?", "s": "", "d": ""}, "D": {"t": "Verify against a dummy hash", "s": "", "d": ""}, "F": {"t": "Generic failure; count failure", "s": "", "d": ""}, "V": {"t": "Password verifies?", "s": "", "d": ""}, "B": {"t": "Password now in a breach corpus?", "s": "", "d": ""}, "R": {"t": "Require change after MFA", "s": "", "d": ""}, "H": {"t": "Record uses current parameters?", "s": "", "d": ""}, "U": {"t": "Rehash with Argon2id", "s": "", "d": ""}, "S": {"t": "Continue to the next factor or session", "s": "", "d": ""}}, "edges": [["e0", "A", "T", ""], ["e1", "T", "X", "no"], ["e2", "T", "L", "yes"], ["e3", "L", "D", "no"], ["e4", "D", "F", ""], ["e5", "L", "V", "yes"], ["e6", "V", "F", "no"], ["e7", "V", "B", "yes"], ["e8", "B", "R", "yes"], ["e9", "B", "H", "no"], ["e10", "H", "U", "no"], ["e11", "U", "S", ""], ["e12", "H", "S", "yes"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch06-mmd-1-a", "markerHl": "ch06-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 6.1 — Password verification at Enterprise One's customer IdP (C-03, TB-2C). Every failure path returns the same message; throttling precedes any lookup.</em></p>
+<h2 id="65-end-to-end-flows">6.5 End-to-end flows</h2>
+<h3 id="651-password-sign-in-at-the-customer-idp">6.5.1 Password sign-in at the customer IdP</h3>
+<p>Figure 6.1 (Section 6.4.4) shows the verification flow: throttle first, then look up the account (or a dummy record for unknown usernames), verify the hash in constant time, upgrade legacy hashes on success, and return one uniform failure message. Section 6.5.2 shows where this flow is heading: the same IdP offering a passkey first and the password only as a fallback.</p>
+<h3 id="652-passwordless-architecture">6.5.2 Passwordless architecture</h3>
+<p>"Passwordless" means no shared secret the user types. The methods are not equal:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Phishing-resistant</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passkeys (FIDO2/WebAuthn)</td>
+<td>Yes</td>
+<td>The target architecture (Chapter 8)</td>
+</tr>
+<tr>
+<td>Smart cards and certificate-based sign-in</td>
+<td>Yes</td>
+<td>Common for the workforce and government (Chapter 31)</td>
+</tr>
+<tr>
+<td>Email magic links or one-time codes</td>
+<td>No</td>
+<td>The mailbox becomes the authenticator; links can be relayed or intercepted</td>
+</tr>
+<tr>
+<td>Push approval as the only factor</td>
+<td>No</td>
+<td>Out-of-band, vulnerable to fatigue and relay (Chapter 7)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.3 — Passwordless architecture.</em></p>
+<p>A passwordless rollout succeeds or fails on <strong>recovery</strong>. If losing a passkey falls back to an email link, the email account is the real authenticator. Enterprise One requires two registered passkeys for the workforce, offers recovery codes to customers, and reserves identity re-proofing for high-risk recoveries (Chapter 11). During migration, keep the password as an option rather than the default, measure its use, and remove it per population once alternatives are proven.</p>
+<h3 id="653-a-password-sign-in-end-to-end-a-complete-walkthrough">6.5.3 A password sign-in, end to end: a complete walkthrough</h3>
+<p>A customer who has not yet enrolled a passkey signs in to the web banking site with password and authenticator-app code (flow AF-04, fallback path). Each step names the component that acts; Figure 6.1 is steps 3–7.</p>
+<ol>
+<li><strong>Request.</strong> The browser follows the site's OpenID Connect redirect to the customer IdP C-03 and submits username and password over TLS on C-03's own page. Nothing of the password ever reaches the relying party.</li>
+<li><strong>Normalisation.</strong> C-03 normalises the password (Unicode NFKC) exactly as it did at registration, so a correct password typed on another keyboard still verifies (Section 6.6.1).</li>
+<li><strong>Throttle first.</strong> Before any lookup, C-03 checks two budgets: failures for this account, and failures from this source across all accounts (Lab 02 throttles a source after 20 failures across 25 accounts). Both are within budget.</li>
+<li><strong>Lookup.</strong> C-03 fetches the account's record from the customer identity store C-04. Had the username not existed, C-03 would verify against a dummy record of the same cost, so timing and message do not reveal it (Section 6.4.4).</li>
+<li><strong>Verify.</strong> C-03 computes the pepper HMAC of the normalised password with a key held in HSM/KMS C-26, then runs the algorithm the record names — here PBKDF2, because this is an old record, a migrated user's last remnant — with the record's salt and parameters, and compares in constant time.</li>
+<li><strong>Screen and upgrade.</strong> The password verifies. C-03 checks it against the breach corpus — locally, and through the k-anonymity range API by SHA-1 prefix only — and finds no match; because the record's parameters are out of date, it rehashes the password with current Argon2id parameters and writes the new record to C-04 (Section 6.4.1).</li>
+<li><strong>Second factor.</strong> The password alone is AAL1. C-03, through MFA and passkey services C-08, asks for her TOTP code and verifies it within a one-step window, refusing a code already used (Chapter 7).</li>
+<li><strong>Result.</strong> C-03 records the outcome with <code>amr</code> showing password and OTP, sets AAL2, and issues the assertion and session of Chapter 5, Section 5.5.2, steps 6–7. It then offers passkey enrolment, which would make the next sign-in phishing-resistant (Section 6.5.2).</li>
+<li><strong>Telemetry.</strong> Every attempt — success, failure, throttle, screening hit, rehash — goes to the logging pipeline C-38; SIEM/ITDR C-29 keeps per-source and unknown-account ratios (Section 6.8.2).</li>
+</ol>
+<p><strong>Failure branch — a credential-stuffing campaign.</strong> A botnet replays 400,000 username–password pairs from another site's breach, a few attempts per account, from thousands of residential IP addresses. Per-account throttling barely engages, because each account sees one or two attempts. What catches it: per-source budgets slow the noisiest sources at step 3; the <em>ratio of unknown-account failures</em> rises sharply, because a breach list from another site contains many usernames that do not exist here, and C-29 alerts on it; and for the accounts whose reused password does verify at step 5, breach screening at step 6 finds the password in the public corpus and forces a change after MFA. Because Enterprise One accepts customer passwords only together with an OTP (Section 6.8.1), a correctly guessed password still stops at step 7 unless the attacker also holds the victim's OTP device — stuffing becomes a source of detection signals rather than of takeovers. Had the customer enrolled a passkey, there would have been no password to replay at all.</p>
+<h2 id="66-failure-modes">6.6 Failure modes</h2>
+<h3 id="661-operational-failure-modes">6.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash cost too high for peak load</td>
+<td>Argon2id memory/time tuned on an idle host</td>
+<td>Login latency, CPU or memory exhaustion, self-inflicted DoS</td>
+<td>Load-test the parameters; rate-limit before hashing</td>
+</tr>
+<tr>
+<td>Hash cost too low</td>
+<td>Defaults from years ago, never revisited</td>
+<td>Offline cracking becomes cheap after a breach</td>
+<td>Review parameters yearly; rehash at sign-in</td>
+</tr>
+<tr>
+<td>Breach-API outage</td>
+<td>External k-anonymity service unavailable</td>
+<td>Registrations or password changes blocked</td>
+<td>Fail open with a local blocklist and re-check later</td>
+</tr>
+<tr>
+<td>Pepper loss</td>
+<td>Pepper key deleted or rotated without versioning</td>
+<td>Nobody can sign in</td>
+<td>Versioned peppers held in a KMS; rehash on next login</td>
+</tr>
+<tr>
+<td>Lockout abuse</td>
+<td>Hard lockout after N failures</td>
+<td>Attackers lock out victims at will</td>
+<td>Exponential backoff and per-source limits instead</td>
+</tr>
+<tr>
+<td>Unicode mismatch</td>
+<td>Normalisation differs between registration and login</td>
+<td>Users cannot sign in with a correct password</td>
+<td>Normalise (NFKC) consistently on both paths</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.4 — Operational failure modes — Passwords and Passwordless Authentication.</em></p>
+<h3 id="662-common-mistakes">6.6.2 Common mistakes</h3>
+<ul>
+<li>Fast hashes (SHA-256, MD5) or unsalted records for passwords.</li>
+<li>Composition rules and forced periodic changes.</li>
+<li>Blocking paste or password managers.</li>
+<li>Hard lockout as the only control.</li>
+<li>Different messages for unknown accounts and wrong passwords.</li>
+<li>bcrypt with long passphrases, unaware that it ignores bytes after 72.</li>
+<li>Passwordless sign-in with an email-link recovery path.</li>
+</ul>
+<h2 id="67-trade-offs">6.7 Trade-offs</h2>
+<h3 id="671-decisions">6.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash function</td>
+<td>Argon2id · scrypt · PBKDF2 (FIPS contexts) · bcrypt (legacy)</td>
+<td>Argon2id by default; PBKDF2 where FIPS-validated primitives are mandated</td>
+<td>Memory cost per login; PBKDF2 needs very high iteration counts</td>
+</tr>
+<tr>
+<td>Pepper</td>
+<td>None · HMAC pepper in KMS/HSM</td>
+<td>Pepper for any high-value user base</td>
+<td>Key management and availability dependency</td>
+</tr>
+<tr>
+<td>Breach screening</td>
+<td>Local list · k-anonymity API · both</td>
+<td>Both: local list always, API when available</td>
+<td>External dependency; privacy review</td>
+</tr>
+<tr>
+<td>Minimum length</td>
+<td>15 single-factor / 8 within MFA (SP 800-63B-4) · stricter</td>
+<td>NIST values as the floor</td>
+<td>Longer minimums raise support calls</td>
+</tr>
+<tr>
+<td>Passwordless path</td>
+<td>Magic links/OTP · passkeys</td>
+<td>Passkeys; codes only as recovery or fallback</td>
+<td>Device support; migration time</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.5 — Design decisions — Passwords and Passwordless Authentication.</em></p>
+<h3 id="672-password-managers">6.7.2 Password managers</h3>
+<p>Password managers make unique, long passwords practical and resist phishing partially, because they autofill only on the matching origin. Verifiers should not block pasting or autofill. Passkey-capable managers also become passkey providers, and the security of synced passkeys rests on the manager's account security (Chapter 8).</p>
+<h3 id="673-when-not-to-use-it">6.7.3 When not to use it</h3>
+<p>Passwords remain in every estate, and "passwordless" is sold as their cure. Both are wrong choices in specific places:</p>
+<ul>
+<li><strong>A password as the only authenticator for anything above AAL1.</strong> A 15-character minimum, screening and Argon2id stop offline cracking and most stuffing; they do nothing against a real-time phishing relay. For payments, administration and personal-data changes, use a passkey or require a second factor at the verifier (Chapters 5, 7).</li>
+<li><strong>Running your own password store when an IdP exists.</strong> Every application that stores passwords adds a breach target and a migration problem. Store passwords in one place — the population's IdP — and federate (Chapter 16). Lab 02's verifier is the IdP's job, not each application's.</li>
+<li><strong>Email magic links or emailed codes as "passwordless" for valuable accounts.</strong> The mailbox becomes the authenticator, with the mailbox provider's recovery as its recovery. They are acceptable for low-value accounts and as a recovery <em>notification</em>; use passkeys where the account matters (Section 6.5.2).</li>
+<li><strong>Passkeys as a complete answer — they are not magic.</strong> A passkey removes the shared secret and resists phishing, but (1) a <em>synced</em> passkey is only as safe as the platform account that syncs it: whoever takes over that account, or its recovery, receives the passkey; (2) losing every device sends the user to recovery, and if recovery is an email link or a help-desk call, <em>that</em> is the real authenticator and the takeover path (Chapter 11); (3) shared, old or managed devices, and users who move between ecosystems, still meet gaps that force a fallback; and (4) a passkey protects sign-in, not the session cookie issued afterwards (Chapter 10). Chapter 8 develops the full correction.</li>
+<li><strong>A pepper without a key you can keep available.</strong> A lost or unversioned pepper key locks every user out (Section 6.6.1, "Pepper loss"). Skip the pepper for low-value systems that cannot operate a KMS-held key reliably; strong hashing alone is the baseline.</li>
+<li><strong>Argon2id where FIPS 140-validated primitives are mandatory.</strong> Use PBKDF2-HMAC-SHA-256 at a high iteration count instead (Section 6.4.1), and accept that it is not memory-hard.</li>
+</ul>
+<h2 id="68-production-reality">6.8 Production reality</h2>
+<h3 id="681-architecture-at-enterprise-one">6.8.1 Architecture at Enterprise One</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Plane</th>
+<th>Password role</th>
+<th>Storage</th>
+<th>Screening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workforce (C-01, Entra ID)</td>
+<td>Fallback only; passkeys are the default (AP-03)</td>
+<td>Vendor-managed</td>
+<td>Vendor's banned-password list plus Enterprise One terms</td>
+</tr>
+<tr>
+<td>Customers (C-03, store C-04)</td>
+<td>Accepted with OTP; passkeys offered at registration</td>
+<td>Argon2id at or above OWASP minimum, pepper in C-26 (customer IdP configuration, Chapter 57)</td>
+<td>Breach corpus at registration, change and sign-in</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.6 — Architecture at Enterprise One.</em></p>
+<h3 id="682-operations-and-monitoring">6.8.2 Operations and monitoring</h3>
+<p>Watch failure rates by source and by account, the ratio of unknown-account failures (a stuffing signal), breach-screening hits, the share of legacy hash records remaining, and password versus passkey sign-ins. Benchmark hashing cost after hardware changes, and raise parameters as capacity allows.</p>
+<h2 id="69-security">6.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat (STRIDE)</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offline cracking of a stolen database (Information disclosure → Spoofing)</td>
+<td>Argon2id at tuned parameters; pepper outside the database</td>
+</tr>
+<tr>
+<td>Credential stuffing and spraying (Spoofing)</td>
+<td>Breach screening, per-account and per-source throttling, MFA, detection</td>
+</tr>
+<tr>
+<td>Lockout abuse (Denial of service)</td>
+<td>Throttling with expiry instead of permanent lockout</td>
+</tr>
+<tr>
+<td>Account enumeration (Information disclosure)</td>
+<td>Uniform failures, dummy hash</td>
+</tr>
+<tr>
+<td>Recovery takeover (Elevation of privilege)</td>
+<td>Recovery at the assurance of the credential it replaces (Chapter 11)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.7 — Threats and controls — Passwords and Passwordless Authentication.</em></p>
+<h2 id="610-practice">6.10 Practice</h2>
+<h3 id="6101-practical-implementation-lab-02">6.10.1 Practical implementation: Lab 02</h3>
+<p>Lab 02 (<code>labs/lab-02-password-auth/</code>) implements the policy check, Argon2id storage with PHC records and an optional pepper, legacy PBKDF2 and scrypt verification with upgrade on sign-in, k-anonymity breach screening against an offline range source, and a throttled sign-in with uniform failures. Its 10 tests pass on Python 3.13.18 with <code>cryptography</code> 50.0.1. The planned Spring Security variant is recorded as a deviation; Spring Security's <code>Argon2PasswordEncoder</code> takes the same memory, iteration and parallelism parameters.</p>
+<h3 id="6102-exercises">6.10.2 Exercises</h3>
+<ol>
+<li><strong>Lab 02.</strong> Add a bcrypt legacy format (via a library of your choice) and show that two passphrases sharing their first 72 bytes verify against each other's record — then migrate such records to Argon2id at the next sign-in and explain why ad hoc pre-hashing is risky.</li>
+<li><strong>Benchmark.</strong> Measure Argon2id at m = 19, 46 and 64 MiB on your hardware, and choose parameters for a 250 ms budget at expected peak sign-ins.</li>
+<li><strong>Policy review.</strong> Rewrite your organisation's password policy to SP 800-63B-4 and list every rule you removed and why.</li>
+</ol>
+<h3 id="6103-investigation">6.10.3 Investigation</h3>
+<p>Read a published post-mortem of a large password-database breach (the hashing scheme is usually reported). Estimate how long cracking would take for 8-, 12- and 15-character passwords under that scheme versus Argon2id at OWASP minimum parameters, and identify which of this chapter's controls would have changed the outcome.</p>
+<h3 id="6104-architecture-challenge">6.10.4 Architecture challenge</h3>
+<p>Enterprise One inherits 3 million customer records hashed with unsalted SHA-1 from an acquired brand. Design the migration: wrapping the old hashes immediately, rehashing at sign-in, forcing resets for accounts in breach corpora, handling customers who never sign in again, and the timeline after which remaining legacy records are disabled.</p>
+<h3 id="6105-review-questions">6.10.5 Review questions</h3>
+<ol>
+<li>Why is a salt not enough without a slow function, and a slow function not enough without a salt?</li>
+<li>What does a pepper protect against that a salt does not?</li>
+<li>State the SP 800-63B-4 minimum lengths and explain the difference.</li>
+<li>How does a k-anonymity range query avoid disclosing the password?</li>
+<li>Why does per-account throttling not stop password spraying?</li>
+<li>Why is an email magic link passwordless but not phishing-resistant?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Argon2id at no less than OWASP's minimum (19 MiB, t = 2, p = 1), salted, with a pepper in key custody; migrate legacy hashes at sign-in.</li>
+<li>Length, blocklists and breach screening — not composition rules or rotation.</li>
+<li>Throttle by account and by source; never let failures reveal whether an account exists.</li>
+<li>Passwordless is only as strong as its recovery path.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-63B-4, password requirements — the normative source for every rule in Section 6.4.2, with SHALL and SHOULD distinguished.</li>
+<li>OWASP, <em>Password Storage Cheat Sheet</em> — current minimum parameters and the upgrade strategies of Section 6.4.1.</li>
+<li>RFC 9106, <em>Argon2</em> — the parameter choices behind Argon2id, including the larger recommended settings.</li>
+<li>Morris and Thompson, "Password Security: A Case History" (Communications of the ACM, 1979) — the origin of salting and deliberately slow hashing.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<p>Status checked on 2026-11-13.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[NIST-SP-800-63-4]</td>
+<td>NIST SP 800-63B-4, <em>Authentication and Authenticator Management</em>, July 2025</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[RFC9106]</td>
+<td>Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications, September 2021</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC7914]</td>
+<td>The scrypt Password-Based Key Derivation Function, August 2016</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC8018]</td>
+<td>PKCS #5: Password-Based Cryptography Specification Version 2.1, January 2017</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-132]</td>
+<td>Recommendation for Password-Based Key Derivation, December 2010</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[OWASP-PWSTORAGE]</td>
+<td>OWASP Password Storage Cheat Sheet (accessed 2026-11-13)</td>
+<td>Community guidance</td>
+</tr>
+<tr>
+<td>[HIBP-PWNED]</td>
+<td>Have I Been Pwned, Pwned Passwords range API</td>
+<td>Service documentation</td>
+</tr>
+<tr>
+<td>[MS-MDDR-2025]</td>
+<td>Microsoft Digital Defense Report 2025</td>
+<td>Industry report</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 6.8 — Official references — Passwords and Passwordless Authentication.</em></p><nav class="chapnav" aria-label="Chapter navigation"><a href="ch05.html">← Chapter 5</a><a href="ch07.html">Chapter 7 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#61-why">6.1 Why</a><a href="#62-foundations">6.2 Foundations</a><a href="#63-mental-models">6.3 Mental models</a><a href="#64-mechanics">6.4 Mechanics</a><a href="#65-end-to-end-flows">6.5 End-to-end flows</a><a href="#66-failure-modes">6.6 Failure modes</a><a href="#67-trade-offs">6.7 Trade-offs</a><a href="#68-production-reality">6.8 Production reality</a><a href="#69-security">6.9 Security</a><a href="#610-practice">6.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+model
+  schema 1.1
+
+# Lab 12 - Enterprise One customer sharing (AZ-03) and document hierarchy. Illustrative.
+
+type user
+
+type household
+  relations
+    define member: [user]
+
+type account
+  relations
+    define owner: [user]
+    define household: [household]
+    # The owner shares read access with a person or a whole household; adviser grants expire.
+    define delegate: [user, user with not_expired, household#member]
+    define blocked: [user]
+    define viewer: (owner or delegate) but not blocked
+    define can_view_statements: viewer
+    define can_transfer: owner but not blocked
+    define can_share: owner
+
+type statement
+  relations
+    define account: [account]
+    define can_view: can_view_statements from account
+
+type folder
+  relations
+    define parent: [folder]
+    define owner: [user]
+    define editor: [user] or owner or editor from parent
+    define viewer: [user, household#member] or editor or viewer from parent
+
+type document
+  relations
+    define parent: [folder]
+    define viewer: [user] or viewer from parent
+    define editor: [user] or editor from parent
+
+condition not_expired(current_time: timestamp, grant_time: timestamp, grant_duration: duration) {
+  current_time < grant_time + grant_duration
+}

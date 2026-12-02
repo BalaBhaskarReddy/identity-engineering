@@ -1,0 +1,83 @@
+<figure class="ifig" id="fig-ch09-pipeline" aria-labelledby="fig-ch09-pipeline-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.1</div><div class="ifig-title" id="fig-ch09-pipeline-t">Match-on-device: how a fingerprint or face unlocks a passkey without leaving the secure environment</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button>
+      <button class="btn primary" type="button" data-act="play">Play the sign-in</button>
+      <button class="btn" type="button" data-act="next" aria-label="Next step">▶</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 340" role="img" aria-label="A user presents a finger or face to a sensor. Inside a secure environment, features are extracted, compared with an encrypted enrolled template, and if the score passes the threshold the secure environment allows a non-exportable private key to sign the relying party's challenge. The operating system and the relying party receive only a match result flag and a signature, never biometric data."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch09-pipeline .panel { margin-top: 10px; font-size: 14px; min-height: 3.2em; }
+    #fig-ch09-pipeline .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-pipeline"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var boxes = {
+      user: [20, 140, 100, 56, "User", "finger or face"],
+      sensor: [150, 140, 110, 56, "Sensor", "capture + liveness"],
+      extract: [310, 140, 110, 56, "Extract", "features → probe"],
+      tmpl: [450, 52, 120, 50, "Enrolled template", "encrypted, local"],
+      compare: [450, 140, 120, 56, "Compare", "score ≥ threshold?"],
+      key: [600, 140, 110, 56, "Private key", "non-exportable"],
+      os: [760, 140, 120, 56, "OS / browser", "gets flag + sig"],
+      rp: [760, 258, 120, 50, "Relying party", "verifies signature"]
+    };
+    var c = function (k) { var b = boxes[k]; return [b[0] + b[2] / 2, b[1] + b[3] / 2]; };
+    var defs = B.svg("defs", {}), mk = B.svg("marker", { id: "ch09p-arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+    mk.appendChild(B.svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--muted)" })); defs.appendChild(mk); svg.appendChild(defs);
+    svg.appendChild(B.svg("rect", { x: 290, y: 30, width: 440, height: 210, rx: 14, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-dasharray": "6 5" }));
+    svg.appendChild(B.svg("text", { x: 300, y: 50, "font-size": 12.5, "font-weight": 600, fill: "var(--accent)" }, "Secure environment (TEE, Secure Enclave or match-on-sensor)"));
+    svg.appendChild(B.svg("text", { x: 300, y: 230, "font-size": 12, fill: "var(--muted)" }, "Raw images and templates never leave this boundary"));
+    var edges = { a: ["user", "sensor"], b: ["sensor", "extract"], c: ["tmpl", "compare"], d: ["extract", "compare"], e: ["compare", "key"], f: ["key", "os"], g: ["os", "rp"] };
+    var pathEls = {}, boxEls = {};
+    Object.keys(edges).forEach(function (k) {
+      var p = c(edges[k][0]), q = c(edges[k][1]), b1 = boxes[edges[k][0]], b2 = boxes[edges[k][1]], x1, y1, x2, y2;
+      if (Math.abs(p[1] - q[1]) < 5) { x1 = b1[0] + b1[2]; y1 = p[1]; x2 = b2[0]; y2 = q[1]; }
+      else { x1 = p[0]; y1 = p[1] < q[1] ? b1[1] + b1[3] : b1[1]; x2 = q[0]; y2 = p[1] < q[1] ? b2[1] : b2[1] + b2[3]; }
+      pathEls[k] = B.svg("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: "var(--muted)", "stroke-width": 1.8, "marker-end": "url(#ch09p-arr)" });
+      pathEls[k].pts = [[x1, y1], [x2, y2]];
+      svg.appendChild(pathEls[k]);
+    });
+    Object.keys(boxes).forEach(function (k) {
+      var b = boxes[k], g = B.svg("g", {});
+      g.appendChild(B.svg("rect", { x: b[0], y: b[1], width: b[2], height: b[3], rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      g.appendChild(B.svg("text", { x: b[0] + b[2] / 2, y: b[1] + 22, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, b[4]));
+      g.appendChild(B.svg("text", { x: b[0] + b[2] / 2, y: b[1] + 40, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, b[5]));
+      boxEls[k] = g.firstChild; svg.appendChild(g);
+    });
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = [
+      { t: "1 Present", on: ["user", "sensor"], e: "a", d: "The relying party has asked for a WebAuthn assertion with user verification. The authenticator prompts; the user touches the sensor or looks at the camera." },
+      { t: "2 Capture and liveness", on: ["sensor", "extract"], e: "b", d: "The sensor captures a sample and runs presentation attack detection (PAD) to reject photos, masks or artificial fingers. On well-designed devices the sensor path is wired straight into the secure environment, so the main OS cannot read or inject samples." },
+      { t: "3 Feature extraction", on: ["extract"], e: null, d: "The sample is reduced to a feature vector (the probe). The raw image is discarded. Features are not a picture, but they are still sensitive personal data and must stay inside the boundary." },
+      { t: "4 Compare", on: ["tmpl", "compare", "extract"], e: "c", d: "The probe is compared with the enrolled template, which is stored encrypted under a key held by the secure environment. The comparator outputs a similarity score; the decision is score ≥ threshold. Figure 9.2 shows how the threshold trades false matches against false non-matches." },
+      { t: "5 Decide and count", on: ["compare", "key"], e: "e", d: "On a match, the secure environment authorises one use of the private key and resets the failure counter. On repeated failures it locks biometrics and requires the PIN or passcode, which bounds an attacker's guesses." },
+      { t: "6 Sign", on: ["key", "os"], e: "f", d: "The non-exportable key signs authenticatorData ‖ hash(clientDataJSON) with the UV flag set. Only the signature and flags leave the secure environment." },
+      { t: "7 Verify", on: ["os", "rp"], e: "g", d: "The relying party verifies the signature with the stored public key and sees UV=1. It never receives a fingerprint, face or template; it learns only that the authenticator verified its user locally." }
+    ];
+    function render(i) {
+      var s = S[i];
+      Object.keys(boxEls).forEach(function (k) { var on = s.on.indexOf(k) >= 0; boxEls[k].setAttribute("stroke", on ? "var(--accent)" : "var(--rule)"); boxEls[k].setAttribute("stroke-width", on ? 2.6 : 1.5); });
+      Object.keys(pathEls).forEach(function (k) { var on = k === s.e || (i === 3 && k === "d"); pathEls[k].setAttribute("stroke", on ? "var(--accent)" : "var(--muted)"); pathEls[k].setAttribute("stroke-opacity", on ? 1 : 0.35); });
+      panel.innerHTML = "<span class='k'>" + s.t + "</span>" + s.d;
+      if (s.e) B.travel(dot, pathEls[s.e].pts, 1000); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper = new B.Stepper(S.length, render, 3400), playBtn = root.querySelector("[data-act=play]");
+    function stopUi() { stepper.stop(); playBtn.textContent = "Play the sign-in"; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    panel.innerHTML = "<span class='k'>At rest</span>Biometric matching happens on the device, inside a secure environment; the biometric only <em>unlocks</em> a key. Press <strong>Play the sign-in</strong> to follow one passkey sign-in.";
+  })();
+  </script>
+</figure>

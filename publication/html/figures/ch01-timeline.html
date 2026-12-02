@@ -1,0 +1,85 @@
+<figure class="ifig" id="fig-ch01-timeline" aria-labelledby="fig-ch01-timeline-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 1.2</div><div class="ifig-title" id="fig-ch01-timeline-t">Five overlapping stages of digital identity, 1960–2026</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="prev" aria-label="Previous milestone">◀</button>
+      <button class="btn primary" type="button" data-act="play">Play the timeline</button>
+      <button class="btn" type="button" data-act="next" aria-label="Next milestone">▶</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 960 300" role="img" aria-label="Timeline of identity milestones in five stages: host-based, network-based, web federation and passwordless, cloud-native, and agentic. Each stage layered on the previous one rather than replacing it."></svg>
+    <div class="panel" aria-live="polite"></div>
+    <div class="note">Select any dot, or use the arrow buttons. Dates and sources are given in Sections 1.1.4.1–1.1.4.5; Zero Trust milestones are in Section 1.3.5.1 and post-quantum milestones in Section 1.1.5.</div>
+  </div>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch01-timeline"), svg = root.querySelector("svg"), panel = root.querySelector(".panel"), B = window.Book;
+    var lanes = ["Host-based", "Network-based", "Web federation and passwordless", "Cloud-native", "Agentic"];
+    var M = [
+      [1961, 0, "Login passwords on MIT CTSS", "Several users shared one machine; passwords protected private files and fair shares of computing time. They began as an accounting control as much as a security one.", "1.4.1", "Early 1960s"],
+      [1979, 0, "Salted, deliberately slow Unix password hashing", "Morris and Thompson introduce the two ideas every password store still uses: a slow one-way function and a random per-password salt.", "6"],
+      [1983, 1, "MIT Project Athena begins", "The campus distributed-computing project that produced Kerberos.", "18"],
+      [1988, 1, "X.500 and X.509 published; Kerberos v4 described", "Directories and certificates get international standards; Kerberos introduces time-limited tickets issued by a trusted third party.", "18, 31"],
+      [1993, 1, "Kerberos v5 (RFC 1510), LDAP (RFC 1487)", "Network authentication and directory access protocols; Kerberos v5 still underpins enterprise Windows domains.", "18"],
+      [1997, 1, "RADIUS (RFC 2058, then RFC 2865 in 2000); Active Directory ships (2000)", "Authentication, authorization and accounting for network access; Windows 2000 combines an LDAP directory, Kerberos and group-based authorization.", "18, 44", "1997–2000"],
+      [2002, 2, "SAML 1.0, then SAML 2.0 (OASIS Standard, 2005)", "Signed assertions let one organization rely on another's authentication: federation and cross-domain single sign-on.", "12", "2002–2005"],
+      [2010, 3, "AWS IAM (preview 2010, GA 2011) and temporary credentials", "Infrastructure becomes an API. Every call needs an identity and a policy, and long-lived access keys begin to leak.", "33", "2010–2011"],
+      [2012, 2, "OAuth 2.0 (RFC 6749)", "Delegated access with access tokens. An authorization framework: it does not by itself authenticate the user to the client.", "13"],
+      [2014, 2, "OpenID Connect Core 1.0 final", "The ID token adds a standard authentication result on top of OAuth 2.0.", "16"],
+      [2019, 2, "WebAuthn Level 1 (W3C Recommendation)", "Origin-bound public-key credentials make phishing-resistant login a web standard.", "8"],
+      [2019, 3, "IAM Roles for Service Accounts on EKS", "Pods exchange audience-bound service-account tokens for temporary AWS credentials.", "33"],
+      [2022, 2, "Passkeys commitment by major platforms", "Multi-device FIDO credentials become mainstream; account recovery becomes the new weak link.", "8, 11"],
+      [2022, 3, "SPIFFE and SPIRE graduate in CNCF", "Attested, short-lived workload identities become an established cloud-native practice.", "32"],
+      [2023, 3, "EKS Pod Identity", "A simpler pod-to-AWS credential exchange on EKS.", "33"],
+      [2025, 2, "NIST SP 800-63-4 final", "Updated assurance model: syncable authenticators permitted up to AAL2 but not AAL3; salted, costly password hashing still required.", "5, 6"],
+      [2025, 2, "Shared Signals, CAEP and RISC final", "Open standards for sending session-revocation and account-risk events across organizations.", "40A"],
+      [2026, 2, "WebAuthn Level 3 (W3C Recommendation)", "Level 3 of the Web Authentication standard becomes a W3C Recommendation.", "8"],
+      [2026, 4, "MCP revision 2026-07-28", "A widely used agent-to-tool protocol, OAuth-authorized since 2025, becomes stateless and refines its authorization. A protocol revision, not a standards-body specification.", "52A"]
+    ];
+    var X0 = 245, X1 = 940, Y0 = 1958, Y1 = 2028;
+    function x(y) { return X0 + (y - Y0) / (Y1 - Y0) * (X1 - X0); }
+    function laneY(l) { return 34 + l * 48; }
+    lanes.forEach(function (name, l) {
+      svg.appendChild(B.svg("line", { x1: X0, x2: X1, y1: laneY(l), y2: laneY(l), stroke: "currentColor", "stroke-opacity": 0.18, "stroke-width": 8, "stroke-linecap": "round" }));
+      svg.appendChild(B.svg("text", { x: 0, y: laneY(l) + 4, "font-size": 13, fill: "currentColor" }, name));
+    });
+    for (var d = 1960; d <= 2020; d += 10) {
+      svg.appendChild(B.svg("line", { x1: x(d), x2: x(d), y1: 262, y2: 270, stroke: "currentColor", "stroke-opacity": 0.5 }));
+      svg.appendChild(B.svg("text", { x: x(d), y: 288, "font-size": 12, "text-anchor": "middle", fill: "currentColor", "fill-opacity": 0.7 }, String(d)));
+    }
+    svg.appendChild(B.svg("line", { x1: X0, x2: X1, y1: 262, y2: 262, stroke: "currentColor", "stroke-opacity": 0.35 }));
+    var cursor = B.svg("line", { y1: 14, y2: 262, stroke: "var(--accent)", "stroke-width": 1.5, "stroke-dasharray": "4 4", style: "transition: all 0.5s ease" });
+    svg.appendChild(cursor);
+    var seen = {}, dots = M.map(function (m, i) {
+      var key = m[0] + ":" + m[1]; seen[key] = (seen[key] || 0) + 1;
+      var cx = x(m[0]) + (seen[key] - 1) * 12;
+      var c = B.svg("circle", { cx: cx, cy: laneY(m[1]), r: 6, tabindex: 0, role: "button", "aria-label": (m[5] || m[0]) + ": " + m[2],
+        style: "cursor:pointer; fill: var(--surface); stroke: var(--accent); stroke-width: 2; transition: r 0.3s ease" });
+      c.addEventListener("click", function () { stepper.stop(); playBtn.textContent = "Play the timeline"; stepper.go(i); });
+      c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.dispatchEvent(new Event("click")); } });
+      svg.appendChild(c); c._cx = cx; return c;
+    });
+    function render(i) {
+      dots.forEach(function (c, k) {
+        c.setAttribute("r", k === i ? 10 : 6);
+        c.style.fill = k === i ? "var(--accent)" : (k < i ? "var(--accent-soft)" : "var(--surface)");
+      });
+      cursor.setAttribute("x1", dots[i]._cx); cursor.setAttribute("x2", dots[i]._cx);
+      var m = M[i];
+      panel.innerHTML = "<span class='k'>" + (m[5] || m[0]) + " · " + lanes[m[1]] + "</span><strong>" + m[2] + "</strong><br>" + m[3] +
+        " <span style='color:var(--muted)'>— Chapter " + m[4] + "</span>";
+    }
+    var stepper = new B.Stepper(M.length, render, 2200), playBtn = root.querySelector("[data-act=play]");
+    root.querySelector("[data-act=next]").onclick = function () { stepper.stop(); playBtn.textContent = "Play the timeline"; stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stepper.stop(); playBtn.textContent = "Play the timeline"; stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stepper.stop(); playBtn.textContent = "Play the timeline"; return; }
+      if (stepper.i === M.length - 1) stepper.go(0);
+      playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    stepper.go(0);
+  })();
+  </script>
+</figure>

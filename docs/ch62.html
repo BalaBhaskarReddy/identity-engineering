@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 62 — Enterprise Identity Governance and Architecture Maturity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html" aria-current="page"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XII · Standards, Governance and the Future</div><h1>Chapter 62 — Enterprise Identity Governance and Architecture Maturity</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>An identity architecture is not finished when it is built. Without governance it decays: identities lose their owners, entitlements accumulate, decisions are made in meetings and forgotten, exceptions become permanent, and nobody can say whether the architecture is getting better or worse. Chapter 42 covered <em>access</em> governance — who should hold which entitlement. This chapter covers the governance of the identity <em>architecture itself</em>: who decides what, how decisions are reviewed and recorded, how ownership is assigned for every kind of identity, how debt is tracked, and how maturity and progress are measured.</p>
+<p>It describes Enterprise One's governance operating model and responsible, accountable, consulted, informed (RACI), its architecture review board and ADR practice, the identity debt register, the maturity models in use — the CISA Zero Trust Maturity Model as published and a maturity model that is this book's own — the key performance and risk indicators, and an honest self-assessment of Enterprise One against them.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Distinguish governance of the identity architecture from identity governance and administration (IGA).</li>
+<li>Design an identity governance operating model with a RACI that gives every decision and every identity an owner.</li>
+<li>Run an architecture review board and an ADR practice that record decisions a successor can challenge.</li>
+<li>Identify, register and pay down identity debt.</li>
+<li>Use published maturity models accurately, and build and apply an evidence-based maturity model.</li>
+<li>Define identity KPIs and KRIs that measure outcomes rather than activity.</li>
+</ol>
+<h2 id="621-why">62.1 Why</h2>
+<h3 id="6211-the-problem-architecture-decays-without-owners">62.1.1 The problem: architecture decays without owners</h3>
+<p>Every part of this book ends with a design that works on the day it is described. Five years later, the same design is weaker unless someone has kept it true. The workforce IdP gains a legacy authentication exception for one application, and the exception outlives the application. A service account created for a migration is still active three migrations later. A team builds an API outside the platform because the paved road was slow that month (Chapter 57). A decision to accept a risk is made in a meeting and nobody can later find who made it or why. None of these is a technical failure; each is a governance failure, and identity incidents repeatedly trace back to them.</p>
+<h3 id="6212-what-came-before-and-its-limits">62.1.2 What came before, and its limits</h3>
+<p><strong>Identity as a project.</strong> Many organisations treated identity as a series of projects — a directory consolidation, an SSO rollout, an IGA implementation — each closed when delivered. Projects end; identity does not, and nobody owned the result.</p>
+<p><strong>Compliance-driven governance.</strong> The next generation was governed by audit findings: access reviews because the auditor asked, privileged access management because a regulation named it. This produced controls with evidence and no architecture: the access review ran, but nobody asked why ten thousand entitlements needed reviewing.</p>
+<p><strong>Maturity models as targets.</strong> Capability maturity models brought a vocabulary of levels. Applied badly, they became scores to raise for a board slide, with levels claimed rather than evidenced and organisations compared on numbers that measure different things.</p>
+<p>The governance described here keeps what each predecessor got right — the project's delivery discipline, compliance's evidence, maturity models' vocabulary — and adds ownership of the architecture as a product (Chapter 57), recorded decisions, and measurement of outcomes.</p>
+<h3 id="6213-problems-being-solved">62.1.3 Problems being solved</h3>
+<ul>
+<li>Every identity, human or not, has an accountable owner, and orphans are found.</li>
+<li>Every significant architecture decision has a record, an owner and a review date.</li>
+<li>Exceptions to the paved road are visible, owned and time-limited.</li>
+<li>Debt is registered and paid down deliberately.</li>
+<li>Progress is measured by outcomes (how fast a leaver loses access) rather than by activity (how many reviews were sent).</li>
+</ul>
+<h2 id="622-foundations">62.2 Foundations</h2>
+<h3 id="6221-where-this-sits">62.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch62-where" aria-labelledby="fig-ch62-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 62.0</div><div class="ifig-title" id="fig-ch62-where-t">Where identity governance, ownership and maturity measurement act on the enterprise identity platform</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="Where identity governance, ownership and maturity measurement act on the enterprise identity platform. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: MCP gateway (C-34); Workforce IdP (C-01); Customer IdP / AS (C-03); Federation broker (C-06); M2M auth server (C-07); Policy admin (C-14); Policy decision (C-15); HR system (C-12); IGA / CIEM (C-11); SCIM services (C-37); PAM (C-13); SPIRE (C-22); HSM / KMS (C-26); Logging pipeline (C-38); SIEM / ITDR (C-29); Shared Signals (C-30); Agent runtime (C-35)."><defs><marker id="ch62-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch62-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g hl" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g hl" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g hl" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g hl" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g hl" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch62-where-a)"/></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch62-where-a)"/></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch62-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch62-where-a)"/></g><g class="gf-e solid hl" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch62-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch62-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine hl" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>MCP gateway</td><td>C-34</td><td>PEP for agent tool calls.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO.</td><td></td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer sign-in, tokens.</td><td></td></tr><tr><td>Federation broker</td><td>C-06</td><td>Partner federation.</td><td></td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Client credentials.</td><td></td></tr><tr><td>Policy admin</td><td>C-14</td><td>Policy as code, signed bundles. In this chapter: Policy administration: the ADR and review trail for authorization changes lives beside the policy repository.</td><td>→ C-15</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas, AuthZEN.</td><td>← C-14</td></tr><tr><td>HR system</td><td>C-12</td><td>Source of truth for workers.</td><td>→ C-11</td></tr><tr><td>IGA / CIEM</td><td>C-11</td><td>Joiner-mover-leaver, certification. In this chapter: Owner of human and non-human entitlement governance; source of most KPIs on certification and orphan accounts.</td><td>← C-12; → C-37</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Provisioning.</td><td>← C-11</td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation.</td><td></td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload SVIDs.</td><td></td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody.</td><td>→ C-25</td></tr><tr><td>Logging pipeline</td><td>C-38</td><td>Identity telemetry. In this chapter: KPIs are queries over the same telemetry used for evidence (Chapter 55).</td><td>→ C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detection and response.</td><td>← C-38; → C-30</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>CAEP and RISC events.</td><td>← C-29</td></tr><tr><td>Agent runtime</td><td>C-35</td><td>Agent principals and their telemetry. In this chapter: Agents need owners, sponsors and retirement dates like any other identity (AP-11).</td><td></td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch62-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles. In this chapter: Policy administration: the ADR and review trail for authorization changes lives beside the policy repository."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification. In this chapter: Owner of human and non-human entitlement governance; source of most KPIs on certification and orphan accounts."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry. In this chapter: KPIs are queries over the same telemetry used for evidence (Chapter 55)."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry. In this chapter: Agents need owners, sponsors and retirement dates like any other identity (AP-11)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch62-where-a", "markerHl": "ch62-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 62.0 — Where identity governance, ownership and maturity measurement act on the enterprise identity platform (CD-8).</em></p>
+<p>Governance acts on CD-8 in three ways. <strong>Ownership</strong> flows from the authoritative sources: the HR system C-12 makes the line manager the owner of a workforce identity, and IGA C-11 records owners for entitlements, service accounts and — through the service catalogue (LF-06) and the agent registry (LF-10) — for workloads in SPIRE C-22 and agents in C-35 (Chapters 29, 41, 52). <strong>Decisions</strong> flow through the policy and administration planes: changes to authorization go through the policy repository C-14 into the decision service C-15 (Chapter 25); changes to identity providers C-01, C-03, C-06 and C-07, to privileged access C-13 (TB-8) and to the agent gateway C-34 (TB-10) pass the architecture review board described in Section 62.4.4. <strong>Measurement</strong> flows from telemetry: the logging pipeline C-38, SIEM/identity threat detection and response (ITDR) C-29 and the Shared Signals hub C-30 produce the records from which every key performance indicator (KPI) in Section 62.4.7 is computed, the same records Chapter 55 uses as evidence. Key custody C-26 appears because the most consequential ownership question in identity — who owns each signing key and its rotation — is a governance question (Section 62.10.3).</p>
+<h3 id="6222-before-you-read">62.2.2 Before you read</h3>
+<p>This chapter builds on Chapter 42 (IGA), Chapter 57 (the platform as a product and its teams), Chapter 60 (operational maturity, Table 60.3) and Chapter 61 (standards and the control mapping). Appendix C holds the ADR template and index referred to throughout.</p>
+<h3 id="6223-key-terms">62.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity architecture governance</td>
+<td>The decision rights, processes and records by which the identity architecture is changed and kept true.</td>
+</tr>
+<tr>
+<td>IGA</td>
+<td>Identity governance and administration: governance of <em>access</em> (requests, certification, SoD; Chapter 42).</td>
+</tr>
+<tr>
+<td>Operating model</td>
+<td>Who does what: bodies, teams, roles, cadences and escalation.</td>
+</tr>
+<tr>
+<td>RACI</td>
+<td>Responsible, Accountable, Consulted, Informed — one Accountable per activity.</td>
+</tr>
+<tr>
+<td>Architecture review board (ARB)</td>
+<td>The body that reviews significant identity architecture changes and accepts ADRs.</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>Architecture decision record (Appendix C).</td>
+</tr>
+<tr>
+<td>Identity debt</td>
+<td>Deferred work in the identity architecture whose cost grows while it is deferred (exceptions, legacy protocols, unowned identities, unrecorded decisions).</td>
+</tr>
+<tr>
+<td>Maturity model</td>
+<td>Ordered levels of capability with observable criteria.</td>
+</tr>
+<tr>
+<td>KPI / key risk indicator (KRI)</td>
+<td>Key performance indicator (progress towards an objective) / key risk indicator (early warning of exposure).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.1 — Governance and maturity terms.</em></p>
+<h2 id="623-mental-models">62.3 Mental models</h2>
+<h3 id="6231-governance-decides-who-decides">62.3.1 Governance decides who decides</h3>
+<p>Governance is not the decisions themselves; it is the allocation of decision rights and the records that show they were used. A good operating model makes most decisions boring — taken by the platform team that owns the capability, inside the guard-rails — and makes a few decisions deliberate.</p>
+<p><strong>Rule:</strong> for every identity decision, one role is accountable, and the record shows who decided.</p>
+<h3 id="6232-an-identity-without-an-owner-is-debt">62.3.2 An identity without an owner is debt</h3>
+<p>Every identity — employee, contractor, partner user, service account, workload, agent, signing key — needs an owner who can say why it exists and when it should stop existing. Orphans are where attackers hide (OWASP's Non-Human Identities Top 10 lists improper offboarding first).</p>
+<p><strong>Rule:</strong> no identity is created without an owner and an end condition.</p>
+<h3 id="6233-a-decision-not-recorded-is-a-decision-that-will-be-made-again">62.3.3 A decision not recorded is a decision that will be made again</h3>
+<p>Unrecorded decisions are re-argued, reversed by accident, or followed without anyone knowing the conditions under which they were sound. An ADR is short, but it preserves the requirement, the options rejected and the consequences accepted.</p>
+<p><strong>Rule:</strong> record significant decisions as ADRs, with the conditions that would reopen them.</p>
+<h3 id="6234-maturity-is-per-capability-and-must-be-evidenced">62.3.4 Maturity is per capability and must be evidenced</h3>
+<p>An organisation is not "level 3". Its workforce authentication may be optimised while its agent governance is ad hoc. A level is a claim; it is worth only the evidence behind it.</p>
+<p><strong>Rule:</strong> assess maturity per dimension, and record the evidence for every level claimed.</p>
+<h3 id="6235-measure-outcomes-and-expect-gaming">62.3.5 Measure outcomes, and expect gaming</h3>
+<p>Activity metrics (reviews sent, trainings completed) are easy to raise without reducing risk. Outcome metrics (leaver revocation time, standing privileged accounts) are harder to game but can still be — any measure that becomes a target changes behaviour.</p>
+<p><strong>Rule:</strong> prefer outcome KPIs, pair each with a counter-metric, and review them for gaming.</p>
+<h2 id="624-mechanics">62.4 Mechanics</h2>
+<h3 id="6241-the-governance-operating-model">62.4.1 The governance operating model</h3>
+<p>Enterprise One governs identity through four bodies and the platform teams of Chapter 57.</p>
+<ul>
+<li><strong>Identity steering group</strong> (quarterly). Chaired by the chief information security officer (CISO) with the chief information officer (CIO), the heads of payments and lending, compliance, internal audit (as observer) and the identity architecture lead. Sets objectives, accepts residual risk above the platform teams' authority, approves the roadmap (Chapter 64) and receives KPI and maturity reports.</li>
+<li><strong>Architecture review board — identity</strong> (fortnightly, plus on demand). Chaired by the identity architecture lead; members from each platform team, security architecture, security operations, and compliance as consulted. Reviews changes that meet the triggers of Section 62.4.4 and accepts or rejects ADRs.</li>
+<li><strong>Policy council</strong> (monthly). Owners of authorization policy domains (payments, lending, customer data, workforce applications) agree on shared policy conventions, review high-risk policy changes and own the policy test suites (Chapters 25–27).</li>
+<li><strong>Access governance forum</strong> (monthly). Run by the governance platform team with application and role owners: certification outcomes, SoD conflicts, role design (Chapter 42).</li>
+<li><strong>Platform teams</strong> (continuous). Access; Authorization and enforcement; Workload identity and custody; Identity governance and detection (Section 57.8.1). Each owns its capabilities' objectives, on-call and change.</li>
+</ul>
+<p>The model is federated in delivery and central in decision rights: product teams build on the platform, platform teams own capabilities, the ARB owns cross-cutting decisions, and the steering group owns risk acceptance.</p>
+<h3 id="6242-ownership-and-the-raci">62.4.2 Ownership and the RACI</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Steering group</th>
+<th>ARB / identity architecture</th>
+<th>Platform team (owning)</th>
+<th>Application or product owner</th>
+<th>HR</th>
+<th>Compliance / GRC</th>
+<th>Security operations</th>
+<th>Internal audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity strategy and roadmap</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Significant architecture decision (ADR)</td>
+<td>I</td>
+<td><strong>A</strong> / R</td>
+<td>R</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Standards and regulatory watch (Chapter 61)</td>
+<td>I</td>
+<td><strong>A</strong> / R</td>
+<td>C</td>
+<td>I</td>
+<td>—</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Workforce identity lifecycle (LF-01…LF-03)</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+<td><strong>A</strong> (source)</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Entitlement definition and role ownership (AZ-04)</td>
+<td>—</td>
+<td>C</td>
+<td>R (C-11)</td>
+<td><strong>A</strong></td>
+<td>—</td>
+<td>C</td>
+<td>—</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Access certification</td>
+<td>I</td>
+<td>—</td>
+<td>R (C-11)</td>
+<td><strong>A</strong> (reviewers)</td>
+<td>—</td>
+<td>C</td>
+<td>—</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Authorization policy for a domain (C-14, C-15)</td>
+<td>—</td>
+<td>C</td>
+<td>R</td>
+<td><strong>A</strong> (domain owner)</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Workload and service-account ownership (LF-06)</td>
+<td>—</td>
+<td>C</td>
+<td>R (C-22, C-23)</td>
+<td><strong>A</strong></td>
+<td>—</td>
+<td>—</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Agent registration and delegation scope (LF-10, AZ-09)</td>
+<td>I</td>
+<td>C</td>
+<td>R (C-34, C-17)</td>
+<td><strong>A</strong> (agent owner)</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Privileged access policy (AZ-08, TB-8)</td>
+<td>I</td>
+<td>C</td>
+<td>R (C-13)</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Signing-key custody and rotation (LF-09, TB-9)</td>
+<td>I</td>
+<td>C</td>
+<td><strong>A</strong> / R (custody team)</td>
+<td>I</td>
+<td>—</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Identity incident response (Chapter 56)</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>I</td>
+</tr>
+<tr>
+<td>Evidence for audits (Chapter 55)</td>
+<td>—</td>
+<td>I</td>
+<td>R</td>
+<td>R</td>
+<td>—</td>
+<td><strong>A</strong></td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>KPI and maturity reporting</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>R</td>
+<td>I</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Risk acceptance above team authority</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.2 — Identity governance RACI at Enterprise One (A = accountable, R = responsible, C = consulted, I = informed).</em></p>
+<p>Two rules make the RACI work. Every activity has exactly one A. And every identity type has an ownership rule enforced by the system that creates it: the HR record names the manager (C-12); a service account cannot be created in C-11 without an owner and an expiry review; a workload cannot receive an SPIFFE Verifiable Identity Document (SVID) without a service-catalogue entry with an owner (LF-06); an agent cannot be registered without a human owner, a sponsoring team and a retirement date (LF-10; AP-11). When an owner leaves, the mover/leaver process of Chapter 41 reassigns their identities and entitlements to the successor named by HR; unassigned items become debt (Section 62.4.5) within one day.</p>
+<h3 id="6243-control-frameworks-and-risk-management">62.4.3 Control frameworks and risk management</h3>
+<p>Chapter 61 maps regulatory obligations to one set of identity controls. Governance adds the risk view: Enterprise One's identity risk register starts from the baseline risks R-01…R-12 (Appendix A, §11), each with an owner, the controls that mitigate it, the KRIs that warn of it (Section 62.4.7) and the residual rating accepted by the steering group. Chapter 64 consolidates the final threat model behind the register. Risk acceptance is explicit: a platform team may accept a low residual risk within its capability; the ARB may accept a medium one with an ADR; only the steering group accepts high residual risk, for a stated period. Every acceptance has an expiry date.</p>
+<h3 id="6244-architecture-review-and-the-adr-practice">62.4.4 Architecture review and the ADR practice</h3>
+<p><strong>Triggers.</strong> A change goes to the ARB when it does any of the following: creates or removes an identity plane, IdP, authorization server or trust anchor; creates a trust relationship across a boundary (TB-0…TB-10), such as a new partner federation type or a new cloud federation; introduces a new credential or authenticator type; changes a fail mode (AP-07) of an enforcement point; grants agents a new class of action (TB-10); depends on a draft specification in a critical path (Chapter 61); or departs from the paved road for more than 30 days. Everything else is a standard change owned by the platform team.</p>
+<p><strong>Review.</strong> The proposer brings a short design note that answers the same questions this book asks of every chapter: where the change sits on the canonical diagrams; which flows it touches, with a complete walkthrough and one failure branch; the fail modes; the threat model delta; the evidence it will emit; and when <em>not</em> to use it. The ARB checks the answers, not the format.</p>
+<p><strong>Record.</strong> Accepted decisions become ADRs using the template of Appendix C, numbered once and never reused, with status Proposed, Accepted, Superseded or Deprecated. An ADR names the conditions that would reopen it.</p>
+<p><strong>The state of Enterprise One's ADR register (December 2026).</strong> The index lists 22 ADRs, and none is Planned. Twenty-one are Accepted: the five that form the blueprint's spine (ADR-003 workload identity foundation, ADR-004 separate identity planes, ADR-010 cloud identity across accounts and clouds, ADR-019 CIAM multi-Region topology, ADR-020 post-quantum sequencing), the two baseline decisions of the reference architecture (ADR-001 Keycloak as reference IdP, ADR-002 OIDC as default federation protocol), and fourteen that document decisions built on the spine. One is Accepted in part, with a Proposed remainder: ADR-011 (the partner broker is decided; OpenID Federation for the bilaterally onboarded partners is not). Until November 2026, fifteen of these decisions had been made — for example JWT versus opaque tokens per API class in Table 45.5 (ADR-005) and sidecar versus ambient mesh in Table 36.3 (ADR-012) — but lived only in decision tables inside design documents, and one of them (signing-key custody, ADR-022) was described differently in two of those documents. That was <em>decision debt</em>: the choice is made but its requirements, rejected options and reopening conditions are not recorded where a successor will look, and copies drift apart. A backfill exercise in November 2026 wrote the fifteen as short-form ADRs and settled the custody question, which paid most of the debt down. What remains is smaller: the open part of ADR-011, and reopening conditions that the short-form ADRs do not yet name. Section 62.4.9 still counts it against Enterprise One's maturity, and Chapter 64's roadmap pays it down first.</p>
+<h3 id="6245-identity-debt">62.4.5 Identity debt</h3>
+<p>Identity debt is any deferral whose cost grows. Enterprise One's register classifies it so that the interest can be estimated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Enterprise One examples (December 2026)</th>
+<th>Interest (why it grows)</th>
+<th>Paid down by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision debt</td>
+<td>Open part of ADR-011; reopening conditions not yet named in the fifteen backfilled ADRs (Section 62.4.4)</td>
+<td>Decisions re-argued; conditions forgotten</td>
+<td>Deciding the open parts; adding reopening conditions at each ADR's review</td>
+</tr>
+<tr>
+<td>Protocol debt</td>
+<td>SAML applications not yet moved to OIDC (ADR-002); Kerberos-only applications behind C-19 (Chapter 44); Halden's AD FS until its migration completes (Chapter 60)</td>
+<td>Each legacy protocol keeps its attack class (Golden SAML, Kerberoasting) alive</td>
+<td>Migration waves with parity tests (Chapter 60)</td>
+</tr>
+<tr>
+<td>Credential debt</td>
+<td>Customer password-plus-OTP fallback beside passkeys (AF-04); remaining static secrets outside workload identity (AP-04)</td>
+<td>Phishable and leakable credentials remain targets (R-02, R-06)</td>
+<td>Passkey adoption campaigns; workload-identity migration (Chapters 8, 33)</td>
+</tr>
+<tr>
+<td>Ownership debt</td>
+<td>Service accounts and entitlements whose owners left; agents without retirement dates</td>
+<td>Orphans accumulate privilege unseen (R-11)</td>
+<td>Reassignment on leave; quarterly orphan sweeps (Chapter 41)</td>
+</tr>
+<tr>
+<td>Entitlement debt</td>
+<td>Roles mined but not owned; entitlements granted by exception and never certified</td>
+<td>Review fatigue; SoD violations (Chapter 42)</td>
+<td>Role ownership; exception expiry</td>
+</tr>
+<tr>
+<td>Exception debt</td>
+<td>Paved-road exceptions older than 30 days; legacy-authentication exceptions in C-01</td>
+<td>Exceptions become architecture</td>
+<td>Expiry enforced by the ARB</td>
+</tr>
+<tr>
+<td>Cryptographic debt</td>
+<td>Quantum-vulnerable signatures on long-lived trust anchors (Chapter 60A)</td>
+<td>Deadlines fixed by others (NIST IR 8547) approach</td>
+<td>ADR-020 waves</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.3 — Identity debt classes, with Enterprise One examples.</em></p>
+<p>The register is reviewed monthly by the ARB. Each item has an owner, an estimate of the interest (incidents, audit findings, operational toil it causes), and a target date. The steering group sees the total by class each quarter, not the items.</p>
+<h3 id="6246-maturity-models-what-they-measure-and-the-books-own">62.4.6 Maturity models: what they measure, and the book's own</h3>
+<p><strong>CISA Zero Trust Maturity Model, version 2.0</strong> (April 2023). The CISA model organises Zero Trust into five pillars — Identity, Devices, Networks, Applications and Workloads, and Data — with three cross-cutting capabilities: Visibility and Analytics, Automation and Orchestration, and Governance. Version 2.0 added an <em>Initial</em> stage, so each function is described at four stages: Traditional, Initial, Advanced and Optimal. The Identity pillar's functions are Authentication, Identity Stores, Risk Assessments and Access Management, with the three cross-cutting capabilities also described for identity. For Authentication, for example, the model describes Initial as MFA that may include passwords as one factor, Advanced as beginning to authenticate all identities with phishing-resistant MFA (including initial passwordless MFA via FIDO2 or Personal Identity Verification (PIV) cards), and Optimal as continuously validating identity with phishing-resistant MFA, not only when access is first granted. The model was written for US federal agencies; it is a useful external reference for any organisation, but it is not a certification and its stages are not a compliance target outside the federal context.</p>
+<p><strong>NIST Cybersecurity Framework 2.0 Tiers.</strong> CSF 2.0 defines four Tiers — Partial, Risk Informed, Repeatable and Adaptive — that describe how rigorous an organisation's cybersecurity risk governance and management practices are. NIST describes the Tiers as a progression from informal, ad hoc responses to agile, risk-informed and continuously improving approaches, and encourages progression to higher Tiers when risks or mandates are greater; it does not present them as a scoring scheme. Enterprise One uses them to describe its risk governance to the board, not to score identity capabilities.</p>
+<p><strong>Chapter 37</strong> covers the DoD Zero Trust Strategy's capabilities and activities; <strong>Chapter 60</strong> (Table 60.3) gives an operations maturity scale for the identity platform.</p>
+<p><strong>The book's own identity architecture maturity model.</strong> The models above either cover Zero Trust as a whole or one aspect of identity. To assess an identity architecture end to end, this book defines its own model: ten dimensions, five levels named as in Table 60.3, and observable evidence for each level. <em>It is this book's construction, not a published standard</em>, and it is calibrated against the designs of earlier chapters rather than against industry surveys.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>1 Ad hoc</th>
+<th>2 Managed</th>
+<th>3 Defined</th>
+<th>4 Measured</th>
+<th>5 Optimising</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 Authentication (Ch 5–11)</td>
+<td>Passwords; MFA where mandated</td>
+<td>MFA for all workforce; SMS/OTP common</td>
+<td>Phishing-resistant for workforce and admins; passkeys offered to customers; recovery designed</td>
+<td>Phishing-resistant coverage and recovery fraud measured per population; fallbacks shrinking</td>
+<td>Phishing-resistant by default for all populations; recovery as strong as sign-in</td>
+</tr>
+<tr>
+<td>D2 Federation and SSO (Ch 12–20)</td>
+<td>Per-application credentials</td>
+<td>SSO for most SaaS</td>
+<td>One OP per plane; broker for partners; profiles at external boundaries</td>
+<td>Coverage and assertion-validation failures measured; partner onboarding time tracked</td>
+<td>Federation as code; automated partner trust (metadata, OpenID Federation where justified)</td>
+</tr>
+<tr>
+<td>D3 Authorization (Ch 21–28, 45)</td>
+<td>In application code</td>
+<td>Roles in IdP groups</td>
+<td>Central PDP with tested policy for high-risk decisions; PEP fail modes documented</td>
+<td>Decision logs analysed; policy coverage measured; broken object-level authorization (BOLA) tests in CI</td>
+<td>Policy as code everywhere justified; continuous verification of policy intent</td>
+</tr>
+<tr>
+<td>D4 Lifecycle and access governance (Ch 19, 41–42)</td>
+<td>Ticket-driven</td>
+<td>HR feed for joiners</td>
+<td>HR-driven JML; certification; SoD rules</td>
+<td>Leaver latency and certification quality measured</td>
+<td>Event-driven lifecycle; certification focused by risk; near-zero orphans</td>
+</tr>
+<tr>
+<td>D5 Privileged access (Ch 43–44)</td>
+<td>Standing admin accounts</td>
+<td>Vaulted credentials</td>
+<td>JIT elevation, AAL3, session recording; tiered AD</td>
+<td>Standing privilege counted; break-glass drills</td>
+<td>Zero standing privilege except break-glass; privileged actions policy-checked</td>
+</tr>
+<tr>
+<td>D6 Machine identity (Ch 29–36)</td>
+<td>Shared secrets in config</td>
+<td>Secrets manager</td>
+<td>Workload identity (SPIFFE, cloud federation) for most services; owners for NHIs</td>
+<td>Long-lived secret count and age measured; rotation automated</td>
+<td>No long-lived workload secrets; non-human identity (NHI) lifecycle event-driven</td>
+</tr>
+<tr>
+<td>D7 Agent identity (Ch 52, 52A)</td>
+<td>Agents use user tokens or service accounts</td>
+<td>Agent inventory</td>
+<td>Agents as principals with delegation via exchange; tool gateway</td>
+<td>Delegations measured (scope, expiry, human approvals); misuse detected</td>
+<td>Delegation bounded and revocable in real time across organisations</td>
+</tr>
+<tr>
+<td>D8 Detection and response (Ch 53–56)</td>
+<td>Logs exist somewhere</td>
+<td>Central logs for IdPs</td>
+<td>Common schema; ITDR detections; identity playbooks</td>
+<td>Detection coverage and mean time to detect and to respond (MTTD/MTTR) measured; drills</td>
+<td>Signals shared and acted on across organisations (Shared Signals Framework (SSF)) automatically</td>
+</tr>
+<tr>
+<td>D9 Operations and resilience (Ch 60)</td>
+<td>As Table 60.3 level 1</td>
+<td>As level 2</td>
+<td>As level 3</td>
+<td>As level 4</td>
+<td>As level 5</td>
+</tr>
+<tr>
+<td>D10 Architecture governance (this chapter, Ch 61)</td>
+<td>Decisions in meetings</td>
+<td>Some ADRs; ad hoc reviews</td>
+<td>ARB with triggers; ADRs for all significant decisions; standards watch; debt register</td>
+<td>KPIs and debt reported quarterly; ADR coverage complete</td>
+<td>Governance metrics drive the roadmap; reopening conditions monitored</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.4 — The book's identity architecture maturity model (the book's own construction; levels named as in Table 60.3).</em></p>
+<h3 id="6247-kpis-and-kris">62.4.7 KPIs and KRIs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Type</th>
+<th>Definition</th>
+<th>Source</th>
+<th>Enterprise One now (illustrative)</th>
+<th>Target (illustrative)</th>
+<th>Counter-metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phishing-resistant workforce sign-ins</td>
+<td>KPI</td>
+<td>Share of interactive workforce sign-ins with a phishing-resistant authenticator</td>
+<td>C-01 logs via C-38</td>
+<td>95% (Halden's 400 users not yet migrated)</td>
+<td>99%</td>
+<td>Help-desk recovery volume</td>
+</tr>
+<tr>
+<td>Customer passkey sign-ins</td>
+<td>KPI</td>
+<td>Share of customer sign-ins using a passkey</td>
+<td>C-03</td>
+<td>38%</td>
+<td>60%</td>
+<td>Recovery requests; abandonment</td>
+</tr>
+<tr>
+<td>Leaver revocation time</td>
+<td>KPI</td>
+<td>p95 time from HR termination to sessions and tokens revoked everywhere (FS-08)</td>
+<td>C-11, C-30, C-29</td>
+<td>11 min</td>
+<td>≤ 15 min (Continuous Access Evaluation Profile (CAEP) receivers ≤ 1 min)</td>
+<td>Accounts disabled in error</td>
+</tr>
+<tr>
+<td>Orphaned identities</td>
+<td>KRI</td>
+<td>Service accounts, workloads and agents without a current owner</td>
+<td>C-11, service catalogue, agent registry</td>
+<td>140</td>
+<td>0 older than 7 days</td>
+<td>Reassignment churn</td>
+</tr>
+<tr>
+<td>Standing privileged accounts</td>
+<td>KRI</td>
+<td>Accounts with standing administrative privilege, excluding break-glass</td>
+<td>C-13, C-02, C-10</td>
+<td>12</td>
+<td>0</td>
+<td>Emergency elevations</td>
+</tr>
+<tr>
+<td>Long-lived workload secrets</td>
+<td>KRI</td>
+<td>Static secrets used by workloads, and their age</td>
+<td>C-27, scanner</td>
+<td>63 (oldest 400 days)</td>
+<td>Decreasing to 0 where an alternative exists</td>
+<td>Rotation failures</td>
+</tr>
+<tr>
+<td>Paved-road coverage</td>
+<td>KPI</td>
+<td>Share of APIs onboarded through the platform (Chapter 57)</td>
+<td>Catalogue, C-18</td>
+<td>94%</td>
+<td>100%</td>
+<td>Onboarding lead time</td>
+</tr>
+<tr>
+<td>API onboarding lead time</td>
+<td>KPI</td>
+<td>Working days from registration to first production call</td>
+<td>Catalogue</td>
+<td>2.5 days</td>
+<td>&lt; 3 days</td>
+<td>Exceptions granted</td>
+</tr>
+<tr>
+<td>Certification quality</td>
+<td>KRI</td>
+<td>Revocation rate and median time per decision in certifications</td>
+<td>C-11</td>
+<td>3% revoked; 4 s per item</td>
+<td>Rubber-stamp alarm below 6 s</td>
+<td>Campaign completion</td>
+</tr>
+<tr>
+<td>Detection coverage</td>
+<td>KPI</td>
+<td>Share of CD-9 attack classes with a tested ITDR detection (Chapter 53)</td>
+<td>C-29</td>
+<td>12 of 14</td>
+<td>14 of 14</td>
+<td>False-positive rate</td>
+</tr>
+<tr>
+<td>Identity MTTD / MTTR</td>
+<td>KPI</td>
+<td>Median time to detect and to contain identity incidents</td>
+<td>Case records</td>
+<td>35 min / 3 h</td>
+<td>15 min / 1 h</td>
+<td>Incidents closed without root cause</td>
+</tr>
+<tr>
+<td>Agent delegations bounded</td>
+<td>KPI</td>
+<td>Share of agent delegations with scope, expiry and named human owner (AP-11)</td>
+<td>C-17, C-34</td>
+<td>100% (pilot)</td>
+<td>100%</td>
+<td>Human approvals per day per approver</td>
+</tr>
+<tr>
+<td>Decision debt</td>
+<td>KRI</td>
+<td>ADRs with an open part; ADRs without reopening conditions</td>
+<td>ADR index</td>
+<td>1; 15</td>
+<td>0; 0</td>
+<td>ADRs written without review</td>
+</tr>
+<tr>
+<td>Standards inventory freshness</td>
+<td>KPI</td>
+<td>Volatile rows checked within cadence (Chapter 61)</td>
+<td>Watch inventory</td>
+<td>100%</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.5 — Identity KPIs and KRIs (values illustrative except decision debt, which is counted from the ADR index).</em></p>
+<p>The counter-metric column is the defence against gaming. A rising phishing-resistant share with rising help-desk recoveries means the recovery path is absorbing the attack (Chapter 11). A falling certification revocation rate with a falling time per item means reviewers are approving without reading.</p>
+<h3 id="6248-audit-readiness">62.4.8 Audit readiness</h3>
+<p>Audit readiness is a by-product of the architecture, not a season. Evidence is a query over sealed records (Chapter 55, Section 55.3.4); the control mapping of Chapter 61 tells an auditor which query answers which clause; the RACI tells them who to interview; the ADR register tells them why a control is designed as it is. Enterprise One measures readiness by one number: the share of mapped controls whose evidence query ran successfully in the last month. Missing evidence is treated as a finding before an auditor finds it (Section 55.3.5).</p>
+<h3 id="6249-enterprise-ones-self-assessment">62.4.9 Enterprise One's self-assessment</h3>
+<p>Figure 62.1 shows Enterprise One's assessment against the book's model in November 2026 and its target for the end of 2028. The evidence for each level is the chapter text cited in Table 62.4; where Enterprise One falls short of a level, the gap is named.</p>
+<figure class="ifig" id="fig-ch62-radar" aria-labelledby="fig-ch62-radar-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 62.1</div><div class="ifig-title" id="fig-ch62-radar-t">Enterprise One against the book&#x27;s identity architecture maturity model: November 2026 and target end-2028</div></div>
+    <div class="controls"><span role="group" aria-label="Series" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 470" role="img" aria-label="A radar chart of ten maturity dimensions from the book&#x27;s own model, levels 1 to 5. Enterprise One&#x27;s November 2026 self-assessment is level 3 in eight dimensions and level 2 in agent identity and architecture governance; the end-2028 target is level 4 in nine dimensions and level 3 for agent identity."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch62-radar .controls, #fig-ch62-radar .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch62-radar .panel { font-size: 13.5px; }
+    #fig-ch62-radar .panel table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+    #fig-ch62-radar .panel td, #fig-ch62-radar .panel th { border-bottom: 1px solid var(--rule); padding: 3px 6px; text-align: left; }
+    #fig-ch62-radar polygon { transition: opacity 0.3s ease; }
+  </style>
+  <script>
+  (function () {
+    var D = {"dims": ["D1 Authentication", "D2 Federation", "D3 Authorization", "D4 Lifecycle", "D5 Privileged", "D6 Machine", "D7 Agents", "D8 Detection", "D9 Operations", "D10 Governance"], "series": [["November 2026", [3, 3, 3, 3, 3, 3, 2, 3, 3, 2], "var(--warn)"], ["Target end-2028", [4, 4, 4, 4, 4, 4, 3, 4, 4, 4], "var(--accent)"]], "levels": ["Ad hoc", "Managed", "Defined", "Measured", "Optimising"]};
+    var root = document.getElementById("fig-ch62-radar"), B = window.Book, svg = root.querySelector("svg"), bar = root.querySelector(".opts"),
+        panel = root.querySelector(".panel"), btns = [], polys = [];
+    var cx = 330, cy = 235, R = 185, n = D.dims.length;
+    function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * v / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    for (var l = 1; l <= 5; l++) {
+      var ring = []; for (var i = 0; i < n; i++) ring.push(pt(i, l).join(","));
+      svg.appendChild(B.svg("polygon", { points: ring.join(" "), fill: "none", stroke: "var(--rule)" }));
+      svg.appendChild(B.svg("text", { x: cx + 4, y: cy - R * l / 5 + 12, "font-size": 10, fill: "var(--muted)" }, String(l)));
+    }
+    D.dims.forEach(function (d, i) {
+      var e = pt(i, 5), t = pt(i, 5.75);
+      svg.appendChild(B.svg("line", { x1: cx, y1: cy, x2: e[0], y2: e[1], stroke: "var(--rule)" }));
+      svg.appendChild(B.svg("text", { x: t[0], y: t[1] + 4, "text-anchor": t[0] < cx - 5 ? "end" : (t[0] > cx + 5 ? "start" : "middle"), "font-size": 12, fill: "var(--ink)" }, d));
+    });
+    D.series.forEach(function (s, k) {
+      var p = s[1].map(function (v, i) { return pt(i, v).join(","); }).join(" ");
+      var poly = B.svg("polygon", { points: p, fill: s[2], "fill-opacity": 0.18, stroke: s[2], "stroke-width": 2.2 });
+      svg.appendChild(poly); polys.push(poly);
+      svg.appendChild(B.svg("rect", { x: 690, y: 60 + 26 * k, width: 16, height: 16, rx: 3, fill: s[2], opacity: 0.8 }));
+      svg.appendChild(B.svg("text", { x: 714, y: 73 + 26 * k, "font-size": 13, fill: "var(--ink)" }, s[0]));
+    });
+    svg.appendChild(B.svg("text", { x: 690, y: 40, "font-size": 12, fill: "var(--muted)" }, "Levels: 1 " + D.levels[0] + " … 5 " + D.levels[4]));
+    function show(k) {
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === k ? "true" : "false"); });
+      polys.forEach(function (p, j) { p.style.opacity = (k === D.series.length || j === k) ? 1 : 0.08; });
+      var cols = k === D.series.length ? D.series : [D.series[k]];
+      var h = "<table><tr><th>Dimension</th>" + cols.map(function (s) { return "<th>" + s[0] + "</th>"; }).join("") + "</tr>";
+      D.dims.forEach(function (d, i) {
+        h += "<tr><td>" + d + "</td>" + cols.map(function (s) { return "<td>" + s[1][i] + " " + D.levels[s[1][i] - 1] + "</td>"; }).join("") + "</tr>";
+      });
+      panel.innerHTML = h + "</table>";
+    }
+    D.series.concat([["Compare"]]).forEach(function (s, k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = s[0];
+      b.onclick = function () { show(k); }; bar.appendChild(b); btns.push(b);
+    });
+    show(D.series.length);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 62.1 — Enterprise One's self-assessment against the book's identity architecture maturity model: November 2026 and target end-2028. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Nov 2026</th>
+<th>Evidence and gap</th>
+<th>Target end-2028</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 Authentication</td>
+<td>3</td>
+<td>Workforce passkeys and AAL3 for admins (Ch 8, 43); gap: Halden users on push MFA until migration; customer OTP fallback</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D2 Federation</td>
+<td>3</td>
+<td>One workforce OP, partner broker, FAPI 2.0 for partner APIs (ADR-004, Ch 20); gap: SAML estate</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D3 Authorization</td>
+<td>3</td>
+<td>Central PDP with tested Cedar/OPA policy for payments (Ch 26–27); gap: coverage of internal applications</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D4 Lifecycle and governance</td>
+<td>3</td>
+<td>HR-driven JML, certification, SoD (Ch 41–42); gap: certification quality measured only since 2026</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D5 Privileged access</td>
+<td>3</td>
+<td>JIT, AAL3, session recording (Ch 43); gap: 12 standing privileged accounts</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D6 Machine identity</td>
+<td>3</td>
+<td>SPIRE and Pod Identity (ADR-003); gap: 63 static workload secrets</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D7 Agent identity</td>
+<td>2</td>
+<td>Registry, exchange and tool gateway in pilot (Ch 52, 52A); gap: not yet for all internal tools</td>
+<td>3</td>
+</tr>
+<tr>
+<td>D8 Detection and response</td>
+<td>3</td>
+<td>OCSF telemetry, ITDR rules, playbooks (Ch 53–56); gap: 12 of 14 attack classes covered</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D9 Operations</td>
+<td>3</td>
+<td>Table 60.3 (level 4 for C-03)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D10 Architecture governance</td>
+<td>2</td>
+<td>ARB and watch exist; gap: fifteen ADRs backfilled in November 2026 without reopening conditions; open part of ADR-011</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Three points about the assessment matter more than the numbers. <strong>It is uneven on purpose</strong>: agent identity is at level 2 because the capability is new, and pushing it to level 4 by 2028 would mean governing a pilot as if it were mature. <strong>The lowest score is governance</strong>: Enterprise One has built well and recorded poorly, which is common in organisations that grew their architecture through projects. <strong>Level 4 everywhere is not the goal</strong>: level 5 in a dimension makes sense only where risk justifies the cost; Enterprise One targets it nowhere before 2028.</p>
+<p>Against the CISA model's Identity pillar, Enterprise One's own reading (not a CISA assessment) is that its workforce authentication meets the model's Advanced description — phishing-resistant MFA for all workforce identities is in place except Halden's — while the Optimal description, continuous validation with phishing-resistant MFA, is reached only for sessions covered by CAEP and the access proxy (Chapter 40).</p>
+<h2 id="625-end-to-end-flows">62.5 End-to-end flows</h2>
+<h3 id="6251-a-partner-agent-asks-for-write-access-a-complete-walkthrough">62.5.1 A partner agent asks for write access: a complete walkthrough</h3>
+<p>A partner merchant platform asks that its agent — a partner-operated agent (Appendix A, §1.2, E1-A7(c)) — be allowed to change payout accounts through <code>settlement-api</code> (Chapter 57, Section 57.5.3), which today permits agents only to read. The walkthrough follows the request through Enterprise One's governance.</p>
+<ol>
+<li><strong>Request (product owner, partner management).</strong> The settlement product owner receives the request with a business case: fewer manual changes, faster settlement. The product owner is Accountable for the API's authorization policy (Table 62.2) and opens a design note.</li>
+<li><strong>Triage (identity architecture).</strong> The change grants agents a new class of action across TB-7 (partner) and TB-10 (agent tools) on a payment-adjacent path whose fail mode is closed (AP-07). It meets two ARB triggers; it is not a standard change.</li>
+<li><strong>Design note (product team with the Authorization and enforcement platform team).</strong> The note places the change on CD-5 and CD-4: partner agent → C-07 (client credentials with agent identifier claims, AF-13) → C-18 (AZ-01) → <code>settlement-api</code> → C-15 (AZ-02, AZ-10 tenant scope). It walks the flow and a failure branch — prompt injection in the partner's agent changing a payout account to an attacker's (AT-14, risk R-10) — and proposes that <code>payout:update</code> from an agent creates a <em>pending</em> change that a partner finance administrator must approve in the partner portal at AAL2 within five minutes, with four-eyes, as Section 57.5.3 already requires for human callers.</li>
+<li><strong>Review (ARB).</strong> Security operations asks for a detection; compliance asks whether the change creates a payment-services obligation (it does not: payout account changes are account administration, and the approval stays with a human); the Access platform team asks how the agent identifier claim is bound to the partner's client. The ARB accepts the design with conditions and records a new ADR (Accepted; the next free number) naming the reopening condition: "any proposal to let partner agents complete payout changes without a human approval".</li>
+<li><strong>Ownership (C-11, partner delegated administration).</strong> The partner's agent receives a new entitlement <code>payout-change-preparer</code>, owned by the partner's administrator under AZ-10 and certified quarterly; Enterprise One's product owner owns the policy; the agent's registration names the partner-side human owner and a retirement date.</li>
+<li><strong>Policy (C-14 → C-15).</strong> The policy change goes through the repository with tests for the new effect (pending, not permit) and for denial when the approval is missing, stale or from the same partner user who configured the agent. The bundle is signed and distributed (Chapter 25).</li>
+<li><strong>Measurement (C-38, C-29).</strong> Two indicators are added to Table 62.5's reporting: pending agent-prepared changes per partner per day, and the share approved without modification (a rubber-stamp alarm). An ITDR rule alerts on agent-prepared changes to accounts first seen in the last 24 hours.</li>
+<li><strong>Risk register.</strong> R-10 (agent privilege escalation) gains this control and these KRIs; its residual rating is reviewed by the ARB and reported to the steering group.</li>
+<li><strong>Final state.</strong> One new capability, one ADR, one entitlement with an owner, one tested policy change, two KPIs, one detection, and a reopening condition — all findable by a successor.</li>
+</ol>
+<p><strong>Failure branch — the decision made in a chat thread.</strong> Suppose instead that the product owner, under pressure, had asked a platform engineer to "just allow the agent scope" and the engineer had added <code>payout:update</code> to the partner client's allowed scopes in C-07. The gateway would admit the calls (AZ-01 checks scope, not intent); the PDP policy for agents had no pending effect, so the first prompt-injected request would change a payout account directly. Nothing records why the scope exists or who decided. Enterprise One's governance catches this in three places, in order of preference: C-07 client changes for partner clients are configuration as code and require an ARB-tagged change ticket (prevention); the KPI "agent delegations bounded" falls below 100% because the scope has no expiry or human approval (detection within a day); the monthly debt review lists a scope without an ADR (late detection). The lesson is not that engineers are careless, but that governance must be cheaper than bypassing it: the ARB meets fortnightly and on demand, and a design note is two pages.</p>
+<figure class="ifig gf-fig" id="fig-ch62-mmd-1" aria-labelledby="fig-ch62-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 62.2</div><div class="ifig-title" id="fig-ch62-mmd-1-t">The ARB triage decision tree: which changes need a design note and an ADR</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 681 866" style="max-width:708.2px;margin:0 auto" role="img" aria-label="Diagram: The ARB triage decision tree: which changes need a design note and an ADR. Elements: Change proposed; Crosses a trust boundary, adds a plane, IdP or credential type, or changes a fail mode?; Design note and ARB review; Agents gain a new class of action, or a draft standard on a critical path?; Departs from the paved road for more than 30 days?; Exception with owner and expiry entered in the debt register; Standard change by the platform team; Accepted?; ADR accepted with reopening conditions owner, policy, KPIs, detection; Rejected or redesigned reasons recorded; Risk register and KPIs updated"><defs><marker id="ch62-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch62-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="A" data-to="B" style="--d:110ms"><path d="M371.5,44 L371.5,47.7 C371.5,51.3 371.5,58.7 371.5,66 C371.5,73.3 371.5,80.7 371.5,88" marker-end="url(#ch62-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="B" data-to="F" style="--d:330ms"><path d="M314.1,164.8 L289.8,174.8 C265.6,184.8 217,204.9 192.8,228.8 C168.5,252.7 168.5,280.3 168.5,308.2 C168.5,336 168.5,364 170.2,386.5 C171.8,409 175.2,426 178.5,443" marker-end="url(#ch62-mmd-1-a)"/><text x="168.5" y="312" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e2" data-from="B" data-to="C" style="--d:220ms"><path d="M410.3,174.2 L420.1,182.7 C430,191.2 449.8,208.1 459.6,221.5 C469.5,235 469.5,245 469.5,255" marker-end="url(#ch62-mmd-1-a)"/><text x="469.5" y="229" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e3" data-from="C" data-to="F" style="--d:330ms"><path d="M412.8,333.2 L390.8,343 C368.7,352.8 324.6,372.4 290.1,390.7 C255.5,409 230.5,426 205.5,443" marker-end="url(#ch62-mmd-1-a)"/><text x="280.5" y="396" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e4" data-from="C" data-to="D" style="--d:330ms"><path d="M480.3,355.7 L481.7,361.8 C483,367.8 485.8,379.9 487.1,391 C488.5,402 488.5,412 488.5,422" marker-end="url(#ch62-mmd-1-a)"/><text x="488.5" y="396" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e5" data-from="D" data-to="E" style="--d:440ms"><path d="M451.9,483.9 L441.3,491.1 C430.8,498.3 409.6,512.6 399.1,524.8 C388.5,537 388.5,547 388.5,557" marker-end="url(#ch62-mmd-1-a)"/><text x="388.5" y="531" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e6" data-from="D" data-to="S" style="--d:440ms"><path d="M525.1,483.9 L535.7,491.1 C546.2,498.3 567.4,512.6 577.9,526.2 C588.5,539.7 588.5,552.3 588.5,565" marker-end="url(#ch62-mmd-1-a)"/><text x="588.5" y="531" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e7" data-from="F" data-to="G" style="--d:440ms"><path d="M181.5,475 L181.5,483.7 C181.5,492.3 181.5,509.7 181.5,523.8 C181.5,538 181.5,549 181.5,560" marker-end="url(#ch62-mmd-1-a)"/></g><g class="gf-e solid" data-id="e8" data-from="G" data-to="H" style="--d:550ms"><path d="M157.1,606.1 L146.1,613.7 C135.2,621.4 113.4,636.7 102.4,649.3 C91.5,662 91.5,672 91.5,682" marker-end="url(#ch62-mmd-1-a)"/><text x="91.5" y="656" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e9" data-from="G" data-to="R" style="--d:550ms"><path d="M205.9,606.1 L216.9,613.7 C227.8,621.4 249.6,636.7 260.6,652 C271.5,667.3 271.5,682.7 271.5,698" marker-end="url(#ch62-mmd-1-a)"/><text x="271.5" y="656" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e10" data-from="H" data-to="K" style="--d:660ms"><path d="M91.5,762 L91.5,765.7 C91.5,769.3 91.5,776.7 91.5,784 C91.5,791.3 91.5,798.7 91.5,806" marker-end="url(#ch62-mmd-1-a)"/></g><g class="gf-n" data-id="A" tabindex="0" role="button" aria-label="Change proposed" style="--d:0ms"><rect class="gf-box" x="310" y="12" width="123" height="32" rx="8"/><text class="gf-t" x="371.5" y="31.8" text-anchor="middle">Change proposed</text></g><g class="gf-n decision" data-id="B" tabindex="0" role="button" aria-label="Crosses a trust boundary, adds a plane, IdP or credential type, or changes a fail mode?" style="--d:110ms"><polygon class="gf-box" points="371.5,88 475.5,141 371.5,194 267.5,141"/><text class="gf-t" x="371.5" y="121.5" text-anchor="middle">Crosses a trust boundary,</text><text class="gf-t" x="371.5" y="137" text-anchor="middle">adds a plane, IdP or</text><text class="gf-t" x="371.5" y="152.5" text-anchor="middle">credential type,</text><text class="gf-t" x="371.5" y="168" text-anchor="middle">or changes a fail mode?</text></g><g class="gf-n" data-id="F" tabindex="0" role="button" aria-label="Design note and ARB review" style="--d:330ms"><rect class="gf-box" x="87" y="443" width="189" height="32" rx="8"/><text class="gf-t" x="181.5" y="462.8" text-anchor="middle">Design note and ARB review</text></g><g class="gf-n decision" data-id="C" tabindex="0" role="button" aria-label="Agents gain a new class of action, or a draft standard on a critical path?" style="--d:220ms"><polygon class="gf-box" points="469.5,255 577.5,308 469.5,361 361.5,308"/><text class="gf-t" x="469.5" y="288.5" text-anchor="middle">Agents gain a new class of</text><text class="gf-t" x="469.5" y="304" text-anchor="middle">action,</text><text class="gf-t" x="469.5" y="319.5" text-anchor="middle">or a draft standard on a</text><text class="gf-t" x="469.5" y="335" text-anchor="middle">critical path?</text></g><g class="gf-n decision" data-id="D" tabindex="0" role="button" aria-label="Departs from the paved road for more than 30 days?" style="--d:330ms"><polygon class="gf-box" points="488.5,422 600.5,459 488.5,496 376.5,459"/><text class="gf-t" x="488.5" y="455" text-anchor="middle">Departs from the paved road</text><text class="gf-t" x="488.5" y="470.5" text-anchor="middle">for more than 30 days?</text></g><g class="gf-n" data-id="E" tabindex="0" role="button" aria-label="Exception with owner and expiry entered in the debt register" style="--d:440ms"><rect class="gf-box" x="297" y="557" width="183" height="64" rx="8"/><text class="gf-t" x="388.5" y="577.2" text-anchor="middle">Exception with owner and</text><text class="gf-t" x="388.5" y="592.8" text-anchor="middle">expiry</text><text class="gf-t" x="388.5" y="608.2" text-anchor="middle">entered in the debt register</text></g><g class="gf-n" data-id="S" tabindex="0" role="button" aria-label="Standard change by the platform team" style="--d:440ms"><rect class="gf-box" x="508" y="565" width="161" height="48" rx="8"/><text class="gf-t" x="588.5" y="585" text-anchor="middle">Standard change by the</text><text class="gf-t" x="588.5" y="600.5" text-anchor="middle">platform team</text></g><g class="gf-n decision" data-id="G" tabindex="0" role="button" aria-label="Accepted?" style="--d:440ms"><polygon class="gf-box" points="181.5,560 241,589 181.5,618 122,589"/><text class="gf-t" x="181.5" y="592.8" text-anchor="middle">Accepted?</text></g><g class="gf-n" data-id="H" tabindex="0" role="button" aria-label="ADR accepted with reopening conditions owner, policy, KPIs, detection" style="--d:550ms"><rect class="gf-box" x="18.5" y="682" width="146" height="80" rx="8"/><text class="gf-t" x="91.5" y="702.5" text-anchor="middle">ADR accepted with</text><text class="gf-t" x="91.5" y="718" text-anchor="middle">reopening conditions</text><text class="gf-t" x="91.5" y="733.5" text-anchor="middle">owner, policy, KPIs,</text><text class="gf-t" x="91.5" y="749" text-anchor="middle">detection</text></g><g class="gf-n" data-id="R" tabindex="0" role="button" aria-label="Rejected or redesigned reasons recorded" style="--d:550ms"><rect class="gf-box" x="192.5" y="698" width="158" height="48" rx="8"/><text class="gf-t" x="271.5" y="718" text-anchor="middle">Rejected or redesigned</text><text class="gf-t" x="271.5" y="733.5" text-anchor="middle">reasons recorded</text></g><g class="gf-n" data-id="K" tabindex="0" role="button" aria-label="Risk register and KPIs updated" style="--d:660ms"><rect class="gf-box" x="12" y="806" width="159" height="48" rx="8"/><text class="gf-t" x="91.5" y="826" text-anchor="middle">Risk register and KPIs</text><text class="gf-t" x="91.5" y="841.5" text-anchor="middle">updated</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch62-mmd-1", {"nodes": {"A": {"t": "Change proposed", "s": "", "d": ""}, "B": {"t": "Crosses a trust boundary, adds a plane, IdP or credential type, or changes a fail mode?", "s": "", "d": ""}, "F": {"t": "Design note and ARB review", "s": "", "d": ""}, "C": {"t": "Agents gain a new class of action, or a draft standard on a critical path?", "s": "", "d": ""}, "D": {"t": "Departs from the paved road for more than 30 days?", "s": "", "d": ""}, "E": {"t": "Exception with owner and expiry entered in the debt register", "s": "", "d": ""}, "S": {"t": "Standard change by the platform team", "s": "", "d": ""}, "G": {"t": "Accepted?", "s": "", "d": ""}, "H": {"t": "ADR accepted with reopening conditions owner, policy, KPIs, detection", "s": "", "d": ""}, "R": {"t": "Rejected or redesigned reasons recorded", "s": "", "d": ""}, "K": {"t": "Risk register and KPIs updated", "s": "", "d": ""}}, "edges": [["e0", "A", "B", ""], ["e1", "B", "F", "yes"], ["e2", "B", "C", "no"], ["e3", "C", "F", "yes"], ["e4", "C", "D", "no"], ["e5", "D", "E", "yes"], ["e6", "D", "S", "no"], ["e7", "F", "G", ""], ["e8", "G", "H", "yes"], ["e9", "G", "R", "no"], ["e10", "H", "K", ""]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch62-mmd-1-a", "markerHl": "ch62-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 62.2 — The ARB triage decision tree: which changes need a design note and an ADR.</em></p>
+<h2 id="626-failure-modes">62.6 Failure modes</h2>
+<h3 id="6261-operational-failure-modes">62.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Governance theatre</td>
+<td>Bodies meet and minute, but decisions happen elsewhere</td>
+<td>Records describe a fiction; real decisions unreviewed</td>
+<td>Measure ADR coverage and changes without ADRs; small, fast ARB</td>
+</tr>
+<tr>
+<td>ARB as bottleneck</td>
+<td>Every change reviewed; slow cadence</td>
+<td>Teams bypass governance; side roads</td>
+<td>Clear triggers; on-demand reviews; standard changes delegated</td>
+</tr>
+<tr>
+<td>Maturity inflation</td>
+<td>Levels claimed for a board slide</td>
+<td>Investment withheld where needed</td>
+<td>Evidence per level; internal audit samples the evidence</td>
+</tr>
+<tr>
+<td>KPI gaming</td>
+<td>Targets without counter-metrics</td>
+<td>Metric improves, risk does not</td>
+<td>Counter-metrics (Table 62.5); review indicators yearly</td>
+</tr>
+<tr>
+<td>Ownerless identities</td>
+<td>Owner leaves; no reassignment</td>
+<td>Orphans with privilege (R-11)</td>
+<td>Reassignment in the leaver flow; orphan KRI</td>
+</tr>
+<tr>
+<td>Permanent exceptions</td>
+<td>No expiry on exceptions</td>
+<td>Exceptions become architecture</td>
+<td>Expiry enforced; debt register</td>
+</tr>
+<tr>
+<td>Model mismatch</td>
+<td>Using a federal Zero Trust model as a compliance target in a private firm</td>
+<td>Effort on the wrong gaps</td>
+<td>Use external models as references; own model for decisions</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.6 — Failure modes of identity architecture governance.</em></p>
+<h3 id="6262-common-mistakes">62.6.2 Common mistakes</h3>
+<ul>
+<li>Treating IGA as identity governance, so that access is governed and architecture is not.</li>
+<li>One RACI with several accountable roles for the same activity.</li>
+<li>Writing ADRs after implementation to justify a decision already made, without the options that were rejected.</li>
+<li>Reporting maturity as one number.</li>
+<li>Measuring the number of access reviews instead of the speed and accuracy of revocation.</li>
+</ul>
+<h2 id="627-trade-offs">62.7 Trade-offs</h2>
+<h3 id="6271-decisions">62.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Governance model</td>
+<td>Central; federated; central decision rights with federated delivery</td>
+<td>The last for any organisation with several product lines and a platform team</td>
+<td>Coordination; clear triggers needed</td>
+</tr>
+<tr>
+<td>ARB weight</td>
+<td>Heavyweight (every change); trigger-based; none</td>
+<td>Trigger-based for most; heavier only where regulation demands prior approval</td>
+<td>Triggers must be maintained</td>
+</tr>
+<tr>
+<td>Maturity model</td>
+<td>Published model only; own model only; both</td>
+<td>Both: published for external reference, own for decisions</td>
+<td>Calibration effort for the own model</td>
+</tr>
+<tr>
+<td>Indicators</td>
+<td>Many activity metrics; few outcome KPIs with counter-metrics</td>
+<td>Few outcome KPIs</td>
+<td>Some outcomes are slow to measure</td>
+</tr>
+<tr>
+<td>ADR scope</td>
+<td>Every decision; significant decisions</td>
+<td>Significant decisions as defined by the ARB triggers</td>
+<td>Judgement at the boundary</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.7 — Governance and maturity decisions.</em></p>
+<h3 id="6272-comparison-with-alternatives">62.7.2 Comparison with alternatives</h3>
+<p>A <strong>compliance-led</strong> model, where GRC owns identity governance, produces strong evidence and weak architecture; it suits organisations whose identity is bought entirely as SaaS. A <strong>platform-led</strong> model without an ARB, where each platform team decides within its capability, is fast and fails at the boundaries between capabilities — exactly where the failure branch of Section 62.5.1 occurred. Enterprise One combines platform ownership with a light ARB for cross-cutting decisions.</p>
+<h3 id="6273-when-not-to-use-it">62.7.3 When not to use it</h3>
+<ul>
+<li><strong>A formal ARB in a small organisation.</strong> A firm with one identity engineer needs a decision log and a peer review, not a board. Use lightweight ADRs in the repository instead.</li>
+<li><strong>A published maturity model as a target.</strong> The CISA model's stages describe federal Zero Trust progress; adopting "Optimal in every function" as a private-sector target wastes effort on functions that do not match the firm's risks. Use it as a reference and set targets from the risk register.</li>
+<li><strong>Maturity scores to compare organisations.</strong> Self-assessed levels in different firms measure different things; benchmark outcomes (leaver latency, phishing-resistant coverage) instead.</li>
+<li><strong>KPIs without owners or counter-metrics.</strong> An indicator nobody owns is noise; an indicator without a counter-metric invites gaming. Drop it rather than report it.</li>
+<li><strong>ADRs for reversible, local choices.</strong> A library version or a dashboard layout does not need an ADR; record it in the change history.</li>
+</ul>
+<h2 id="628-production-reality">62.8 Production reality</h2>
+<h3 id="6281-cadence-and-reporting">62.8.1 Cadence and reporting</h3>
+<p>Monthly: debt review and KPI review by the ARB; access governance forum; policy council. Quarterly: steering group with KPIs, KRIs, maturity changes (with evidence), debt totals by class, risk acceptances due for renewal. Yearly: re-assessment of all ten dimensions with internal audit sampling the evidence; review of the indicator set itself.</p>
+<h3 id="6282-tooling">62.8.2 Tooling</h3>
+<p>The ADR register lives in the architecture repository (Appendix C reproduces it); the debt register and risk register in the GRC tool with links to ADRs; KPIs are queries over C-38 records published to a dashboard owned by the governance and detection platform team. Nothing important lives only in slides.</p>
+<h3 id="6283-people">62.8.3 People</h3>
+<p>Governance depends on the identity architecture lead's authority and on platform teams' willingness to bring decisions forward. Enterprise One makes the latter rational: ARB-accepted designs get priority from the platform teams, and an accepted ADR is the fastest route to production for anything that crosses a boundary.</p>
+<h2 id="629-security">62.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Decision rights; the integrity of the ADR, risk and debt registers; the accuracy of KPIs; ownership data</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Insiders bypassing review; attackers seeking unowned identities; teams under delivery pressure</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Configuration changes outside the change process; exceptions without expiry; certifications approved without review</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-8 privileged plane (who may change identity systems); TB-7 and TB-10 (where new trust is most often granted informally)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Scope granted informally to a partner client (Elevation of privilege); orphaned service account used for persistence (Spoofing); KPI data manipulated to hide a backlog (Tampering); decision reversed with no record (Repudiation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Configuration as code with ARB-tagged changes for boundary components; ownership enforced at creation; expiry on exceptions</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Orphan and standing-privilege KRIs; changes without ADR reference; certification-quality alarms; ITDR rules on new trust (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revert configuration from code; revoke informal grants; record the decision retrospectively with the steering group's risk acceptance or reversal</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 62.8 — Threat model of identity architecture governance.</em></p>
+<h2 id="6210-practice">62.10 Practice</h2>
+<h3 id="62101-practical-implementation-exercises-on-the-books-own-records">62.10.1 Practical implementation: exercises on the book's own records</h3>
+<p>The book's records are a realistic governance data set: Appendix C (the ADR index), Appendix A, §11 (the risk register) and §12 (open items), and the labs' evidence (Lab 44). Use them for the exercises below.</p>
+<h3 id="62102-exercises">62.10.2 Exercises</h3>
+<ol>
+<li>Extend ADR-012 (sidecar versus ambient mesh, in Appendix C) from its short form to the full template of Appendix C, using Table 36.3 and Section 36.7.3. Name its reopening conditions.</li>
+<li>Assess one organisation you know against Table 62.4. For each level claimed, write the evidence; for each gap, the debt class from Table 62.3.</li>
+<li>Define a counter-metric for "customer passkey sign-ins" other than the one in Table 62.5, and explain what gaming it detects.</li>
+<li>Assign owners in Table 62.2 for the identity of a CI/CD pipeline (C-33, AF-14).</li>
+</ol>
+<h3 id="62103-investigation-storm-0558-as-a-governance-failure">62.10.3 Investigation: Storm-0558 as a governance failure</h3>
+<p>The US Cyber Safety Review Board's report on the 2023 compromise of Microsoft-hosted email (Chapters 53 and 55 discuss the logs and the token-validation flaw) concluded that the intrusion was preventable and described Microsoft's security culture as inadequate; the key the attacker used was a 2016 consumer Microsoft account (MSA) signing key (secondary summary of the report). Read the board's findings with governance in mind. Questions: (a) Which activities of Table 62.2 — signing-key custody and rotation in particular — correspond to the failures the board described, and who should have been Accountable? (b) Which KRI in Table 62.5, or which new one, would have shown the risk of an old signing key remaining trusted? (c) Write the reopening condition you would attach to an ADR on signing-key rotation (Chapters 35 and 60).</p>
+<h3 id="62104-architecture-challenge">62.10.4 Architecture challenge</h3>
+<p>Enterprise One expects a thousand internal agent instances across forty agent types by 2028, many created by product teams. Design their governance: the registration and ownership rules (LF-10), the ARB triggers for agent capabilities, the KPIs and KRIs for agent delegation, the debt classes specific to agents, and how D7 in Table 62.4 moves from level 2 to level 3. State what you would refuse to govern centrally.</p>
+<h3 id="62105-review-questions">62.10.5 Review questions</h3>
+<ol>
+<li>How does governance of the identity architecture differ from IGA?</li>
+<li>Why must each activity in a RACI have exactly one accountable role?</li>
+<li>Name four ARB triggers and explain why each is a trigger.</li>
+<li>What is decision debt, and how much of it does Enterprise One carry?</li>
+<li>What are the four stages of the CISA Zero Trust Maturity Model v2.0, and what does the Authentication function look like at Advanced?</li>
+<li>Why does the book's model assess ten dimensions rather than give one level?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Governance allocates decision rights and records their use; IGA is one part of it.</li>
+<li>Every identity needs an owner and an end condition; orphans are debt with interest.</li>
+<li>ADRs preserve requirements, rejected options and reopening conditions; Enterprise One backfilled fifteen of its 22, and their missing reopening conditions, with the open part of ADR-011, remain its largest decision debt.</li>
+<li>Use published maturity models accurately and as references; assess your own architecture per dimension, with evidence.</li>
+<li>Measure outcomes, pair each KPI with a counter-metric, and make governance cheaper than bypassing it.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Chapter 42 — identity governance and administration (access governance mechanics).</li>
+<li>Chapter 57, Section 57.8 — platform teams, objectives and roadmap.</li>
+<li>CISA, <em>Zero Trust Maturity Model, Version 2.0</em> (April 2023).</li>
+<li>NIST, <em>The NIST Cybersecurity Framework (CSF) 2.0</em>, NIST CSWP 29 (26 February 2024) — the Tiers and the Govern function.</li>
+<li>OWASP Non-Human Identities Top 10 (2025) — ownership and offboarding of machine identities.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>CISA, "CISA Releases Zero Trust Maturity Model Version 2" (11 April 2023): https://www.cisa.gov/news-events/alerts/2023/04/11/cisa-releases-zero-trust-maturity-model-version-2 ; Identity pillar functions and Authentication stage descriptions as rendered by Microsoft Learn, "Configure Microsoft cloud services for the CISA Zero Trust Maturity Model, Identity pillar": https://learn.microsoft.com/en-us/security/zero-trust/cisa-zero-trust-maturity-model-identity (accessed 2026-11-24).</li>
+<li>NIST, <em>The NIST Cybersecurity Framework (CSF) 2.0</em>, NIST CSWP 29: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf ; NIST news release, 26 February 2024 (accessed 2026-11-24).</li>
+<li>OWASP Non-Human Identities Top 10 — 2025: https://owasp.github.io/www-project-non-human-identities-top-10/2025/top-10-2025/ (as cited in Chapter 29).</li>
+<li>Cyber Safety Review Board, <em>Review of the Summer 2023 Microsoft Exchange Online Intrusion</em>, released April 2024 [INC-2024-CSRB-M365].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch61.html">← Chapter 61</a><a href="ch63.html">Chapter 63 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#621-why">62.1 Why</a><a href="#622-foundations">62.2 Foundations</a><a href="#623-mental-models">62.3 Mental models</a><a href="#624-mechanics">62.4 Mechanics</a><a href="#625-end-to-end-flows">62.5 End-to-end flows</a><a href="#626-failure-modes">62.6 Failure modes</a><a href="#627-trade-offs">62.7 Trade-offs</a><a href="#628-production-reality">62.8 Production reality</a><a href="#629-security">62.9 Security</a><a href="#6210-practice">62.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

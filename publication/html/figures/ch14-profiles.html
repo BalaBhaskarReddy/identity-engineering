@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch14-profiles" aria-labelledby="fig-ch14-profiles-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 14.2</div><div class="ifig-title" id="fig-ch14-profiles-t">OAuth attacks against three deployment profiles — choose a profile</div></div>
+    <div class="controls"><span role="group" aria-label="Deployment profile" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Eight OAuth attacks against the RFC 6749 baseline, a baseline with PKCE, exact redirect matching and state, and the modern profile with PAR, issuer identification, DPoP or mTLS and private_key_jwt. Only the modern profile blocks all eight."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch14-profiles .controls, #fig-ch14-profiles .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch14-profiles .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch14-profiles .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch14-profiles .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch14-profiles .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch14-profiles .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch14-profiles .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch14-profiles .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch14-profiles .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Code interception on the device", "Redirect URI manipulation", "Login CSRF", "Mix-up between authorization servers", "Front-channel parameter tampering", "Stolen access token replayed", "Stolen refresh token", "Leaked client secret"], "opts": [["RFC 6749 baseline (2012)", [["bad", "A malicious app registered for the same custom scheme receives the code and redeems it."], ["bad", "Prefix or pattern matching lets the attacker choose a redirect under its control."], ["bad", "The attacker's own code is injected into the victim's browser; the victim works in the attacker's account."], ["bad", "A client using two authorization servers sends an honest AS's code to the attacker's AS."], ["bad", "Scope, redirect or resource parameters in the URL are altered before the AS sees them."], ["bad", "A bearer token copied from a log or a compromised integration works anywhere."], ["bad", "A long-lived refresh token works for the attacker until someone notices."], ["bad", "The client secret, copied from a repository or app binary, impersonates the client."]]], ["+ PKCE, exact redirect, state", [["good", "Without the code verifier the stolen code is useless."], ["good", "Exact string matching: no redirect to unregistered URIs."], ["good", "state ties the response to the browser session that started it."], ["bad", "Every check passes: state, PKCE and redirect are all correct — for the wrong AS."], ["part", "PKCE limits the damage, but parameters remain visible and changeable in the browser."], ["bad", "Bearer tokens are still bearer tokens."], ["part", "Rotation with reuse detection revokes the family when either party reuses a token — after the fact."], ["bad", "Shared secrets are still presented, and can still be replayed."]]], ["Modern profile (Ch. 14)", [["good", "PKCE, plus the code bound to the DPoP key (dpop_jkt)."], ["good", "Exact matching; redirect registered and pushed via PAR."], ["good", "state, and requests authenticated before the user sees them."], ["good", "The client checks iss (RFC 9207) before redeeming any code."], ["good", "PAR: the browser carries only client_id and a one-time request_uri."], ["good", "cnf.jkt or cnf.x5t#S256: without the private key the token is refused."], ["good", "Refresh tokens bound to the client's key (public) or to client authentication (confidential)."], ["good", "private_key_jwt or mTLS: the AS stores only public keys; nothing to leak."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch14-profiles"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = { bad: "attacker wins", part: "limited", good: "blocked" }, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

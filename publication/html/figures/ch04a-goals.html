@@ -1,0 +1,50 @@
+<figure class="ifig" id="fig-ch04a-goals" aria-labelledby="fig-ch04a-goals-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.1</div><div class="ifig-title" id="fig-ch04a-goals-t">Security goals and the primitives that provide them — select a goal or a primitive</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="cols"><div><h5>Security goals</h5><div class="list goal"></div></div><div><h5>Primitives</h5><div class="list prim"></div></div></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04a-goals .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    #fig-ch04a-goals h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    #fig-ch04a-goals .list { display: flex; flex-direction: column; gap: 6px; }
+    #fig-ch04a-goals .list button { font: inherit; font-size: 13px; text-align: left; border: 1px solid var(--rule); background: var(--paper); color: inherit;
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: background 0.3s, border-color 0.3s, opacity 0.3s; }
+    #fig-ch04a-goals .list button small { display: block; color: var(--muted); font-size: 11.5px; }
+    #fig-ch04a-goals .list button.on { background: var(--accent-soft); border-color: var(--accent); }
+    #fig-ch04a-goals .list button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #fig-ch04a-goals .list button.sel small { color: #fff; }
+    #fig-ch04a-goals .list button.dim { opacity: 0.45; }
+    #fig-ch04a-goals dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; }
+    #fig-ch04a-goals dt { color: var(--muted); } #fig-ch04a-goals dd { margin: 0; }
+    @media (max-width: 720px) { #fig-ch04a-goals .cols, #fig-ch04a-goals dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04a-goals"), D = {"goals": [["conf", "Confidentiality", "Only intended parties can read the data"], ["integ", "Integrity", "Any change to the data is detected"], ["auth-sym", "Authenticity between parties sharing a key", "The data came from a holder of the shared key"], ["auth-pub", "Authenticity verifiable by anyone", "The data was signed by the holder of a private key; third parties can check"], ["keyest", "Key establishment", "Two parties obtain a shared secret over a public channel"], ["unpred", "Unpredictability", "Values an attacker cannot guess: keys, nonces, tokens"]], "prims": [["rbg", "Random bit generator", "OS cryptographically secure generator (CSPRNG); SP 800-90A/B/C constructions", ["unpred"], "Gives no protection by itself; a predictable generator undermines every key, nonce and token derived from it", "Session identifiers, authorization codes, PKCE verifiers, reset tokens, nonces, key generation", "E04 (failure)", "6, 10, 13", ""], ["hash", "Hash function", "SHA-256, SHA-384, SHA3-256", ["integ"], "No key, so no authenticity: anyone who changes the data can recompute the digest. H(secret ‖ message) is not a MAC (SHA-256 and SHA-512 allow length extension; use HMAC or KMAC regardless)", "PKCE S256 challenge, certificate and JWK thumbprints, `at_hash` inside a signed ID token, audit-log chaining", "E02 (failure); E01 (practice)", "12A, 13, 55", "only when the digest itself is protected — signed, MACed or obtained over an authenticated channel"], ["mac", "Message authentication code", "HMAC-SHA-256, KMAC (SHA-3-based)", ["integ", "auth-sym"], "Cannot convince a third party: every key holder could have produced the tag. No confidentiality", "Signed session cookies, HS256 tokens inside one service, webhook signatures, TOTP (HMAC-based)", "E02 (HMAC resists the extension); E03, J06 (practice: constant-time API, timing not measured)", "7, 10, 12A", ""], ["aead", "Authenticated encryption (AEAD)", "AES-GCM, ChaCha20-Poly1305", ["conf", "integ", "auth-sym"], "Fails badly if a nonce repeats under one key; does not hide message length; key holders can forge", "Encrypted cookies and refresh tokens, JWE content encryption, TLS record protection, secrets at rest", "E06, E14 (failure); E05, J05 (practice)", "10, 12A, 35", ""], ["kdf", "Key derivation function", "HKDF; password-based: Argon2id, PBKDF2", ["unpred"], "Cannot add entropy: a weak input stays weak (password KDFs only slow guessing down)", "Per-purpose keys from one secret, TLS key schedule, password storage (Chapter 6)", "E07 (practice)", "6, 31", "derived keys are as unpredictable as the input secret"], ["sig", "Digital signature", "ECDSA, EdDSA, RSA-PSS, ML-DSA", ["integ", "auth-pub"], "Does not prove freshness, audience, intent or who presents the signed data; no confidentiality", "ID tokens and JWT access tokens, SAML assertions, WebAuthn assertions, certificates, code and policy-bundle signing", "E08, E09, E10, E13, J04 (failure); E12, J01–J03 (practice)", "8, 12, 12A, 31", ""], ["ka", "Key agreement and key encapsulation", "ECDH, X25519, ML-KEM, DHKEM", ["keyest"], "Does not authenticate the peer by itself: combine with signatures or certificates, or a man in the middle agrees keys with both sides", "TLS 1.3 handshakes (hybrid X25519MLKEM768 in RFC 10024), JWE key agreement, hybrid public-key encryption (HPKE)", "E15 (failure); E11, J07, J08 (practice)", "31, 60A", ""]]};
+    var gBox = root.querySelector(".goal"), pBox = root.querySelector(".prim"), panel = root.querySelector(".panel");
+    var gName = {}; D.goals.forEach(function (g) { gName[g[0]] = g[1]; });
+    var gb = D.goals.map(function (g) { var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = g[1] + "<small>" + g[2] + "</small>"; b.onclick = function () { pickG(g); }; gBox.appendChild(b); return [g, b]; });
+    var pb = D.prims.map(function (p) { var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = p[1] + "<small>" + p[2] + "</small>"; b.onclick = function () { pickP(p); }; pBox.appendChild(b); return [p, b]; });
+    function pickG(g) {
+      var who = D.prims.filter(function (p) { return p[3].indexOf(g[0]) >= 0; });
+      gb.forEach(function (x) { x[1].className = x[0] === g ? "sel" : "dim"; x[1].setAttribute("aria-pressed", x[0] === g ? "true" : "false"); });
+      pb.forEach(function (x) { x[1].className = who.indexOf(x[0]) >= 0 ? "on" : "dim"; x[1].setAttribute("aria-pressed", "false"); });
+      panel.innerHTML = "<span class='k'>Security goal</span><strong>" + g[1] + "</strong> — " + g[2] + ". Provided by: " +
+        who.map(function (p) { return p[1] + (p[8] ? " (" + p[8] + ")" : ""); }).join("; ") + ". Select a primitive for what it does not provide.";
+    }
+    function pickP(p) {
+      pb.forEach(function (x) { x[1].className = x[0] === p ? "sel" : "dim"; x[1].setAttribute("aria-pressed", x[0] === p ? "true" : "false"); });
+      gb.forEach(function (x) { x[1].className = p[3].indexOf(x[0][0]) >= 0 ? "on" : "dim"; x[1].setAttribute("aria-pressed", "false"); });
+      panel.innerHTML = "<span class='k'>Primitive</span><strong>" + p[1] + "</strong><dl><dt>Provides</dt><dd>" +
+        p[3].map(function (k) { return gName[k]; }).join("; ") + (p[8] ? " — " + p[8] : "") + "</dd><dt>Does not provide</dt><dd>" + p[4] + "</dd><dt>Identity uses</dt><dd>" + p[5] +
+        "</dd><dt>Lab 37</dt><dd>" + p[6] + "</dd><dt>Chapters</dt><dd>" + p[7] + "</dd></dl>";
+    }
+    pickP(D.prims[5]);
+  })();
+  </script>
+</figure>

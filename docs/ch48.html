@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 48 — Multi-Tenant Identity and B2B Security — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html" aria-current="page"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VIII · Application, API and Distributed Identity</div><h1>Chapter 48 — Multi-Tenant Identity and B2B Security</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Enterprise One sits on both sides of multi-tenancy. As a <strong>customer</strong>, it is one tenant among thousands in the SaaS applications its employees use — mail, CRM, HR, ticketing — and its data is safe only if those vendors keep tenants apart and Enterprise One controls what crosses its tenant's edge. As a <strong>provider</strong>, it runs a partner portal and partner APIs for 500 business partners, each an organisation with its own employees, identity provider, administrators and contracts. In both roles the central question is the same: <em>which tenant does this request belong to, and how do we know?</em> Get it wrong, and a user from one organisation reads another's data — not through a clever exploit, but because an application accepted a valid token from the wrong directory.</p>
+<p>This chapter covers multi-tenant identity architecture and tenant isolation; tenant-specific identity providers and authorization; B2B federation and cross-organisation trust; delegated administration; tenant onboarding and lifecycle; data isolation; and enterprise partner access. It builds on federation (Chapters 12, 16, 17, 20) and relationship-based authorization (Chapter 24). Lab 51 builds tenant resolution, per-tenant issuer validation and data isolation, with tenant-scoped authorization in the real OpenFGA engine. The investigation analyses "BingBang" (2023): multi-tenant Microsoft Entra applications that accepted sign-ins from any tenant, including an administrative application that controlled Bing search results.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Choose a tenancy model for identity (shared, pooled with tenant context, or isolated) and state its isolation guarantees.</li>
+<li>Derive the tenant from verified data and validate tokens per tenant issuer.</li>
+<li>Design tenant-scoped authorization, including delegated administration and support access.</li>
+<li>Onboard, suspend and terminate tenants without leaving access behind.</li>
+<li>Isolate tenant data in every layer and test the isolation.</li>
+<li>Govern Enterprise One's own tenants in SaaS applications and partner access to Enterprise One.</li>
+</ol>
+<h2 id="481-why">48.1 Why</h2>
+<h3 id="4811-historical-background">48.1.1 Historical background</h3>
+<p>Business-to-business access began with <strong>accounts for outsiders</strong>: a partner's employees got user names in the company's directory, managed by the company's help desk. They outlived the partner's employment records, multiplied with each partner and could not be governed by the partner who actually knew who had left. <strong>Federation</strong> (SAML, then OIDC; Chapters 12, 16) let partners authenticate their own people, with the host trusting assertions — but early federation was bilateral and manual: each partner was a separate configuration, and the host still had to decide what each federated user could do.</p>
+<p><strong>Multi-tenant SaaS</strong> turned this inside out: one application serving thousands of organisations, each with its own users and administrators. Vendors had to solve tenant resolution, per-tenant identity providers and administration as product features, and the failures moved from configuration to code: a missing tenant check in one query exposes every tenant. Identity providers added multi-tenant application models (a single application registration usable from any customer directory), which shifted a validation burden onto every developer who registered one — the BingBang failures (Section 48.10.3) are what happens when that burden is not carried. Products now offer organisation features natively: Keycloak, for example, made its Organizations feature fully supported in version 26.0 (October 2024), with members, organisation-linked identity providers and organisation claims in tokens.</p>
+<h3 id="4812-problems-being-solved">48.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Cross-tenant access</strong>: a user or token from tenant A reaching tenant B's data.</li>
+<li><strong>Wrong-tenant resolution</strong>: a tenant inferred from an e-mail domain, a URL or an unverified claim.</li>
+<li><strong>Unmanaged partner identities</strong>: outsider accounts that nobody removes.</li>
+<li><strong>Administration that leaks</strong>: tenant administrators able to act outside their tenant, or provider staff with standing access to all tenants.</li>
+<li><strong>Tenant lifecycle gaps</strong>: suspended or terminated tenants whose users, tokens and API clients keep working.</li>
+</ul>
+<h2 id="482-foundations">48.2 Foundations</h2>
+<h3 id="4821-where-this-sits">48.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch48-where" aria-labelledby="fig-ch48-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 48.0</div><div class="ifig-title" id="fig-ch48-where-t">Where multi-tenant identity and B2B security sit in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where multi-tenant identity and B2B security sit in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Partner user (P-PART); Partner IdP (external); Federation trust anchor (OpenID Federation); Workforce IdP (C-01); Federation broker (C-06); Customer IdP / OP (C-03); SaaS applications (SP · RP); Partner portals (RP)."><defs><marker id="ch48-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch48-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g hl" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g hl" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch48-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch48-where-a)"/></g><g class="gf-e solid hl" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch48-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch48-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch48-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid hl" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch48-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch48-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch48-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch48-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch48-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch48-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch48-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch48-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch48-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch48-where-a)"/></g><g class="gf-e dotted" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch48-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch48-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch48-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch48-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch48-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext hl" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody hl" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce hl" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Partner user</td><td>P-PU</td><td>An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06).</td><td>→ PIDP</td></tr><tr><td>Partner IdP</td><td>PIDP</td><td>The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata.</td><td>← P-PU; → C-06 (assertion); ← FEDTA</td></tr><tr><td>Federation trust anchor</td><td>FEDTA</td><td>OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata.</td><td>→ PIDP (trust chain); → C-06</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS.</td><td>← P-EMP; ← C-06; → SAAS; → APPS; → C-09 (SAML); ← VKEY</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: One IdP configuration per partner tenant; pinned issuer, required MFA assertion, capped assurance (Chapter 17).</td><td>← PIDP; → C-01 (brokered sign-in); → PORTAL (OIDC); → C-03; ← FEDTA</td></tr><tr><td>Customer IdP / OP</td><td>C-03</td><td>OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6).</td><td>← P-CUST; ← C-06; → CAPPS (tokens); ← C-26; ← C-36</td></tr><tr><td>SaaS applications</td><td>SAAS</td><td>SAML service providers and OIDC relying parties outside Enterprise One. In this chapter: Enterprise One is one tenant among many: SSO-only, SCIM, admin consent, vendor tenancy review.</td><td>← C-01</td></tr><tr><td>Partner portals</td><td>PORTAL</td><td>B2B portals that accept the broker&#x27;s OIDC tokens. In this chapter: Resolves the tenant from the verified issuer, keys accounts on (iss, sub), authorizes through the tenant in OpenFGA (Lab 51).</td><td>← C-06</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch48-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: One IdP configuration per partner tenant; pinned issuer, required MFA assertion, capped assurance (Chapter 17)."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9)."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One. In this chapter: Enterprise One is one tenant among many: SSO-only, SCIM, admin consent, vendor tenancy review."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens. In this chapter: Resolves the tenant from the verified issuer, keys accounts on (iss, sub), authorizes through the tenant in OpenFGA (Lab 51)."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch48-where-a", "markerHl": "ch48-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 48.0 — Where multi-tenant identity and B2B security sit in the federation trust architecture (CD-4).</em></p>
+<p>In canonical diagram CD-4, multi-tenancy appears twice. On the provider side, partner users authenticate at their own organisation's IdP; the federation broker C-06 in trust boundary TB-7 accepts their assertions (AF-06; Chapter 17), optionally under an OpenID Federation trust anchor (Chapter 20), and issues OIDC tokens to the partner portals. The portal resolves each user's <strong>tenant</strong> from the verified issuer, and makes tenant-scoped decisions (AZ-10) through the policy decision service C-15 and the relationship store C-16 (Chapter 24). Partner systems call partner APIs through the API gateway C-18 with client credentials from the M2M AS C-07 (AF-13; Chapter 34). Tenant lifecycle events — onboarding, suspension, termination — come from the partner-management process and are governed in IGA C-11 (Chapter 42). On the customer side, the workforce IdP C-01 federates employees into SaaS applications (FS-03, Chapter 17), where Enterprise One is one tenant among many and must govern what its tenant trusts. Workforce, customer and partner identities stay in separate administrative domains (AP-02, TB-2W/TB-2C/TB-7): the broker's edges to C-01 and to the customer IdP C-03 are the only controlled paths by which a partner user could reach a workforce or customer resource, and partner identities never enter those planes directly (Chapter 17). Sign-ins, administrative actions and cross-tenant denials go to C-38 and C-29; tenant suspension is signalled through C-30.</p>
+<h3 id="4822-before-you-read">48.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 17</strong> — federation brokers, home-realm discovery, account linking.</li>
+<li><strong>Chapter 24</strong> — relationship-based authorization and OpenFGA.</li>
+<li><strong>Chapter 16</strong> — OIDC claims, issuer and <code>sub</code> semantics.</li>
+</ul>
+<h3 id="4823-key-terms">48.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenant</td>
+<td>An isolated customer organisation within a shared service, with its own users, data, configuration and administrators.</td>
+</tr>
+<tr>
+<td>Tenant context</td>
+<td>The verified tenant identifier attached to a request and used in every authorization and data access.</td>
+</tr>
+<tr>
+<td>Tenant resolution</td>
+<td>Determining the tenant of a request from verified data (issuer, client registration, signed claim).</td>
+</tr>
+<tr>
+<td>Home-realm discovery (HRD)</td>
+<td>Routing a sign-in to the tenant's IdP, usually from an e-mail domain or hint.</td>
+</tr>
+<tr>
+<td>Tenant-specific IdP</td>
+<td>The identity provider a tenant has configured for its users.</td>
+</tr>
+<tr>
+<td>Delegated administration</td>
+<td>Tenant administrators managing their own users and settings within their tenant only.</td>
+</tr>
+<tr>
+<td>Pooled / siloed tenancy</td>
+<td>Tenants sharing infrastructure with logical isolation / having dedicated instances.</td>
+</tr>
+<tr>
+<td>Multi-tenant application (IdP sense)</td>
+<td>One application registration that users from many directories can sign in to.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.1 — Multi-tenancy terms.</em></p>
+<h2 id="483-mental-models">48.3 Mental models</h2>
+<h3 id="4831-the-tenant-is-a-security-principal-not-a-column">48.3.1 The tenant is a security principal, not a column</h3>
+<p>Every request is made by a user <em>in a tenant</em>. The tenant is part of the identity, as fundamental as the user, and must be established with the same rigour — not filled in later from a URL or a form field.</p>
+<p><strong>Rule:</strong> establish the tenant from verified data at authentication, carry it as tenant context, and check it at every decision and every query.</p>
+<h3 id="4832-trust-the-issuer-you-configured-not-the-issuer-that-signed">48.3.2 Trust the issuer you configured, not the issuer that signed</h3>
+<p>A multi-tenant application's token may be validly signed by a large IdP that hosts millions of directories. A valid signature says the IdP issued the token; it does not say the token's directory is one of your tenants.</p>
+<p><strong>Rule:</strong> map each tenant to its configured issuer (and tenant identifier); refuse tokens from issuers you have not onboarded.</p>
+<h3 id="4833-mutable-claims-are-display-data">48.3.3 Mutable claims are display data</h3>
+<p>E-mail addresses and display names can be set, changed or reused by tenant administrators and sometimes users. Linking accounts or granting access by e-mail lets one tenant's administrator become another tenant's user.</p>
+<p><strong>Rule:</strong> key accounts on <code>(iss, sub)</code> — or the IdP's immutable tenant and object identifiers — and treat e-mail as an attribute, never as a key.</p>
+<h3 id="4834-administration-is-a-tenant-scoped-permission">48.3.4 Administration is a tenant-scoped permission</h3>
+<p>A tenant administrator is an administrator <em>of that tenant</em>. Provider staff are outsiders to every tenant and get access only when, and as long as, a tenant grants it.</p>
+<p><strong>Rule:</strong> derive every administrative permission from the tenant relationship; give provider support time-boxed, logged, tenant-granted access.</p>
+<h3 id="4835-a-tenant-has-a-lifecycle">48.3.5 A tenant has a lifecycle</h3>
+<p>Tenants are onboarded, change administrators, get suspended for non-payment or incident, and leave. Each transition changes what every user, token and API client of the tenant may do.</p>
+<p><strong>Rule:</strong> model tenant state explicitly and enforce it at sign-in, at token issuance and at every API call.</p>
+<h2 id="484-mechanics">48.4 Mechanics</h2>
+<h3 id="4841-multi-tenant-identity-architecture">48.4.1 Multi-tenant identity architecture</h3>
+<p>Three architectures dominate:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Identity layout</th>
+<th>Isolation</th>
+<th>Cost</th>
+<th>Enterprise One use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared identity, tenant as attribute</td>
+<td>One user store; tenant ID on users and data</td>
+<td>Logical: depends on every check</td>
+<td>Lowest</td>
+<td>Never for partner data</td>
+</tr>
+<tr>
+<td>Pooled: broker + per-tenant IdPs + tenant context</td>
+<td>Each tenant's IdP federated via the broker; tenant derived from issuer</td>
+<td>Logical with a single enforcement design</td>
+<td>Moderate</td>
+<td>Partner portal (500 partners)</td>
+</tr>
+<tr>
+<td>Siloed: per-tenant realm or instance</td>
+<td>Separate realm, keys, configuration per tenant</td>
+<td>Strong; blast radius per tenant</td>
+<td>Highest operational cost</td>
+<td>Large strategic partners with contractual isolation; workforce vs customer planes (AP-02)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.2 — Tenancy models for identity.</em></p>
+<p>Enterprise One's partner portal uses the pooled model: one broker realm (C-06) with one identity-provider configuration per partner, one portal application, and tenant context in every token and decision. The separation of workforce, customer and partner planes is a siloed decision at a higher level (AP-02).</p>
+<h3 id="4842-tenant-isolation-and-resolution">48.4.2 Tenant isolation and resolution</h3>
+<p>Tenant resolution answers "which tenant?" before anything else. Acceptable sources, in order of strength: (1) the <strong>verified issuer</strong> of the user's token, mapped one-to-one to a tenant at onboarding; (2) a <strong>signed tenant claim</strong> from an IdP that hosts many tenants (for example Entra's <code>tid</code>), checked against the tenant's configured identifier; (3) the <strong>client registration</strong> for machine access (one OAuth client per partner and contract; Chapter 34). Unacceptable sources: the e-mail domain the user typed, the subdomain in the URL, a tenant parameter in the request body. These are useful <em>hints</em> — home-realm discovery uses the e-mail domain to route the sign-in (Chapter 17) — but the token decides.</p>
+<p>Microsoft's guidance for APIs that receive tokens from many tenants is explicit: always check that the <code>tid</code> in a token matches the tenant ID under which data is stored, never allow data in one tenant to be accessed from another, use the immutable <code>tid</code> and <code>oid</code> together as the key for application data, and never use <code>email</code>, <code>preferred_username</code>, <code>unique_name</code> or <code>upn</code> for authorization decisions; it also warns that checking only <code>tid</code> and the presence of <code>oid</code> could authorize all service principals in that tenant.</p>
+<p><em>Listing 48.1 — Sign-in validation in the partner portal: the tenant comes from the configured issuer and the account key is (iss, sub) (excerpt of <code>labs/lab-51-multi-tenant/src/tenancy.py</code>; Python 3.13, PyJWT 2.15; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Tenant comes from the verified issuer; the stable key is (iss, sub); never email."""</span>
+    <span class="n">unverified</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"verify_signature"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+    <span class="n">tenant_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">by_issuer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">unverified</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"iss"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">tenant_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="s2">"issuer is not a configured tenant IdP"</span><span class="p">)</span>         <span class="c1"># the any-tenant mistake</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tenants</span><span class="p">[</span><span class="n">tenant_id</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">claims</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">public_key</span><span class="p">,</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="s2">"ES256"</span><span class="p">],</span> <span class="n">audience</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">portal_audience</span><span class="p">,</span> <span class="n">issuer</span><span class="o">=</span><span class="n">t</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span>
+                            <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"require"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"sub"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">,</span> <span class="s2">"iat"</span><span class="p">],</span> <span class="s2">"verify_exp"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"verify_iat"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">PyJWTError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"token invalid: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="s2">"token expired"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">!=</span> <span class="s2">"active"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tenant is </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"tenant"</span> <span class="ow">in</span> <span class="n">claims</span> <span class="ow">and</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"tenant"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tenant_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="s2">"tenant claim does not match the issuer's tenant"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">mfa_asserted_required</span> <span class="ow">and</span> <span class="s2">"mfa"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"amr"</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="k">raise</span> <span class="n">TenancyError</span><span class="p">(</span><span class="s2">"partner IdP did not assert MFA"</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">])</span>
+    <span class="n">account</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">accounts</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s2">"tenant"</span><span class="p">:</span> <span class="n">tenant_id</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">claims</span><span class="p">[</span><span class="s1">'sub'</span><span class="p">]</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">tenant_id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                                             <span class="s2">"email"</span><span class="p">:</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"tenant"</span><span class="p">:</span> <span class="n">tenant_id</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="n">account</span><span class="p">[</span><span class="s2">"user"</span><span class="p">]}</span>
+</code></pre></div>
+<p>The issuer is read before verification only to select the tenant and its key; the token is then verified against <em>that tenant's</em> key and issuer, so a token signed by one tenant's IdP but claiming another's issuer fails (Lab 51).</p>
+<h3 id="4843-tenant-specific-identity-providers">48.4.3 Tenant-specific identity providers</h3>
+<p>Each partner configures its own IdP at onboarding: SAML metadata or OIDC discovery, signing keys, the claims it will send, and the assurance it asserts (<code>amr</code>/<code>acr</code>, or SAML <code>AuthnContextClassRef</code>). The broker caps the assurance it passes on (Chapter 17) and Enterprise One's contract requires partners to assert MFA; the portal refuses sign-ins whose token does not (Lab 51). Small partners without an IdP get accounts in a partner realm with passkeys, administered by the partner's own administrator — never by Enterprise One's help desk. Products model this directly: Keycloak's Organizations link identity providers and domains to an organisation and can include organisation information in tokens.</p>
+<h3 id="4844-tenant-specific-authorization">48.4.4 Tenant-specific authorization</h3>
+<p>Inside a tenant, authorization is relationship-shaped: users are members or administrators of a tenant; objects belong to a tenant; tenants may have parents (a holding company administering subsidiaries). OpenFGA expresses this naturally (Chapter 24), and Lab 51's model derives every permission through the tenant:</p>
+<div class="highlight"><pre><span></span><code>type tenant
+  relations
+    define parent: [tenant]
+    define admin: [user] or admin from parent
+    define member: [user] or admin
+    define suspended: [user]
+    define support: [user with within_window]
+    define can_manage_members: admin
+    define can_use_portal: member but not suspended
+</code></pre></div>
+<p>(Excerpt of <code>labs/lab-51-multi-tenant/model/tenants.fga</code>; one comment line omitted.) Because a <code>settlement_report</code> grants <code>can_view</code> only through its tenant — <code>can_use_portal from tenant</code>, or <code>support from tenant</code> while a tenant-granted support window is open — no tuple can give a user of one tenant access to another tenant's report except by making that user a member of the other tenant or a support grantee of it — a visible, auditable act. Downloads are narrower still: <code>can_download</code> has no support path. Tenant-specific <em>policy</em> (for example "Acme requires its users to sign in from managed devices") is data attached to the tenant and evaluated by C-15, not code forked per tenant.</p>
+<h3 id="4845-b2b-federation-and-cross-organisation-trust">48.4.5 B2B federation and cross-organisation trust</h3>
+<p>Cross-organisation trust has three layers: <strong>technical trust</strong> (metadata, keys, certificate chains, optionally OpenID Federation trust chains and trust marks; Chapter 20), <strong>assurance trust</strong> (what authentication strength and lifecycle discipline the partner commits to, by contract and audit) and <strong>authorization trust</strong> (what the partner's users may do, decided by Enterprise One). The first is automated; the second is legal and periodically re-verified; the third never moves to the partner. A partner IdP's statement "this user is in the finance department" is an input to Enterprise One's policy, not a grant.</p>
+<h3 id="4846-delegated-administration">48.4.6 Delegated administration</h3>
+<p>Partner administrators manage their own tenant: invite and remove users (when their IdP is not used), assign tenant roles, rotate their API clients' credentials and open support windows. They cannot see or affect other tenants, cannot raise their tenant's contractual limits, and their actions are logged with tenant context. Enterprise One's own staff hold no standing access to tenant data: a support engineer is granted a view-only, time-boxed <code>support</code> relation by the tenant's administrator, which expires by condition in the model (Lab 51's four-hour window) and is logged at grant, use and expiry. Holding companies administer subsidiaries through the <code>parent</code> relation, which is itself an administrative act recorded at onboarding.</p>
+<h3 id="4847-tenant-onboarding">48.4.7 Tenant onboarding</h3>
+<p>Onboarding a partner is an identity-proofing process for an organisation: verify the legal entity (contract, registry checks), designate the first administrator (proofed and contractually named), <strong>verify domain ownership</strong> (a DNS TXT record with a per-tenant token; a domain may belong to only one tenant), register the IdP configuration, issue API clients bound to the partner's keys, and set the tenant to <em>active</em> only after the first administrator has signed in with MFA. Lab 51 refuses unverified domains and duplicate claims; without that, home-realm discovery becomes a routing attack.</p>
+<h3 id="4848-tenant-lifecycle">48.4.8 Tenant lifecycle</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Sign-in</th>
+<th>Tokens and API clients</th>
+<th>Data</th>
+<th>Triggered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onboarding</td>
+<td>First administrator only</td>
+<td>Test clients only</td>
+<td>Empty</td>
+<td>Contract signature</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>All members</td>
+<td>Valid</td>
+<td>Live</td>
+<td>First admin MFA sign-in</td>
+</tr>
+<tr>
+<td>Suspended</td>
+<td>Refused</td>
+<td>Refused at gateway; refresh tokens revoked</td>
+<td>Retained, read-only for export on request</td>
+<td>Non-payment, incident, contract dispute</td>
+</tr>
+<tr>
+<td>Terminated</td>
+<td>Refused</td>
+<td>Clients deleted, keys removed</td>
+<td>Exported to the partner, then purged after retention</td>
+<td>Contract end</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.3 — Tenant lifecycle states.</em></p>
+<p>Suspension is enforced at three points: the portal refuses sign-in (tenant state in Lab 51), C-07 refuses new tokens for the tenant's clients, and C-30 emits session-revocation events so that live sessions end. Termination additionally removes the IdP configuration and API clients, so nothing can be reactivated by accident.</p>
+<h3 id="4849-data-isolation">48.4.9 Data isolation</h3>
+<p>Tenant context must reach the data layer. Options: separate databases or schemas per tenant (strong, costly), row-level security in the database keyed to a session variable set from the verified tenant context, or application-level filtering. Enterprise One uses database row-level security for partner data and an application guard as a second line: Lab 51's <code>TenantScopedStore</code> refuses any query without tenant context and any filter naming another tenant. Caches, search indexes, object-storage prefixes, background jobs, analytics exports and logs all need the same tenant key — cross-tenant leaks often come from the copy, not the primary store. Encryption with per-tenant keys (KMS, Chapter 35) adds crypto-shredding at termination.</p>
+<h3 id="48410-enterprise-partner-access-and-enterprise-one-as-a-saas-tenant">48.4.10 Enterprise partner access and Enterprise One as a SaaS tenant</h3>
+<p>As a SaaS customer, Enterprise One governs its own tenants: single sign-on only through C-01 (no local passwords in SaaS), SCIM provisioning and de-provisioning (Chapter 19), admin consent required for third-party applications in its tenants (consent phishing, Chapter 28), and restrictions on which external tenants its users may sign in to from managed devices. Inbound, guests from partner organisations are invited only through the broker path, never as ad-hoc guest accounts in the workforce tenant (Chapter 17, 41). For the SaaS vendors themselves, Enterprise One's security questionnaire asks how tenant context is established, whether the vendor's support staff need tenant-granted access, and how multi-tenant application registrations validate tenants.</p>
+<h2 id="485-end-to-end-flows">48.5 End-to-end flows</h2>
+<h3 id="4851-tenant-isolation-in-one-figure">48.5.1 Tenant isolation in one figure</h3>
+<p>Figure 48.1 is interactive in the HTML edition: a partner user's sign-in and access, an any-tenant token, and Enterprise One support access.</p>
+<figure class="ifig" id="fig-ch48-tenant" aria-labelledby="fig-ch48-tenant-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 48.1</div><div class="ifig-title" id="fig-ch48-tenant-t">Tenant resolution, token validation and tenant-scoped authorization</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the sign-in</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Partner sign-in</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Any-tenant token</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Support access</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: user, identity provider, federation broker, partner portal and OpenFGA. The first flow routes a partner user by verified domain to the partner&#x27;s IdP, derives the tenant from the configured issuer and authorizes within that tenant only. The second shows a validly signed token from an unregistered directory being refused. The third shows a tenant administrator granting time-boxed, view-only support access to an Enterprise One engineer."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch48-tenant .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch48-tenant .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch48-tenant .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch48-tenant .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch48-tenant .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["user", "User", "partner or attacker"], ["idp", "IdP", "partner's or a large IdP"], ["broker", "Broker", "C-06"], ["portal", "Partner portal", "tenant resolution"], ["fga", "OpenFGA", "C-16, AZ-10"]], "modes": [[{"f": "user", "t": "portal", "l": "bo@acme.example", "k": "1 Home-realm discovery", "d": "The typed domain is only a hint: it routes the sign-in to the IdP of the tenant that verified acme.example."}, {"f": "user", "t": "idp", "l": "authenticate at Acme's IdP (MFA)", "k": "2 Partner authenticates"}, {"f": "idp", "t": "broker", "l": "assertion: iss = Acme IdP, sub, amr = [pwd, mfa]", "k": "3 Assertion"}, {"f": "broker", "t": "portal", "l": "portal token (iss = Acme issuer, sub, amr)", "k": "4 Token"}, {"f": "portal", "t": "portal", "l": "issuer -> tenant acme; verify with Acme's key; key (iss, sub)", "k": "5 Resolve tenant", "d": "The tenant comes from the verified issuer, configured at onboarding - not from the e-mail, URL or a request field."}, {"f": "portal", "t": "fga", "l": "check bo can_view settlement_report:acme-2026-11", "k": "6 Authorize", "m": "allowed (member of tenant:acme)"}, {"f": "portal", "t": "fga", "l": "check bo can_view settlement_report:globex-2026-11", "k": "7 Isolation", "m": "denied: no path through tenant:globex"}], [{"f": "user", "t": "idp", "l": "attacker signs in in their own free directory", "k": "1 Own directory", "d": "Large IdPs host millions of directories; anyone can create one."}, {"f": "idp", "t": "portal", "l": "token for the portal audience, validly signed", "k": "2 Valid token", "warn": true, "d": "Attack point: signature and audience are correct. An application that stops here accepts any tenant (the BingBang failure)."}, {"f": "portal", "t": "portal", "l": "issuer / tenant not onboarded -> refuse", "k": "3 Registry check", "d": "Lab 51: test_unknown_issuer_refused. The deny is logged with the unknown issuer."}], [{"f": "user", "t": "portal", "l": "Acme admin opens a 4-hour support window", "k": "1 Tenant grants", "d": "Enterprise One staff have no standing access to tenant data."}, {"f": "portal", "t": "fga", "l": "write support tuple with within_window(opened, 4h)", "k": "2 Conditional tuple"}, {"f": "user", "t": "portal", "l": "engineer opens Acme's report at 10:00", "k": "3 Use", "m": "can_view: allowed  can_download: denied"}, {"f": "user", "t": "portal", "l": "engineer tries Globex's report", "k": "4 Other tenant", "m": "denied: the grant is on tenant:acme only"}, {"f": "user", "t": "portal", "l": "14:00:01: window closed", "k": "5 Expiry", "m": "can_view: denied by condition"}]], "play": "Play the sign-in"};
+    var root = document.getElementById("fig-ch48-tenant"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 48.1 — Tenant resolution, token validation and tenant-scoped authorization: partner sign-in, an any-tenant token, and time-boxed support access. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Partner sign-in</th>
+<th>Any-tenant token</th>
+<th>Support access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HRD: <code>acme.example</code> → Acme's IdP</td>
+<td>Attacker signs in at a large IdP in their own directory</td>
+<td>Acme admin opens a 4-hour support window</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Acme IdP authenticates (MFA) → broker C-06</td>
+<td>Token is validly signed by the IdP</td>
+<td>Tuple <code>support</code> with time condition</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Portal: issuer = Acme's configured issuer → tenant <code>acme</code></td>
+<td>Issuer/tenant not onboarded → refused</td>
+<td>Engineer views Acme report (allowed, view-only)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OpenFGA: member of <code>acme</code> → can view Acme reports only</td>
+<td>—</td>
+<td>After 4 hours: denied by condition</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4852-a-partner-is-onboarded-used-suspended-and-terminated-a-complete-walkthrough">48.5.2 A partner is onboarded, used, suspended and terminated: a complete walkthrough</h3>
+<p>Acme Payments Ltd (an illustrative merchant partner) joins Enterprise One's settlement programme, uses the portal and API for a year, is suspended after an incident, and later leaves (flows AF-06, AF-13; decision AZ-10). Each step names the component that acts.</p>
+<ol>
+<li><strong>Contract and proofing (partner management, C-11).</strong> Legal signs; the partner-onboarding workflow in IGA C-11 records Acme's legal entity, its first administrator (Nadia, proofed by video call against her passport, Chapter 11) and the contract's data scope.</li>
+<li><strong>Domain verification (portal onboarding service).</strong> Nadia publishes <code>e1-verify=acme</code> as a DNS TXT record for <code>acme.example</code>; the onboarding service verifies it and binds the domain to tenant <code>acme</code>. A competitor who tries to claim <code>acme.example</code> later is refused (Lab 51).</li>
+<li><strong>IdP configuration (C-06).</strong> Acme's OIDC discovery URL is registered in the broker; C-06 pins Acme's issuer, fetches its keys, maps <code>sub</code> and <code>amr</code>, and requires MFA. The portal registry maps Acme's issuer to tenant <code>acme</code> one-to-one.</li>
+<li><strong>Activation.</strong> Nadia signs in: home-realm discovery routes <code>nadia@acme.example</code> to Acme's IdP; Acme authenticates her with MFA; C-06 issues the portal token; the portal derives tenant <code>acme</code> from the issuer, creates her account keyed by <code>(iss, sub)</code> and, as the first administrator's MFA sign-in, sets the tenant to <em>active</em>.</li>
+<li><strong>API client (C-07).</strong> Nadia registers the settlement bot's public key; C-07 creates one OAuth client for Acme's settlement contract with <code>private_key_jwt</code> and mTLS-bound tokens (AF-13, Chapter 34). OpenFGA records <code>api_client:acme-settlement-bot</code> in tenant <code>acme</code>.</li>
+<li><strong>Daily use (portal, C-15, C-16, C-18).</strong> Bo, an Acme accountant, signs in the same way and opens November's settlement report. The portal asks OpenFGA <code>can_view</code> for <code>settlement_report:acme-2026-11</code> — permit via <code>member</code> of <code>acme</code>. A request for Globex's report is denied; the deny goes to C-38. The bot downloads reports through C-18 with its bound token; the API derives the tenant from the client registration and the database's row-level security filters by <code>acme</code>.</li>
+<li><strong>Delegated administration.</strong> Bo leaves Acme; Acme's IdP disables him, so his next sign-in fails at the source. Nadia also removes him from the tenant in the portal (Lab 51's <code>can_manage_members</code> is limited to her tenant). She opens a four-hour support window for an Enterprise One engineer to investigate a reconciliation error; the engineer can view, not download, and loses access at the end of the window.</li>
+<li><strong>Suspension.</strong> Months later Acme reports that its IdP was compromised. Enterprise One's partner-risk team sets tenant <code>acme</code> to <em>suspended</em>: the portal refuses sign-ins (tenant state), C-07 refuses new tokens for Acme's clients, the gateway C-18 refuses Acme's already-issued API tokens by tenant state (Table 48.3), C-30 emits session-revocation events, and the broker disables Acme's IdP configuration. Data stays read-only for Acme's exports via Enterprise One support.</li>
+<li><strong>Reactivation or termination.</strong> Acme rotates its IdP keys and passes a review; the tenant returns to <em>active</em> with a new key pin. A year later the contract ends: data is exported to Acme, the tenant becomes <em>terminated</em> (final), API clients and IdP configuration are deleted, per-tenant KMS keys are scheduled for deletion after retention, and reports are purged.</li>
+<li><strong>Final state.</strong> No Acme user, token or client works; all actions from onboarding to termination are in C-38 with tenant context; IGA C-11 holds the evidence for audit.</li>
+</ol>
+<p><strong>Attack branch — an any-tenant token.</strong> An attacker creates a free directory at the large IdP that also hosts Acme's IdP, and signs in to the portal with a token validly signed by that IdP for the portal's audience. At step 6's equivalent, the portal looks up the token's issuer (which encodes the attacker's directory) in its registry: not onboarded — refused (Lab 51, <code>test_unknown_issuer_refused</code>). Had the portal checked only the IdP's signature and the audience, the attacker would have been a user of <em>some</em> tenant — or, worse, of whichever tenant the code defaulted to. The deny is logged with the unknown issuer, and C-29 alerts on repeated sign-ins from unregistered issuers.</p>
+<p><strong>Failure branch — same e-mail, two IdPs.</strong> A Globex user whose IdP sends <code>email</code> = <code>cfo@acme.example</code> (Globex's administrator controls that attribute) signs in. Because accounts are keyed on <code>(iss, sub)</code>, she gets a Globex account; she is not linked to Acme's CFO (Lab 51, <code>test_email_never_links_accounts</code>). The broker additionally refuses e-mail claims for domains the issuing tenant has not verified (Chapter 17, domain authority).</p>
+<h3 id="4853-extending-fs-03-enterprise-one-as-a-tenant">48.5.3 Extending FS-03: Enterprise One as a tenant</h3>
+<p>Flagship scenario FS-03 (Chapter 17, Section 17.5.3) follows an employee into a SaaS application through federation. Seen from the SaaS vendor's multi-tenant side, the employee's SAML assertion or ID token arrives at an application that serves thousands of tenants. Three checks make FS-03 safe there: the vendor maps the assertion's issuer (Enterprise One's C-01 tenant) to Enterprise One's tenant only; the vendor keys the account on the IdP's immutable identifier, not the e-mail; and Enterprise One's tenant enforces SSO-only, SCIM de-provisioning and admin consent. If any of the three is missing, FS-03's leaver branch (removal everywhere) fails for that application.</p>
+<h2 id="486-failure-modes">48.6 Failure modes</h2>
+<h3 id="4861-operational-failure-modes">48.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partner IdP outage</td>
+<td>Partner infrastructure</td>
+<td>Partner users cannot sign in</td>
+<td>Partner's responsibility; documented emergency accounts for named administrators only</td>
+</tr>
+<tr>
+<td>Partner IdP key rotation</td>
+<td>Unannounced rotation</td>
+<td>Sign-ins fail</td>
+<td>Fetch JWKS/metadata on schedule and on unknown <code>kid</code>; contract notice periods</td>
+</tr>
+<tr>
+<td>Lost domain</td>
+<td>Partner's domain expires or is transferred</td>
+<td>Domain could route sign-ins</td>
+<td>Re-verify domains periodically; release on loss</td>
+</tr>
+<tr>
+<td>Orphaned tenant admin</td>
+<td>Admin leaves without successor</td>
+<td>Tenant cannot be administered</td>
+<td>Require two administrators; proofed successor process</td>
+</tr>
+<tr>
+<td>Noisy neighbour</td>
+<td>One tenant's load</td>
+<td>Others slowed</td>
+<td>Per-tenant rate limits and quotas at C-18</td>
+</tr>
+<tr>
+<td>Cross-tenant cache key</td>
+<td>Cache keyed without tenant</td>
+<td>Data shown to wrong tenant</td>
+<td>Tenant in every cache key; tests for isolation</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.4 — Operational failure modes of multi-tenant identity.</em></p>
+<h3 id="4862-common-mistakes">48.6.2 Common mistakes</h3>
+<ul>
+<li>Registering a multi-tenant application in an IdP and accepting any tenant's tokens.</li>
+<li>Resolving the tenant from the URL, request body or e-mail domain.</li>
+<li>Linking accounts by e-mail across IdPs.</li>
+<li>Provider staff with standing access to all tenants "for support".</li>
+<li>Suspension that blocks the portal but not the API clients.</li>
+<li>Background jobs and exports that run without tenant context.</li>
+</ul>
+<h2 id="487-trade-offs">48.7 Trade-offs</h2>
+<h3 id="4871-decisions">48.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenancy model</td>
+<td>Shared · pooled · siloed</td>
+<td>Pooled with strict tenant context by default; siloed for contractual isolation or very large tenants</td>
+<td>Siloed: per-tenant operations</td>
+</tr>
+<tr>
+<td>Tenant resolution</td>
+<td>Issuer · signed tenant claim · client registration</td>
+<td>Issuer for users; client registration for machines; tenant claim only with a configured value</td>
+<td>Onboarding effort</td>
+</tr>
+<tr>
+<td>Partner IdP requirement</td>
+<td>Require federation · allow local accounts</td>
+<td>Federation for partners with an IdP; local passkey accounts administered by the partner otherwise</td>
+<td>Two paths to maintain</td>
+</tr>
+<tr>
+<td>Tenant authorization</td>
+<td>Roles per tenant · ReBAC</td>
+<td>ReBAC (OpenFGA) when hierarchies and sharing exist; tenant-scoped roles otherwise</td>
+<td>Relationship data operations</td>
+</tr>
+<tr>
+<td>Data isolation</td>
+<td>Database per tenant · row-level security · application filter</td>
+<td>RLS plus an application guard</td>
+<td>Schema discipline; testing</td>
+</tr>
+<tr>
+<td>Support access</td>
+<td>Standing · break-glass · tenant-granted window</td>
+<td>Tenant-granted, time-boxed, logged</td>
+<td>Slower support</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.5 — Multi-tenant identity decisions.</em></p>
+<h3 id="4872-comparison-with-alternatives">48.7.2 Comparison with alternatives</h3>
+<p>Guest accounts in Enterprise One's workforce tenant are simpler for a handful of collaborators but mix partner identities into the workforce plane (AP-02) and inherit workforce defaults; Enterprise One allows them only for named, sponsored individuals (Chapter 41). OpenID Federation (Chapter 20) scales technical trust across hundreds of partners with trust chains and trust marks, but leaves tenant resolution and authorization exactly where this chapter puts them. A separate deployment per partner gives maximal isolation at a cost Enterprise One accepts only for its two largest partners.</p>
+<h3 id="4873-when-not-to-use-it">48.7.3 When not to use it</h3>
+<ul>
+<li><strong>A pooled multi-tenant identity design for a handful of partners with strict contractual isolation.</strong> Use siloed realms or deployments per partner; the operational cost is small at that scale and the blast radius is contained.</li>
+<li><strong>Multi-tenant application registrations when you serve one organisation.</strong> Register a single-tenant application; you remove the tenant-validation burden that caused BingBang.</li>
+<li><strong>Federation for partners without a managed IdP.</strong> Accepting a "partner IdP" that is a consumer e-mail service gives no lifecycle; use partner-administered local accounts with passkeys instead.</li>
+<li><strong>ReBAC for flat tenants with three roles.</strong> Tenant-scoped RBAC (Chapter 22) is simpler to reason about and audit; adopt OpenFGA when hierarchies, sharing or per-object grants appear.</li>
+<li><strong>Tenant context carried in a header set by the client.</strong> Derive it from the token or client registration; a header the client controls is a tenant-switching parameter.</li>
+</ul>
+<h2 id="488-production-reality">48.8 Production reality</h2>
+<h3 id="4881-architecture-at-enterprise-one">48.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Partner portal:</strong> pooled tenancy; C-06 broker realm with one IdP configuration per partner (OIDC or SAML), pinned issuers, required MFA assertion; portal registry mapping issuer → tenant; OpenFGA model per Lab 51; database row-level security keyed on tenant; per-tenant KMS keys.</li>
+<li><strong>Partner APIs:</strong> one OAuth client per partner and contract at C-07; mTLS-bound tokens; tenant from client registration; per-tenant quotas at C-18.</li>
+<li><strong>Strategic partners:</strong> two siloed realms with dedicated keys and logs.</li>
+<li><strong>Enterprise One as a SaaS tenant:</strong> SSO-only via C-01, SCIM, admin consent for apps, tenant restrictions on managed devices, annual vendor tenancy review.</li>
+</ul>
+<h3 id="4882-operations-and-monitoring">48.8.2 Operations and monitoring</h3>
+<p>Metrics: sign-ins from unregistered issuers (target zero successful; every attempt logged); cross-tenant denies by tenant pair; support windows opened and used; tenants with fewer than two administrators; domains due for re-verification; suspended tenants with live tokens (target zero within one minute); background jobs without tenant context (detected by the data-layer guard).</p>
+<h2 id="489-security">48.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Tenant data; tenant configuration (IdP, domains, keys); tenant administrator rights; API clients</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Users of other tenants; attackers with free accounts at large IdPs; malicious tenant administrators; provider insiders; compromised partner IdPs</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Portal sign-in; home-realm discovery; tenant administration; partner APIs; support tooling; background jobs and exports</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-7 partners; TB-2W/TB-2C plane separation; tenant boundaries inside shared services</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Any-tenant token acceptance (Spoofing — Section 48.10.3); e-mail-based account linking (Spoofing); tenant switching by parameter (Elevation of privilege); domain hijack for HRD (Spoofing); provider-staff overreach (Information disclosure); suspended tenant still active via API (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Issuer-to-tenant mapping; <code>(iss, sub)</code> keys; verified domains; tenant-derived authorization; RLS plus application guard; tenant-granted support; lifecycle enforcement at portal, AS and gateway</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Unregistered-issuer sign-ins; cross-tenant denies; admin actions outside working patterns; support-window use (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Suspend tenant; revoke sessions and clients; re-pin IdP keys; notify affected tenants (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 48.6 — Multi-tenant identity threat model.</em></p>
+<h2 id="4810-practice">48.10 Practice</h2>
+<h3 id="48101-practical-implementation-lab-51">48.10.1 Practical implementation: Lab 51</h3>
+<p>Lab 51 (<code>labs/lab-51-multi-tenant/</code>) builds the partner portal's identity core: onboarding with domain proof, lifecycle states, home-realm discovery for verified domains, sign-in that maps the verified issuer to the tenant and keys accounts on <code>(iss, sub)</code>, and a tenant-scoped store that refuses queries without tenant context. Tenant-scoped authorization — members, delegated administration, holding-company hierarchy, suspension and a time-boxed support window — is an OpenFGA model run by the real <code>fga</code> CLI (5 model tests, 18 checks). 12 Python tests. The lab is a Python teaching model of what Keycloak Organizations provides. Run <code>make tools &amp;&amp; make test</code>.</p>
+<h3 id="48102-exercises">48.10.2 Exercises</h3>
+<ol>
+<li>Add a <code>billing_admin</code> role to Lab 51's model that may view invoices but not manage members, with model tests.</li>
+<li>Extend Lab 51's registry to support one IdP hosting many tenants (a <code>tid</code> claim): require an exact match between <code>tid</code> and the tenant's configured identifier.</li>
+<li>Write PostgreSQL row-level-security policies for a <code>settlement_reports</code> table keyed on a session tenant variable, and a test that a missing variable returns no rows.</li>
+<li>Design the offboarding checklist for a terminated partner and map each item to a component.</li>
+<li>Review a SaaS application you use: how does it resolve tenants, and how would you verify its claims?</li>
+</ol>
+<h3 id="48103-investigation">48.10.3 Investigation</h3>
+<p>Wiz disclosed on 29 March 2023 that multi-tenant applications registered in Azure Active Directory (now Microsoft Entra ID) were exposed because, as Wiz explained, multi-tenant applications allow any Azure tenant to issue an OAuth token for them, so without validation in the application any Azure user could log in; 25% of the multi-tenant applications Wiz scanned were vulnerable to this authentication bypass. Among them was "Bing Trivia", an administrative content system at <code>bingtrivia.azurewebsites.net</code>, where the researchers signed in with an account from their own tenant and could alter Bing search results and perform cross-site scripting against Bing users that could expose Office 365 data such as e-mail and SharePoint documents. Wiz reported the Bing issue to the Microsoft Security Response Center on 31 January 2023 (initial fix the same day), the other applications on 25 February, MSRC confirmed all fixes on 20 March, and awarded a 40,000 USD bounty on 28 March. Analyse: which check from Section 48.4.2 was missing (tenant/issuer allow-list) and why a valid signature and audience were not enough; which design choice would have removed the risk entirely (a single-tenant registration for an internal tool; Section 48.7.3); how Lab 51's <code>test_unknown_issuer_refused</code> maps to the fix; and what detection on the provider side would have shown sign-ins from unexpected tenants.</p>
+<h3 id="48104-architecture-challenge">48.10.4 Architecture challenge</h3>
+<p>Enterprise One will offer a white-label payments portal to 40 smaller banks, each with its own customers, branding, IdP for staff and regulatory data-residency requirements. Design the tenancy: model per layer (identity, authorization, data, keys, logs); tenant resolution for bank staff and for bank customers; delegated administration and Enterprise One support access; onboarding and termination; and how you prove isolation to each bank's auditor.</p>
+<h3 id="48105-review-questions">48.10.5 Review questions</h3>
+<ol>
+<li>What may a tenant be derived from, and what may only be a hint?</li>
+<li>Why is a valid signature from a large IdP not enough for a multi-tenant application?</li>
+<li>Why key accounts on <code>(iss, sub)</code> rather than e-mail?</li>
+<li>How does Lab 51 keep Enterprise One's support staff out of tenant data by default?</li>
+<li>Where must suspension be enforced, and why in all those places?</li>
+<li>Name four places tenant data is copied where isolation is often forgotten.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The tenant is part of the identity: establish it from verified data and check it everywhere.</li>
+<li>Map each tenant to its configured issuer; refuse tokens from directories you have not onboarded.</li>
+<li>Key accounts on immutable identifiers; e-mail is display data.</li>
+<li>Derive every permission — including administration — from the tenant; give provider support only tenant-granted, time-boxed access.</li>
+<li>Model tenant lifecycle and enforce it at sign-in, token issuance and the API.</li>
+<li>Isolate data in every copy: database, caches, indexes, exports, logs.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Microsoft Learn, <em>Secure applications and APIs by validating claims</em> — <code>tid</code>, <code>oid</code> and mutable claims.</li>
+<li>Keycloak, <em>Keycloak 26.0.0 released</em> — Organizations.</li>
+<li>Wiz, <em>BingBang: AAD misconfiguration led to Bing.com results manipulation and account takeover</em>, March 2023.</li>
+<li>OpenFGA documentation, multi-tenant modelling patterns.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Microsoft, <em>Secure applications and APIs by validating claims</em>, Microsoft Learn, accessed 2026-11-23 [MS-CLAIMS-VALIDATION].</li>
+<li>Keycloak, <em>Keycloak 26.0.0 released</em>, 4 October 2024 [KEYCLOAK-26].</li>
+<li>Wiz Research, <em>BingBang: AAD misconfiguration led to Bing.com results manipulation and account takeover</em>, 29 March 2023 [WIZ-BINGBANG-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch47.html">← Chapter 47</a><a href="ch49.html">Chapter 49 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#481-why">48.1 Why</a><a href="#482-foundations">48.2 Foundations</a><a href="#483-mental-models">48.3 Mental models</a><a href="#484-mechanics">48.4 Mechanics</a><a href="#485-end-to-end-flows">48.5 End-to-end flows</a><a href="#486-failure-modes">48.6 Failure modes</a><a href="#487-trade-offs">48.7 Trade-offs</a><a href="#488-production-reality">48.8 Production reality</a><a href="#489-security">48.9 Security</a><a href="#4810-practice">48.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4A — Cryptographic Foundations for Identity Engineering — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html" aria-current="page"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part I · Foundations of Digital Identity</div><h1>Chapter 4A — Cryptographic Foundations for Identity Engineering</h1><div class="meta"><span class="chip">Standards checked 2026-11-12</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Almost every control in this book ends in a cryptographic operation. A passkey is a key pair and a signature. An ID token is a signed JSON object. A session cookie is a MAC or an authenticated ciphertext. Mutual TLS is a handshake built from key agreement and signatures. A SPIFFE identity is a certificate or a signed token. When identity systems fail, the cryptography itself is rarely broken; it is <strong>misused</strong> — the wrong primitive, a repeated nonce, a predictable token, a verifier that lets the message choose its own algorithm, a key that outlives its purpose or lives in the wrong place.</p>
+<p>This chapter gives identity engineers the working knowledge they need to make and review those decisions. It is not a cryptography textbook: it explains what each primitive <strong>provides and does not provide</strong>, what an identity system uses it for, which standards define it, and how it is misused. It then covers the life of keys — generation, protection, rotation, revocation — and the questions of algorithm identifiers, negotiation and agility that determine whether a system can move to new algorithms. It closes with an introduction to the post-quantum threat model; the migration itself is Chapter 60A.</p>
+<p>Lab 37 is a workbench of fifteen Python experiments and eight Java checks. Each is labelled for what it shows: some <em>demonstrate failures</em> — a forged MAC, a predicted token, a recovered private key, an edited ciphertext, a man in the middle — in a safe, self-contained form against locally generated keys; others only <em>show correct practice</em>. The demonstrations matter because seeing a misuse fail is the fastest way to recognize it in a design review.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>State the security goals — confidentiality, integrity, authenticity, non-repudiation — and identify which primitive provides each, and which does not.</li>
+<li>Explain randomness, hash functions, MACs, authenticated encryption, key derivation, signatures, key agreement and key encapsulation at the level needed to choose and review them.</li>
+<li>Say precisely what a digital signature proves and what a relying party must still check.</li>
+<li>Describe how public keys are validated and anchored, how keys are generated and protected, and how they are rotated and revoked.</li>
+<li>Explain algorithm identifiers, negotiation and cryptographic agility, and why a verifier must not let the message choose its algorithm.</li>
+<li>Explain the post-quantum threat to identity systems and the current NIST and IETF standards for it.</li>
+<li>Recognize the common cryptographic misuse patterns in identity systems and demonstrate several of them (Lab 37).</li>
+</ol>
+<h2 id="4a1-why">4A.1 Why</h2>
+<h3 id="4a11-historical-background">4A.1.1 Historical background</h3>
+<p>Identity systems have always borrowed their cryptography from elsewhere, and their history is partly a history of that borrowing going wrong.</p>
+<p><strong>Symmetric beginnings.</strong> Kerberos (Chapter 1) was built entirely on symmetric cryptography: every principal shared a long-term key with the key distribution center, and tickets were encrypted under service keys. The model is efficient but places every key in one place, which is why the KDC's own key (the <code>krbtgt</code> key in Active Directory) remains one of the most valuable secrets in an enterprise (Chapter 18).</p>
+<p><strong>Public-key cryptography.</strong> Diffie and Hellman's 1976 paper introduced public-key key agreement; RSA followed in 1977. Public-key cryptography made it possible for a party to <em>verify</em> without being able to <em>sign</em> — the property that federation depends on. Every SAML assertion, OIDC ID token and X.509 certificate relies on it.</p>
+<p><strong>Misuse in the wild.</strong> Many of the failures this chapter teaches have names. Bleichenbacher's 1998 attack showed that error messages from RSA PKCS #1 v1.5 decryption could be used as an oracle to decrypt messages. In 2010 researchers demonstrated that a games console's firmware-signing key could be recovered because its ECDSA implementation reused the same per-signature nonce. In 2015 several JSON Web Token (JWT) libraries were found to accept tokens whose header said <code>alg: none</code>, or to verify an HMAC using an RSA public key as the secret, because they took the algorithm from the token. In 2017 a practical SHA-1 collision was published. In April 2022, CVE-2022-21449 ("psychic signatures") showed that Java 15 to 18 accepted ECDSA signatures with both values set to zero for any message and key — breaking JWT, SAML and WebAuthn verification in affected runtimes until the April 2022 Critical Patch Update.</p>
+<p><strong>Standards for the next transition.</strong> In August 2024 NIST published its first post-quantum standards: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). In March 2025 NIST selected HQC as a second key-encapsulation algorithm based on different mathematics, with a draft standard planned and a final standard expected in 2027 [NIST-HQC-2025]. SP 800-227, <em>Recommendations for Key-Encapsulation Mechanisms</em>, was published in September 2025 [NIST-SP-800-227], and NIST IR 8547, the transition timeline for quantum-vulnerable algorithms, was finalized in October 2026 [NIST-IR-8547]. The IETF has followed with identifiers and protocol integrations — ML-DSA in X.509 (RFC 9881), ML-KEM in X.509 (RFC 9935), ML-DSA for JOSE and COSE (RFC 9964, May 2026) and hybrid key agreement for TLS 1.3 (RFC 10024, August 2026). FIPS 206 (FN-DSA, based on Falcon) had no published public draft at the time of writing.</p>
+<h3 id="4a12-problems-being-solved">4A.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Primitives are chosen by name, not by property.</strong> Teams "add encryption" where they needed authenticity, or "sign" where they needed confidentiality, because the difference between the primitives is not visible in the API names.</li>
+<li><strong>Misuse is easy and silent.</strong> A repeated nonce, a predictable token or an unchecked algorithm produces systems that work perfectly in testing and fail only under attack.</li>
+<li><strong>Keys outlive their design.</strong> Signing keys are created once, copied into configuration and never rotated, so rotation — when it is finally needed during an incident — has never been rehearsed.</li>
+<li><strong>Algorithms cannot be changed.</strong> Algorithm names are hard-coded in clients, schemas and databases, so a deprecated algorithm stays in use for years after it should have been replaced. The post-quantum transition will test every identity system on exactly this point.</li>
+</ul>
+<h2 id="4a2-foundations">4A.2 Foundations</h2>
+<h3 id="4a21-where-this-sits">4A.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch04a-where" aria-labelledby="fig-ch04a-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.0</div><div class="ifig-title" id="fig-ch04a-where-t">Where cryptographic keys and trust anchors sit in the Enterprise One ecosystem</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 962 610" style="max-width:1000.5px;margin:0 auto" role="img" aria-label="Where cryptographic keys and trust anchors sit in the Enterprise One ecosystem. Canonical diagram CD-1 (Enterprise identity ecosystem) with these components highlighted: Workforce IdP (C-01); MFA and passkeys (C-08); Customer IdP / AS (C-03); API gateway (C-18); Service mesh (C-21); SPIRE (C-22); Secrets mgmt (C-27); Private PKI (C-25); HSM / KMS (C-26)."><defs><marker id="ch04a-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch04a-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="PRIN"><rect x="6" y="46.8" width="148" height="360.5" rx="12"/><text x="18" y="63.8"><tspan x="18" dy="0">Principals</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="174" y="46.8" width="304" height="136.5" rx="12"/><text x="186" y="63.8"><tspan x="186" dy="0">TB-2W Workforce</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="174" y="206.8" width="304" height="80.5" rx="12"/><text x="186" y="223.8"><tspan x="186" dy="0">TB-2C Customer plane</tspan></text></g><g class="gf-g" data-id="TB-7"><rect x="174" y="304.8" width="304" height="80.5" rx="12"/><text x="186" y="321.8"><tspan x="186" dy="0">TB-7 Partner federation</tspan></text></g><g class="gf-g hl" data-id="TB-0"><rect x="488" y="46.8" width="304" height="80.5" rx="12"/><text x="500" y="63.8"><tspan x="500" dy="0">TB-0 Edge</tspan></text></g><g class="gf-g" data-id="AUTHZ"><rect x="488" y="144.8" width="304" height="136.5" rx="12"/><text x="500" y="161.8"><tspan x="500" dy="0">Authorization platform</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="488" y="298.8" width="304" height="192.5" rx="12"/><text x="500" y="315.8"><tspan x="500" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="802" y="46.8" width="152" height="136.5" rx="12"/><text x="814" y="63.8"><tspan x="814" dy="0">TB-5 AWS accounts</tspan></text></g><g class="gf-g" data-id="TB-6"><rect x="802" y="206.8" width="152" height="136.5" rx="12"/><text x="814" y="223.8"><tspan x="814" dy="0">TB-6 On-premises</tspan></text></g><g class="gf-g" data-id="TB-8"><rect x="802" y="347.8" width="152" height="93.5" rx="12"/><text x="814" y="364.8"><tspan x="814" dy="0">TB-8 Privileged</tspan><tspan x="814" dy="13">admin</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="6" y="516.8" width="472" height="80.5" rx="12"/><text x="18" y="533.8"><tspan x="18" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="SECOPS"><rect x="488" y="516.8" width="466" height="80.5" rx="12"/><text x="500" y="533.8"><tspan x="500" dy="0">Security operations</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:35ms"><path d="M142,94 L186,94" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:490ms"><path d="M142,150 L162,150 Q170,150 170,158 L170,246 Q170,254 178,254 L186,254" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="P-PART&gt;C-06" data-from="P-PART" data-to="C-06" style="--d:700ms"><path d="M142,206 L150,206 Q158,206 158,214 L158,344 Q158,352 166,352 L186,352" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="P-WL&gt;C-22" data-from="P-WL" data-to="C-22" style="--d:910ms"><path d="M142,318 L145,318 Q148,318 148,321 L148,478 Q148,486 156,486 L466,486 Q474,486 474,478 L474,404 Q474,396 482,396 L500,396" marker-end="url(#ch04a-where-a)"/><text x="310" y="490" text-anchor="middle">attest</text></g><g class="gf-e solid" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:70ms"><path d="M334,94 L318,94" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:245ms"><path d="M252,115.2 L252,128.8" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:280ms"><path d="M400,115.2 L400,128.8" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:700ms"><path d="M252,330.8 L252,275.2" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:525ms"><path d="M318,254 L334,254" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-19" data-from="C-01" data-to="C-19" style="--d:105ms"><path d="M314,73 L314,38 Q314,30 322,30 L592,30 Q600,30 600,38 L600,73" marker-end="url(#ch04a-where-a)"/><text x="460" y="34" text-anchor="middle">tokens</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-18" data-from="C-03" data-to="C-18" style="--d:490ms"><path d="M318,262 L322,262 Q326,262 326,266 L326,282 Q326,290 334,290 L475,290 Q483,290 483,282 L483,143 Q483,135 491,135 L690,135 Q698,135 698,127 L698,115" marker-end="url(#ch04a-where-a)"/><text x="405" y="294" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:420ms"><path d="M740.4,115.2 L740.4,143 L740.4,143 L740.4,170.8" marker-end="url(#ch04a-where-a)"/><text x="760" y="150" text-anchor="middle">decision</text></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:420ms"><path d="M632,192 L648,192" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;SVC" data-from="C-21" data-to="SVC" style="--d:805ms"><path d="M632,346 L648,346" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid hl" data-id="C-22&gt;C-21" data-from="C-22" data-to="C-21" style="--d:910ms"><path d="M566,380.8 L566,367.2" marker-end="url(#ch04a-where-a)"/><text x="566" y="378" text-anchor="middle">SVIDs</text></g><g class="gf-e solid" data-id="C-35&gt;C-34" data-from="C-35" data-to="C-34" style="--d:1050ms"><path d="M648,458 L632,458" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;SVC" data-from="C-34" data-to="SVC" style="--d:1015ms"><path d="M632,452 L636,452 Q640,452 640,448 L640,356 Q640,352 644,352 L648,352" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:945ms"><path d="M780,402 L789,402 Q797,402 797,394 L797,166 Q797,158 805,158 L814,158" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M304,73 L304,22 Q304,14 312,14 L928,14 Q936,14 936,22 L936,73" marker-end="url(#ch04a-where-a)"/><text x="720" y="18" text-anchor="middle">federation into AWS</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:315ms"><path d="M878,115.2 L878,128.8" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e dotted" data-id="C-13&gt;C-02" data-from="C-13" data-to="C-02" style="--d:980ms"><path d="M942,408 L946.5,408 Q951,408 951,403.5 L951,258.5 Q951,254 946.5,254 L942,254" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:1120ms"><path d="M252,543 L252,510 Q252,502 260,502 L476,502 Q484,502 484,494 L484,418 Q484,410 492,410 L500,410" marker-end="url(#ch04a-where-a)"/><text x="368" y="506" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1155ms"><path d="M334,564 L318,564" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M632,564 L648,564" marker-end="url(#ch04a-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M780,564 L814,564" marker-end="url(#ch04a-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employees (P-EMP): 10,000 employees and contractors; workforce identities governed from the HR record." style="--d:0ms"><rect class="gf-box" x="18" y="72.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="91.2" text-anchor="middle">Employees</text><text class="gf-id" x="80" y="107.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million retail payment and lending customers; customer identities live in the CIAM plane." style="--d:210ms"><rect class="gf-box" x="18" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="147.2" text-anchor="middle">Customers</text><text class="gf-id" x="80" y="163.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)." style="--d:350ms"><rect class="gf-box" x="18" y="184.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="185.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="203.2" text-anchor="middle">Partners</text><text class="gf-id" x="80" y="219.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="AI agents (P-AGT): Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)." style="--d:455ms"><rect class="gf-box" x="18" y="240.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="241.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="259.2" text-anchor="middle">AI agents</text><text class="gf-id" x="80" y="275.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads." style="--d:665ms"><rect class="gf-box" x="18" y="296.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="297.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="315.2" text-anchor="middle">Workloads</text><text class="gf-id" x="80" y="331.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Devices (P-DEV): About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)." style="--d:875ms"><rect class="gf-box" x="18" y="352.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="353.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="371.2" text-anchor="middle">Devices</text><text class="gf-id" x="80" y="387.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS." style="--d:35ms"><rect class="gf-box" x="186" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="91.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="252" y="107.2" text-anchor="middle">C-01</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM." style="--d:70ms"><rect class="gf-box" x="334" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="91.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="400" y="107.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers." style="--d:245ms"><rect class="gf-box" x="186" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="147.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="252" y="163.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS." style="--d:280ms"><rect class="gf-box" x="334" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="147.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="400" y="163.2" text-anchor="middle">C-37</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)." style="--d:490ms"><rect class="gf-box" x="186" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="251.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="252" y="267.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Authentication risk signals for adaptive authentication and step-up." style="--d:525ms"><rect class="gf-box" x="334" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="251.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="400" y="267.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims." style="--d:700ms"><rect class="gf-box" x="186" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="349.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="252" y="365.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication." style="--d:735ms"><rect class="gf-box" x="334" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="349.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="400" y="365.2" text-anchor="middle">C-07</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)." style="--d:105ms"><rect class="gf-box" x="500" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="91.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="566" y="107.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)." style="--d:140ms"><rect class="gf-box" x="648" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="91.2" text-anchor="middle">API gateway</text><text class="gf-id" x="714" y="107.2" text-anchor="middle">C-18</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy administration point: policy repository and CI pipeline that tests and signs policy bundles." style="--d:385ms"><rect class="gf-box" x="500" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="189.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="566" y="205.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships." style="--d:420ms"><rect class="gf-box" x="648" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="189.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="714" y="205.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship store (OpenFGA) for sharing and delegation relationships." style="--d:560ms"><rect class="gf-box" x="500" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="245.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="566" y="261.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): RFC 8693 token exchange and the transaction-token service for call chains and agents." style="--d:595ms"><rect class="gf-box" x="648" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="245.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="714" y="261.2" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce hl" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Fine-grained PEP and mutual TLS between services (Istio)." style="--d:770ms"><rect class="gf-box" x="500" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="343.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="566" y="359.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Microservices (APIs): Resource servers and business services: the final, object-level enforcement point." style="--d:805ms"><rect class="gf-box" x="648" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="343.2" text-anchor="middle">Microservices</text><text class="gf-id" x="714" y="359.2" text-anchor="middle">APIs</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs." style="--d:910ms"><rect class="gf-box" x="500" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="399.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="566" y="415.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys." style="--d:945ms"><rect class="gf-box" x="648" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="399.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="714" y="415.2" text-anchor="middle">C-23</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls and resource server for MCP." style="--d:1015ms"><rect class="gf-box" x="500" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="455.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="566" y="471.2" text-anchor="middle">C-34</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Where enterprise agents run, each with its own workload identity." style="--d:1050ms"><rect class="gf-box" x="648" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="455.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="714" y="471.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: workforce federation from C-01 into AWS accounts." style="--d:175ms"><rect class="gf-box" x="814" y="72.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="91.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="878" y="107.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues temporary AWS credentials and evaluates IAM policies for every AWS API call." style="--d:315ms"><rect class="gf-box" x="814" y="128.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="147.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="878" y="163.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises Active Directory forest: directory and Kerberos KDC." style="--d:630ms"><rect class="gf-box" x="814" y="232.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="251.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="878" y="267.2" text-anchor="middle">C-02</text></g><g class="gf-n L-enforce" data-id="LEG" tabindex="0" role="button" aria-label="Legacy apps (on-prem): Kerberos, LDAP and SAML applications in the data centres, reached through C-19." style="--d:840ms"><rect class="gf-box" x="814" y="288.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="289.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="307.2" text-anchor="middle">Legacy apps</text><text class="gf-id" x="878" y="323.2" text-anchor="middle">on-prem</text></g><g class="gf-n L-gov" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged access: vault, just-in-time elevation and session recording for about 300 administrators." style="--d:980ms"><rect class="gf-box" x="814" y="386.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="387.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="405.2" text-anchor="middle">PAM</text><text class="gf-id" x="878" y="421.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): AWS Secrets Manager and a vault: secret storage and dynamic secrets." style="--d:1085ms"><rect class="gf-box" x="18" y="542.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="561.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="80" y="577.2" text-anchor="middle">C-27</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root CA and issuing CAs; upstream authority for SPIRE." style="--d:1120ms"><rect class="gf-box" x="186" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="561.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="252" y="577.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody: HSM pair on premises and AWS KMS; dual control for root keys." style="--d:1155ms"><rect class="gf-box" x="334" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="561.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="400" y="577.2" text-anchor="middle">C-26</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema." style="--d:1190ms"><rect class="gf-box" x="500" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="561.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="566" y="577.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and correlation of identity threats." style="--d:1200ms"><rect class="gf-box" x="648" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="561.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="714" y="577.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03." style="--d:1200ms"><rect class="gf-box" x="814" y="542.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="561.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="878" y="577.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS. In this chapter: Vendor-held signing keys (Entra ID).</td><td>← P-EMP; ← C-11; → C-08; → C-19 (tokens); → C-09 (federation into AWS)</td></tr><tr><td>MFA and passkeys</td><td>C-08</td><td>Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers.</td><td>← C-01</td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS). In this chapter: Self-operated token-signing keys (Keycloak key provider: recorded custody exception, Section 4A.8.1).</td><td>← P-CUST; ← C-06; → C-05; → C-18 (tokens)</td></tr><tr><td>API gateway</td><td>C-18</td><td>Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01). In this chapter: Verifies token signatures against the issuers&#x27; JWKS (Figure 4A.2).</td><td>← C-03; → C-15 (decision)</td></tr><tr><td>Service mesh</td><td>C-21</td><td>Fine-grained PEP and mutual TLS between services (Istio).</td><td>→ SVC; ← C-22</td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs.</td><td>← P-WL; → C-21 (SVIDs); ← C-25</td></tr><tr><td>Secrets mgmt</td><td>C-27</td><td>AWS Secrets Manager and a vault: secret storage and dynamic secrets.</td><td></td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root CA and issuing CAs; upstream authority for SPIRE. In this chapter: Offline root and issuing CAs; the trust anchors for SVIDs and device certificates (Section 4A.5.1).</td><td>→ C-22 (upstream CA); ← C-26</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody: HSM pair on premises and AWS KMS; dual control for root keys. In this chapter: Key custody (TB-9): HSM pair on premises, AWS KMS; generates and holds signing keys where products allow (AP-09).</td><td>→ C-25</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch04a-where", {"nodes": {"P-EMP": {"t": "Employees", "s": "P-EMP", "d": "10,000 employees and contractors; workforce identities governed from the HR record."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million retail payment and lending customers; customer identities live in the CIAM plane."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)."}, "P-AGT": {"t": "AI agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads."}, "P-DEV": {"t": "Devices", "s": "P-DEV", "d": "About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS. In this chapter: Vendor-held signing keys (Entra ID)."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS). In this chapter: Self-operated token-signing keys (Keycloak key provider: recorded custody exception, Section 4A.8.1)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Authentication risk signals for adaptive authentication and step-up."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01). In this chapter: Verifies token signatures against the issuers' JWKS (Figure 4A.2)."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy administration point: policy repository and CI pipeline that tests and signs policy bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship store (OpenFGA) for sharing and delegation relationships."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "RFC 8693 token exchange and the transaction-token service for call chains and agents."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Fine-grained PEP and mutual TLS between services (Istio)."}, "SVC": {"t": "Microservices", "s": "APIs", "d": "Resource servers and business services: the final, object-level enforcement point."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls and resource server for MCP."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Where enterprise agents run, each with its own workload identity."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: workforce federation from C-01 into AWS accounts."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues temporary AWS credentials and evaluates IAM policies for every AWS API call."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises Active Directory forest: directory and Kerberos KDC."}, "LEG": {"t": "Legacy apps", "s": "on-prem", "d": "Kerberos, LDAP and SAML applications in the data centres, reached through C-19."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged access: vault, just-in-time elevation and session recording for about 300 administrators."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "AWS Secrets Manager and a vault: secret storage and dynamic secrets."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root CA and issuing CAs; upstream authority for SPIRE. In this chapter: Offline root and issuing CAs; the trust anchors for SVIDs and device certificates (Section 4A.5.1)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody: HSM pair on premises and AWS KMS; dual control for root keys. In this chapter: Key custody (TB-9): HSM pair on premises, AWS KMS; generates and holds signing keys where products allow (AP-09)."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and correlation of identity threats."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", ""], ["P-CUST>C-03", "P-CUST", "C-03", ""], ["P-PART>C-06", "P-PART", "C-06", ""], ["P-WL>C-22", "P-WL", "C-22", "attest"], ["C-11>C-01", "C-11", "C-01", ""], ["C-01>C-08", "C-01", "C-08", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-06>C-03", "C-06", "C-03", ""], ["C-03>C-05", "C-03", "C-05", ""], ["C-01>C-19", "C-01", "C-19", "tokens"], ["C-03>C-18", "C-03", "C-18", "tokens"], ["C-18>C-15", "C-18", "C-15", "decision"], ["C-14>C-15", "C-14", "C-15", ""], ["C-21>SVC", "C-21", "SVC", ""], ["C-22>C-21", "C-22", "C-21", "SVIDs"], ["C-35>C-34", "C-35", "C-34", ""], ["C-34>SVC", "C-34", "SVC", ""], ["C-23>C-10", "C-23", "C-10", ""], ["C-01>C-09", "C-01", "C-09", "federation into AWS"], ["C-09>C-10", "C-09", "C-10", ""], ["C-13>C-02", "C-13", "C-02", ""], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""]], "intro": "<strong>CD-1 · Enterprise identity ecosystem.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch04a-where-a", "markerHl": "ch04a-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 4A.0 — Where cryptographic keys and trust anchors sit in the Enterprise One ecosystem (CD-1).</em></p>
+<p>Figure 4A.0 highlights where Enterprise One's keys live and where they are used. Key custody is the HSM/KMS layer C-26 behind trust boundary TB-9 (Chapter 35), which holds the offline root of the private PKI C-25 (Chapter 31); C-25 anchors the X.509-SVIDs that SPIRE C-22 issues to workloads (Chapter 32) and the service mesh C-21 verifies on every call (Chapter 36). Token-signing keys belong to the issuers: the workforce IdP C-01 (vendor-held) and the customer IdP C-03 (self-operated, with a recorded custody exception), whose public keys reach relying parties as JWKS documents and are checked by the API gateway C-18 and every resource server across TB-3 (Chapters 12A, 16). Authenticator keys are the users' own: passkeys registered with MFA and passkey services C-08 never leave the user's authenticator (Chapter 8). Secrets management C-27 holds the remaining symmetric secrets — client secrets, cookie and session keys (Chapter 35). Every later chapter's signature, MAC, certificate or encrypted cookie uses a primitive defined here; this chapter says which primitive, with which parameters, and how the key behind it is bound to an identity.</p>
+<h3 id="4a22-before-you-read">4A.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 2</strong> — what a signature can and cannot prove about accountability.</li>
+<li>Basic familiarity with what encryption and hashing are for; no mathematics beyond that is assumed. Lab 37 lets you run every primitive.</li>
+</ul>
+<h3 id="4a23-key-terms">4A.2.3 Key terms</h3>
+<p class="caption"><em>Table 4A.1 — Core terms</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security strength</td>
+<td>The approximate work, in bits, to break an algorithm with a given key size: 128 bits means about 2^128 operations. NIST SP 800-57 Part 1 maps algorithms and key sizes to strengths</td>
+</tr>
+<tr>
+<td>Nonce</td>
+<td>A value that must not repeat for a given key (number used once). Some algorithms also need it to be unpredictable</td>
+</tr>
+<tr>
+<td>Key pair</td>
+<td>A private key, kept secret, and its public key, which can be shared</td>
+</tr>
+<tr>
+<td>Trust anchor</td>
+<td>A public key or certificate accepted without further validation, from which trust in other keys is derived</td>
+</tr>
+<tr>
+<td>Cryptoperiod</td>
+<td>The time span during which a key is authorized for use (SP 800-57 Part 1)</td>
+</tr>
+<tr>
+<td>Key encapsulation mechanism (KEM)</td>
+<td>Algorithms (key generation, encapsulation, decapsulation) by which a sender produces a shared secret and a ciphertext that only the holder of the private key can turn into the same secret</td>
+</tr>
+<tr>
+<td>AEAD</td>
+<td>Authenticated encryption with associated data: encryption that also authenticates the ciphertext and additional, unencrypted context</td>
+</tr>
+<tr>
+<td>Domain separation</td>
+<td>Ensuring that a key or output produced for one purpose cannot be used for another, for example by binding a purpose label into key derivation</td>
+</tr>
+<tr>
+<td>Cryptographic agility</td>
+<td>The ability to change algorithms and keys without redesigning the system</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>A scheme that combines a traditional and a post-quantum algorithm, designed so that an attacker must break both (RFC 9794 terminology); the guarantee depends on how the outputs are combined</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4a3-mental-models">4A.3 Mental models</h2>
+<h3 id="4a31-cryptography-moves-trust-it-does-not-create-it">4A.3.1 Cryptography moves trust, it does not create it</h3>
+<p>A signature transfers trust from a key to a message; encryption transfers confidentiality from a key to data. Everything rests on who controls the key.</p>
+<p><strong>Rule:</strong> for every cryptographic control, ask first where the key lives and who can use it.</p>
+<h3 id="4a32-algorithms-are-rarely-the-weak-point-usage-is">4A.3.2 Algorithms are rarely the weak point; usage is</h3>
+<p>Identity breaches involving cryptography almost always come from misuse — accepting <code>alg: none</code>, reusing nonces, trusting the key in the message, never rotating — not from broken primitives.</p>
+<p><strong>Rule:</strong> pin algorithms to keys, use maintained libraries, and test the misuse cases (Lab 37).</p>
+<h3 id="4a33-every-key-has-a-lifecycle">4A.3.3 Every key has a lifecycle</h3>
+<p>Generation, storage, use, rotation, revocation and destruction must each be designed; a key without a rotation plan is a future outage or breach.</p>
+<p><strong>Rule:</strong> no key goes into production without its rotation and emergency-revocation procedure written down.</p>
+<p>The security goals and the limits of signatures below are the two models every later chapter relies on.</p>
+<h3 id="4a34-security-goals">4A.3.4 Security goals</h3>
+<p><strong>Confidentiality</strong> means only intended parties can read data. <strong>Integrity</strong> means any change is detected — including deliberate change, which requires that the check value itself cannot be replaced: a digest stored beside the data can simply be recomputed by whoever changes it. <strong>Authenticity</strong> means the data came from whom it claims to come from — and identity engineers must distinguish two kinds. With a <em>shared key</em> (a MAC or AEAD), any holder of the key could have produced the data, so authenticity holds only between the key holders. With a <em>private key</em> (a signature), anyone with the public key can verify that the holder of the private key produced it, which is what lets a relying party trust an identity provider it shares no secret with.</p>
+<p><strong>Non-repudiation</strong> is often attributed to signatures, but a signature provides only the technical half: evidence that a particular private key signed particular bytes. Whether a <em>person or organization</em> can be held to that act depends on who controlled the key — whether it was generated and kept in hardware, whether others could use it, how it was bound to the signer, and what policy governed it. An HSM-held key that an entire operations team can invoke supports little non-repudiation; a passkey on a user's own device supports more. Three further facts matter. A signature shows that signing happened <em>at some time</em>; showing that it happened before a key was revoked or compromised needs trusted time-stamping or a protected audit record. A WebAuthn assertion commits to a payment only if the relying party derives the challenge from the transaction details and requires user verification — a security key has no display, so "what the user saw" is the relying party's own interface (Chapters 8 and 15). And evidence kept for years outlives the post-quantum timeline in Section 4A.9.2: an approval signed with a quantum-vulnerable algorithm and retained into the late 2030s may need re-protecting (Chapter 60A). Enterprise One's payment approvals (AZ-13: AAL3 at or above an illustrative 25,000 EUR; Chapter 2) therefore rely on hardware-bound keys, transaction-bound challenges and time-stamped audit evidence around the signature, not on the signature alone.</p>
+<p>Interactive Figure 4A.1 maps the goals to the primitives that provide them, and records for each primitive what it does <em>not</em> provide.</p>
+<figure class="ifig" id="fig-ch04a-goals" aria-labelledby="fig-ch04a-goals-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.1</div><div class="ifig-title" id="fig-ch04a-goals-t">Security goals and the primitives that provide them — select a goal or a primitive</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="cols"><div><h5>Security goals</h5><div class="list goal"></div></div><div><h5>Primitives</h5><div class="list prim"></div></div></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04a-goals .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    #fig-ch04a-goals h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    #fig-ch04a-goals .list { display: flex; flex-direction: column; gap: 6px; }
+    #fig-ch04a-goals .list button { font: inherit; font-size: 13px; text-align: left; border: 1px solid var(--rule); background: var(--paper); color: inherit;
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: background 0.3s, border-color 0.3s, opacity 0.3s; }
+    #fig-ch04a-goals .list button small { display: block; color: var(--muted); font-size: 11.5px; }
+    #fig-ch04a-goals .list button.on { background: var(--accent-soft); border-color: var(--accent); }
+    #fig-ch04a-goals .list button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #fig-ch04a-goals .list button.sel small { color: #fff; }
+    #fig-ch04a-goals .list button.dim { opacity: 0.45; }
+    #fig-ch04a-goals dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; }
+    #fig-ch04a-goals dt { color: var(--muted); } #fig-ch04a-goals dd { margin: 0; }
+    @media (max-width: 720px) { #fig-ch04a-goals .cols, #fig-ch04a-goals dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04a-goals"), D = {"goals": [["conf", "Confidentiality", "Only intended parties can read the data"], ["integ", "Integrity", "Any change to the data is detected"], ["auth-sym", "Authenticity between parties sharing a key", "The data came from a holder of the shared key"], ["auth-pub", "Authenticity verifiable by anyone", "The data was signed by the holder of a private key; third parties can check"], ["keyest", "Key establishment", "Two parties obtain a shared secret over a public channel"], ["unpred", "Unpredictability", "Values an attacker cannot guess: keys, nonces, tokens"]], "prims": [["rbg", "Random bit generator", "OS cryptographically secure generator (CSPRNG); SP 800-90A/B/C constructions", ["unpred"], "Gives no protection by itself; a predictable generator undermines every key, nonce and token derived from it", "Session identifiers, authorization codes, PKCE verifiers, reset tokens, nonces, key generation", "E04 (failure)", "6, 10, 13", ""], ["hash", "Hash function", "SHA-256, SHA-384, SHA3-256", ["integ"], "No key, so no authenticity: anyone who changes the data can recompute the digest. H(secret ‖ message) is not a MAC (SHA-256 and SHA-512 allow length extension; use HMAC or KMAC regardless)", "PKCE S256 challenge, certificate and JWK thumbprints, `at_hash` inside a signed ID token, audit-log chaining", "E02 (failure); E01 (practice)", "12A, 13, 55", "only when the digest itself is protected — signed, MACed or obtained over an authenticated channel"], ["mac", "Message authentication code", "HMAC-SHA-256, KMAC (SHA-3-based)", ["integ", "auth-sym"], "Cannot convince a third party: every key holder could have produced the tag. No confidentiality", "Signed session cookies, HS256 tokens inside one service, webhook signatures, TOTP (HMAC-based)", "E02 (HMAC resists the extension); E03, J06 (practice: constant-time API, timing not measured)", "7, 10, 12A", ""], ["aead", "Authenticated encryption (AEAD)", "AES-GCM, ChaCha20-Poly1305", ["conf", "integ", "auth-sym"], "Fails badly if a nonce repeats under one key; does not hide message length; key holders can forge", "Encrypted cookies and refresh tokens, JWE content encryption, TLS record protection, secrets at rest", "E06, E14 (failure); E05, J05 (practice)", "10, 12A, 35", ""], ["kdf", "Key derivation function", "HKDF; password-based: Argon2id, PBKDF2", ["unpred"], "Cannot add entropy: a weak input stays weak (password KDFs only slow guessing down)", "Per-purpose keys from one secret, TLS key schedule, password storage (Chapter 6)", "E07 (practice)", "6, 31", "derived keys are as unpredictable as the input secret"], ["sig", "Digital signature", "ECDSA, EdDSA, RSA-PSS, ML-DSA", ["integ", "auth-pub"], "Does not prove freshness, audience, intent or who presents the signed data; no confidentiality", "ID tokens and JWT access tokens, SAML assertions, WebAuthn assertions, certificates, code and policy-bundle signing", "E08, E09, E10, E13, J04 (failure); E12, J01–J03 (practice)", "8, 12, 12A, 31", ""], ["ka", "Key agreement and key encapsulation", "ECDH, X25519, ML-KEM, DHKEM", ["keyest"], "Does not authenticate the peer by itself: combine with signatures or certificates, or a man in the middle agrees keys with both sides", "TLS 1.3 handshakes (hybrid X25519MLKEM768 in RFC 10024), JWE key agreement, hybrid public-key encryption (HPKE)", "E15 (failure); E11, J07, J08 (practice)", "31, 60A", ""]]};
+    var gBox = root.querySelector(".goal"), pBox = root.querySelector(".prim"), panel = root.querySelector(".panel");
+    var gName = {}; D.goals.forEach(function (g) { gName[g[0]] = g[1]; });
+    var gb = D.goals.map(function (g) { var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = g[1] + "<small>" + g[2] + "</small>"; b.onclick = function () { pickG(g); }; gBox.appendChild(b); return [g, b]; });
+    var pb = D.prims.map(function (p) { var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = p[1] + "<small>" + p[2] + "</small>"; b.onclick = function () { pickP(p); }; pBox.appendChild(b); return [p, b]; });
+    function pickG(g) {
+      var who = D.prims.filter(function (p) { return p[3].indexOf(g[0]) >= 0; });
+      gb.forEach(function (x) { x[1].className = x[0] === g ? "sel" : "dim"; x[1].setAttribute("aria-pressed", x[0] === g ? "true" : "false"); });
+      pb.forEach(function (x) { x[1].className = who.indexOf(x[0]) >= 0 ? "on" : "dim"; x[1].setAttribute("aria-pressed", "false"); });
+      panel.innerHTML = "<span class='k'>Security goal</span><strong>" + g[1] + "</strong> — " + g[2] + ". Provided by: " +
+        who.map(function (p) { return p[1] + (p[8] ? " (" + p[8] + ")" : ""); }).join("; ") + ". Select a primitive for what it does not provide.";
+    }
+    function pickP(p) {
+      pb.forEach(function (x) { x[1].className = x[0] === p ? "sel" : "dim"; x[1].setAttribute("aria-pressed", x[0] === p ? "true" : "false"); });
+      gb.forEach(function (x) { x[1].className = p[3].indexOf(x[0][0]) >= 0 ? "on" : "dim"; x[1].setAttribute("aria-pressed", "false"); });
+      panel.innerHTML = "<span class='k'>Primitive</span><strong>" + p[1] + "</strong><dl><dt>Provides</dt><dd>" +
+        p[3].map(function (k) { return gName[k]; }).join("; ") + (p[8] ? " — " + p[8] : "") + "</dd><dt>Does not provide</dt><dd>" + p[4] + "</dd><dt>Identity uses</dt><dd>" + p[5] +
+        "</dd><dt>Lab 37</dt><dd>" + p[6] + "</dd><dt>Chapters</dt><dd>" + p[7] + "</dd></dl>";
+    }
+    pickP(D.prims[5]);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 4A.1 — Security goals and the primitives that provide them. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Examples</th>
+<th>Provides</th>
+<th>Does not provide</th>
+<th>Identity uses</th>
+<th>Lab 37 (failure demonstrated / practice shown)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random bit generator</td>
+<td>OS cryptographically secure generator (CSPRNG); SP 800-90A/B/C constructions</td>
+<td>Unpredictability</td>
+<td>Gives no protection by itself; a predictable generator undermines every key, nonce and token derived from it</td>
+<td>Session identifiers, authorization codes, PKCE verifiers, reset tokens, nonces, key generation</td>
+<td>E04 (failure)</td>
+</tr>
+<tr>
+<td>Hash function</td>
+<td>SHA-256, SHA-384, SHA3-256</td>
+<td>Integrity — only when the digest itself is protected — signed, MACed or obtained over an authenticated channel</td>
+<td>No key, so no authenticity: anyone who changes the data can recompute the digest. H(secret ‖ message) is not a MAC (SHA-256 and SHA-512 allow length extension; use HMAC or KMAC regardless)</td>
+<td>PKCE S256 challenge, certificate and JWK thumbprints, <code>at_hash</code> inside a signed ID token, audit-log chaining</td>
+<td>E02 (failure); E01 (practice)</td>
+</tr>
+<tr>
+<td>Message authentication code</td>
+<td>HMAC-SHA-256, KMAC (SHA-3-based)</td>
+<td>Integrity; Authenticity between parties sharing a key</td>
+<td>Cannot convince a third party: every key holder could have produced the tag. No confidentiality</td>
+<td>Signed session cookies, HS256 tokens inside one service, webhook signatures, TOTP (HMAC-based)</td>
+<td>E02 (HMAC resists the extension); E03, J06 (practice: constant-time API, timing not measured)</td>
+</tr>
+<tr>
+<td>Authenticated encryption (AEAD)</td>
+<td>AES-GCM, ChaCha20-Poly1305</td>
+<td>Confidentiality; Integrity; Authenticity between parties sharing a key</td>
+<td>Fails badly if a nonce repeats under one key; does not hide message length; key holders can forge</td>
+<td>Encrypted cookies and refresh tokens, JWE content encryption, TLS record protection, secrets at rest</td>
+<td>E06, E14 (failure); E05, J05 (practice)</td>
+</tr>
+<tr>
+<td>Key derivation function</td>
+<td>HKDF; password-based: Argon2id, PBKDF2</td>
+<td>Unpredictability — derived keys are as unpredictable as the input secret</td>
+<td>Cannot add entropy: a weak input stays weak (password KDFs only slow guessing down)</td>
+<td>Per-purpose keys from one secret, TLS key schedule, password storage (Chapter 6)</td>
+<td>E07 (practice)</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>ECDSA, EdDSA, RSA-PSS, ML-DSA</td>
+<td>Integrity; Authenticity verifiable by anyone</td>
+<td>Does not prove freshness, audience, intent or who presents the signed data; no confidentiality</td>
+<td>ID tokens and JWT access tokens, SAML assertions, WebAuthn assertions, certificates, code and policy-bundle signing</td>
+<td>E08, E09, E10, E13, J04 (failure); E12, J01–J03 (practice)</td>
+</tr>
+<tr>
+<td>Key agreement and key encapsulation</td>
+<td>ECDH, X25519, ML-KEM, DHKEM</td>
+<td>Key establishment</td>
+<td>Does not authenticate the peer by itself: combine with signatures or certificates, or a man in the middle agrees keys with both sides</td>
+<td>TLS 1.3 handshakes (hybrid X25519MLKEM768 in RFC 10024), JWE key agreement, hybrid public-key encryption (HPKE)</td>
+<td>E15 (failure); E11, J07, J08 (practice)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><strong>Rule:</strong> name the security goal a control must provide before choosing the primitive, and remember what each primitive does not provide.</p>
+<h3 id="4a35-what-a-digital-signature-proves">4A.3.5 What a digital signature proves</h3>
+<p>A valid signature proves that <strong>the holder of a specific private key signed these exact bytes</strong> at some time. It does not prove:</p>
+<ul>
+<li><strong>freshness</strong> — the same signed bytes verify tomorrow (Lab 37 E08 replays a signed assertion; the other items below are not demonstrated in the lab);</li>
+<li><strong>audience</strong> — the bytes say who they are for only if the relying party checks the audience claim;</li>
+<li><strong>who presents them</strong> — a bearer token is equally valid in an attacker's hands, unless it is sender-constrained (DPoP or mTLS, Chapter 14);</li>
+<li><strong>intent</strong> — the signer may not have understood what they signed, which is why WebAuthn signs over data that includes the relying party's identity and why transaction approvals bind the challenge to, and display, what is being approved (Chapters 8, 15 and 20);</li>
+<li><strong>that the key still belongs to the signer</strong> — the key may have been rotated, revoked or stolen.</li>
+</ul>
+<p>Every protocol in this book therefore surrounds the signature with checks a relying party must make: issuer, audience, expiry and not-before, nonce or token identifier, and binding to the presenter. Chapter 12A lists them for JWTs, Chapter 12 for SAML and Chapter 8 for WebAuthn.</p>
+<p><strong>Rule:</strong> a valid signature is evidence about bytes and a key, nothing more; freshness, audience, presenter and intent come from the checks around it.</p>
+<h2 id="4a4-mechanics">4A.4 Mechanics</h2>
+<h3 id="4a41-randomness">4A.4.1 Randomness</h3>
+<p>Keys, nonces, salts, session identifiers, authorization codes, PKCE verifiers and reset tokens all need values an attacker cannot predict. NIST's SP 800-90 series specifies how to produce them: deterministic random bit generator mechanisms (SP 800-90A), entropy sources (SP 800-90B) and, since September 2025, complete random bit generator constructions (SP 800-90C) [NIST-SP-800-90C]. In practice applications should not build any of this: they should use the operating system's cryptographically secure pseudorandom number generator (CSPRNG) through the language's designated interface — <code>secrets</code> or <code>os.urandom</code> in Python, <code>java.security.SecureRandom</code> in Java — and never a general-purpose generator.</p>
+<p>The difference is not academic. Python's <code>random</code> module uses the Mersenne Twister, which is designed for simulation: after observing 624 consecutive 32-bit outputs, anyone can reconstruct its state and predict all later outputs. Lab 37 experiment E04 does exactly that, predicting the next "random" 128-bit reset token. Two other randomness failures recur in identity systems: virtual machines and containers cloned from a snapshot that start with the same generator state, and tokens that are random but too short (an eight-digit code has only about 27 bits of entropy and must be protected by attempt limits rather than by its unpredictability; Chapters 7 and 11).</p>
+<h3 id="4a42-hash-functions">4A.4.2 Hash functions</h3>
+<p>A cryptographic hash function maps any input to a fixed-size digest such that it is infeasible to find an input with a given digest (preimage resistance), a second input with the same digest as a given one (second-preimage resistance), or any two inputs with the same digest (collision resistance). The approved families are SHA-2 (FIPS 180-4: SHA-256, SHA-384, SHA-512 and truncated variants) and SHA-3 (FIPS 202). A change of one input bit changes about half of the output bits (Lab 37 E01).</p>
+<p>Identity systems use hashes for PKCE's S256 code challenge (Chapter 13), for certificate and JSON Web Key thumbprints, for the <code>at_hash</code> and <code>c_hash</code> claims in ID tokens (Chapter 16) and for chaining audit records so that deletions are detectable (Chapter 2).</p>
+<p>A hash has <strong>no key</strong>, so it provides no authenticity, and it protects integrity only when the digest itself is protected: anyone who changes the data can recompute it. Each identity use above works because the digest arrives authentically — <code>at_hash</code> inside a signed token, the PKCE challenge sent before the verifier, a thumbprint compared with a trusted value. Storing data beside its own SHA-256 in a cookie protects nothing. Two misuses follow. First, SHA-256(secret ‖ message) is not a message authentication code: the Merkle–Damgård structure of SHA-256 and SHA-512 lets anyone who knows the digest and the length extend the message and compute a valid digest for the longer message without knowing the secret (Lab 37 E02 forges <code>…&amp;role=admin</code>, and shows the same attack failing against HMAC). Truncated variants (SHA-384, SHA-512/256) and SHA-3 resist length extension, but the rule is the same for all of them: authenticate with HMAC or KMAC. Second, a hash of a low-entropy value — a password, a phone number, a short code — can be reversed by guessing; password storage needs a deliberately slow, salted password hashing function (Chapter 6). SHA-1 must not be used where collision resistance matters; a practical collision was published in 2017.</p>
+<h3 id="4a43-message-authentication-codes">4A.4.3 Message authentication codes</h3>
+<p>A MAC takes a secret key and a message and produces a tag; only holders of the key can produce or verify valid tags. <strong>HMAC</strong> (RFC 2104, FIPS 198-1) builds a MAC from a hash function and is immune to length extension; <strong>KMAC</strong> (KECCAK Message Authentication Code, NIST SP 800-185) is the SHA-3-based equivalent. Identity uses include signed session cookies (Chapter 10), webhook signatures, HMAC-based one-time passwords (RFC 4226 and RFC 6238; Chapter 7) and the <code>HS256</code> JOSE algorithm, which is appropriate only when the issuer and the verifier are the same party or share a key deliberately (Chapter 12A).</p>
+<p>Two rules apply. Verify tags with a <strong>constant-time comparison</strong> (<code>hmac.compare_digest</code>, <code>MessageDigest.isEqual</code>), because an ordinary byte comparison that stops at the first difference can leak, through timing, how much of a guessed tag is correct. (Lab 37 E03 and J06 use these APIs; they show the correct practice but do not measure timing.) And remember that a MAC proves nothing to a third party: every key holder could have produced the tag, so a MAC shared between an IdP and fifty applications lets any of the fifty forge assertions for the others.</p>
+<h3 id="4a44-symmetric-encryption-and-aead">4A.4.4 Symmetric encryption and AEAD</h3>
+<p>Modern systems should use <strong>authenticated encryption with associated data</strong>: AES in Galois/Counter Mode (AES-GCM, NIST SP 800-38D) or ChaCha20-Poly1305 (RFC 8439). AEAD encrypts the plaintext and authenticates both the ciphertext and <em>associated data</em> — context that is not secret but must not be changed or swapped, such as the audience a token is meant for. Decryption either returns the original plaintext or fails; it never returns modified data (Lab 37 E05 and J05 flip a bit and change the associated data; both are rejected).</p>
+<p>AEAD has one non-negotiable requirement: <strong>a nonce must never repeat under the same key</strong>. If it does, AES-GCM leaks the XOR of the two plaintexts — Lab 37 E06 recovers one encrypted session object from another — and exposes the key used for authentication, allowing forgeries. For random 96-bit nonces, SP 800-38D limits a key to 2^32 encryptions so that the chance of a repeat stays negligible; high-volume systems use counters, derive a fresh key per message or context, or use constructions that tolerate nonce reuse better (Chapter 35).</p>
+<p>Encryption without authentication — AES in cipher block chaining (CBC) or counter (CTR) mode alone, or electronic codebook (ECB) mode — should not appear in new identity systems. Lab 37 E14 edits an AES-CTR-encrypted session object from <code>"role":"viewer"</code> to <code>"role":"admin "</code> without the key, and decryption returns the attacker's text with no error. Unauthenticated CBC decryption with distinguishable padding errors is the classic <em>padding oracle</em>, the symmetric cousin of Bleichenbacher's attack (not demonstrated in the lab).</p>
+<h3 id="4a45-key-derivation">4A.4.5 Key derivation</h3>
+<p>A key derivation function turns one secret into one or more keys. <strong>HKDF</strong> (RFC 5869) works in two steps: <em>extract</em> concentrates the entropy of input keying material (for example a Diffie–Hellman shared secret) into a pseudorandom key, optionally using a salt; <em>expand</em> produces as many output keys as needed, each bound to an <code>info</code> label. The label is the tool for <strong>domain separation</strong>: keys derived for <code>session-cookie</code> and <code>csrf-token</code> from the same secret are unrelated, so compromise or misuse of one does not affect the other (Lab 37 E07). TLS 1.3's key schedule is built from HKDF; NIST specifies equivalent KDFs in SP 800-56C (key establishment) and SP 800-108 (from an existing key).</p>
+<p>A KDF cannot create entropy. HKDF over a password produces a key that is exactly as guessable as the password. Password-based key derivation and storage — Argon2id, scrypt, PBKDF2 — are deliberately expensive to slow guessing down and are the subject of Chapter 6.</p>
+<h3 id="4a46-asymmetric-cryptography-rsa-ecdsa-and-eddsa">4A.4.6 Asymmetric cryptography: RSA, ECDSA and EdDSA</h3>
+<p><strong>RSA</strong> (RFC 8017) provides both signatures and encryption. For signatures, RSASSA-PSS is the modern scheme; RSASSA-PKCS1-v1_5 signatures remain widely deployed (JOSE <code>RS256</code>) and are not broken when verified correctly. RSA <em>encryption</em> with PKCS #1 v1.5 padding should not be used in new designs because of padding-oracle attacks; RSA-OAEP is the replacement, and key agreement or KEMs are usually better choices. RSA keys of 2048 bits provide about 112 bits of security strength; 3072 bits provide about 128.</p>
+<p><strong>ECDSA</strong> (FIPS 186-5; curves in SP 800-186) produces small signatures — 64 bytes for P-256 when the two values <em>r</em> and <em>s</em> are concatenated, as JOSE does (<code>ES256</code>), or a slightly longer DER encoding in X.509. ECDSA needs a fresh secret nonce <em>k</em> for every signature. If two signatures share <em>k</em>, simple algebra recovers the private key (Section 4A.10.1, Listing 4A.1); if <em>k</em> is merely biased, lattice techniques can recover it from many signatures. FIPS 186-5 also approves deterministic ECDSA, which derives <em>k</em> from the key and message as in RFC 6979, removing the dependence on a good generator at signing time. ECDSA signatures are also <strong>malleable</strong>: if (<em>r</em>, <em>s</em>) is valid, so is (<em>r</em>, <em>n</em> − <em>s</em>) (Lab 37 E10, J04). A system must therefore never use a signature value as a unique identifier, a replay-cache key or a database key.</p>
+<p><strong>EdDSA</strong> (RFC 8032; approved in FIPS 186-5) with Ed25519 is deterministic by design, has fast, constant-time implementations and 64-byte signatures with 32-byte public keys. In JOSE, RFC 9864 (October 2025) deprecates the polymorphic <code>EdDSA</code> algorithm identifier in favour of fully specified identifiers such as <code>Ed25519</code> [RFC9864]. WebAuthn authenticators commonly use ES256 or EdDSA (Chapter 8).</p>
+<p>Every verifier must check the inputs it is given: ECDSA values must lie in the range 1 to <em>n</em> − 1, and public keys must be valid points on the expected curve. Java's failure to check the first rule is CVE-2022-21449, which Lab 37 turns into a regression test (E10, J03).</p>
+<h3 id="4a47-key-agreement-and-key-encapsulation">4A.4.7 Key agreement and key encapsulation</h3>
+<p><strong>Key agreement</strong> lets two parties derive a shared secret from their own private key and the other's public key: elliptic-curve Diffie–Hellman (ECDH) with NIST curves, or <strong>X25519</strong> (RFC 7748). TLS 1.3 uses ephemeral key agreement in every handshake; JWE can use ECDH-ES for key agreement with a recipient's public key.</p>
+<p>A <strong>key encapsulation mechanism</strong> has the same purpose with a different shape: the sender uses the recipient's public key to <em>encapsulate</em>, producing a shared secret and a ciphertext; the recipient <em>decapsulates</em> the ciphertext with its private key to obtain the same secret. SP 800-227 sets out how KEMs must be used — including how to combine the outputs of two KEMs in a hybrid without weakening either — and FIPS 203 specifies <strong>ML-KEM</strong>, the module-lattice KEM NIST recommends for general use, in three parameter sets (ML-KEM-512, -768 and -1024) [NIST-FIPS-203][NIST-SP-800-227]. Java added a KEM API in JDK 21 (JEP 452), with DHKEM (the Diffie–Hellman-based KEM of RFC 9180) as its first algorithm; OpenJDK added ML-KEM and ML-DSA in JDK 24 (JEPs 496 and 497) and a KDF API, with HKDF, in JDK 25 (JEP 510). Lab 37 exercises X25519, DHKEM and ML-KEM-768 (E11, J07, J08 — correct practice).</p>
+<p>Neither key agreement nor a KEM <strong>authenticates</strong> the other party. An attacker in the middle can agree a key with each side; Lab 37 E15 shows Mallory sharing one X25519 key with Alice and another with Bob, while each believes it is talking to the other. Authentication comes from somewhere else — a signature over the handshake, a certificate, a pre-shared key — and identity engineers should ask, of every key exchange, what binds the peer's public key to the identity they think they are talking to.</p>
+<h3 id="4a48-key-generation-storage-and-hardware-protection">4A.4.8 Key generation, storage and hardware protection</h3>
+<p>Keys must be generated from an approved random source, inside the boundary that will protect them, and with the size and algorithm the policy requires. Where they are stored determines who can misuse them:</p>
+<ul>
+<li><strong>Hardware security modules</strong> and cloud <strong>key management services</strong> generate keys that never leave the device in plaintext; applications send data to be signed or decrypted and receive results. FIPS 140-3 validation describes the assurance of a module. Enterprise One's CA keys (C-25), policy-bundle and code-signing keys and envelope keys live in its key custody service (C-26), a separate trust boundary (TB-9, AP-09; Chapter 35). Token-signing keys are a harder case, covered in Section 4A.8.1: the workforce IdP is a vendor service whose keys the vendor holds, and the self-operated Keycloak issuers keep their keys in their own key providers.</li>
+<li><strong>Platform authenticators</strong> — TPMs, secure enclaves, security keys — hold user and device keys, which is what makes passkeys and device-bound credentials resistant to theft (Chapters 8, 9 and 31A).</li>
+<li><strong>Software keystores</strong> and files are acceptable for low-value or short-lived keys, provided access is restricted and the keys are rotated automatically. Short-lived workload keys issued by SPIRE are an example (Chapter 32).</li>
+</ul>
+<p>Non-exportability limits theft but not <strong>misuse</strong>: an attacker with access to the signing API can request signatures without ever seeing the key. Key custody therefore includes authorization of signing requests and logs of key use that can be reconciled with the application's own records (Chapter 4, Section 4.6.2; Chapter 56).</p>
+<p>Use one key for one purpose. A key that signs tokens should not also decrypt data or sign certificates, and a key for one environment should not be used in another; the JWK <code>use</code> and <code>key_ops</code> parameters and the X.509 key-usage extension express these limits.</p>
+<h3 id="4a49-algorithm-identifiers-and-negotiation">4A.4.9 Algorithm identifiers and negotiation</h3>
+<p>Every signed or encrypted object names its algorithm: <code>alg</code> and <code>enc</code> in JOSE (RFC 7518, RFC 9864), integer identifiers in COSE, object identifiers in X.509 and CMS, and code points for signature algorithms and key-exchange groups in TLS. Names make negotiation and migration possible, but they also invite a dangerous shortcut: <strong>letting the message decide how it is verified</strong>. A verifier that reads <code>alg</code> from a token header and uses it has handed the attacker the choice — <code>none</code>, or <code>HS256</code> with the RSA public key as the HMAC secret.</p>
+<p>The correct pattern is to bind the algorithm to the <strong>key</strong>: each trusted key is registered with exactly one algorithm, the header is used only to select the key (by <code>kid</code>), and a header <code>alg</code> that differs from the key's algorithm is rejected (RFC 8725 §3.1; Lab 37 E13, Listing 4A.2). A global allow-list of asymmetric algorithms is a weaker minimum: it blocks <code>none</code> and HMAC confusion but still lets one key be used with more than one algorithm. Lab 01's teaching verifier (Chapter 4, Listing 4.1) combines a per-issuer allow-list with the key's own algorithm; Chapter 12A gives the full rule. Negotiation should happen in configuration and metadata — an authorization server's <code>token_endpoint_auth_signing_alg_values_supported</code>, a relying party's registered <code>id_token_signed_response_alg</code> — not message by message.</p>
+<p>Negotiated protocols must also resist <strong>downgrade</strong>: TLS 1.3 signs the handshake transcript so an attacker cannot strip stronger options, and identity protocols should not offer weak algorithms "for compatibility" in the same configuration as strong ones.</p>
+<h3 id="4a410-cryptographic-agility">4A.4.10 Cryptographic agility</h3>
+<p>Agility is the ability to change algorithms without a redesign. It requires: algorithm identifiers carried with data and keys; key stores and schemas that tolerate larger keys and signatures; verifiers that can hold keys for several algorithms at once during a transition; configuration rather than code for algorithm choice; and an <strong>inventory</strong> of where each algorithm and key is used — sometimes called a cryptographic bill of materials. It does not mean supporting every algorithm; each additional algorithm is attack surface. Enterprise One's policy is a short allow-list per use, reviewed annually and whenever NIST or the IETF changes a status (Chapter 60A).</p>
+<h2 id="4a5-end-to-end-flows">4A.5 End-to-end flows</h2>
+<h3 id="4a51-public-key-validation-and-trust-anchors">4A.5.1 Public-key validation and trust anchors</h3>
+<p>A signature is only as meaningful as the relying party's reason to believe the public key belongs to the claimed signer. Identity systems use three patterns.</p>
+<p><strong>Certificate path validation</strong> (RFC 5280): a certificate binds a name to a public key and is signed by an issuer; the relying party builds a chain to a <strong>trust anchor</strong> it already holds and checks each signature, validity period, name constraints, key usage and revocation status (Chapter 31).</p>
+<p><strong>Keys from authenticated metadata</strong>: an OIDC relying party fetches the provider's metadata and JWKS over HTTPS from a configured issuer URL, so its trust in the signing keys derives from its configuration of the issuer and from the Web PKI that authenticates the HTTPS connection (Chapter 16). OpenID Federation replaces that configuration with signed statements chained to a trust anchor (Chapter 20).</p>
+<p><strong>Pinned keys</strong>: the relying party is configured with the key itself — as SAML metadata often is, and as SPIFFE trust bundles are (Chapter 32).</p>
+<p>Figure 4A.2 shows the checks a relying party makes when it validates a JWT access token whose key comes from a JWKS.</p>
+<figure class="ifig gf-fig" id="fig-ch04a-mmd-1" aria-labelledby="fig-ch04a-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.2</div><div class="ifig-title" id="fig-ch04a-mmd-1-t">Validating a JWT access token</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 761 1092" style="max-width:791.4px;margin:0 auto" role="img" aria-label="Diagram: Validating a JWT access token. Elements: Token arrives with header kid and alg; Issuer is one this resource server trusts?; Reject; kid found in that issuer&#x27;s current JWKS?; Refresh JWKS once, with rate limit; kid found now?; Reject; alg equals the algorithm registered for this key, and key use is sig?; Reject: never let the token choose; Marked as an access token? at+jwt header, or the issuer&#x27;s documented marker; Reject: an ID token or other JWT is not an access token; Signature valid?; Reject; aud, exp, nbf, and binding checks pass?; Reject; Accept and pass claims to the decision point"><defs><marker id="ch04a-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch04a-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="T" data-to="I" style="--d:110ms"><path d="M125,60 L125,62.5 C125,65 125,70 125,75 C125,80 125,85 125,90" marker-end="url(#ch04a-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="I" data-to="R1" style="--d:220ms"><path d="M91.1,152.5 L83.3,158.4 C75.4,164.3 59.7,176.2 51.9,189.4 C44,202.7 44,217.3 44,232" marker-end="url(#ch04a-mmd-1-a)"/><text x="44" y="192" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e2" data-from="I" data-to="K" style="--d:220ms"><path d="M158.9,152.5 L166.7,158.4 C174.6,164.3 190.3,176.2 198.1,185.9 C206,195.7 206,203.3 206,211" marker-end="url(#ch04a-mmd-1-a)"/><text x="206" y="192" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e3" data-from="K" data-to="F" style="--d:330ms"><path d="M177.3,274.5 L171.1,280.3 C164.9,286 152.4,297.5 146.2,307.1 C140,316.7 140,324.3 140,332" marker-end="url(#ch04a-mmd-1-a)"/><text x="140" y="313" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e4" data-from="F" data-to="K2" style="--d:440ms"><path d="M140,380 L140,384 C140,388 140,396 140,403.8 C140,411.7 140,419.3 140,427" marker-end="url(#ch04a-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="K2" data-to="R2" style="--d:550ms"><path d="M131.3,481.6 L129.8,486.1 C128.2,490.7 125.1,499.9 123.6,513.1 C122,526.3 122,543.7 122,561" marker-end="url(#ch04a-mmd-1-a)"/><text x="122" y="513" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e6" data-from="K2" data-to="A" style="--d:550ms"><path d="M168.3,473.8 L177.6,479.7 C186.9,485.6 205.4,497.3 220.5,509.1 C235.6,521 247.3,533 258.9,545" marker-end="url(#ch04a-mmd-1-a)"/><text x="224" y="513" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e7" data-from="K" data-to="A" style="--d:550ms"><path d="M243.2,271.4 L253.2,277.7 C263.2,283.9 283.1,296.5 293,310.6 C303,324.7 303,340.3 303,356.2 C303,372 303,388 303,404.7 C303,421.3 303,438.7 303,456.2 C303,473.7 303,491.3 302.2,504.6 C301.3,517.8 299.6,526.5 298,535.3" marker-end="url(#ch04a-mmd-1-a)"/><text x="303" y="408" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e8" data-from="A" data-to="R3" style="--d:660ms"><path d="M245.7,603.6 L233.9,610.6 C222.2,617.7 198.6,631.9 186.8,646.3 C175,660.7 175,675.3 175,690" marker-end="url(#ch04a-mmd-1-a)"/><text x="175" y="650" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e9" data-from="A" data-to="Y" style="--d:660ms"><path d="M334,603.7 L345.7,610.7 C357.4,617.8 380.7,631.9 392.3,642.8 C404,653.7 404,661.3 404,669" marker-end="url(#ch04a-mmd-1-a)"/><text x="404" y="650" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e10" data-from="Y" data-to="R6" style="--d:770ms"><path d="M363,742.5 L353.4,749.3 C343.7,756 324.3,769.5 314.7,780.9 C305,792.3 305,801.7 305,811" marker-end="url(#ch04a-mmd-1-a)"/><text x="305" y="787" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e11" data-from="Y" data-to="S" style="--d:770ms"><path d="M445,742.5 L454.6,749.3 C464.3,756 483.7,769.5 493.3,780.1 C503,790.7 503,798.3 503,806" marker-end="url(#ch04a-mmd-1-a)"/><text x="503" y="787" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e12" data-from="S" data-to="R4" style="--d:880ms"><path d="M474.9,853.4 L466.1,859.1 C457.3,864.9 439.6,876.5 430.8,889.6 C422,902.7 422,917.3 422,932" marker-end="url(#ch04a-mmd-1-a)"/><text x="422" y="892" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e13" data-from="S" data-to="C" style="--d:880ms"><path d="M531.3,853.3 L540.2,859.1 C549.2,864.9 567.1,876.4 576,886 C585,895.7 585,903.3 585,911" marker-end="url(#ch04a-mmd-1-a)"/><text x="585" y="892" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e14" data-from="C" data-to="R5" style="--d:990ms"><path d="M553.4,973.7 L546.2,979.6 C538.9,985.5 524.5,997.2 517.2,1008.3 C510,1019.3 510,1029.7 510,1040" marker-end="url(#ch04a-mmd-1-a)"/><text x="510" y="1013" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e15" data-from="C" data-to="OK" style="--d:990ms"><path d="M616.6,973.7 L623.8,979.6 C631.1,985.5 645.5,997.2 652.8,1007 C660,1016.7 660,1024.3 660,1032" marker-end="url(#ch04a-mmd-1-a)"/><text x="660" y="1013" text-anchor="middle">yes</text></g><g class="gf-n" data-id="T" tabindex="0" role="button" aria-label="Token arrives with header kid and alg" style="--d:0ms"><rect class="gf-box" x="36.5" y="12" width="177" height="48" rx="8"/><text class="gf-t" x="125" y="32" text-anchor="middle">Token arrives with header</text><text class="gf-t" x="125" y="47.5" text-anchor="middle">kid and alg</text></g><g class="gf-n decision" data-id="I" tabindex="0" role="button" aria-label="Issuer is one this resource server trusts?" style="--d:110ms"><polygon class="gf-box" points="125,90 234,127 125,164 16,127"/><text class="gf-t" x="125" y="123" text-anchor="middle">Issuer is one this resource</text><text class="gf-t" x="125" y="138.5" text-anchor="middle">server trusts?</text></g><g class="gf-n" data-id="R1" tabindex="0" role="button" aria-label="Reject" style="--d:220ms"><rect class="gf-box" x="12" y="232" width="64" height="32" rx="8"/><text class="gf-t" x="44" y="251.8" text-anchor="middle">Reject</text></g><g class="gf-n decision" data-id="K" tabindex="0" role="button" aria-label="kid found in that issuer&#x27;s current JWKS?" style="--d:220ms"><polygon class="gf-box" points="206,211 307.5,248 206,285 104.5,248"/><text class="gf-t" x="206" y="244" text-anchor="middle">kid found in that issuer&#x27;s</text><text class="gf-t" x="206" y="259.5" text-anchor="middle">current JWKS?</text></g><g class="gf-n" data-id="F" tabindex="0" role="button" aria-label="Refresh JWKS once, with rate limit" style="--d:330ms"><rect class="gf-box" x="53.5" y="332" width="173" height="48" rx="8"/><text class="gf-t" x="140" y="352" text-anchor="middle">Refresh JWKS once, with</text><text class="gf-t" x="140" y="367.5" text-anchor="middle">rate limit</text></g><g class="gf-n decision" data-id="K2" tabindex="0" role="button" aria-label="kid found now?" style="--d:440ms"><polygon class="gf-box" points="140,427 213.5,456 140,485 66.5,456"/><text class="gf-t" x="140" y="459.8" text-anchor="middle">kid found now?</text></g><g class="gf-n" data-id="R2" tabindex="0" role="button" aria-label="Reject" style="--d:550ms"><rect class="gf-box" x="90" y="561" width="64" height="32" rx="8"/><text class="gf-t" x="122" y="580.8" text-anchor="middle">Reject</text></g><g class="gf-n decision" data-id="A" tabindex="0" role="button" aria-label="alg equals the algorithm registered for this key, and key use is sig?" style="--d:550ms"><polygon class="gf-box" points="290,532 398,577 290,622 182,577"/><text class="gf-t" x="290" y="565.2" text-anchor="middle">alg equals the algorithm</text><text class="gf-t" x="290" y="580.8" text-anchor="middle">registered for this key, and</text><text class="gf-t" x="290" y="596.2" text-anchor="middle">key use is sig?</text></g><g class="gf-n" data-id="R3" tabindex="0" role="button" aria-label="Reject: never let the token choose" style="--d:660ms"><rect class="gf-box" x="85.5" y="690" width="179" height="48" rx="8"/><text class="gf-t" x="175" y="710" text-anchor="middle">Reject: never let the token</text><text class="gf-t" x="175" y="725.5" text-anchor="middle">choose</text></g><g class="gf-n decision" data-id="Y" tabindex="0" role="button" aria-label="Marked as an access token? at+jwt header, or the issuer&#x27;s documented marker" style="--d:660ms"><polygon class="gf-box" points="404,669 516,714 404,759 292,714"/><text class="gf-t" x="404" y="702.2" text-anchor="middle">Marked as an access token?</text><text class="gf-t" x="404" y="717.8" text-anchor="middle">at+jwt header, or the</text><text class="gf-t" x="404" y="733.2" text-anchor="middle">issuer&#x27;s documented marker</text></g><g class="gf-n" data-id="R6" tabindex="0" role="button" aria-label="Reject: an ID token or other JWT is not an access token" style="--d:770ms"><rect class="gf-box" x="211" y="811" width="188" height="48" rx="8"/><text class="gf-t" x="305" y="831" text-anchor="middle">Reject: an ID token or other</text><text class="gf-t" x="305" y="846.5" text-anchor="middle">JWT is not an access token</text></g><g class="gf-n decision" data-id="S" tabindex="0" role="button" aria-label="Signature valid?" style="--d:770ms"><polygon class="gf-box" points="503,806 579.5,835 503,864 426.5,835"/><text class="gf-t" x="503" y="838.8" text-anchor="middle">Signature valid?</text></g><g class="gf-n" data-id="R4" tabindex="0" role="button" aria-label="Reject" style="--d:880ms"><rect class="gf-box" x="390" y="932" width="64" height="32" rx="8"/><text class="gf-t" x="422" y="951.8" text-anchor="middle">Reject</text></g><g class="gf-n decision" data-id="C" tabindex="0" role="button" aria-label="aud, exp, nbf, and binding checks pass?" style="--d:880ms"><polygon class="gf-box" points="585,911 688.5,948 585,985 481.5,948"/><text class="gf-t" x="585" y="944" text-anchor="middle">aud, exp, nbf, and binding</text><text class="gf-t" x="585" y="959.5" text-anchor="middle">checks pass?</text></g><g class="gf-n" data-id="R5" tabindex="0" role="button" aria-label="Reject" style="--d:990ms"><rect class="gf-box" x="478" y="1040" width="64" height="32" rx="8"/><text class="gf-t" x="510" y="1059.8" text-anchor="middle">Reject</text></g><g class="gf-n" data-id="OK" tabindex="0" role="button" aria-label="Accept and pass claims to the decision point" style="--d:990ms"><rect class="gf-box" x="571" y="1032" width="178" height="48" rx="8"/><text class="gf-t" x="660" y="1052" text-anchor="middle">Accept and pass claims to</text><text class="gf-t" x="660" y="1067.5" text-anchor="middle">the decision point</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch04a-mmd-1", {"nodes": {"T": {"t": "Token arrives with header kid and alg", "s": "", "d": ""}, "I": {"t": "Issuer is one this resource server trusts?", "s": "", "d": ""}, "R1": {"t": "Reject", "s": "", "d": ""}, "K": {"t": "kid found in that issuer's current JWKS?", "s": "", "d": ""}, "F": {"t": "Refresh JWKS once, with rate limit", "s": "", "d": ""}, "K2": {"t": "kid found now?", "s": "", "d": ""}, "R2": {"t": "Reject", "s": "", "d": ""}, "A": {"t": "alg equals the algorithm registered for this key, and key use is sig?", "s": "", "d": ""}, "R3": {"t": "Reject: never let the token choose", "s": "", "d": ""}, "Y": {"t": "Marked as an access token? at+jwt header, or the issuer's documented marker", "s": "", "d": ""}, "R6": {"t": "Reject: an ID token or other JWT is not an access token", "s": "", "d": ""}, "S": {"t": "Signature valid?", "s": "", "d": ""}, "R4": {"t": "Reject", "s": "", "d": ""}, "C": {"t": "aud, exp, nbf, and binding checks pass?", "s": "", "d": ""}, "R5": {"t": "Reject", "s": "", "d": ""}, "OK": {"t": "Accept and pass claims to the decision point", "s": "", "d": ""}}, "edges": [["e0", "T", "I", ""], ["e1", "I", "R1", "no"], ["e2", "I", "K", "yes"], ["e3", "K", "F", "no"], ["e4", "F", "K2", ""], ["e5", "K2", "R2", "no"], ["e6", "K2", "A", "yes"], ["e7", "K", "A", "yes"], ["e8", "A", "R3", "no"], ["e9", "A", "Y", "yes"], ["e10", "Y", "R6", "no"], ["e11", "Y", "S", "yes"], ["e12", "S", "R4", "no"], ["e13", "S", "C", "yes"], ["e14", "C", "R5", "no"], ["e15", "C", "OK", "yes"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch04a-mmd-1-a", "markerHl": "ch04a-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 4A.2 — Validating a JWT access token (RFC 9068) against a trusted issuer's keys, as Enterprise One's resource servers behind the API gateway do for tokens from the customer IdP (C-03). The key's algorithm and use (<code>use=sig</code>) are fixed by the key, not by the token; the token-type check stops an ID token or other JWT from the same issuer being accepted as an access token — RFC 9068 issuers set the header <code>typ</code> to <code>at+jwt</code>, while Keycloak (C-03) marks access tokens with the payload claim <code>typ: Bearer</code>, so the resource server checks the marker its issuer actually uses (Chapter 4, Listing 4.1); JWKS refresh on an unknown <code>kid</code> is rate-limited so an attacker cannot force constant refetching.</em></p>
+<p>A key named or carried in the message must never be trusted <em>as the issuer's key</em>. A relying party that fetches a key from wherever the <code>jku</code> or <code>x5u</code> header says lets the attacker supply the key that verifies the attacker's signature, and turns the verifier into a server-side request forgery tool; RFC 8725 allows these headers only against an allowlist bound to the configured issuer. An <code>x5c</code> certificate chain is legitimate when it is path-validated to a configured trust anchor (as in device attestation), and a header <code>jwk</code> is legitimate only where the protocol binds it separately — a DPoP proof's key is trusted because the access token's <code>cnf.jkt</code> names it (Chapters 12A and 14).</p>
+<h3 id="4a52-key-rotation-and-revocation">4A.5.2 Key rotation and revocation</h3>
+<p>NIST SP 800-57 Part 1 describes the <strong>states</strong> a key passes through and recommends a <strong>cryptoperiod</strong> for each type of key. Interactive Figure 4A.3 applies the states to the token-signing key of an issuer Enterprise One operates itself, such as the customer IdP (C-03); a vendor-operated issuer such as the workforce IdP rotates its own keys (Section 4A.8.1).</p>
+<figure class="ifig" id="fig-ch04a-life" aria-labelledby="fig-ch04a-life-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.3</div><div class="ifig-title" id="fig-ch04a-life-t">States of a self-operated issuer's signing key — play the normal rotation, or select a state</div></div>
+    <div class="controls"><button class="btn play" type="button">Play rotation</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="track"></div>
+    <div class="side"></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04a-life .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; position: relative; }
+    #fig-ch04a-life .side { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    #fig-ch04a-life .st { border: 1px solid var(--rule); border-radius: 9px; padding: 8px 10px; background: var(--paper); cursor: pointer; font: inherit; text-align: left; color: inherit;
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease; }
+    #fig-ch04a-life .st b { display: block; font-size: 13.5px; }
+    #fig-ch04a-life .st span { font-size: 11.5px; color: var(--muted); }
+    #fig-ch04a-life .track .st::after { content: "→"; position: absolute; margin-left: 6px; color: var(--muted); }
+    #fig-ch04a-life .track .st:last-child::after { content: ""; }
+    #fig-ch04a-life .st.on { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-2px); }
+    #fig-ch04a-life .st.warn { background: var(--warn-soft); border-color: var(--warn); }
+    #fig-ch04a-life .panel { margin-top: 12px; }
+    @media (max-width: 640px) { #fig-ch04a-life .track { grid-template-columns: 1fr 1fr; } #fig-ch04a-life .track .st::after { content: ""; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04a-life"), B = window.Book, S = [["Pre-activation", "Generated (by the issuer's key provider, or inside C-26 where the product supports external custody); not yet used to sign.", "Publish the public key in the JWKS before first use, so relying parties' caches already hold it. Keep one such standby key published at all times.", "pre"], ["Active", "Signs new ID tokens and access tokens; its kid appears in token headers.", "One active signing key per algorithm per issuer; rotate on a schedule, not only after incidents.", "act"], ["Deactivated", "No longer signs. Its public key stays in the JWKS so tokens it signed still verify.", "Where the product supports it, destroy the private key now — verification needs only the public key (Keycloak keeps a passive key pair until the key is deleted, so for C-03 deletion follows promptly after the last token expires). Keep publishing the public key for the longest token lifetime plus the relying parties' JWKS cache time.", "deact"], ["Destroyed", "The private key has ceased to exist; once the last token it signed has expired, the public key leaves the JWKS.", "Record destruction in the key inventory; key-use logs are kept for audit.", "dest"], ["Suspended", "Temporarily not used (for example during an investigation) and may be reactivated.", "Rare for signing keys; usually treated as compromised instead if misuse is suspected.", "susp"], ["Compromised", "The private key may be known to an attacker. Every token it signed — and any it is still used to forge — is suspect.", "Remove from the JWKS and metadata at once; activate the pre-published standby key; flush caches of Enterprise One-operated relying parties; notify external relying parties out of band (SAML service providers need manual certificate replacement); revoke sessions and refresh tokens. The exposure window is the slowest external cache (Chapter 56).", "comp"]];
+    var track = root.querySelector(".track"), side = root.querySelector(".side"), panel = root.querySelector(".panel");
+    var hints = { pre: "normal path", act: "normal path", deact: "normal path", dest: "normal path", susp: "from Active", comp: "from pre-activation, active, suspended or deactivated" };
+    var els = S.map(function (s, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "st";
+      b.innerHTML = "<b>" + s[0] + "</b><span>" + hints[s[3]] + "</span>";
+      b.onclick = function () { stop(); show(i); };
+      (i < 4 ? track : side).appendChild(b); return b;
+    });
+    function show(i) {
+      els.forEach(function (e, j) { e.className = "st" + (j === i ? (S[i][3] === "comp" ? " warn" : " on") : ""); e.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      panel.innerHTML = "<span class='k'>" + (i + 1 <= 4 ? "Step " + (i + 1) + " of 4" : "Exception state") + "</span><strong>" + S[i][0] + "</strong> — " + S[i][1] +
+        "<br><em>Enterprise One practice:</em> " + S[i][2];
+    }
+    var timer = null;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    root.querySelector(".play").onclick = function () {
+      stop(); var i = 0; show(0);
+      timer = setInterval(function () { i += 1; if (i > 3) { stop(); return; } show(i); }, B.reducedMotion() ? 2600 : 1500);
+    };
+    show(1);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 4A.3 — States of a self-operated issuer's signing key (C-03). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State (SP 800-57 Part 1)</th>
+<th>Meaning for a self-operated issuer's signing key</th>
+<th>Enterprise One practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-activation</td>
+<td>Generated (by the issuer's key provider, or inside C-26 where the product supports external custody); not yet used to sign.</td>
+<td>Publish the public key in the JWKS before first use, so relying parties' caches already hold it. Keep one such standby key published at all times.</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Signs new ID tokens and access tokens; its kid appears in token headers.</td>
+<td>One active signing key per algorithm per issuer; rotate on a schedule, not only after incidents.</td>
+</tr>
+<tr>
+<td>Deactivated</td>
+<td>No longer signs. Its public key stays in the JWKS so tokens it signed still verify.</td>
+<td>Where the product supports it, destroy the private key now — verification needs only the public key (Keycloak keeps a passive key pair until the key is deleted, so for C-03 deletion follows promptly after the last token expires). Keep publishing the public key for the longest token lifetime plus the relying parties' JWKS cache time.</td>
+</tr>
+<tr>
+<td>Destroyed</td>
+<td>The private key has ceased to exist; once the last token it signed has expired, the public key leaves the JWKS.</td>
+<td>Record destruction in the key inventory; key-use logs are kept for audit.</td>
+</tr>
+<tr>
+<td>Suspended</td>
+<td>Temporarily not used (for example during an investigation) and may be reactivated.</td>
+<td>Rare for signing keys; usually treated as compromised instead if misuse is suspected.</td>
+</tr>
+<tr>
+<td>Compromised</td>
+<td>The private key may be known to an attacker. Every token it signed — and any it is still used to forge — is suspect.</td>
+<td>Remove from the JWKS and metadata at once; activate the pre-published standby key; flush caches of Enterprise One-operated relying parties; notify external relying parties out of band (SAML service providers need manual certificate replacement); revoke sessions and refresh tokens. The exposure window is the slowest external cache (Chapter 56).</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Rotation of a signing key is safe only if relying parties learn the new key before tokens signed with it arrive, and keep the old key until tokens signed with it have expired. Figure 4A.4 shows the sequence that achieves both. Two practices make rotation — and emergencies — easier: always keep a <strong>standby key</strong> published before it is needed, and serve the JWKS with a short <code>Cache-Control: max-age</code> while requiring relying parties to refresh, rate-limited, when they meet an unknown <code>kid</code>.</p>
+<figure class="ifig gf-fig" id="fig-ch04a-mmd-2" aria-labelledby="fig-ch04a-mmd-2-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.4</div><div class="ifig-title" id="fig-ch04a-mmd-2-t">Rotating the customer IdP&#x27;s (C-03) token-signing key without breaking relying parties</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 541.5" role="img" aria-label="Sequence diagram: Rotating the customer IdP&#x27;s (C-03) token-signing key without breaking relying parties. Participants: Key provider or custody, Issuer (C-03), JWKS endpoint, Relying party (caches JWKS)."><defs><marker id="ch04a-mmd-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch04a-mmd-2-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="535.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="535.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="535.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="535.5"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">Key provider or custody</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">Issuer</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">C-03</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">JWKS endpoint</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">Relying party</text><text class="sq-hs" x="775.5" y="46" text-anchor="middle">caches JWKS</text></g><g class="sq-i sq-m" data-step="0" data-x1="341.5" data-x2="124.5" data-y="102.5"><text class="sq-l" x="233" y="93" text-anchor="middle">Generate standby key K2</text><line x1="331.5" y1="102.5" x2="126" y2="102.5" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="102.5" r="9"/><text class="sq-nt" x="341.5" y="106.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="341.5" data-x2="558.5" data-y="153.5"><text class="sq-l" x="450" y="130.5" text-anchor="middle">Publish K1 (active) and K2</text><text class="sq-l" x="450" y="144" text-anchor="middle">(standby)</text><line x1="351.5" y1="153.5" x2="557" y2="153.5" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="153.5" r="9"/><text class="sq-nt" x="341.5" y="157.1" text-anchor="middle">2</text></g><g class="sq-i sq-n" data-step="2" data-y="187"><rect x="625.5" y="169.5" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="185" text-anchor="middle">At least one JWKS cache period - RP now</text><text class="sq-l" x="754.8" y="198.5" text-anchor="middle">holds K2</text></g><g class="sq-i sq-m" data-step="3" data-x1="341.5" data-x2="124.5" data-y="244"><text class="sq-l" x="233" y="234.5" text-anchor="middle">Sign new tokens with K2 (kid = K2)</text><line x1="331.5" y1="244" x2="126" y2="244" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="244" r="9"/><text class="sq-nt" x="341.5" y="247.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="4" data-x1="341.5" data-x2="124.5" data-y="295"><text class="sq-l" x="233" y="272" text-anchor="middle">Deactivate K1 (destroy its private</text><text class="sq-l" x="233" y="285.5" text-anchor="middle">key where supported)</text><line x1="331.5" y1="295" x2="126" y2="295" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="295" r="9"/><text class="sq-nt" x="341.5" y="298.6" text-anchor="middle">4</text></g><g class="sq-i sq-s" data-step="5" data-x1="775.5" data-x2="775.5" data-y="330.5"><rect x="629.8" y="311" width="254.2" height="39" rx="7"/><text class="sq-l" x="763.9" y="326.5" text-anchor="middle">Tokens signed with K1 or K2 both verify</text><text class="sq-l" x="763.9" y="340" text-anchor="middle">(public keys)</text><circle class="sq-num" cx="629.8" cy="330.5" r="9"/><text class="sq-nt" x="629.8" y="334.1" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="6" data-x1="341.5" data-x2="124.5" data-y="385.5"><text class="sq-l" x="233" y="376" text-anchor="middle">Generate next standby key K3</text><line x1="331.5" y1="385.5" x2="126" y2="385.5" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="385.5" r="9"/><text class="sq-nt" x="341.5" y="389.1" text-anchor="middle">6</text></g><g class="sq-i sq-m" data-step="7" data-x1="341.5" data-x2="558.5" data-y="423"><text class="sq-l" x="450" y="413.5" text-anchor="middle">Publish K1, K2 and K3</text><line x1="351.5" y1="423" x2="557" y2="423" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="423" r="9"/><text class="sq-nt" x="341.5" y="426.6" text-anchor="middle">7</text></g><g class="sq-i sq-n" data-step="8" data-y="449.8"><rect x="271.5" y="439" width="574" height="25.5" rx="6"/><text class="sq-l" x="558.5" y="454.5" text-anchor="middle">Longest token lifetime plus cache period after the switch</text></g><g class="sq-i sq-m" data-step="9" data-x1="341.5" data-x2="558.5" data-y="513.5"><text class="sq-l" x="450" y="490.5" text-anchor="middle">Remove K1 (Keycloak: delete the</text><text class="sq-l" x="450" y="504" text-anchor="middle">passive key pair)</text><line x1="351.5" y1="513.5" x2="557" y2="513.5" marker-end="url(#ch04a-mmd-2-a)"/><circle class="sq-num" cx="341.5" cy="513.5" r="9"/><text class="sq-nt" x="341.5" y="517.1" text-anchor="middle">8</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch04a-mmd-2", {"steps": [{"k": "Step 1", "d": "Issuer → Key provider or custody: Generate standby key K2", "w": false}, {"k": "Step 2", "d": "Issuer → JWKS endpoint: Publish K1 (active) and K2 (standby)", "w": false}, {"k": "Note", "d": "Over Relying party: At least one JWKS cache period - RP now holds K2", "w": false}, {"k": "Step 3", "d": "Issuer → Key provider or custody: Sign new tokens with K2 (kid = K2)", "w": false}, {"k": "Step 4", "d": "Issuer → Key provider or custody: Deactivate K1 (destroy its private key where supported)", "w": false}, {"k": "Step 5", "d": "Relying party: Tokens signed with K1 or K2 both verify (public keys)", "w": false}, {"k": "Step 6", "d": "Issuer → Key provider or custody: Generate next standby key K3", "w": false}, {"k": "Step 7", "d": "Issuer → JWKS endpoint: Publish K1, K2 and K3", "w": false}, {"k": "Note", "d": "Over Issuer and Relying party: Longest token lifetime plus cache period after the switch", "w": false}, {"k": "Step 8", "d": "Issuer → JWKS endpoint: Remove K1 (Keycloak: delete the passive key pair)", "w": false}], "intro": "8 steps between 4 participants, with 2 notes. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 4A.4 — Rotating the customer IdP's (C-03) token-signing key without breaking relying parties. Where the product supports it, the private key is destroyed as soon as it stops signing, because verification needs only the public key; the public key stays published until tokens it signed have expired. Keycloak keeps a deactivated key as a passive key </em>pair<em> until the key is deleted, so for C-03 the private key survives until the final removal step — part of the custody exception in Table 4A.6. In an emergency (K1 compromised) K1 is removed at once and the pre-published standby key takes over, so relying parties that already hold it keep working.</em></p>
+<p><strong>Revocation</strong> is the emergency version. For certificates it is signalled by CRLs and OCSP, or avoided by making certificates short-lived (the CA/Browser Forum's schedule reduces public TLS certificate validity to 47 days by 2029; Chapter 31). For JWKS-published keys, it means removal from the JWKS and metadata, a cache flush for the relying parties Enterprise One operates, and out-of-band notice to everyone else. Third-party and partner relying parties keep trusting a cached key until their own cache expires, and SAML service providers configured with a certificate keep it until an administrator replaces it — so the real exposure window is set by the slowest external relying party, not by the issuer (Chapter 4, Section 4.5.2). Short JWKS cache lifetimes and a pre-published standby key shorten that window. For tokens already issued, it means revoking sessions and refresh tokens and, where supported, sending Shared Signals events (Chapter 40A).</p>
+<h3 id="4a53-one-signed-token-from-key-custody-to-verification-a-complete-walkthrough">4A.5.3 One signed token, from key custody to verification: a complete walkthrough</h3>
+<p>Sections 4A.5.1 and 4A.5.2 describe validation and rotation separately. This walkthrough follows one customer access token through every cryptographic operation it depends on, naming the component that performs each (flow AF-04; the token formats are Chapter 12A's, the binding Chapter 14's).</p>
+<ol>
+<li><strong>Key generation.</strong> The customer IdP C-03 holds an active ES256 signing key <code>K2</code> and a published standby key <code>K3</code>, generated by its Keycloak key provider (the recorded exception to signing inside C-26; Section 4A.8.1). The private keys never leave the key provider; the public keys are in C-03's JWKS.</li>
+<li><strong>Key publication.</strong> The JWKS is served over HTTPS. The API gateway C-18 trusts it because C-18 is configured with C-03's issuer URL and the TLS connection is authenticated by the Web PKI (Section 4A.5.1) — the trust in <code>K2</code> is derived, not pinned.</li>
+<li><strong>Holder key.</strong> The customer's mobile app generates its own P-256 key pair in the platform keystore and sends the public key in a DPoP proof with its token request (Chapter 14). C-03 computes the key's thumbprint and binds the token to it in <code>cnf.jkt</code>.</li>
+<li><strong>Signing.</strong> C-03 builds the token's header (<code>alg: ES256</code>, <code>kid: K2</code>, the access-token type marker) and claims (issuer, subject, audience, expiry, scope, <code>cnf</code>), and signs header and payload with <code>K2</code>. ECDSA needs a fresh, secret nonce for every signature; the library supplies it (Table 4A.3, ECDSA nonce reuse).</li>
+<li><strong>Transport.</strong> The app sends the token to the gateway inside TLS 1.3, whose key exchange is hybrid X25519MLKEM768 where both ends support it (Table 4A.4), together with a new DPoP proof signed by its own private key over the method, URL, time and a hash of the access token.</li>
+<li><strong>Verification at the edge.</strong> C-18 runs the checks of Figure 4A.2: issuer trusted; <code>kid</code> found in the cached JWKS; <code>alg</code> equal to the algorithm registered for <code>K2</code> — the token does not get to choose; access-token marker present; signature valid; audience, expiry and not-before valid. It then verifies the DPoP proof's signature with the key in the proof's header, and accepts that key only because its thumbprint equals the token's <code>cnf.jkt</code>.</li>
+<li><strong>Service-to-service.</strong> C-18 forwards the request to the accounts service over mutual TLS. Both ends present X.509-SVIDs issued by SPIRE C-22, whose intermediate is signed by an issuing CA of the private PKI C-25, whose root sits offline in C-26. Each side validates the other's chain to the trust bundle — a pinned anchor, not a fetched one (Chapter 32).</li>
+<li><strong>Records.</strong> C-03 logs the issuance with <code>kid</code> and token identifier; C-18 logs the verification outcome with <code>kid</code>. If <code>K2</code> is ever reported compromised, those two fields identify every token it signed and every request it admitted (Section 4A.5.2, Chapter 56).</li>
+</ol>
+<p><strong>Failure branch 1 — rotation without a standby key.</strong> An operator activates a newly generated key <code>K4</code> immediately, without publishing it first. Tokens signed with <code>K4</code> reach C-18 while C-18's cached JWKS still lacks it. Step 6 finds no <code>kid</code>, refreshes the JWKS once (rate-limited) and, if the refreshed document contains <code>K4</code>, recovers; external relying parties that do not refresh on an unknown <code>kid</code> reject every new token until their cache expires. A routine rotation becomes an outage — the reason Figure 4A.4 publishes the next key one cache period before it signs.</p>
+<p><strong>Failure branch 2 — algorithm confusion.</strong> An attacker sends a token with header <code>alg: HS256</code> and an HMAC computed using C-03's <em>public</em> RSA key bytes as the secret — an attack that works against verifiers that let the token's <code>alg</code> select the verification routine. At step 6, C-18 compares <code>alg</code> with the algorithm registered for the key named by <code>kid</code> and rejects the token before any signature check runs (Figure 4A.2, R3). The defence is not cleverness in the verifier but a binding made in advance: the key, not the message, decides the algorithm.</p>
+<h2 id="4a6-failure-modes">4A.6 Failure modes</h2>
+<h3 id="4a61-operational-failure-modes">4A.6.1 Operational failure modes</h3>
+<p class="caption"><em>Table 4A.2 — Failure modes of cryptographic operations</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New signing key used before relying parties fetch it</td>
+<td>Valid tokens rejected</td>
+<td>Publish before use; wait one cache period; keep a standby key published</td>
+</tr>
+<tr>
+<td>Signing key compromised</td>
+<td>Attacker mints valid tokens until every relying party drops the key</td>
+<td>Remove at once; switch to the pre-published standby key; flush own caches; notify external relying parties; short JWKS cache lifetimes</td>
+</tr>
+<tr>
+<td>Old key removed while its tokens are live</td>
+<td>Valid sessions fail</td>
+<td>Keep for the longest token lifetime plus cache period</td>
+</tr>
+<tr>
+<td>Key custody (HSM, KMS or key provider) unavailable</td>
+<td>No new tokens can be signed</td>
+<td>Redundant custody; short outage tolerance by token lifetime</td>
+</tr>
+<tr>
+<td>Library upgrade changes accepted encodings</td>
+<td>Interoperability failures with some signers</td>
+<td>Test against partner and authenticator samples before rollout</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Validity checks fail or pass wrongly</td>
+<td>Time synchronization; small explicit leeway</td>
+</tr>
+<tr>
+<td>Oversized post-quantum tokens</td>
+<td>Headers, cookies or URLs exceed limits</td>
+<td>Measure; use references or token exchange; hybrid in TLS first</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4a62-misuse-patterns-in-identity-systems">4A.6.2 Misuse patterns in identity systems</h3>
+<p class="caption"><em>Table 4A.3 — Cryptographic misuse patterns in identity systems</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Misuse</th>
+<th>Consequence</th>
+<th>Correct practice</th>
+<th>Lab 37</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokens, codes or session identifiers from a general-purpose generator</td>
+<td>Values can be predicted</td>
+<td>OS CSPRNG via <code>secrets</code> or <code>SecureRandom</code></td>
+<td>E04 (demonstrated)</td>
+<td>10, 13</td>
+</tr>
+<tr>
+<td>SHA-256(secret ‖ data) as a MAC</td>
+<td>Length-extension forgery</td>
+<td>HMAC or KMAC</td>
+<td>E02 (demonstrated)</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>Non-constant-time tag or token comparison</td>
+<td>Timing leak allows guessing</td>
+<td><code>compare_digest</code>, <code>MessageDigest.isEqual</code></td>
+<td>E03, J06 (practice only; timing not measured)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Repeated AEAD nonce</td>
+<td>Plaintext and authentication key exposed</td>
+<td>Counters, per-message keys, invocation limits</td>
+<td>E06 (plaintext exposure demonstrated)</td>
+<td>10, 35</td>
+</tr>
+<tr>
+<td>ECDSA nonce reused or biased</td>
+<td>Private key recovered</td>
+<td>Library or deterministic nonces; EdDSA</td>
+<td>E09 (reuse demonstrated)</td>
+<td>8, 12A</td>
+</tr>
+<tr>
+<td>Missing range checks on signature values</td>
+<td>Forgery (CVE-2022-21449)</td>
+<td>Patched, maintained libraries; regression tests</td>
+<td>E10, J03 (regression test: rejection shown)</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>Signature value used as a unique identifier</td>
+<td>Duplicates via malleability</td>
+<td>Use <code>jti</code> or a hash of the signed content</td>
+<td>E10, J04 (demonstrated)</td>
+<td>12A, 15</td>
+</tr>
+<tr>
+<td>Algorithm taken from the message (<code>alg=none</code>, HS/RS confusion)</td>
+<td>Forgery</td>
+<td>Algorithm bound to the key</td>
+<td>E13 (demonstrated, and fix shown)</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>Key fetched from a URL in the message (<code>jku</code>, <code>x5u</code>)</td>
+<td>Attacker supplies the verifying key; server-side request forgery</td>
+<td>Keys from trusted configuration; allowlist bound to the issuer</td>
+<td>—</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>One key for several purposes or environments</td>
+<td>Cross-protocol and cross-environment attacks</td>
+<td>One key, one purpose; HKDF labels</td>
+<td>E07 (practice)</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Signing keys exportable or in source code</td>
+<td>Theft and forgery</td>
+<td>Key custody, non-exportable keys</td>
+<td>—</td>
+<td>35, 56</td>
+</tr>
+<tr>
+<td>Unauthenticated encryption (CBC, CTR, ECB) or RSA PKCS #1 v1.5 encryption</td>
+<td>Silent tampering; padding oracles</td>
+<td>AEAD; OAEP or KEMs</td>
+<td>E14 (CTR tampering demonstrated); E05 (AEAD practice); padding oracles not demonstrated</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>Key exchange without peer authentication</td>
+<td>Man in the middle</td>
+<td>Authenticate handshakes with certificates or signatures</td>
+<td>E15 (demonstrated)</td>
+<td>31</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4a63-common-mistakes-and-anti-patterns">4A.6.3 Common mistakes and anti-patterns</h3>
+<ul>
+<li>Asking "is it encrypted?" when the question is "can it be changed or forged?".</li>
+<li>Using HMAC-signed tokens between organizations, so every verifier could forge.</li>
+<li>Treating a valid signature as proof of a valid session, without checking audience, expiry and binding.</li>
+<li>Generating identifiers with <code>random</code>, <code>Math.random</code> or time-based values.</li>
+<li>Writing one's own JWT, SAML or ECDSA verification instead of using a maintained library — and then not testing the library's edge cases.</li>
+<li>Rotating keys only during incidents.</li>
+<li>Using one signing key for every environment, or for both tokens and certificates.</li>
+<li>Hard-coding algorithm names in database columns and APIs with no room for longer keys and signatures.</li>
+<li>Postponing post-quantum planning because "quantum computers are years away", while recording traffic today that must stay confidential for decades.</li>
+</ul>
+<h2 id="4a7-trade-offs">4A.7 Trade-offs</h2>
+<h3 id="4a71-selecting-primitives">4A.7.1 Selecting primitives</h3>
+<p class="caption"><em>Table 4A.4 — Default choices for common identity needs at Enterprise One</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Default</th>
+<th>Acceptable alternative</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token signatures across organizations</td>
+<td>ES256 for parties that register it, with an RS256 key also published (OpenID Connect requires RS256 support and uses it when a client registered no algorithm)</td>
+<td>PS256, Ed25519</td>
+<td>HS256 between parties, <code>none</code></td>
+</tr>
+<tr>
+<td>Token signatures inside one service</td>
+<td>HMAC-SHA-256</td>
+<td>ES256</td>
+<td>Unkeyed hashes</td>
+</tr>
+<tr>
+<td>Session cookie protection</td>
+<td>AES-256-GCM or HMAC-SHA-256</td>
+<td>ChaCha20-Poly1305</td>
+<td>Unauthenticated encryption</td>
+</tr>
+<tr>
+<td>Encrypting tokens (JWE)</td>
+<td>ECDH-ES with A256GCM</td>
+<td>RSA-OAEP-256</td>
+<td>RSA1_5</td>
+</tr>
+<tr>
+<td>Random identifiers and codes</td>
+<td>128 bits or more from the OS CSPRNG</td>
+<td>—</td>
+<td>General-purpose generators</td>
+</tr>
+<tr>
+<td>Password storage</td>
+<td>Argon2id (Chapter 6)</td>
+<td>scrypt, PBKDF2 where required</td>
+<td>Fast hashes</td>
+</tr>
+<tr>
+<td>Key establishment in TLS</td>
+<td>Hybrid X25519MLKEM768 (RFC 10024)</td>
+<td>X25519 or P-256 ECDHE where a peer lacks hybrid support</td>
+<td>Static RSA key transport</td>
+</tr>
+<tr>
+<td>Long-lived trust anchors (new)</td>
+<td>ECDSA P-384 with validity ending by 2035 and a planned ML-DSA (RFC 9881) or composite (RFC 10073) successor (Chapter 60A)</td>
+<td>—</td>
+<td>Any quantum-vulnerable algorithm for an anchor valid past 2035 without a planned successor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4a72-comparison-of-signature-algorithms-for-identity-tokens">4A.7.2 Comparison of signature algorithms for identity tokens</h3>
+<p class="caption"><em>Table 4A.5 — Signature algorithms for identity tokens</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm (JOSE)</th>
+<th style="text-align: right;">Public key</th>
+<th style="text-align: right;">Signature</th>
+<th>Deterministic</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES256</td>
+<td style="text-align: right;">65 bytes</td>
+<td style="text-align: right;">64 bytes</td>
+<td>No (unless RFC 6979)</td>
+<td>Widely supported; nonce quality critical; malleable</td>
+</tr>
+<tr>
+<td>Ed25519 (formerly <code>EdDSA</code>)</td>
+<td style="text-align: right;">32 bytes</td>
+<td style="text-align: right;">64 bytes</td>
+<td>Yes</td>
+<td>Fast; fully specified identifier from RFC 9864; support still uneven in enterprise products</td>
+</tr>
+<tr>
+<td>PS256</td>
+<td style="text-align: right;">384 bytes (RSA-3072)</td>
+<td style="text-align: right;">384 bytes</td>
+<td>No (salted)</td>
+<td>Modern RSA signature scheme</td>
+</tr>
+<tr>
+<td>RS256</td>
+<td style="text-align: right;">384 bytes (RSA-3072)</td>
+<td style="text-align: right;">384 bytes</td>
+<td>Yes</td>
+<td>Universal support; PKCS #1 v1.5 signature padding</td>
+</tr>
+<tr>
+<td>ML-DSA-44 / -65 / -87 (RFC 9964)</td>
+<td style="text-align: right;">1,312 / 1,952 / 2,592</td>
+<td style="text-align: right;">2,420 / 3,309 / 4,627</td>
+<td>Optional (hedged by default)</td>
+<td>Post-quantum; large; JOSE and COSE identifiers published May 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sizes are from Lab 37 (Figure 4A.5). RSA sizes depend on the modulus; 3072 bits is shown.</p>
+<h3 id="4a73-architecture-decision-guidance">4A.7.3 Architecture decision guidance</h3>
+<p>For every cryptographic decision in an identity design, record:</p>
+<ol>
+<li>Which security goal is needed, and which primitive provides it (Figure 4A.1)?</li>
+<li>Which standard specifies the algorithm, and what is its status?</li>
+<li>Where is the key generated and held, and who can use it?</li>
+<li>How is the algorithm bound to the key, and how is the key bound to the identity it represents?</li>
+<li>What is the cryptoperiod, and how is rotation done without breaking relying parties?</li>
+<li>How would the system move to a different algorithm, including a post-quantum one?</li>
+<li>Which test proves the misuse patterns in Table 4A.3 do not apply?</li>
+</ol>
+<h3 id="4a74-when-not-to-use-it">4A.7.4 When not to use it</h3>
+<p>Cryptography is the mechanism of almost every identity control, and the most common error is reaching for more of it, or for a fancier form of it, than the problem needs:</p>
+<ul>
+<li><strong>Asymmetric signatures inside one service.</strong> A session cookie or state parameter that the same service writes and reads needs a MAC (HMAC-SHA-256) or authenticated encryption, not a JWT signed with ES256: the signature costs more, publishes a verification key nobody else needs, and invites the algorithm-confusion bugs of Table 4A.3. Use asymmetric signatures only when the verifier is a different party from the signer (Table 4A.4).</li>
+<li><strong>Encrypting tokens (JWE) to hide claims from the client.</strong> If a token carries data the client should not see, the better fix is usually to not put it there: use an opaque reference token with introspection (Chapters 12A, 15), or keep the data server-side. JWE adds key distribution for every recipient and a second class of validation errors.</li>
+<li><strong>An HSM for every key.</strong> External custody is right for issuer signing keys and CA roots (AP-09). For per-instance TLS keys of short-lived workloads, an HSM round trip per handshake and a custody ceremony per key are the wrong trade: short lifetimes and automatic rotation (SVIDs with hour-scale lifetimes) bound the exposure better than custody would (Chapter 32).</li>
+<li><strong>Designing your own construction.</strong> Combining primitives in a new way — a custom token format, "encrypt then sign" with ad-hoc framing, a home-made key-derivation scheme — is where the misuse patterns of Table 4A.3 come from. Use a standard construction (JOSE, COSE, TLS, HPKE) through a maintained library, even when it seems heavier than needed. The teaching implementations in Lab 37 exist to show <em>why</em>, and carry a banner saying never to deploy them.</li>
+<li><strong>Post-quantum algorithms everywhere, now.</strong> ML-DSA signatures are tens of times larger than ECDSA (Table 4A.5), which matters for tokens in headers and cookies. Migrate long-lived trust anchors and harvest-now-decrypt-later key establishment first (hybrid key exchange in TLS); short-lived token signatures can follow when products and verifiers support the new identifiers (Chapter 60A).</li>
+</ul>
+<h2 id="4a8-production-reality">4A.8 Production reality</h2>
+<h3 id="4a81-architecture-enterprise-ones-cryptographic-estate">4A.8.1 Architecture: Enterprise One's cryptographic estate</h3>
+<p>Enterprise One records every key class in a key inventory with its purpose, algorithm, custody and rotation. The inventory separates keys by <strong>who controls them</strong>. For a vendor-operated service, the vendor chooses the algorithm, holds the key and rotates it on its own schedule; Enterprise One's controls are on the relying-party side. For self-operated issuers, Enterprise One sets the policy — but its products do not all support external key custody. Table 4A.6 is an extract. Algorithms are the current choices; cryptoperiods are <strong>illustrative policy values</strong> for this book's fictional organization, not recommendations for any other.</p>
+<p class="caption"><em>Table 4A.6 — Extract of Enterprise One's key inventory (illustrative)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key class</th>
+<th>Purpose</th>
+<th>Algorithm</th>
+<th>Custody</th>
+<th>Cryptoperiod (illustrative)</th>
+<th>Rotation mechanism</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workforce IdP token-signing keys (C-01, Microsoft Entra ID)</td>
+<td>Sign ID tokens, access tokens, SAML assertions</td>
+<td>Chosen by the vendor</td>
+<td><strong>Vendor-held</strong>; Enterprise One cannot place them in C-26</td>
+<td>Set by the vendor, with no guaranteed interval</td>
+<td>Vendor rolls keys and publishes them in its metadata; Enterprise One's relying parties pin the issuer, refresh keys from metadata, and alert on new <code>kid</code>s; assurance from the vendor's attestations</td>
+<td>16, 17</td>
+</tr>
+<tr>
+<td>Customer IdP token-signing keys (C-03, Keycloak)</td>
+<td>Sign customer ID and access tokens</td>
+<td>RS256 for relying parties that registered no algorithm (required by OpenID Connect); ES256 for those that registered it</td>
+<td>Keycloak key provider (database or keystore) — <strong>accepted exception</strong> to signing in custody (Keycloak has no native HSM key provider; HSM vendors' key-provider plugins would close it), with compensating controls: administrative separation, database encryption under C-26 keys, signing-log reconciliation (Chapter 57). Passive (deactivated) keys remain full key pairs until deleted, so deletion follows the last token's expiry promptly</td>
+<td>90 days active; standby key always published</td>
+<td>Realm key rotation with overlap (Figures 4A.3 and 4A.4)</td>
+<td>16, 57</td>
+</tr>
+<tr>
+<td>M2M authorization server keys (C-07, Keycloak)</td>
+<td>Sign access tokens for partner clients</td>
+<td>ES256 (RS256 where partners require it)</td>
+<td>As C-03</td>
+<td>90 days active</td>
+<td>As C-03</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Partner client keys</td>
+<td><code>private_key_jwt</code> client authentication to C-07</td>
+<td>ES256</td>
+<td>Partner's keystore or KMS</td>
+<td>1 year (partner-held)</td>
+<td>Partner's JWKS URL with overlap</td>
+<td>13, 34</td>
+</tr>
+<tr>
+<td>Enterprise One workload credentials</td>
+<td>Workload-to-AS and workload-to-workload authentication</td>
+<td>ECDSA P-256 (SVIDs)</td>
+<td>SPIRE-issued, short-lived; no long-lived keys (AP-04)</td>
+<td>Minutes to hours (automatic)</td>
+<td>SPIRE rotation</td>
+<td>32–34</td>
+</tr>
+<tr>
+<td>Session and cookie keys</td>
+<td>HMAC and AEAD for session state</td>
+<td>HMAC-SHA-256; AES-256-GCM</td>
+<td>KMS-wrapped data keys</td>
+<td>30 days, or 2^32 encryptions under random nonces, whichever comes first</td>
+<td>Key ring with key identifiers</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Private CA intermediate keys (C-25)</td>
+<td>Issue workload and device certificates</td>
+<td>ECDSA P-384</td>
+<td>C-26 HSM, dual control</td>
+<td>3 years</td>
+<td>New intermediate before expiry</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Root CA key (C-25)</td>
+<td>Trust anchor for the private PKI</td>
+<td>ECDSA P-384, ending by 2035; post-quantum successor planned</td>
+<td>Offline HSM, dual control</td>
+<td>Until 2035 at the latest (IR 8547)</td>
+<td>Planned ceremony; ML-DSA or composite root (60A)</td>
+<td>31, 60A</td>
+</tr>
+<tr>
+<td>SPIRE intermediate keys (C-22)</td>
+<td>Sign X.509-SVIDs and JWT-SVIDs</td>
+<td>ECDSA P-256</td>
+<td>SPIRE server, chained to C-25</td>
+<td>Hours to days (automatic)</td>
+<td>SPIRE rotation and trust bundle</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Payment approval keys</td>
+<td>Workforce approvals at or above 25,000 EUR (AZ-13; illustrative threshold)</td>
+<td>Passkeys on hardware security keys</td>
+<td>User-held hardware</td>
+<td>Device lifetime</td>
+<td>Re-registration</td>
+<td>2, 8, 22, 27</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three architectural rules follow. <strong>Signing happens in custody where the product allows it</strong>: CA, policy-bundle and code-signing keys sign through C-26, and every exception (the Keycloak issuers) is listed with its compensating controls; vendor-held keys are managed through relying-party controls instead. <strong>Every signed artefact carries a key identifier</strong>, so rotation and emergency removal are possible without guessing which key was used. <strong>Algorithms come from policy</strong>, recorded in the inventory and enforced by configuration — including the interoperability defaults protocols impose — so that Chapter 60A's migration can be planned key class by key class.</p>
+<h3 id="4a82-cryptographic-agility-at-enterprise-one">4A.8.2 Cryptographic agility at Enterprise One</h3>
+<p>Agility is built into the platform rather than each application. The self-operated issuers publish keys of more than one algorithm in their JWKS — RS256 and ES256 routinely, more during transitions; resource servers verify through a shared library configured with per-issuer key sets and per-key algorithms (the pattern of Listing 4A.2); and the key inventory records, for every key class, whether a post-quantum or hybrid alternative is available and tested. For TLS between Enterprise One's own services, hybrid key agreement is enabled where both endpoints support it (Chapter 60A, Lab 41).</p>
+<h3 id="4a83-operations-and-monitoring">4A.8.3 Operations and monitoring</h3>
+<p>Operations teams should be able to answer, for every key class in the inventory: where the key is, who can use it, when it was created and last rotated, when it must next rotate, which algorithm it uses and which relying parties trust it. The useful signals are: key-use volume by key compared with issuance volume; new keys appearing in JWKS, metadata or trust bundles; tokens with an unknown <code>kid</code> or an unexpected <code>alg</code>; certificate and key expiry within the alert window; and library or runtime versions with known cryptographic vulnerabilities. Running Lab 37's checks in the build pipeline of each identity service turns some of these into tests (Lab 37's README in the companion repository explains how); the runtime signals feed the detections of Chapter 53.</p>
+<h2 id="4a9-security">4A.9 Security</h2>
+<h3 id="4a91-security-threat-model">4A.9.1 Security threat model</h3>
+<p class="caption"><em>Table 4A.7 — Threats to cryptographic assets in identity systems</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assets</strong></td>
+<td>Signing keys of IdPs, authorization servers and CAs; session and cookie keys; client private keys; random number generators; key inventory and policies</td>
+</tr>
+<tr>
+<td><strong>Threat actors</strong></td>
+<td>External attackers forging tokens; insiders with access to signing APIs; supply-chain attackers altering libraries; future adversaries with quantum computers decrypting recorded traffic</td>
+</tr>
+<tr>
+<td><strong>Entry points</strong></td>
+<td>Signing and decryption APIs of key custody; configuration of algorithms and trusted keys; JWKS and metadata endpoints; library updates; random generators in cloned images</td>
+</tr>
+<tr>
+<td><strong>Trust boundaries</strong></td>
+<td>TB-9 key custody; TB-2W and TB-2C identity planes; TB-7 partner keys</td>
+</tr>
+<tr>
+<td><strong>Attack scenarios</strong> (STRIDE category)</td>
+<td>Signing-key theft or misuse (Spoofing, Elevation of privilege); nonce reuse leading to key recovery (Spoofing) or decryption (Information disclosure); algorithm confusion (Spoofing, Tampering); predictable tokens (Spoofing); verifier bugs such as CVE-2022-21449 (Spoofing); downgrade to weak algorithms (Tampering); harvest now, decrypt later (Information disclosure); signing-service outage (Denial of service)</td>
+</tr>
+<tr>
+<td><strong>Preventive controls</strong></td>
+<td>Non-exportable keys; authorization of signing requests; algorithm bound to key; maintained libraries; CSPRNG for all secrets; AEAD with nonce discipline; short cryptoperiods; hybrid key establishment</td>
+</tr>
+<tr>
+<td><strong>Detective controls</strong></td>
+<td>Reconciliation of key-use logs with issuance logs; alerts on new keys, algorithms or trusted issuers; tokens with an unknown <code>kid</code> or unexpected <code>alg</code> (detections in Chapter 53); regression tests such as Lab 37 in each runtime's build pipeline</td>
+</tr>
+<tr>
+<td><strong>Recovery</strong></td>
+<td>Emergency key removal, switch to the standby key, cache flush for own relying parties and notice to external ones; session and refresh-token revocation; re-issuance of certificates; incident procedures (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4a92-the-post-quantum-threat-model">4A.9.2 The post-quantum threat model</h3>
+<p>A sufficiently large quantum computer running Shor's algorithm would break RSA, finite-field Diffie–Hellman and elliptic-curve cryptography — every algorithm in Sections 4A.4.6 and 4A.4.7 except ML-KEM (that is, RSA, ECDSA, EdDSA, ECDH and X25519). ML-KEM, ML-DSA and SLH-DSA are designed to resist it. Grover's algorithm gives only a quadratic speed-up against symmetric keys and hashes; NIST continues to accept AES-128, and AES-256 with SHA-256 or larger leaves a wide margin, so symmetric algorithms are not the urgent part of the migration.</p>
+<p>For identity systems the two halves of the threat have different timing:</p>
+<ul>
+<li><strong>Confidentiality is threatened now.</strong> Data encrypted today using quantum-vulnerable key establishment can be recorded and decrypted later ("harvest now, decrypt later"). Identity data with long confidentiality needs — identity documents from proofing, biometric templates, customer records — benefits from post-quantum or hybrid key establishment early. Hybrid TLS key agreement such as X25519MLKEM768 (RFC 10024) is the first step and needs no change to certificates.</li>
+<li><strong>Authentication is threatened later, but its infrastructure changes slowly.</strong> A forged signature requires a quantum computer at the time of the attack, so short-lived tokens signed today are not at risk. Long-lived trust anchors are: root CA keys, firmware and code-signing keys, and device identities in hardware with lifetimes of ten years or more (Chapters 31 and 31A). So is signed <em>evidence</em> retained for years, such as payment approvals (Section 4A.3.4). Standards for post-quantum certificates exist but are young: ML-DSA identifiers for X.509 are standardized (RFC 9881), composite ML-DSA certificates were published as RFC 10073 (Proposed Standard) in November 2026 [RFC10073], and relying-party support in products is still limited (Chapter 60A). Post-quantum signatures are also far larger, as Interactive Figure 4A.5 shows from Lab 37's measurements.</li>
+</ul>
+<figure class="ifig" id="fig-ch04a-sizes" aria-labelledby="fig-ch04a-sizes-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.5</div><div class="ifig-title" id="fig-ch04a-sizes-t">Measured sizes in bytes — classical and post-quantum algorithms (Lab 37, cryptography 50.0.1)</div></div>
+    <div class="controls" role="group" aria-label="Choose a view"><button class="btn" type="button" data-k="signature">Signatures</button><button class="btn" type="button" data-k="key establishment">Key establishment</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="bars"></div>
+    <div class="legend"><span><i class="a"></i> public key</span><span><i class="b"></i> <span class="lb">signature</span></span></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04a-sizes .bars { display: grid; gap: 10px; }
+    #fig-ch04a-sizes .row { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; align-items: center; cursor: pointer; }
+    #fig-ch04a-sizes .row .nm { font-size: 13px; font-weight: 600; }
+    #fig-ch04a-sizes .bar { height: 12px; border-radius: 3px; width: 0; transition: width 0.6s ease; margin: 2px 0; }
+    #fig-ch04a-sizes .bar.a { background: var(--accent); } #fig-ch04a-sizes .bar.b { background: var(--warn); }
+    #fig-ch04a-sizes .num { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    #fig-ch04a-sizes .row.sel .nm { color: var(--accent); }
+    #fig-ch04a-sizes .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    #fig-ch04a-sizes .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+    #fig-ch04a-sizes .legend i.a { background: var(--accent); } #fig-ch04a-sizes .legend i.b { background: var(--warn); }
+    #fig-ch04a-sizes .panel { margin-top: 12px; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04a-sizes"), B = window.Book, D = {"cryptography": "50.0.1", "sizes": [{"alg": "Ed25519", "kind": "signature", "public_key": 32, "output": 64, "source": "RFC 8032; FIPS 186-5"}, {"alg": "ECDSA P-256", "kind": "signature", "public_key": 65, "output": 64, "source": "FIPS 186-5 (JWS form: r and s concatenated, RFC 7518)"}, {"alg": "RSA-3072 (PSS)", "kind": "signature", "public_key": 384, "output": 384, "source": "RFC 8017 (public key shown as modulus bytes)"}, {"alg": "ML-DSA-44", "kind": "signature", "public_key": 1312, "output": 2420, "source": "FIPS 204"}, {"alg": "ML-DSA-65", "kind": "signature", "public_key": 1952, "output": 3309, "source": "FIPS 204"}, {"alg": "ML-DSA-87", "kind": "signature", "public_key": 2592, "output": 4627, "source": "FIPS 204"}, {"alg": "X25519", "kind": "key establishment", "public_key": 32, "output": 32, "source": "RFC 7748 (second value: the peer's public value)"}, {"alg": "ML-KEM-768", "kind": "key establishment", "public_key": 1184, "output": 1088, "source": "FIPS 203 (second value: ciphertext)"}, {"alg": "ML-KEM-1024", "kind": "key establishment", "public_key": 1568, "output": 1568, "source": "FIPS 203 (second value: ciphertext)"}]};
+    var bars = root.querySelector(".bars"), panel = root.querySelector(".panel"), lb = root.querySelector(".lb");
+    var btns = [].slice.call(root.querySelectorAll(".controls .btn"));
+    function b64(n) { return Math.ceil(n * 4 / 3); }
+    function detail(s) {
+      if (s.kind === "signature") {
+        return "<strong>" + s.alg + "</strong>: public key " + s.public_key + " bytes, signature " + s.output + " bytes. In a JWS compact token the signature alone adds " +
+          b64(s.output) + " base64url characters" + (s.alg.indexOf("ML-DSA") === 0 ? " — several times a typical classical token's total size, which matters for cookies, headers and URLs." : ".") +
+          " <span class='k'>" + s.source + "</span>";
+      }
+      return "<strong>" + s.alg + "</strong>: public (encapsulation) key " + s.public_key + " bytes; " + (s.alg === "X25519" ? "the peer sends its own " : "the encapsulator returns a ciphertext of ") +
+        s.output + " bytes. Hybrid TLS groups such as X25519MLKEM768 carry both. <span class='k'>" + s.source + "</span>";
+    }
+    function show(kind) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === kind ? "true" : "false"); });
+      lb.textContent = kind === "signature" ? "signature" : "ciphertext or peer public value";
+      var rows = D.sizes.filter(function (s) { return s.kind === kind; });
+      var max = Math.max.apply(null, rows.map(function (s) { return Math.max(s.public_key, s.output); }));
+      bars.innerHTML = "";
+      rows.forEach(function (s, i) {
+        var r = document.createElement("div"); r.className = "row"; r.tabIndex = 0; r.setAttribute("role", "button");
+        r.innerHTML = "<div class='nm'>" + s.alg + "</div><div><div class='bar a'></div><div class='num'>" + s.public_key + "</div><div class='bar b'></div><div class='num'>" + s.output + "</div></div>";
+        var pick = function () { [].forEach.call(bars.children, function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); }); r.classList.add("sel"); r.setAttribute("aria-pressed", "true"); panel.innerHTML = detail(s); };
+        r.onclick = pick; r.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+        bars.appendChild(r);
+        var a = r.querySelector(".bar.a"), b = r.querySelector(".bar.b");
+        var set = function () { a.style.width = Math.max(0.6, 100 * s.public_key / max) + "%"; b.style.width = Math.max(0.6, 100 * s.output / max) + "%"; };
+        if (B.reducedMotion()) { a.style.transition = b.style.transition = "none"; set(); } else setTimeout(set, 40 + i * 60);
+      });
+      panel.innerHTML = detail(rows[rows.length - 1]); bars.lastChild.classList.add("sel"); bars.lastChild.setAttribute("aria-pressed", "true");
+    }
+    btns.forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-k")); }; });
+    show("signature");
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 4A.5 — Measured key, signature and ciphertext sizes in bytes (Lab 37, cryptography 50.0.1). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Use</th>
+<th style="text-align: right;">Public key</th>
+<th style="text-align: right;">Signature, ciphertext or peer value</th>
+<th style="text-align: right;">Base64url characters for a JWS signature</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ed25519</td>
+<td>signature</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">86</td>
+<td>RFC 8032; FIPS 186-5</td>
+</tr>
+<tr>
+<td>ECDSA P-256</td>
+<td>signature</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">86</td>
+<td>FIPS 186-5 (JWS form: r and s concatenated, RFC 7518)</td>
+</tr>
+<tr>
+<td>RSA-3072 (PSS)</td>
+<td>signature</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">512</td>
+<td>RFC 8017 (public key shown as modulus bytes)</td>
+</tr>
+<tr>
+<td>ML-DSA-44</td>
+<td>signature</td>
+<td style="text-align: right;">1312</td>
+<td style="text-align: right;">2420</td>
+<td style="text-align: right;">3227</td>
+<td>FIPS 204</td>
+</tr>
+<tr>
+<td>ML-DSA-65</td>
+<td>signature</td>
+<td style="text-align: right;">1952</td>
+<td style="text-align: right;">3309</td>
+<td style="text-align: right;">4412</td>
+<td>FIPS 204</td>
+</tr>
+<tr>
+<td>ML-DSA-87</td>
+<td>signature</td>
+<td style="text-align: right;">2592</td>
+<td style="text-align: right;">4627</td>
+<td style="text-align: right;">6170</td>
+<td>FIPS 204</td>
+</tr>
+<tr>
+<td>X25519</td>
+<td>key establishment</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">—</td>
+<td>RFC 7748 (second value: the peer's public value)</td>
+</tr>
+<tr>
+<td>ML-KEM-768</td>
+<td>key establishment</td>
+<td style="text-align: right;">1184</td>
+<td style="text-align: right;">1088</td>
+<td style="text-align: right;">—</td>
+<td>FIPS 203 (second value: ciphertext)</td>
+</tr>
+<tr>
+<td>ML-KEM-1024</td>
+<td>key establishment</td>
+<td style="text-align: right;">1568</td>
+<td style="text-align: right;">1568</td>
+<td style="text-align: right;">—</td>
+<td>FIPS 203 (second value: ciphertext)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>An ML-DSA-44 signature adds about 3,200 base64url characters to a JWT; an ML-DSA-65 signature about 4,400. Tokens carried in cookies, HTTP headers or URLs, and certificate chains sent in every TLS handshake, will feel this. NIST IR 8547 sets the transition timeline: all quantum-vulnerable public-key algorithms — not only those at 112-bit strength, as the 2024 draft proposed — are deprecated after 2030 and disallowed after 2035 [NIST-IR-8547]. Any classical key whose validity extends past 2035, such as a new ten-year root, therefore needs a planned post-quantum successor. Chapter 60A plans Enterprise One's migration.</p>
+<h2 id="4a10-practice">4A.10 Practice</h2>
+<h3 id="4a101-practical-implementation-lab-37">4A.10.1 Practical implementation: Lab 37</h3>
+<p>Lab 37 (<code>labs/lab-37-crypto-workbench/</code>) runs fifteen Python experiments with the <code>cryptography</code> package and eight checks against the JDK's own providers. Each experiment reports PASS only when the behaviour matches what this chapter states, and each is labelled for what it shows — <em>demonstrates failure</em> or <em>shows correct practice</em> — so the lab doubles as a regression test that can run in the build pipeline of every runtime an identity service uses.</p>
+<p>Three experiments use teaching modules marked <strong>Deliberately vulnerable — laboratory use only.</strong> — SHA-256 length extension, Mersenne Twister state recovery and ECDSA with a caller-chosen nonce — and every result they produce is checked with the real library. Listing 4A.1 is the heart of the nonce-reuse experiment: the algebra that turns two signatures with the same nonce into the private key.</p>
+<p><em>Listing 4A.1 — ECDSA nonce reuse (excerpt of <code>labs/lab-37-crypto-workbench/python/teaching_ecdsa.py</code>; Python 3.13, <code>cryptography</code> 50.0.1 used for checking). Deliberately vulnerable — laboratory use only.</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sign_with_k</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""ECDSA signature (r, s) with a caller-chosen nonce k. Deliberately unsafe."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">mul</span><span class="p">(</span><span class="n">k</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">%</span> <span class="n">N</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">%</span> <span class="n">N</span>
+    <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">s</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"degenerate signature; choose another k"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_key</span><span class="p">(</span><span class="n">msg1</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">sig1</span><span class="p">,</span> <span class="n">msg2</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">sig2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Recover the private key from two signatures that share r (i.e. the same nonce k).</span>
+
+<span class="sd">    s1 - s2 = k^-1 (z1 - z2)  =&gt;  k = (z1 - z2) / (s1 - s2);  d = (s1 k - z1) / r   (all mod n)</span>
+<span class="sd">    """</span>
+    <span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="n">s1</span><span class="p">),</span> <span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="n">s2</span><span class="p">)</span> <span class="o">=</span> <span class="n">sig1</span><span class="p">,</span> <span class="n">sig2</span>
+    <span class="k">if</span> <span class="n">r1</span> <span class="o">!=</span> <span class="n">r2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"signatures do not share a nonce"</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">z</span><span class="p">(</span><span class="n">msg1</span><span class="p">)</span> <span class="o">-</span> <span class="n">z</span><span class="p">(</span><span class="n">msg2</span><span class="p">))</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">s1</span> <span class="o">-</span> <span class="n">s2</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="o">%</span> <span class="n">N</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">s1</span> <span class="o">*</span> <span class="n">k</span> <span class="o">-</span> <span class="n">z</span><span class="p">(</span><span class="n">msg1</span><span class="p">))</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="o">%</span> <span class="n">N</span>
+</code></pre></div>
+<p>In experiment E09 the recovered key signs a new message ("approve payment 9999 to attacker"), and the real library's verifier accepts it under the victim's public key. Listing 4A.2 contrasts the defensive pattern from Section 4A.4.9 — the key carries its algorithm, and the message only selects the key — with a naive verifier that trusts the header. Experiment E13 forges two tokens, one with <code>alg=none</code> and one with an HMAC keyed with the public key; the naive verifier accepts both and the pinned verifier refuses both, while still verifying genuine <code>Ed25519</code> and <code>ES256</code> JWS signatures (the latter in the 64-byte <em>r</em> ‖ <em>s</em> form).</p>
+<p><em>Listing 4A.2 — Algorithm pinned to the key, and the naive alternative (excerpt of <code>labs/lab-37-crypto-workbench/python/workbench.py</code>; Python 3.13, <code>cryptography</code> 50.0.1). <code>verify_naive</code> is deliberately vulnerable — laboratory use only; <code>verify_pinned</code> is teaching code, not a complete JWS implementation.</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">PinnedKey</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A verification key that carries the one algorithm it may be used with."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kid</span><span class="p">,</span> <span class="n">alg</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">kid</span><span class="p">,</span> <span class="n">alg</span><span class="p">,</span> <span class="n">key</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_pinned</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">sig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Verify with the key named by header['kid']; the algorithm comes from the key, not the message."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">keys</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kid"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alg"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">k</span><span class="o">.</span><span class="n">alg</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">alg</span> <span class="o">==</span> <span class="s2">"Ed25519"</span><span class="p">:</span>                         <span class="c1"># fully specified JOSE identifier (RFC 9864)</span>
+        <span class="k">return</span> <span class="n">_verifies</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">data</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">alg</span> <span class="o">==</span> <span class="s2">"ES256"</span><span class="p">:</span>                           <span class="c1"># JWS form: 64 bytes, r || s (RFC 7518 section 3.4)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">64</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">der</span> <span class="o">=</span> <span class="n">encode_dss_signature</span><span class="p">(</span><span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">sig</span><span class="p">[:</span><span class="mi">32</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">),</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="mi">32</span><span class="p">:],</span> <span class="s2">"big"</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">_verifies</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">der</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">ec</span><span class="o">.</span><span class="n">ECDSA</span><span class="p">(</span><span class="n">hashes</span><span class="o">.</span><span class="n">SHA256</span><span class="p">())))</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_naive</span><span class="p">(</span><span class="n">public_keys</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">sig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Deliberately vulnerable -- laboratory use only. Trusts the header's alg, as early JWT libraries did."""</span>
+    <span class="n">alg</span> <span class="o">=</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alg"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">alg</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">alg</span> <span class="o">==</span> <span class="s2">"HS256"</span><span class="p">:</span>                             <span class="c1"># uses the public key bytes as an HMAC secret</span>
+        <span class="c1"># (raw Ed25519 bytes here; the historical attacks used the PEM text of an RSA public key)</span>
+        <span class="n">secret</span> <span class="o">=</span> <span class="n">public_keys</span><span class="p">[</span><span class="n">header</span><span class="p">[</span><span class="s2">"kid"</span><span class="p">]]</span><span class="o">.</span><span class="n">public_bytes</span><span class="p">(</span><span class="o">*</span><span class="n">RAW</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">secret</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">(),</span> <span class="n">sig</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<p>The validated runs (2026-11-12) are recorded in the lab's <code>expected/</code> directory: 15 of 15 Python experiments behaved as described on <code>cryptography</code> 50.0.1 with Python 3.13.18, and 8 of 8 Java checks on OpenJDK 21.0.12.1. Two Java results are worth noting. J03 confirms that the patched runtime rejects the all-zero ECDSA signature in both DER and fixed-length forms. J04 confirms that this JDK accepts the malleable twin signature (<em>r</em>, <em>n</em> − <em>s</em>); that is permitted by the standard, which is exactly why a signature must not be used as an identifier. The runtime has no ML-KEM or ML-DSA, so the Java part uses DHKEM to show the KEM API; the Python part exercises the post-quantum algorithms.</p>
+<h3 id="4a102-exercises">4A.10.2 Exercises</h3>
+<ol>
+<li><strong>Lab 37.</strong> Run the lab. Then add an experiment that shows what happens when a 6-digit one-time code is generated correctly but has no attempt limit: how many guesses does an attacker need on average?</li>
+<li><strong>Primitive choice.</strong> For each of these, name the primitive and justify it: a cookie that stores a user's language preference; a cookie that stores the session's user ID; a token passed from an IdP to a partner's application; a reset link sent by email.</li>
+<li><strong>Rotation drill.</strong> Using Lab 01's Keycloak realm, add a second signing key, make it active, and show with <code>validate.py</code> that tokens signed by both keys verify during the overlap and that tokens signed by the removed key fail afterwards.</li>
+<li><strong>Post-quantum sizing.</strong> Estimate the size of an Enterprise One access token signed with ES256 and with ML-DSA-65, and identify every place in the request path where size limits could be exceeded.</li>
+</ol>
+<h3 id="4a103-investigation">4A.10.3 Investigation</h3>
+<p>Study a real JWT validation flaw (for example an <code>alg</code> confusion or <code>kid</code> injection CVE in a JWT library). Reproduce the faulty check in Lab 37's terms, identify which rule from this chapter it broke, and show the corrected validation step from Figure 4A.2.</p>
+<h3 id="4a104-architecture-challenge">4A.10.4 Architecture challenge</h3>
+<p>Plan Enterprise One's migration of token signing from RSA-2048 to ECDSA P-256 and, later, to a post-quantum or hybrid scheme: which issuers move first, how JWKS publication and caching are handled, how relying parties that only support RS256 are accommodated, and what measurements (token sizes, verification latency) decide the timing.</p>
+<h3 id="4a105-review-questions">4A.10.5 Review questions</h3>
+<ol>
+<li>Why does a MAC not provide non-repudiation, and why does a signature provide only part of it?</li>
+<li>Why is SHA-256(secret ‖ message) not a MAC, and what should be used instead?</li>
+<li>What happens if an AES-GCM nonce is repeated under the same key?</li>
+<li>What does HKDF's <code>info</code> parameter achieve?</li>
+<li>How can two ECDSA signatures reveal a private key, and which two defences remove the risk?</li>
+<li>Name four things a valid signature does not prove.</li>
+<li>Why must a verifier not take the algorithm from the token header? What does it do instead?</li>
+<li>What is CVE-2022-21449, and which check was missing?</li>
+<li>Why are root CA keys more urgent than access-token signing keys in a post-quantum migration, while TLS key establishment is more urgent than both?</li>
+<li>What is cryptographic agility, and what does an inventory contribute to it?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Choose primitives by the property needed: hashes for integrity without keys, MACs and AEAD for authenticity between key holders, signatures for authenticity anyone can verify, KEMs and key agreement for establishing keys.</li>
+<li>Most failures are misuse: predictable randomness, repeated nonces, unkeyed hashes as MACs, algorithms chosen by the message, missing input checks.</li>
+<li>A signature proves who signed which bytes — not freshness, audience, presenter or intent; relying parties must check the rest.</li>
+<li>Keys need custody, a purpose, a cryptoperiod, an identifier and a rehearsed rotation.</li>
+<li>Bind the algorithm to the key, keep an inventory, and design for larger keys and signatures: the post-quantum transition has begun with ML-KEM, ML-DSA and hybrid TLS, and NIST's timeline disallows quantum-vulnerable public-key algorithms after 2035.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-57 Part 1 Rev. 5, <em>Recommendation for Key Management: General</em> — key states, cryptoperiods and security strengths. A sixth revision was in public draft at the time of writing.</li>
+<li>NIST SP 800-227, <em>Recommendations for Key-Encapsulation Mechanisms</em> — KEM properties, use and hybrid combination.</li>
+<li>RFC 8725, <em>JSON Web Token Best Current Practices</em> — the verification rules this chapter's misuse table relies on.</li>
+<li>Neil Madden, "CVE-2022-21449: Psychic Signatures in Java" (2022) — a clear account of how one missing check broke ECDSA verification.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<p>Status checked on 2026-11-12. Full entries are in the bibliography.</p>
+<p class="caption"><em>Table 4A.8 — Official references</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[NIST-FIPS-180-4]</td>
+<td>Secure Hash Standard (SHS), FIPS 180-4, August 2015</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-202]</td>
+<td>SHA-3 Standard, FIPS 202, August 2015</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-198-1]</td>
+<td>The Keyed-Hash Message Authentication Code (HMAC), FIPS 198-1, July 2008</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-186-5]</td>
+<td>Digital Signature Standard (DSS), FIPS 186-5, February 2023</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-186]</td>
+<td>Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters, February 2023</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-203]</td>
+<td>Module-Lattice-Based Key-Encapsulation Mechanism Standard, FIPS 203, August 2024</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-204]</td>
+<td>Module-Lattice-Based Digital Signature Standard, FIPS 204, August 2024</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-205]</td>
+<td>Stateless Hash-Based Digital Signature Standard, FIPS 205, August 2024</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-38D]</td>
+<td>Recommendation for Block Cipher Modes of Operation: GCM and GMAC, November 2007</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-57-1R5]</td>
+<td>Recommendation for Key Management: Part 1 — General, Rev. 5, May 2020 (Rev. 6 initial public draft, December 2025)</td>
+<td>NIST Final (Rev. 5)</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-90A-R1]</td>
+<td>Recommendation for Random Number Generation Using Deterministic Random Bit Generators, Rev. 1, June 2015</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-90B]</td>
+<td>Recommendation for the Entropy Sources Used for Random Bit Generation, January 2018</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-90C]</td>
+<td>Recommendation for Random Bit Generator (RBG) Constructions, September 2025</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-56C-R2]</td>
+<td>Recommendation for Key-Derivation Methods in Key-Establishment Schemes, Rev. 2, August 2020</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-108-R1]</td>
+<td>Recommendation for Key Derivation Using Pseudorandom Functions, Rev. 1, August 2022</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-185]</td>
+<td>SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash, December 2016</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-FIPS-140-3]</td>
+<td>Security Requirements for Cryptographic Modules, FIPS 140-3, March 2019</td>
+<td>FIPS (final)</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-131A-R2]</td>
+<td>Transitioning the Use of Cryptographic Algorithms and Key Lengths, Rev. 2, March 2019 (Rev. 3 initial public draft, October 2024)</td>
+<td>NIST Final (Rev. 2)</td>
+</tr>
+<tr>
+<td>[NIST-SP-800-227]</td>
+<td>Recommendations for Key-Encapsulation Mechanisms, September 2025</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[NIST-IR-8547]</td>
+<td>Transition to Post-Quantum Cryptography Standards, final 27 October 2026</td>
+<td>NIST IR (final)</td>
+</tr>
+<tr>
+<td>[NIST-HQC-2025]</td>
+<td>NIST selects HQC as fifth algorithm for post-quantum encryption, 11 March 2025 (NIST IR 8545)</td>
+<td>Selection; draft standard pending</td>
+</tr>
+<tr>
+<td>[RFC2104]</td>
+<td>HMAC: Keyed-Hashing for Message Authentication, February 1997</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC5869]</td>
+<td>HMAC-based Extract-and-Expand Key Derivation Function (HKDF), May 2010</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC7748]</td>
+<td>Elliptic Curves for Security, January 2016</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC8017]</td>
+<td>PKCS #1: RSA Cryptography Specifications Version 2.2, November 2016</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC8032]</td>
+<td>Edwards-Curve Digital Signature Algorithm (EdDSA), January 2017</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC8439]</td>
+<td>ChaCha20 and Poly1305 for IETF Protocols, June 2018</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC6979]</td>
+<td>Deterministic Usage of DSA and ECDSA, August 2013</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC4226] / [RFC6238]</td>
+<td>HOTP, December 2005; TOTP, May 2011</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC9068]</td>
+<td>JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens, October 2021</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC9180]</td>
+<td>Hybrid Public Key Encryption (HPKE), February 2022</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC5280]</td>
+<td>Internet X.509 PKI Certificate and CRL Profile, May 2008</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC7518]</td>
+<td>JSON Web Algorithms (JWA), May 2015</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC8725]</td>
+<td>JSON Web Token Best Current Practices, February 2020</td>
+<td>BCP 225</td>
+</tr>
+<tr>
+<td>[RFC9864]</td>
+<td>Fully-Specified Algorithms for JOSE and COSE, October 2025</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC9964]</td>
+<td>ML-DSA for JOSE and COSE, May 2026</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC9881]</td>
+<td>Algorithm Identifiers for ML-DSA in X.509, October 2025</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC10073]</td>
+<td>Composite ML-DSA for Use in X.509 Public Key Infrastructure, November 2026</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC9935]</td>
+<td>Algorithm Identifiers for ML-KEM in X.509, March 2026</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[RFC9794]</td>
+<td>Terminology for Post-Quantum Traditional Hybrid Schemes, June 2025</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[RFC10024]</td>
+<td>Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, August 2026</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[CVE-2022-21449]</td>
+<td>Oracle Java SE ECDSA signature verification, April 2022</td>
+<td>NVD entry</td>
+</tr>
+<tr>
+<td>[JEP-452]</td>
+<td>OpenJDK: Key Encapsulation Mechanism API (JDK 21)</td>
+<td>OpenJDK JEP (delivered)</td>
+</tr>
+<tr>
+<td>[JEP-496] / [JEP-497]</td>
+<td>OpenJDK: ML-KEM and ML-DSA (JDK 24)</td>
+<td>OpenJDK JEPs (delivered)</td>
+</tr>
+<tr>
+<td>[JEP-510]</td>
+<td>OpenJDK: Key Derivation Function API (JDK 25)</td>
+<td>OpenJDK JEP (delivered)</td>
+</tr>
+</tbody>
+</table></div><nav class="chapnav" aria-label="Chapter navigation"><a href="ch04.html">← Chapter 4</a><a href="ch05.html">Chapter 5 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#4a1-why">4A.1 Why</a><a href="#4a2-foundations">4A.2 Foundations</a><a href="#4a3-mental-models">4A.3 Mental models</a><a href="#4a4-mechanics">4A.4 Mechanics</a><a href="#4a5-end-to-end-flows">4A.5 End-to-end flows</a><a href="#4a6-failure-modes">4A.6 Failure modes</a><a href="#4a7-trade-offs">4A.7 Trade-offs</a><a href="#4a8-production-reality">4A.8 Production reality</a><a href="#4a9-security">4A.9 Security</a><a href="#4a10-practice">4A.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

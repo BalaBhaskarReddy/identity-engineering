@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch47-propagation" aria-labelledby="fig-ch47-propagation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 47.2</div><div class="ifig-title" id="fig-ch47-propagation-t">Four identity-propagation designs against six distributed failures — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Propagation design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six distributed identity concerns evaluated for four designs: forwarding the user&#x27;s access token, service identity only, token exchange on every hop, and Enterprise One&#x27;s design of transaction tokens with workload identities inside the trust domain and exchange only at the edges. Only the last handles all six."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch47-propagation .controls, #fig-ch47-propagation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch47-propagation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch47-propagation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch47-propagation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch47-propagation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch47-propagation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch47-propagation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch47-propagation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch47-propagation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["A compromised internal service replays what it receives", "A downstream service must know the customer", "Confused deputy: service uses its own privilege for the caller", "A partner receives Enterprise One tokens", "Audit must join all hops of one payment", "Latency and AS dependency per hop"], "opts": [["Forward the user token", [["bad", "The same token works at every API that accepts its audience: replayable."], ["good", "The subject is there."], ["part", "The receiver knows the user, but nothing records which service acted."], ["bad", "The partner holds a token that may work at Enterprise One's APIs."], ["part", "jti joins hops, but intermediate actors are invisible."], ["good", "No extra calls."]]], ["Service identity only", [["part", "No user tokens to steal, but the service's own identity is powerful."], ["bad", "Lost: the ledger cannot tell whose payment this is."], ["bad", "Classic confused deputy: payments acts with its full privilege."], ["part", "Not applicable: partners see only service credentials."], ["bad", "Logs show services, not customers."], ["good", "No extra calls."]]], ["Exchange on every hop", [["part", "Each token is audience-bound to one hop; still a user token per hop."], ["good", "sub preserved; act records the chain."], ["good", "The AS narrows scope per hop."], ["good", "The partner gets its own token via chaining."], ["good", "act chain and jti join the hops."], ["bad", "An AS round-trip on every hop: latency and an availability dependency."]]], ["Txn-Token + SVID, exchange at edges", [["good", "Txn-Tokens are immutable, 60-second, single-request context; user tokens stop at the edge."], ["good", "sub and context in the Txn-Token."], ["good", "Peer check plus context check at every service."], ["good", "Identity chaining at the edge; nothing internal crosses."], ["good", "txn joins every hop; SPIFFE IDs identify each actor."], ["part", "One mint per request at the edge; exchanges only when leaving the domain."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "works"}, "sum": ["works", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch47-propagation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

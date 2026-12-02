@@ -1,0 +1,61 @@
+<figure class="ifig" id="fig-ch04a-sizes" aria-labelledby="fig-ch04a-sizes-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4A.5</div><div class="ifig-title" id="fig-ch04a-sizes-t">Measured sizes in bytes — classical and post-quantum algorithms (Lab 37, cryptography 50.0.1)</div></div>
+    <div class="controls" role="group" aria-label="Choose a view"><button class="btn" type="button" data-k="signature">Signatures</button><button class="btn" type="button" data-k="key establishment">Key establishment</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="bars"></div>
+    <div class="legend"><span><i class="a"></i> public key</span><span><i class="b"></i> <span class="lb">signature</span></span></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04a-sizes .bars { display: grid; gap: 10px; }
+    #fig-ch04a-sizes .row { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; align-items: center; cursor: pointer; }
+    #fig-ch04a-sizes .row .nm { font-size: 13px; font-weight: 600; }
+    #fig-ch04a-sizes .bar { height: 12px; border-radius: 3px; width: 0; transition: width 0.6s ease; margin: 2px 0; }
+    #fig-ch04a-sizes .bar.a { background: var(--accent); } #fig-ch04a-sizes .bar.b { background: var(--warn); }
+    #fig-ch04a-sizes .num { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    #fig-ch04a-sizes .row.sel .nm { color: var(--accent); }
+    #fig-ch04a-sizes .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    #fig-ch04a-sizes .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+    #fig-ch04a-sizes .legend i.a { background: var(--accent); } #fig-ch04a-sizes .legend i.b { background: var(--warn); }
+    #fig-ch04a-sizes .panel { margin-top: 12px; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04a-sizes"), B = window.Book, D = {"cryptography": "50.0.1", "sizes": [{"alg": "Ed25519", "kind": "signature", "public_key": 32, "output": 64, "source": "RFC 8032; FIPS 186-5"}, {"alg": "ECDSA P-256", "kind": "signature", "public_key": 65, "output": 64, "source": "FIPS 186-5 (JWS form: r and s concatenated, RFC 7518)"}, {"alg": "RSA-3072 (PSS)", "kind": "signature", "public_key": 384, "output": 384, "source": "RFC 8017 (public key shown as modulus bytes)"}, {"alg": "ML-DSA-44", "kind": "signature", "public_key": 1312, "output": 2420, "source": "FIPS 204"}, {"alg": "ML-DSA-65", "kind": "signature", "public_key": 1952, "output": 3309, "source": "FIPS 204"}, {"alg": "ML-DSA-87", "kind": "signature", "public_key": 2592, "output": 4627, "source": "FIPS 204"}, {"alg": "X25519", "kind": "key establishment", "public_key": 32, "output": 32, "source": "RFC 7748 (second value: the peer's public value)"}, {"alg": "ML-KEM-768", "kind": "key establishment", "public_key": 1184, "output": 1088, "source": "FIPS 203 (second value: ciphertext)"}, {"alg": "ML-KEM-1024", "kind": "key establishment", "public_key": 1568, "output": 1568, "source": "FIPS 203 (second value: ciphertext)"}]};
+    var bars = root.querySelector(".bars"), panel = root.querySelector(".panel"), lb = root.querySelector(".lb");
+    var btns = [].slice.call(root.querySelectorAll(".controls .btn"));
+    function b64(n) { return Math.ceil(n * 4 / 3); }
+    function detail(s) {
+      if (s.kind === "signature") {
+        return "<strong>" + s.alg + "</strong>: public key " + s.public_key + " bytes, signature " + s.output + " bytes. In a JWS compact token the signature alone adds " +
+          b64(s.output) + " base64url characters" + (s.alg.indexOf("ML-DSA") === 0 ? " — several times a typical classical token's total size, which matters for cookies, headers and URLs." : ".") +
+          " <span class='k'>" + s.source + "</span>";
+      }
+      return "<strong>" + s.alg + "</strong>: public (encapsulation) key " + s.public_key + " bytes; " + (s.alg === "X25519" ? "the peer sends its own " : "the encapsulator returns a ciphertext of ") +
+        s.output + " bytes. Hybrid TLS groups such as X25519MLKEM768 carry both. <span class='k'>" + s.source + "</span>";
+    }
+    function show(kind) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === kind ? "true" : "false"); });
+      lb.textContent = kind === "signature" ? "signature" : "ciphertext or peer public value";
+      var rows = D.sizes.filter(function (s) { return s.kind === kind; });
+      var max = Math.max.apply(null, rows.map(function (s) { return Math.max(s.public_key, s.output); }));
+      bars.innerHTML = "";
+      rows.forEach(function (s, i) {
+        var r = document.createElement("div"); r.className = "row"; r.tabIndex = 0; r.setAttribute("role", "button");
+        r.innerHTML = "<div class='nm'>" + s.alg + "</div><div><div class='bar a'></div><div class='num'>" + s.public_key + "</div><div class='bar b'></div><div class='num'>" + s.output + "</div></div>";
+        var pick = function () { [].forEach.call(bars.children, function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); }); r.classList.add("sel"); r.setAttribute("aria-pressed", "true"); panel.innerHTML = detail(s); };
+        r.onclick = pick; r.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+        bars.appendChild(r);
+        var a = r.querySelector(".bar.a"), b = r.querySelector(".bar.b");
+        var set = function () { a.style.width = Math.max(0.6, 100 * s.public_key / max) + "%"; b.style.width = Math.max(0.6, 100 * s.output / max) + "%"; };
+        if (B.reducedMotion()) { a.style.transition = b.style.transition = "none"; set(); } else setTimeout(set, 40 + i * 60);
+      });
+      panel.innerHTML = detail(rows[rows.length - 1]); bars.lastChild.classList.add("sel"); bars.lastChild.setAttribute("aria-pressed", "true");
+    }
+    btns.forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-k")); }; });
+    show("signature");
+  })();
+  </script>
+</figure>

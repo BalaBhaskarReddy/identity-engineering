@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch40-reevaluation" aria-labelledby="fig-ch40-reevaluation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 40.2</div><div class="ifig-title" id="fig-ch40-reevaluation-t">Continuous evaluation in a live session — a device falls out of compliance, then risk rises</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the session</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Device falls out of compliance</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Risk rises</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: user and device, the application acting as enforcement point, the identity provider, the policy and the signal sources. In the first flow a device-compliance event makes the application re-evaluate and end the session. In the second a medium risk signal produces an RFC 9470 step-up challenge, the user re-authenticates and the request resumes."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch40-reevaluation .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch40-reevaluation .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch40-reevaluation .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch40-reevaluation .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch40-reevaluation .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["usr", "User + device", "laptop, browser"], ["rs", "Application / API", "PEP, CAE-aware"], ["idp", "IdP / AS", "C-01"], ["pdp", "Policy", "C-15, device-aware"], ["sig", "Signal sources", "UEM C-31, risk C-05"]], "modes": [[{"f": "usr", "t": "rs", "l": "request with access token (AAL2, device LT-4411)", "k": "1 Normal use", "d": "The session was admitted at sign-in: managed, compliant laptop, AAL2, low risk."}, {"f": "sig", "t": "rs", "l": "device-compliance-change: not-compliant", "k": "2 Signal", "warn": true, "d": "Endpoint protection stops on the laptop. Device management emits a CAEP event to its receivers (Chapter 40A)."}, {"f": "rs", "t": "pdp", "l": "re-evaluate session: posture changed", "k": "3 Re-evaluate", "d": "The application does not wait for the token to expire: it asks the policy again with current posture."}, {"f": "pdp", "t": "rs", "l": "deny: endpoint protection is not healthy", "k": "4 Decision"}, {"f": "rs", "t": "usr", "l": "401 invalid_token - session ended", "k": "5 Enforce", "d": "The next request fails. The user sees why and what to do: restore endpoint protection, then sign in again."}, {"f": "usr", "t": "idp", "l": "sign-in after remediation", "k": "6 Recovery", "d": "Once device management reports compliance, a new sign-in and a new evaluation succeed. The old session stays dead."}], [{"f": "usr", "t": "rs", "l": "request with access token", "k": "1 Normal use", "d": "Same session as before."}, {"f": "sig", "t": "rs", "l": "risk-level-change: USER MEDIUM", "k": "2 Signal", "warn": true, "d": "The risk engine sees the session used from a new network shortly after an unusual sign-in attempt elsewhere."}, {"f": "rs", "t": "pdp", "l": "re-evaluate: risk medium, sensitive app", "k": "3 Re-evaluate"}, {"f": "pdp", "t": "rs", "l": "step_up, acr_values=aal2 (fresh)", "k": "4 Decision", "d": "Medium risk on a sensitive application: not a sign-out, but proof that the user is present."}, {"f": "rs", "t": "usr", "l": "401 error=\"insufficient_user_authentication\"", "k": "5 Challenge", "d": "RFC 9470 challenge with acr_values (and max_age). The client knows exactly what to ask the IdP for.", "m": "WWW-Authenticate: Bearer error=\"insufficient_user_authentication\",\n  error_description=\"fresh authentication required\", acr_values=\"aal2\", max_age=\"0\""}, {"f": "usr", "t": "idp", "l": "re-authenticate with passkey", "k": "6 Step-up", "d": "The user approves with the device-bound passkey; the IdP issues a new token with a fresh auth_time."}, {"f": "usr", "t": "rs", "l": "retry with the new token", "k": "7 Resume", "d": "The policy now allows; if the risk engine had said HIGH, the decision would have been deny and the IdP would have revoked the session."}]], "play": "Play the session"};
+    var root = document.getElementById("fig-ch40-reevaluation"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

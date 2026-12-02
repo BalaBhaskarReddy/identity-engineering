@@ -1,0 +1,77 @@
+<figure class="ifig" id="fig-ch09-threshold" aria-labelledby="fig-ch09-threshold-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.2</div><div class="ifig-title" id="fig-ch09-threshold-t">Moving the decision threshold — false matches, false non-matches and spoofs</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="attack" aria-pressed="false">Show presentation attacks</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Two score distributions: impostor comparisons cluster at low scores and genuine comparisons at high scores. A vertical threshold line separates accept from reject. Raising the threshold lowers the false match rate and raises the false non-match rate. An optional third distribution shows presentation attacks scoring between the two, which the false match rate does not measure."></svg>
+    <label class="slider">Threshold <input type="range" min="35" max="80" step="1" value="60" aria-label="Decision threshold"> <output></output></label>
+    <div class="stats" aria-live="polite"></div>
+    <p class="note">Illustrative model: impostor scores N(30, 8), genuine N(75, 8), presentation attacks N(58, 10) on a 0–100 scale. Real systems are measured, not modelled (ISO/IEC 19795-1, ISO/IEC 30107-3).</p>
+  </div>
+  <style>
+    #fig-ch09-threshold .slider { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 8px 0; }
+    #fig-ch09-threshold .slider input { flex: 1; accent-color: var(--accent); }
+    #fig-ch09-threshold .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; }
+    #fig-ch09-threshold .stats div { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; background: var(--paper); }
+    #fig-ch09-threshold .stats b { display: block; font-size: 16px; }
+    #fig-ch09-threshold .stats .ok { border-color: var(--ok); background: var(--ok-soft); }
+    #fig-ch09-threshold .stats .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch09-threshold .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+    @media (max-width: 640px) { #fig-ch09-threshold .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-threshold"), B = window.Book, svg = root.querySelector("svg");
+    var input = root.querySelector("input"), out = root.querySelector("output"), stats = root.querySelector(".stats"), atkBtn = root.querySelector("[data-act=attack]");
+    var X0 = 40, X1 = 870, Y0 = 250, H = 200, showAtk = false;
+    function sx(s) { return X0 + (X1 - X0) * s / 100; }
+    function pdf(x, m, sd) { return Math.exp(-0.5 * Math.pow((x - m) / sd, 2)) / (sd * Math.sqrt(2 * Math.PI)); }
+    function erf(x) { var t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+    function cdf(x, m, sd) { return 0.5 * (1 + erf((x - m) / (sd * Math.SQRT2))); }
+    var peak = pdf(30, 30, 8);
+    function curve(m, sd, color, dash) {
+      var d = "";
+      for (var s = 0; s <= 100; s += 0.5) d += (s ? "L" : "M") + sx(s).toFixed(1) + "," + (Y0 - H * pdf(s, m, sd) / peak).toFixed(1);
+      return B.svg("path", { d: d, fill: "none", stroke: color, "stroke-width": 2.4, "stroke-dasharray": dash || "" });
+    }
+    function area(m, sd, from, to, color) {
+      var d = "M" + sx(from).toFixed(1) + "," + Y0;
+      for (var s = from; s <= to + 1e-9; s += 0.5) d += "L" + sx(s).toFixed(1) + "," + (Y0 - H * pdf(s, m, sd) / peak).toFixed(1);
+      return B.svg("path", { d: d + "L" + sx(to).toFixed(1) + "," + Y0 + "Z", fill: color, "fill-opacity": 0.35, stroke: "none" });
+    }
+    var layer = B.svg("g", {});
+    svg.appendChild(B.svg("line", { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: "var(--rule)" }));
+    for (var s = 0; s <= 100; s += 20) svg.appendChild(B.svg("text", { x: sx(s), y: Y0 + 18, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, String(s)));
+    svg.appendChild(B.svg("text", { x: X1, y: Y0 + 36, "text-anchor": "end", "font-size": 11.5, fill: "var(--muted)" }, "comparison score →"));
+    svg.appendChild(layer);
+    function fmt(p) { if (p < 1e-7) return "< 1 in 10,000,000"; if (p >= 0.01) return (100 * p).toFixed(1) + "%"; return "1 in " + Math.round(1 / p).toLocaleString("en-US"); }
+    function render() {
+      var t = +input.value; out.textContent = t;
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      layer.appendChild(area(30, 8, t, 100, "var(--warn)"));
+      layer.appendChild(area(75, 8, 0, t, "var(--accent)"));
+      if (showAtk) layer.appendChild(area(58, 10, t, 100, "var(--warn)"));
+      layer.appendChild(curve(30, 8, "var(--warn)"));
+      layer.appendChild(curve(75, 8, "var(--accent)"));
+      if (showAtk) layer.appendChild(curve(58, 10, "var(--ink)", "5 4"));
+      layer.appendChild(B.svg("text", { x: sx(30), y: 38, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--warn)" }, "impostors"));
+      layer.appendChild(B.svg("text", { x: sx(75), y: 38, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--accent)" }, "genuine user"));
+      if (showAtk) layer.appendChild(B.svg("text", { x: sx(58), y: 120, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--ink)" }, "spoofs"));
+      layer.appendChild(B.svg("line", { x1: sx(t), y1: 24, x2: sx(t), y2: Y0, stroke: "var(--ink)", "stroke-width": 2 }));
+      layer.appendChild(B.svg("text", { x: sx(t) + 6, y: 60, "font-size": 12, fill: "var(--ink)" }, "accept →"));
+      var fmr = 1 - cdf(t, 30, 8), fnmr = cdf(t, 75, 8), iap = 1 - cdf(t, 58, 10);
+      stats.innerHTML =
+        "<div class='" + (fmr <= 1e-4 ? "ok" : "bad") + "'>False match rate<b>" + fmt(fmr) + "</b>" + (fmr <= 1e-4 ? "meets 1 in 10,000" : "worse than 1 in 10,000") + "</div>" +
+        "<div class='" + (fnmr <= 0.05 ? "ok" : "bad") + "'>False non-match rate<b>" + fmt(fnmr) + "</b>genuine users rejected</div>" +
+        "<div class='" + (!showAtk ? "" : iap <= 0.07 ? "ok" : "bad") + "'>Spoofs accepted<b>" + (showAtk ? fmt(iap) : "—") + "</b>" + (showAtk ? "not measured by FMR" : "toggle attacks") + "</div>" +
+        "<div>Trade-off<b>" + (t >= 66 ? "secure, annoying" : t <= 52 ? "easy, unsafe" : "balanced") + "</b>one threshold, two errors</div>";
+    }
+    input.addEventListener("input", render);
+    atkBtn.onclick = function () { showAtk = !showAtk; atkBtn.setAttribute("aria-pressed", showAtk ? "true" : "false"); render(); };
+    render();
+  })();
+  </script>
+</figure>

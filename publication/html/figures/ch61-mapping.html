@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch61-mapping" aria-labelledby="fig-ch61-mapping-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 61.2</div><div class="ifig-title" id="fig-ch61-mapping-t">Requirement themes mapped onto Enterprise One&#x27;s controls, by framework</div></div>
+    <div class="controls"><span role="group" aria-label="Framework" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten requirement themes, each pointing at one Enterprise One control, against eight frameworks. Each card names the clause where the framework states the requirement, marks it as a direct requirement or a supporting one, or says that the framework is not mapped to that theme here."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch61-mapping .controls, #fig-ch61-mapping .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch61-mapping .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch61-mapping .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch61-mapping .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch61-mapping .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch61-mapping .bad { border-color: var(--rule); background: var(--paper); color: var(--muted); }
+    #fig-ch61-mapping .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch61-mapping .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch61-mapping .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Strong workforce and admin authentication (AP-03, AF-01, AF-07)", "Customer SCA and transaction binding (AF-05, AZ-11)", "Joiner, mover, leaver, timely revocation (LF-01..03, AZ-12)", "Least privilege and access reviews (AZ-04, C-11)", "Privileged access (AF-07, AZ-08, C-13)", "Machine and application accounts (AP-04)", "Logging and monitoring (AP-08, C-38, C-29)", "Incident reporting and recovery (C-29, Ch 56)", "Personal data in identity systems", "Wallet-based identification (AF-18, C-36)"], "opts": [["PCI DSS v4.0.1", [["good", "8.4.1, 8.4.2"], ["bad", "not mapped"], ["good", "8.2.4, 8.2.5, 8.2.6"], ["good", "7.2.2, 7.2.4"], ["good", "8.4.1; 10.2.1.2"], ["good", "8.6.1-8.6.3; 7.2.5.1"], ["good", "Requirement 10"], ["part", "10.7.2"], ["bad", "not mapped"], ["bad", "not mapped"]]], ["DORA + RTS", [["good", "Art 9(4)(d); RTS Art 21"], ["bad", "not mapped"], ["good", "RTS Art 21"], ["good", "RTS Art 21"], ["good", "RTS Art 21"], ["part", "RTS Art 21: no unjustified generic accounts"], ["good", "Art 10(1)"], ["good", "Art 19; RTS 2025/301"], ["bad", "not mapped"], ["bad", "not mapped"]]], ["NIS2", [["good", "Art 21(2)(j)"], ["bad", "not mapped"], ["part", "Art 21(2)(i)"], ["part", "Art 21(2)(i)"], ["part", "Art 21(2)(i)"], ["part", "Art 21(2)(i)"], ["part", "Art 21 measures"], ["good", "Art 23(4)"], ["bad", "not mapped"], ["bad", "not mapped"]]], ["PSD2 / PSR", [["bad", "not mapped"], ["good", "RTS 2018/389; PSR when it applies"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"]]], ["eIDAS 2.0", [["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["good", "Accept wallets by Dec 2027"]]], ["GDPR", [["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"], ["part", "Logs are personal data"], ["part", "Breach notification"], ["good", "Art 5(1)(c); Art 9(1)"], ["part", "Art 5(1)(c)"]]], ["SOC 2", [["part", "CC6.1"], ["bad", "not mapped"], ["good", "CC6.2"], ["good", "CC6.3"], ["part", "CC6.3"], ["part", "CC6.1"], ["good", "CC7.2"], ["part", "CC7.3"], ["bad", "not mapped"], ["bad", "not mapped"]]], ["SOX 404", [["bad", "not mapped"], ["bad", "not mapped"], ["part", "ICFR access evidence"], ["part", "ICFR access evidence"], ["part", "ICFR access evidence"], ["bad", "not mapped"], ["part", "Change and access records"], ["bad", "not mapped"], ["bad", "not mapped"], ["bad", "not mapped"]]]], "tags": {"good": "direct requirement", "part": "supporting", "bad": "not mapped"}, "sum": ["direct", "supporting", "not mapped"]};
+    var root = document.getElementById("fig-ch61-mapping"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--rule)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch23-abac" aria-labelledby="fig-ch23-abac-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 23.2</div><div class="ifig-title" id="fig-ch23-abac-t">ABAC evaluation of a payment approval, with step-up — and with forged and stale attributes</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the decision</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Step-up flow</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Forged and stale attributes</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Five columns: the approver, the PEP in the payments service, the policy information points, the PDP and the IdP. In the normal flow the PEP gathers attributes from authorities, the PDP denies with a step-up obligation, the approver steps up to AAL3 and the second decision permits. In the attack flow a forged amount is ignored and a stale HR attribute causes a deny."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch23-abac .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch23-abac .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch23-abac .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch23-abac .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch23-abac .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["u", "Approver", "operations console"], ["pep", "PEP", "payments service"], ["pip", "PIPs", "HR, devices, records"], ["pdp", "PDP", "C-15 OPA"], ["idp", "IdP", "C-01 step-up"]], "modes": [[{"f": "u", "t": "pep", "l": "approve pay-889 (AAL2 token)", "k": "1 Request", "d": "The approver asks to approve payment pay-889. The access token says acr=aal2: she signed in with a passkey this morning.", "m": "POST /payments/pay-889/approve\nAuthorization: Bearer eyJ... (acr=aal2, roles=[payments-approver])"}, {"f": "pep", "t": "pep", "l": "validate token", "k": "2 Subject attributes from the token", "d": "The PEP validates the token (Chapter 12A) and takes sub, roles and acr from it: authentication context only the IdP can assert."}, {"f": "pep", "t": "pip", "l": "payment record, HR, device", "k": "3 Resource and environment attributes", "warn": true, "d": "Attack point: the amount and initiator come from the payment record, not the request body. HR says active (as of 1 h ago, limit 24 h); device management says managed and compliant (10 min, limit 1 h).", "m": "{\"amount_eur\": 25000, \"initiator\": \"u-1002\"}  {\"employment_status\": \"active\"}  {\"managed\": true, \"compliant\": true}"}, {"f": "pep", "t": "pdp", "l": "decide(subject, approve, payment, context)", "k": "4 Ask the PDP", "d": "The PEP sends the four-input request to C-15, which evaluates data.e1.abac.decision."}, {"f": "pdp", "t": "pep", "l": "deny + obligation step_up:aal3", "k": "5 Deny with an obligation", "d": "Role present, not the initiator, but 25,000 EUR needs AAL3. Only authentication strength is missing, so the decision carries the obligation step_up:aal3.", "m": "{\"allow\": false, \"reasons\": [\"AAL3 required at or above 25000 EUR\"], \"obligations\": [\"step_up:aal3\"]}"}, {"f": "pep", "t": "idp", "l": "step-up: acr_values=aal3", "k": "6 Fulfil the obligation", "d": "The console sends the approver to re-authenticate with her hardware security key (Chapter 7)."}, {"f": "idp", "t": "pep", "l": "new token acr=aal3", "k": "7 Fresh authentication context", "d": "A new token arrives with acr=aal3 and a fresh auth_time."}, {"f": "pep", "t": "pdp", "l": "decide again", "k": "8 Permit", "d": "Same request, new subject attribute: permit. The PEP logs subject, resource, decision, reasons and the policy bundle version, then approves."}], [{"f": "u", "t": "pep", "l": "approve pay-889, body says 20 EUR", "k": "1 Forged attribute", "warn": true, "d": "Attack point: the request body claims the payment is for 20 EUR, below the AAL3 threshold.", "m": "POST /payments/pay-889/approve\n{\"amount_eur\": 20}"}, {"f": "pep", "t": "pep", "l": "ignore body attributes", "k": "2 Facts come from authorities", "d": "The PEP never copies resource attributes from the request it is authorizing."}, {"f": "pep", "t": "pip", "l": "payment record: 25,000 EUR", "k": "3 Record wins", "d": "The record says 25,000 EUR. The forged amount has no effect."}, {"f": "pep", "t": "pip", "l": "HR record 3 days old", "k": "4 Stale attribute", "warn": true, "d": "Attack point: the HR attribute cache for this user is 3 days old, beyond the 24 h limit. A leaver could hide behind a stale cache."}, {"f": "pep", "t": "pep", "l": "deny: attributes stale", "k": "5 Fail closed", "d": "Missing or stale attributes deny without consulting the PDP. The deny reason is logged; the user is told to retry later or contact support."}]], "play": "Play the decision"};
+    var root = document.getElementById("fig-ch23-abac"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch28-grants" aria-labelledby="fig-ch28-grants-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 28.2</div><div class="ifig-title" id="fig-ch28-grants-t">Four ways to give access, judged after the grant — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Grant design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="A standing role, just-in-time elevation, a capability token and a consented delegation with expiry compared on six questions: leaked credentials, emergency revocation, approval evidence, least privilege, offline verification and forgotten grants."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch28-grants .controls, #fig-ch28-grants .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch28-grants .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch28-grants .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch28-grants .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch28-grants .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch28-grants .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch28-grants .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch28-grants .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch28-grants .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["The credential leaks", "Revoke it now", "Who approved it?", "Least privilege per task", "Offline verification", "Everyone forgets the grant"], "opts": [["Standing role", [["bad", "The attacker holds the role until someone notices."], ["part", "Remove the assignment; tokens and sessions already issued live on until they expire or are revoked."], ["bad", "Often unknown years later; access reviews reconstruct it."], ["bad", "The role covers every task, all the time."], ["bad", "Needs the directory or a token issued from it."], ["bad", "Persists until a review finds it."]]], ["JIT elevation", [["good", "Useful only inside the activation window."], ["good", "End the activation; PAM revokes sessions."], ["good", "Approver, ticket and justification recorded (AZ-08)."], ["good", "Activated for one task and one window."], ["bad", "Requires the PAM service."], ["good", "Expires by design."]]], ["Capability token", [["bad", "Works for whoever holds it, wherever, until expiry: the SAS-token lesson (Section 28.10.3)."], ["bad", "Hard: needs a revocation list at every verifier or rotation of the signing key."], ["part", "Whoever minted it; attenuations are visible only if logged."], ["good", "Caveats narrow it to one resource, action and time."], ["good", "Verifiable offline: its main advantage."], ["part", "Expires only if an expiry was set, and only when it arrives."]]], ["Consented delegation with expiry", [["part", "Bounded by the tuple's expiry and short token lifetimes."], ["good", "Delete the tuple with a consistency token and send a revocation event over the Shared Signals hub (Figure 28.1)."], ["good", "The consent record names who agreed, to what, for what purpose."], ["good", "Scoped to the shared account and actions."], ["bad", "Checked against the relationship store."], ["good", "Expires by condition; renewal is a new consent."]]]], "tags": {"bad": "weak", "part": "partial", "good": "strong"}, "sum": ["strong", "partial", "weak"]};
+    var root = document.getElementById("fig-ch28-grants"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

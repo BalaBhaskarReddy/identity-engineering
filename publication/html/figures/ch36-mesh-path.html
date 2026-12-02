@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch36-mesh-path" aria-labelledby="fig-ch36-mesh-path-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 36.2</div><div class="ifig-title" id="fig-ch36-mesh-path-t">A request through sidecars with STRICT mTLS and authorization — and five misconfigurations</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the request</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal request</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Misconfigurations</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: the calling application, its sidecar, the receiving sidecar, the ledger application and the control plane with SPIRE. The normal flow shows identity delivery over SDS, mutual TLS, peer authentication, DENY then ALLOW evaluation and the inner application check. The second flow shows a pod outside the mesh, a PERMISSIVE namespace, allow by exclusion, a misspelt field and the port-level precedence bug of ISTIO-SECURITY-2026-009."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch36-mesh-path .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch36-mesh-path .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch36-mesh-path .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch36-mesh-path .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch36-mesh-path .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["app", "payments-api", "application"], ["sc1", "Sidecar", "payments-api Envoy"], ["sc2", "Sidecar", "ledger Envoy"], ["led", "ledger", "application"], ["cp", "istiod + SPIRE", "config and SVIDs"]], "modes": [[{"f": "cp", "t": "sc1", "l": "SDS: X.509-SVID .../sa/payments-api", "k": "0 Identity", "d": "The SPIRE agent attests the Envoy process and delivers the SVID and trust bundle over SDS; istiod pushes listeners and RBAC filters generated from the policy repository."}, {"f": "app", "t": "sc1", "l": "POST /entries (plaintext to localhost)", "k": "1 Intercept", "d": "The application speaks plain HTTP to its own sidecar; the sidecar originates mTLS."}, {"f": "sc1", "t": "sc2", "l": "mTLS: presents payments-api SVID", "k": "2 Mutual TLS", "d": "The ledger sidecar validates the chain against the bundle; source.principal = prod.enterprise-one.example/ns/payments/sa/payments-api."}, {"f": "sc2", "t": "sc2", "l": "PeerAuthentication: STRICT (mesh-wide)", "k": "3 Peer authentication", "d": "The narrowest policy applies: port, workload, namespace, mesh. Here the mesh-wide default is STRICT, so plaintext would have been refused at connection time."}, {"f": "sc2", "t": "sc2", "l": "DENY: analytics namespace? no", "k": "4 DENY first", "d": "CUSTOM, then DENY, then ALLOW. Deny by identity, not by path."}, {"f": "sc2", "t": "sc2", "l": "ALLOW: ledger-post-entries matches", "k": "5 ALLOW", "d": "allow-nothing plus a narrow ALLOW: principal payments-api, method POST, path /entries. Anything else matches no ALLOW policy and is denied."}, {"f": "sc2", "t": "led", "l": "request forwarded", "k": "6 Inner check", "d": "The ledger still verifies the Txn-Token and its own limits (Chapter 30): the mesh decided which workload may call, not which transaction may run."}], [{"f": "app", "t": "sc2", "l": "pod without sidecar sends plaintext", "k": "M1 Outside the mesh", "warn": true, "d": "Under STRICT the connection is rejected. Under PERMISSIVE it is accepted with no principal."}, {"f": "sc2", "t": "sc2", "l": "namespace left PERMISSIVE", "k": "M2 Side door", "warn": true, "d": "Plaintext accepted; principal-based ALLOW rules deny it, but any policy that does not mention principals — or no policy — lets it through."}, {"f": "sc2", "t": "sc2", "l": "ALLOW with notPrincipals", "k": "M3 Allow by exclusion", "warn": true, "d": "Every identity not listed is allowed, including services deployed next month. Lab 24's checker flags it."}, {"f": "sc2", "t": "sc2", "l": "rule with misspelt field 'method'", "k": "M4 Silent mismatch", "warn": true, "d": "Unknown fields are a validation failure in the checker; a rule that means something other than intended is worse than none."}, {"f": "sc1", "t": "sc2", "l": "port-level STRICT on a PERMISSIVE workload skipped", "k": "M5 Bulletin 2026-009", "warn": true, "d": "In ambient mode in Istio 1.30.0–1.30.7 and 1.31.0–1.31.3 an operator-precedence error skipped port-level STRICT, letting plaintext reach the port. Lab 24 tests that the port-level setting wins."}]], "play": "Play the request"};
+    var root = document.getElementById("fig-ch36-mesh-path"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

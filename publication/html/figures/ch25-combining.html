@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch25-combining" aria-labelledby="fig-ch25-combining-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 25.2</div><div class="ifig-title" id="fig-ch25-combining-t">The same rules under four combining approaches — choose an approach</div></div>
+    <div class="controls"><span role="group" aria-label="Combining approach" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six conflicting-rule situations evaluated under deny-overrides, permit-overrides, first-applicable and Cedar&#x27;s forbid-wins with default deny. Permit-overrides lets one mistaken permit override every deny; first-applicable makes rule order a security property."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch25-combining .controls, #fig-ch25-combining .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch25-combining .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch25-combining .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch25-combining .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch25-combining .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch25-combining .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch25-combining .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch25-combining .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch25-combining .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Fraud hold (deny) vs owner may transfer (permit)", "No rule applies", "Break-glass permit vs separation-of-duty deny", "A rule errors on a missing attribute", "Two teams add overlapping permits", "A broad permit is added by mistake"], "opts": [["Deny-overrides", [["good", "Deny wins: the hold stops the transfer."], ["part", "Result is NotApplicable: safe only if every PEP maps it to deny."], ["good", "Deny wins; break-glass must be modelled as a narrower rule the deny excludes."], ["good", "An erroring deny rule yields Indeterminate, never Permit; the PEP denies."], ["good", "Harmless: both permit the same requests."], ["good", "Existing denies still hold; the mistake widens only where nothing denies."]]], ["Permit-overrides", [["bad", "Any permit wins: the owner transfers despite the fraud hold."], ["part", "NotApplicable again; the PEP must deny."], ["bad", "Any permit wins, so every break-glass permit defeats every SoD rule, not just in emergencies."], ["bad", "An erroring deny rule is ignored as soon as any permit applies: the hold is lost."], ["good", "Harmless."], ["bad", "One mistaken permit overrides every deny in the policy set."]]], ["First-applicable", [["part", "Correct only if the hold rule is ordered before the owner rule; a reordering flips it."], ["part", "NotApplicable; the PEP must deny."], ["part", "Depends on order; reviewers must read the whole list to know."], ["part", "Indeterminate at the first rule stops evaluation."], ["good", "Harmless, though order may hide one of them."], ["bad", "If inserted near the top, it wins over everything below."]]], ["Cedar: forbid wins, default deny", [["good", "forbid overrides permit: the hold wins."], ["good", "No permit means deny; no extra PEP logic needed."], ["good", "Deny, unless the forbid's condition explicitly excludes the break-glass principal: the exception is visible in review."], ["part", "An erroring policy is skipped and reported: an erroring forbid does not deny, so forbids must be written defensively."], ["good", "Harmless."], ["good", "Every forbid still holds; analysis tools can show what the new permit adds."]]]], "tags": {"bad": "unsafe outcome", "part": "depends", "good": "intended outcome"}, "sum": ["intended", "depends", "unsafe"]};
+    var root = document.getElementById("fig-ch25-combining"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

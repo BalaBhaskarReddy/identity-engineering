@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 59 — Kubernetes and Cloud-Native Identity Reference Architecture — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html" aria-current="page"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XI · Enterprise Implementation and Reference Architectures</div><h1>Chapter 59 — Kubernetes and Cloud-Native Identity Reference Architecture</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>A Kubernetes cluster is an identity system in its own right. Its API server authenticates people and pipelines; it issues tokens to every pod; its admission chain decides which workloads may exist; its service accounts become the anchor for workload identity in SPIFFE, in the mesh and in every cloud. Part V explained the pieces — SPIRE, Pod Identity, mTLS, rotation, the mesh. This chapter assembles them into Enterprise One's reference architecture for its EKS clusters: who can talk to the API server and how they authenticate, which identity every pod gets and from where, what admission enforces, how certificates and secrets arrive, how services authenticate and authorise one another, and how all of it is expressed as code that can be tested.</p>
+<p>Lab 42 holds the reference as code — an <code>AuthenticationConfiguration</code>, a <code>ValidatingAdmissionPolicy</code>, the workload, SPIRE and mesh manifests, External Secrets and cert-manager resources, and the Terraform for Pod Identity and cross-cloud trust — and tests it: a teaching model of the API server's JWT authenticator evaluates the authentication configuration with a real CEL implementation, and invariant checks catch regressions. The same configuration also runs on a real cluster: Lab 42's <code>make kind-admission</code> and <code>make kind-authn</code> targets apply it to a local kind cluster.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the Kubernetes identity model: users, groups, service accounts, bound projected tokens and their issuers.</li>
+<li>Configure kube-apiserver structured authentication for a workforce IdP and a CI issuer with claim validation, mapping and user validation.</li>
+<li>Enforce workload identity rules at admission with ValidatingAdmissionPolicy.</li>
+<li>Assemble workload identity from Kubernetes service accounts, SPIRE, EKS Pod Identity and cross-cloud federation.</li>
+<li>Place mTLS, mesh authorization, certificate management and external secrets in one architecture with clear ownership.</li>
+<li>Express and test the reference architecture as code, and operate it.</li>
+</ol>
+<h2 id="591-why">59.1 Why</h2>
+<h3 id="5911-the-problem-many-identities-one-cluster">59.1.1 The problem: many identities, one cluster</h3>
+<p>Enterprise One's production clusters run about 2,000 pods for 200 services (Appendix A, §1.3). Each pod needs an identity for the mesh, for AWS, sometimes for Azure or Google Cloud, sometimes for Vault-style secret stores, and each must get it without a stored secret (AP-04). Engineers and pipelines need access to the API server with strong authentication and least privilege. And the cluster's own control plane must refuse workloads that would subvert all this: pods running as the default service account, pods with automounted API tokens they do not need, images that can change under a tag.</p>
+<h3 id="5912-what-came-before-and-its-limits">59.1.2 What came before, and its limits</h3>
+<p><strong>Static kubeconfigs and client certificates.</strong> Long-lived certificates or tokens issued to engineers. <em>Limit:</em> no revocation in practice, no MFA, shared between people.</p>
+<p><strong>Long-lived service-account Secrets.</strong> Before Kubernetes 1.24, every service account got a permanent token Secret automatically. <em>Limit:</em> never expired, not audience-bound, readable by anyone who could read Secrets.</p>
+<p><strong>Node-level cloud credentials.</strong> Pods inherited the node's instance role. <em>Limit:</em> every pod on a node had every permission any of them needed.</p>
+<p><strong>The <code>--oidc-*</code> flags.</strong> One OIDC issuer, fixed claim mapping, restart to change. <em>Limit:</em> no second issuer for CI, no claim validation logic, no protection against IdP group names colliding with system groups beyond a prefix.</p>
+<p>Bound projected tokens (stable since 1.22, with Secret-based tokens no longer auto-generated since 1.24), pod-level cloud identity (IRSA, then EKS Pod Identity), SPIFFE, and structured authentication configuration (stable since Kubernetes 1.34) answer these limits. The architecture uses all of them.</p>
+<h3 id="5913-problems-being-solved">59.1.3 Problems being solved</h3>
+<ol>
+<li>Strong, auditable, multi-issuer authentication to the API server for humans (AAL3) and pipelines.</li>
+<li>One identity per workload, derived from its service account, consumed by SPIFFE, the mesh and every cloud.</li>
+<li>Admission that refuses workloads violating identity rules.</li>
+<li>Credentials, certificates and secrets delivered short-lived and rotated without application changes.</li>
+<li>Everything expressed as code, tested before it reaches a cluster.</li>
+</ol>
+<h2 id="592-foundations">59.2 Foundations</h2>
+<h3 id="5921-where-this-sits">59.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch59-where" aria-labelledby="fig-ch59-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 59.0</div><div class="ifig-title" id="fig-ch59-where-t">Where the Kubernetes identity reference architecture sits in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where the Kubernetes identity reference architecture sits in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: payments-api (workload); ledger (workload); SPIRE agent (per node); EKS Pod Identity (C-23); SPIRE server (C-22); cert-manager (C-28); HSM / KMS (C-26); Private PKI (C-25); Secrets management (C-27); AWS APIs (AWS); AWS IAM / STS (C-10); Other clouds (Azure, Google Cloud); CI/CD pipeline (C-33)."><defs><marker id="ch59-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch59-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch59-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch59-where-a)"/></g><g class="gf-e solid hl" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch59-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid hl" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch59-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch59-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid hl" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch59-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid hl" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch59-where-a)"/></g><g class="gf-e solid hl" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch59-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid hl" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch59-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch59-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch59-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch59-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch59-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid hl" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch59-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch59-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch59-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch59-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted hl" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch59-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine hl" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce hl" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext hl" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine hl" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret.</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>SPIRE agent</td><td>AGENT</td><td>Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API.</td><td>→ WLA (SVID); ← C-22</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Vouches for the pod and returns temporary AWS credentials for its role (AF-10). In this chapter: EKS Pod Identity association per service account; session tags narrow the trust.</td><td>→ WLB (credentials); → C-10</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: SPIRE with ClusterSPIFFEID: one SPIFFE ID per service account in prod namespaces.</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>cert-manager</td><td>C-28</td><td>Certificates for ingress and non-SPIFFE workloads from the issuing CA. In this chapter: cert-manager for ingress certificates; key rotated on every renewal.</td><td>← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr><tr><td>Secrets management</td><td>C-27</td><td>For the secrets that cannot yet be eliminated: rotated, leased, audited.</td><td>→ WLB</td></tr><tr><td>AWS APIs</td><td>AWS</td><td>S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07).</td><td>← WLB</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Exchanges federated tokens and certificates for temporary role credentials.</td><td>← C-23; ← C-33; ← C-24</td></tr><tr><td>Other clouds</td><td>OCLOUD</td><td>Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58).</td><td>← WLB</td></tr><tr><td>CI/CD pipeline</td><td>C-33</td><td>Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: CI authenticates to kube-apiserver through structured authentication with one environment admitted.</td><td>→ C-10 (OIDC token)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch59-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10). In this chapter: EKS Pod Identity association per service account; session tags narrow the trust."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: SPIRE with ClusterSPIFFEID: one SPIFFE ID per service account in prod namespaces."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA. In this chapter: cert-manager for ingress certificates; key rotated on every renewal."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: CI authenticates to kube-apiserver through structured authentication with one environment admitted."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch59-where-a", "markerHl": "ch59-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 59.0 — Where the Kubernetes identity reference architecture sits in the machine identity architecture (CD-6).</em></p>
+<p>In canonical diagram CD-6 the runtime trust domain TB-4 contains Enterprise One's EKS clusters (C-20): workloads such as <code>payments-api</code> and <code>ledger</code>, the per-node SPIRE agents and the SPIRE server C-22 that issues X.509-SVIDs under the private PKI C-25 (AF-09; Chapter 32), EKS Pod Identity C-23 that federates pods into AWS IAM C-10 (AF-10; Chapter 33), and cert-manager C-28 for non-SPIFFE certificates (Chapter 35). Workloads call one another over the mesh C-21 with SVIDs (AF-12, AZ-06; Chapter 36), reach other clouds by federation (OCLOUD; Chapter 58), and read the secrets that cannot yet be eliminated from C-27 through External Secrets. Outside CD-6: engineers authenticate to the API server with tokens from the workforce IdP C-01, privileged cluster roles are granted just-in-time through C-13 (AF-07; Chapter 43), the CI platform C-33 deploys with its own OIDC tokens (AF-14), and the API server's audit log flows to C-38 (Chapter 55). What crosses each edge: OIDC ID tokens into the API server, projected service-account tokens out of it, SVIDs from SPIRE, STS credentials from AWS.</p>
+<h3 id="5922-before-you-read">59.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 3</strong> — Kubernetes service accounts and bound tokens.</li>
+<li><strong>Chapters 32, 33, 35, 36</strong> — SPIRE, cloud workload identity, certificate and secret automation, the mesh.</li>
+<li><strong>Chapter 58</strong> — cloud identity and cross-cloud federation.</li>
+</ul>
+<h3 id="5923-key-terms">59.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal user</td>
+<td>A human or external identity authenticated by the API server; Kubernetes has no user objects.</td>
+</tr>
+<tr>
+<td>Service account</td>
+<td>A namespaced Kubernetes identity for pods; the anchor for workload identity.</td>
+</tr>
+<tr>
+<td>Bound projected token</td>
+<td>A service-account JWT obtained through the TokenRequest API, with audience, expiry and binding to a pod.</td>
+</tr>
+<tr>
+<td>Service-account issuer</td>
+<td>The <code>iss</code> of the cluster's service-account tokens, published with discovery and JWKS for external verifiers (IRSA, Entra FICs, Google WIF).</td>
+</tr>
+<tr>
+<td><code>AuthenticationConfiguration</code></td>
+<td>Structured authentication configuration for JWT authenticators (<code>apiserver.config.k8s.io/v1</code>).</td>
+</tr>
+<tr>
+<td>ValidatingAdmissionPolicy</td>
+<td>In-process admission rules written in CEL (<code>admissionregistration.k8s.io/v1</code>).</td>
+</tr>
+<tr>
+<td><code>ClusterSPIFFEID</code></td>
+<td>SPIRE controller manager resource that registers workloads matching selectors with a SPIFFE ID template.</td>
+</tr>
+<tr>
+<td>Pod certificates</td>
+<td>Kubernetes-native X.509 issuance to pods through <code>PodCertificateRequest</code> and a projected volume (GA in 1.37).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 59.1 — Kubernetes identity terms.</em></p>
+<h2 id="593-mental-models">59.3 Mental models</h2>
+<h3 id="5931-the-service-account-is-the-workloads-name-everywhere">59.3.1 The service account is the workload's name everywhere</h3>
+<p>Every downstream identity of a pod derives from its namespace and service account: the SPIFFE ID (<code>/ns/payments/sa/payments-api</code>), the Pod Identity association, the Entra FIC subject (<code>system:serviceaccount:payments:payments-api</code>), the mesh principal. Two workloads sharing a service account share every identity.</p>
+<p><strong>Rule:</strong> one service account per workload, never <code>default</code>, and every external trust names it exactly.</p>
+<h3 id="5932-the-api-server-is-a-relying-party-with-its-own-policy">59.3.2 The API server is a relying party with its own policy</h3>
+<p>Structured authentication makes kube-apiserver a configurable relying party: it validates issuer and audience, checks claims with CEL, maps claims to username and groups with prefixes, and validates the resulting user. It is the cluster's front door and deserves the rigour of any RP (Chapter 16).</p>
+<p><strong>Rule:</strong> treat the API server's authentication configuration as RP configuration — exact issuers, exact audiences, prefixed mappings, explicit claim rules.</p>
+<h3 id="5933-admission-is-identity-policy-at-birth">59.3.3 Admission is identity policy at birth</h3>
+<p>Once a pod is running with an identity, it is too late to ask whether it should have one. Admission checks the pod spec before it exists: named service account, no automounted token, pinned image, allowed namespaces.</p>
+<p><strong>Rule:</strong> enforce workload identity rules at admission, fail closed.</p>
+<h3 id="5934-tokens-should-be-minted-for-one-audience">59.3.4 Tokens should be minted for one audience</h3>
+<p>A projected token minted for Vault cannot be replayed to AWS or Entra, because each verifier checks its own audience. Automounted API tokens, minted for the API server, are useful only to pods that call the API server — which most do not.</p>
+<p><strong>Rule:</strong> request each token for exactly the audience that will verify it; mount none by default.</p>
+<h3 id="5935-the-reference-is-code-and-code-is-tested">59.3.5 The reference is code, and code is tested</h3>
+<p>A reference architecture on slides drifts from the clusters within a quarter. Expressed as manifests and Terraform with invariant tests, it stays checkable, and every deviation is a failing test.</p>
+<p><strong>Rule:</strong> the reference architecture is a repository with tests, not a diagram.</p>
+<h2 id="594-mechanics">59.4 Mechanics</h2>
+<h3 id="5941-the-kubernetes-identity-model">59.4.1 The Kubernetes identity model</h3>
+<p>Kubernetes authenticates requests with one or more authenticators (client certificates, bearer tokens including service-account tokens, JWT authenticators for external issuers, webhooks) and produces a user with a username, UID, groups and extra attributes. Authorization (RBAC at Enterprise One) then decides on that user. Service accounts are namespaced objects; their tokens are JWTs signed by the cluster's service-account key, obtained by the kubelet through the TokenRequest API and projected into pods with an audience, expiry and binding to the pod and node. Since Kubernetes 1.24 no permanent token Secrets are generated automatically. The cluster's service-account issuer publishes discovery and JWKS, which is how AWS (IRSA), Entra FICs and Google WIF verify those tokens (Chapters 33, 58).</p>
+<h3 id="5942-human-and-pipeline-authentication-structured-authentication-configuration">59.4.2 Human and pipeline authentication: structured authentication configuration</h3>
+<p>Structured authentication configuration (<code>--authentication-config</code>, <code>apiserver.config.k8s.io/v1</code>) has been stable since Kubernetes 1.34 and was first available in 1.29. It allows several JWT authenticators — the documented maximum is 64 — each with an issuer <code>url</code> that must be unique and must not conflict with <code>--service-account-issuer</code>, <code>audiences</code> (with <code>audienceMatchPolicy: MatchAny</code> when several are listed), <code>claimValidationRules</code>, <code>claimMappings</code> (username, groups, uid, extra — by claim and prefix, or by CEL expression) and <code>userValidationRules</code>. Combining <code>--authentication-config</code> with any <code>--oidc-*</code> flag is a misconfiguration: the API server reports an error and exits. The file is reloaded automatically when it changes, and should be replaced atomically.</p>
+<p>Listing 59.1 is Enterprise One's configuration for production clusters: the workforce IdP for engineers and a CI issuer for deployments.</p>
+<p><em>Listing 59.1 — Structured authentication for production clusters (<code>labs/lab-42-cloud-native-reference/k8s/authentication-config.yaml</code>; Kubernetes ≥ 1.34; illustrative values, not production-ready).</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Lab 42 — kube-apiserver structured authentication (apiserver.config.k8s.io/v1, stable since Kubernetes 1.34).</span>
+<span class="c1"># Illustrative values for Enterprise One; not production-ready. Passed with --authentication-config (never</span>
+<span class="c1"># together with --oidc-* flags). Evaluated by src/reference.py with a real CEL implementation (cel-python).</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiserver.config.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AuthenticationConfiguration</span>
+<span class="nt">jwt</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">issuer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://login.enterprise-one.example/workforce</span>
+<span class="w">    </span><span class="nt">audiences</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes-prod</span>
+<span class="w">    </span><span class="nt">audienceMatchPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MatchAny</span>
+<span class="w">  </span><span class="nt">claimValidationRules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"has(claims.acr)</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">claims.acr</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'aal3'"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster access requires an AAL3 (hardware-key) sign-in</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"claims.exp</span><span class="nv"> </span><span class="s">-</span><span class="nv"> </span><span class="s">claims.iat</span><span class="nv"> </span><span class="s">&lt;=</span><span class="nv"> </span><span class="s">3600"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tokens for cluster access live at most one hour</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"!has(claims.email_verified)</span><span class="nv"> </span><span class="s">||</span><span class="nv"> </span><span class="s">claims.email_verified</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">true"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">an email claim marked unverified cannot become a username</span>
+<span class="w">  </span><span class="nt">claimMappings</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">username</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"'oidc:'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">claims.email"</span>
+<span class="w">    </span><span class="nt">groups</span><span class="p">:</span>
+<span class="w">      </span><span class="c1"># Claim values are typed 'any' in the API server's CEL environment; dyn() is needed before .map().</span>
+<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"dyn(claims.groups).map(g,</span><span class="nv"> </span><span class="s">'oidc:'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">g)"</span>
+<span class="w">    </span><span class="nt">uid</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oid</span>
+<span class="w">  </span><span class="nt">userValidationRules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"!user.username.startsWith('system:')"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">username must not use the reserved system prefix</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"user.groups.all(g,</span><span class="nv"> </span><span class="s">!g.startsWith('system:'))"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">groups must not use the reserved system prefix</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">issuer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://token.actions.ci.enterprise-one.example</span>
+<span class="w">    </span><span class="nt">audiences</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes-prod-deploy</span>
+<span class="w">  </span><span class="nt">claimValidationRules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"claims.sub</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'repo:enterprise-one/platform-deploy:environment:production'"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">only the production deployment environment may deploy</span>
+<span class="w">  </span><span class="nt">claimMappings</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">username</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"'ci:'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">claims.sub"</span>
+<span class="w">    </span><span class="nt">groups</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"['ci:deployers']"</span>
+<span class="w">  </span><span class="nt">userValidationRules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"user.username.startsWith('ci:')"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pipeline identities stay in the ci prefix</span>
+</code></pre></div>
+<p>The workforce authenticator requires an AAL3 sign-in (<code>acr == 'aal3'</code>, matching Enterprise One's hardware-key policy for administrators; the claim name and value depend on the IdP and are illustrative), caps token lifetime at one hour, refuses an email explicitly marked unverified, maps users and groups with an <code>oidc:</code> prefix so that an IdP group can never be read as a Kubernetes <code>system:</code> group, and refuses any user or group that still starts with <code>system:</code>. The CI authenticator admits exactly one repository's production environment. Lab 42's <code>Authenticator</code> evaluates these rules with cel-python against tokens signed by per-run keys: AAL2 and long-lived tokens are refused; a <code>system:masters</code> group from the IdP becomes the harmless <code>oidc:system:masters</code>; with the prefix removed, the user-validation rule refuses it (<code>test_system_group_injection_neutralised_by_prefix_and_refused_without_it</code>); a pull-request token from another repository is refused.</p>
+<p>The email rule is not optional decoration. The Kubernetes documentation requires that when <code>username.expression</code> uses <code>claims.email</code>, <code>claims.email_verified</code> must appear in the username expression, an <code>extra</code> mapping or a claim validation rule; without it the API server rejects the configuration. The rule here has the semantics of the check Kubernetes applies automatically for <code>username.claim: email</code> — an absent claim passes, an explicit <code>false</code> is refused (written with <code>has()</code> because cel-python 0.5.0 does not parse CEL's optional-field syntax). The <code>dyn()</code> in the groups mapping is required for a different reason: the API server declares JWT claim values as CEL type <code>any</code>, and its type checker refuses to iterate over <code>any</code>. Kubernetes 1.37 rejected <code>claims.groups.map(...)</code> at startup on a kind cluster (observed on a kind cluster in November 2026); cel-python, which evaluates without that static check, accepted both forms — a lab model is not the server, which is why the listing was also loaded by a real API server. The workforce IdP may not issue <code>email_verified</code> at all, so at Enterprise One the <code>email</code> claim must be an attribute C-01 controls — sourced from HR through C-11 and not editable by users — and the immutable object identifier <code>oid</code> is mapped as the UID.</p>
+<p>Authentication grants nothing by itself. RBAC binds <code>oidc:</code> groups governed by C-11 to roles: read-only for engineers by default; <code>cluster-admin</code> never bound to a human group — elevation goes through C-13, which creates a time-boxed RoleBinding (AF-07, AZ-08).</p>
+<h3 id="5943-service-account-security">59.4.3 Service-account security</h3>
+<p>The reference rules: one service account per workload; <code>automountServiceAccountToken: false</code> on service accounts and pods; tokens requested as projected volumes with an explicit audience and an expiry of at most one hour (Lab 42 uses 600 seconds for Vault); RBAC for service accounts that call the API server limited to the verbs and resources needed; no <code>Secret</code>-type service-account tokens. These are enforced at admission (Section 59.4.9) and checked in Lab 42 (RA-02, RA-03, RA-06).</p>
+<h3 id="5944-workload-identity-one-name-four-credentials">59.4.4 Workload identity: one name, four credentials</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Issued by</th>
+<th>Audience / verifier</th>
+<th>Lifetime</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X.509-SVID <code>spiffe://prod.enterprise-one.example/ns/&lt;ns&gt;/sa/&lt;sa&gt;</code></td>
+<td>SPIRE C-22</td>
+<td>Peer services, mesh C-21</td>
+<td>about an hour, rotated at half-life</td>
+<td>32</td>
+</tr>
+<tr>
+<td>AWS role session</td>
+<td>EKS Pod Identity C-23 → STS</td>
+<td>AWS APIs</td>
+<td>up to the role's maximum (1 h at Enterprise One)</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Projected service-account token</td>
+<td>kube-apiserver</td>
+<td>Vault-style stores, Entra FIC, Google WIF</td>
+<td>≤ 1 h</td>
+<td>33, 58</td>
+</tr>
+<tr>
+<td>Pod certificate (optional)</td>
+<td>Kubernetes <code>PodCertificateRequest</code> and a signer</td>
+<td>TLS peers</td>
+<td>≤ 24 h for core signers; ≤ 91 days for others</td>
+<td>59.4.7</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 59.2 — The credentials a pod may hold, all derived from its service account.</em></p>
+<h3 id="5945-eks-identity-irsa-and-eks-pod-identity">59.4.5 EKS identity: IRSA and EKS Pod Identity</h3>
+<p>EKS offers two pod-to-AWS paths (Chapter 33). <strong>IRSA</strong> registers the cluster's service-account issuer as an IAM OIDC provider and trusts it in each role's trust policy, conditioned on the token's <code>sub</code> and <code>aud</code>; the pod exchanges its projected token with <code>AssumeRoleWithWebIdentity</code>. <strong>EKS Pod Identity</strong> trusts a single service principal (<code>pods.eks.amazonaws.com</code>) with <code>sts:AssumeRole</code> and <code>sts:TagSession</code>, and an association binds a role to a namespace and service account; sessions carry tags such as <code>kubernetes-namespace</code> and <code>kubernetes-service-account</code> that trust and permission policies can test. Enterprise One uses Pod Identity by default and IRSA where a feature requires it (ADR-003). Lab 42's <code>eks_identity.tf</code> narrows the trust to one namespace and service account; RA-23 fails any trust that does not.</p>
+<h3 id="5946-spiffespire-istio-and-envoy">59.4.6 SPIFFE/SPIRE, Istio and Envoy</h3>
+<p>SPIRE (Chapter 32) attests nodes and workloads and issues SVIDs. The SPIRE controller manager registers workloads from Kubernetes resources: Enterprise One's <code>ClusterSPIFFEID</code> selects namespaces labelled <code>enterprise-one.example/tier: prod</code> and templates the ID as <code>spiffe://{{ .TrustDomain }}/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}</code> (fields <code>spiffeIDTemplate</code>, <code>namespaceSelector</code>, <code>ttl</code> of the controller manager's v1alpha1 API). Istio (Chapter 36; 1.32, current in November 2026) consumes SPIRE-issued identities in Envoy proxies; <code>PeerAuthentication</code> in STRICT mode requires mTLS for every workload; <code>AuthorizationPolicy</code> allows calls by SPIFFE principal, method and path (AZ-06). mTLS authenticates the peer; the authorization policy and, for business decisions, C-15 still decide (Chapter 31's correction).</p>
+<h3 id="5947-certificate-management">59.4.7 Certificate management</h3>
+<p>cert-manager issues ingress and non-SPIFFE certificates from Enterprise One's issuing CA (C-25) with automatic renewal and <code>rotationPolicy: Always</code> so renewals get new keys (RA-11). Kubernetes 1.37 made pod certificates and cluster trust bundles generally available: a pod can request an X.509 certificate through a projected volume; the kubelet generates the key according to the requested key type, creates a <code>PodCertificateRequest</code> for the named signer, and writes the issued chain; the signer controller sets <code>status.beginRefreshAt</code> to tell the kubelet when to refresh. The Kubernetes project states that signers shipped in core will issue certificates with a maximum lifetime of 24 hours and that other signers may issue up to 91 days, and that no signer ships in core yet, so a third-party signer is required. Enterprise One evaluates pod certificates as an alternative to SPIRE for clusters without a mesh; SPIRE remains the reference because it spans on-premises workloads and federation (ADR-003).</p>
+<h3 id="5948-external-secrets">59.4.8 External Secrets</h3>
+<p>For secrets that cannot yet be eliminated (database passwords for legacy engines, third-party API keys), External Secrets Operator syncs values from AWS Secrets Manager (C-27) into Kubernetes Secrets with a refresh interval, authenticating to AWS with its own Pod Identity role (Chapter 35). The target Secret is readable only by the workload's service account; the source secret is rotated by the secrets manager. The <code>external-secrets.io/v1</code> API is used.</p>
+<h3 id="5949-policy-enforcement-admission-as-identity-policy">59.4.9 Policy enforcement: admission as identity policy</h3>
+<p>ValidatingAdmissionPolicy (generally available since Kubernetes 1.30) runs CEL validations inside the API server, without a webhook. Enterprise One's <code>workload-identity-baseline</code> policy, bound to <code>tier: prod</code> namespaces with <code>failurePolicy: Fail</code>, requires a named service account, no automounted token and digest-pinned images; Lab 42 compiles each expression with cel-python and checks the reference pod passes and a <code>busybox:latest</code> pod fails.</p>
+<p><em>Listing 59.2 — The workload identity admission policy (<code>labs/lab-42-cloud-native-reference/k8s/admission-policy.yaml</code>; Kubernetes ≥ 1.30; illustrative, not production-ready).</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Lab 42 — identity rules enforced at admission (admissionregistration.k8s.io/v1, GA since Kubernetes 1.30).</span>
+<span class="c1"># Illustrative; not production-ready.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admissionregistration.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ValidatingAdmissionPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workload-identity-baseline</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">failurePolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fail</span>
+<span class="w">  </span><span class="nt">matchConstraints</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">resourceRules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">apiGroups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">apiVersions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"v1"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">operations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CREATE"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"UPDATE"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"pods"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pods/ephemeralcontainers"</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># debug containers are added through the subresource</span>
+<span class="w">  </span><span class="nt">validations</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"has(object.spec.serviceAccountName)</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">object.spec.serviceAccountName</span><span class="nv"> </span><span class="s">!=</span><span class="nv"> </span><span class="s">'default'"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">every pod runs as a named service account (SPIFFE ID and IAM role derive from it)</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"has(object.spec.automountServiceAccountToken)</span><span class="nv"> </span><span class="s">&amp;&amp;</span><span class="nv"> </span><span class="s">object.spec.automountServiceAccountToken</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">false"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no automounted API token; request audience-bound projected tokens explicitly</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"object.spec.containers.all(c,</span><span class="nv"> </span><span class="s">c.image.contains('@sha256:'))"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images are pinned by digest (attestation selectors rely on it)</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"!has(object.spec.initContainers)</span><span class="nv"> </span><span class="s">||</span><span class="nv"> </span><span class="s">object.spec.initContainers.all(c,</span><span class="nv"> </span><span class="s">c.image.contains('@sha256:'))"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">init container images are pinned by digest</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"!has(object.spec.ephemeralContainers)</span><span class="nv"> </span><span class="s">||</span><span class="nv"> </span><span class="s">object.spec.ephemeralContainers.all(c,</span><span class="nv"> </span><span class="s">c.image.contains('@sha256:'))"</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ephemeral (debug) container images are pinned by digest</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admissionregistration.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ValidatingAdmissionPolicyBinding</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workload-identity-baseline-prod</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">policyName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workload-identity-baseline</span>
+<span class="w">  </span><span class="nt">validationActions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Deny"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Audit"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">matchResources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">namespaceSelector</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">enterprise-one.example/tier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prod</span>
+</code></pre></div>
+<p>Policies that need external data or mutation (image signature verification against a registry, injecting projected volumes) use a policy engine webhook (Chapter 26's OPA, or Kyverno-style engines) with the same fail-closed rule.</p>
+<h3 id="59410-terraform-implementation">59.4.10 Terraform implementation</h3>
+<p>The cluster, its OIDC provider, Pod Identity associations and cross-cloud trusts are Terraform (Lab 42, Lab 22), applied by the platform pipeline with plan review. Lab 42 parses the modules with python-hcl2 and enforces RA-20…RA-24 (attribute conditions, exact FIC subjects, one-hour sessions, narrowed Pod Identity trust, pinned providers). The modules are illustrative: they omit the state backend, tagging and guardrails a production module needs.</p>
+<h2 id="595-end-to-end-flows">59.5 End-to-end flows</h2>
+<h3 id="5951-a-deployment-and-a-request">59.5.1 A deployment and a request</h3>
+<p>Figure 59.1 is interactive in the HTML edition.</p>
+<figure class="ifig" id="fig-ch59-pod" aria-labelledby="fig-ch59-pod-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 59.1</div><div class="ifig-title" id="fig-ch59-pod-t">A deployment and a request through the Kubernetes identity reference architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the deployment</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Admission refuses</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Group injection</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Six columns: an engineer or CI pipeline, the Kubernetes API server, SPIRE, the payments-api pod, the Istio mesh and AWS. The first flow authenticates a CI deployment with structured authentication, authorizes it, admits the pod, issues its SPIFFE ID, makes an mTLS call and an AWS call. The second shows admission refusing a pod with the default service account; the third a group-injection attempt neutralised by prefixed mapping."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch59-pod .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch59-pod .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch59-pod .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch59-pod .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch59-pod .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["dev", "Engineer / CI", "kubectl, deploy"], ["api", "kube-apiserver", "authn + admission"], ["spire", "SPIRE", "C-22"], ["pod", "payments-api pod", "SA payments-api"], ["mesh", "Istio", "C-21"], ["aws", "AWS", "Pod Identity"]], "modes": [[{"f": "dev", "t": "api", "l": "CI OIDC token, aud kubernetes-prod-deploy", "k": "1 Authenticate", "d": "AuthenticationConfiguration: issuer, audience, CEL claim rule, mapping to ci:..., user rule (Lab 42)."}, {"f": "api", "t": "api", "l": "RBAC: ci:deployers may create Deployments in payments", "k": "2 Authorize"}, {"f": "api", "t": "api", "l": "VAP: named SA, no automount, digest-pinned image -> admit", "k": "3 Admission"}, {"f": "spire", "t": "pod", "l": "attest node + workload; SVID spiffe://prod.../ns/payments/sa/payments-api", "k": "4 Workload identity"}, {"f": "pod", "t": "mesh", "l": "mTLS with SVID to ledger; AuthorizationPolicy allows POST /v1/postings", "k": "5 Service call", "d": "AZ-06; FS-06 extended."}, {"f": "pod", "t": "aws", "l": "Pod Identity credentials for role prod-payments-api", "k": "6 Cloud call", "d": "AF-10; session tags ns and sa."}], [{"f": "dev", "t": "api", "l": "deploy pod with default SA and :latest image", "k": "1 Request"}, {"f": "api", "t": "dev", "l": "denied: named SA required; image not pinned by digest", "k": "2 Admission refuses", "warn": true, "d": "Without the policy the pod would get a SPIFFE ID and IAM role meant for nobody in particular."}], [{"f": "dev", "t": "api", "l": "token with group system:masters", "k": "1 Group injection", "warn": true, "d": "Attack point: an IdP group named like a Kubernetes system group."}, {"f": "api", "t": "api", "l": "mapped to oidc:system:masters (prefix) -> no privilege", "k": "2 Neutralised"}, {"f": "api", "t": "api", "l": "without prefix: userValidationRules refuse system: groups", "k": "3 Backstop"}]], "play": "Play the deployment"};
+    var root = document.getElementById("fig-ch59-pod"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 59.1 — A deployment and a request through the Kubernetes identity reference architecture. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal</th>
+<th>Admission refuses</th>
+<th>Group injection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CI OIDC token authenticated (issuer, audience, CEL rule, mapping)</td>
+<td>Pod with default SA and <code>:latest</code></td>
+<td>Workforce token with <code>system:masters</code> group</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RBAC: <code>ci:deployers</code> may deploy</td>
+<td>Denied by VAP</td>
+<td>Mapped to <code>oidc:system:masters</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>VAP admits</td>
+<td>—</td>
+<td>User rule refuses unprefixed <code>system:</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>SPIRE issues SVID</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>mTLS call allowed by AuthorizationPolicy</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pod Identity credentials for AWS</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Figure 59.2 shows the sequence of a CI deployment and the pod's first credentials.</p>
+<figure class="ifig gf-fig" id="fig-ch59-mmd-1" aria-labelledby="fig-ch59-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 59.2</div><div class="ifig-title" id="fig-ch59-mmd-1-t">A CI deployment and the pod&#x27;s first credentials</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 741.5" role="img" aria-label="Sequence diagram: A CI deployment and the pod&#x27;s first credentials. Participants: CI pipeline (C-33), kube-apiserver (C-20), kubelet, payments-api pod, SPIRE agent, SPIRE server (C-22), EKS Pod Identity (C-23)."><defs><marker id="ch59-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch59-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="78" y1="72.5" x2="78" y2="735.5"/><line class="sq-life" x1="202" y1="72.5" x2="202" y2="735.5"/><line class="sq-life" x1="326" y1="72.5" x2="326" y2="735.5"/><line class="sq-life" x1="450" y1="72.5" x2="450" y2="735.5"/><line class="sq-life" x1="574" y1="72.5" x2="574" y2="735.5"/><line class="sq-life" x1="698" y1="72.5" x2="698" y2="735.5"/><line class="sq-life" x1="822" y1="72.5" x2="822" y2="735.5"/><g class="sq-frame"><rect x="56" y="632.5" width="168" height="83" rx="6"/><path class="sq-tab" d="M56,638.5 q0,-6 6,-6 h22.3 v14 l-6,6 h-28.3 z"/><text class="sq-ft" x="63" y="646.5">alt</text><text class="sq-fc" x="92.3" y="646.5">[pod uses default SA or tag image]</text></g><g class="sq-head"><rect x="22" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="78" y="38.2" text-anchor="middle">CI pipeline</text><text class="sq-hs" x="78" y="53.8" text-anchor="middle">C-33</text></g><g class="sq-head"><rect x="146" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="202" y="38.2" text-anchor="middle">kube-apiserver</text><text class="sq-hs" x="202" y="53.8" text-anchor="middle">C-20</text></g><g class="sq-head"><rect x="270" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="326" y="45" text-anchor="middle">kubelet</text></g><g class="sq-head"><rect x="394" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="450" y="37.2" text-anchor="middle">payments-api</text><text class="sq-hn" x="450" y="52.8" text-anchor="middle">pod</text></g><g class="sq-head"><rect x="518" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="574" y="45" text-anchor="middle">SPIRE agent</text></g><g class="sq-head"><rect x="642" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="698" y="38.2" text-anchor="middle">SPIRE server</text><text class="sq-hs" x="698" y="53.8" text-anchor="middle">C-22</text></g><g class="sq-head"><rect x="766" y="10" width="112" height="62.5" rx="9"/><text class="sq-hn" x="822" y="30.5" text-anchor="middle">EKS Pod</text><text class="sq-hn" x="822" y="46" text-anchor="middle">Identity</text><text class="sq-hs" x="822" y="61.5" text-anchor="middle">C-23</text></g><g class="sq-i sq-m" data-step="0" data-x1="78" data-x2="202" data-y="131.5"><text class="sq-l" x="140" y="108.5" text-anchor="middle">POST Deployment, Bearer CI</text><text class="sq-l" x="140" y="122" text-anchor="middle">OIDC token</text><line x1="78" y1="131.5" x2="200.5" y2="131.5" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="1" data-y="178.5"><rect x="102" y="147.5" width="200" height="66" rx="6"/><text class="sq-l" x="202" y="163" text-anchor="middle">JWT authenticator: issuer, aud</text><text class="sq-l" x="202" y="176.5" text-anchor="middle">kubernetes-prod-deploy, CEL</text><text class="sq-l" x="202" y="190" text-anchor="middle">claim rule, username ci:..., user</text><text class="sq-l" x="202" y="203.5" text-anchor="middle">rule</text></g><g class="sq-i sq-n" data-step="2" data-y="245"><rect x="102" y="227.5" width="200" height="39" rx="6"/><text class="sq-l" x="202" y="243" text-anchor="middle">RBAC ci:deployers, then</text><text class="sq-l" x="202" y="256.5" text-anchor="middle">ValidatingAdmissionPolicy</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="202" data-x2="78" data-y="302"><text class="sq-l" x="140" y="292.5" text-anchor="middle">201 Created</text><line x1="202" y1="302" x2="79.5" y2="302" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="4" data-x1="326" data-x2="202" data-y="353"><text class="sq-l" x="264" y="330" text-anchor="middle">TokenRequest for SA</text><text class="sq-l" x="264" y="343.5" text-anchor="middle">payments-api, aud vault, 600 s</text><line x1="326" y1="353" x2="203.5" y2="353" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="5" data-x1="202" data-x2="326" data-y="390.5"><text class="sq-l" x="264" y="381" text-anchor="middle">projected token (bound to pod)</text><line x1="202" y1="390.5" x2="324.5" y2="390.5" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="6" data-x1="574" data-x2="326" data-y="441.5"><text class="sq-l" x="450" y="418.5" text-anchor="middle">workload attestation (pod UID, SA,</text><text class="sq-l" x="450" y="432" text-anchor="middle">namespace)</text><line x1="574" y1="441.5" x2="327.5" y2="441.5" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="7" data-x1="574" data-x2="698" data-y="479"><text class="sq-l" x="636" y="469.5" text-anchor="middle">fetch SVID for registration entry</text><line x1="574" y1="479" x2="696.5" y2="479" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="8" data-x1="698" data-x2="574" data-y="530"><text class="sq-l" x="636" y="507" text-anchor="middle">X.509-SVID</text><text class="sq-l" x="636" y="520.5" text-anchor="middle">spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api</text><line x1="698" y1="530" x2="575.5" y2="530" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="9" data-x1="450" data-x2="822" data-y="567.5"><text class="sq-l" x="636" y="558" text-anchor="middle">AWS SDK credential request via the node&#x27;s Pod Identity agent</text><line x1="450" y1="567.5" x2="820.5" y2="567.5" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="10" data-x1="822" data-x2="450" data-y="618.5"><text class="sq-l" x="636" y="595.5" text-anchor="middle">role session with kubernetes-namespace and</text><text class="sq-l" x="636" y="609" text-anchor="middle">kubernetes-service-account tags</text><line x1="822" y1="618.5" x2="451.5" y2="618.5" marker-end="url(#ch59-mmd-1-a)"/></g><g class="sq-i sq-m warn dotted" data-step="11" data-x1="202" data-x2="78" data-y="699.5"><text class="sq-l" x="140" y="676.5" text-anchor="middle">403 denied by</text><text class="sq-l" x="140" y="690" text-anchor="middle">workload-identity-baseline</text><line x1="202" y1="699.5" x2="79.5" y2="699.5" marker-end="url(#ch59-mmd-1-a)"/></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch59-mmd-1", {"steps": [{"k": "Message 1", "d": "CI pipeline → kube-apiserver: POST Deployment, Bearer CI OIDC token", "w": false}, {"k": "Note", "d": "Over kube-apiserver: JWT authenticator: issuer, aud kubernetes-prod-deploy, CEL claim rule, username ci:..., user rule", "w": false}, {"k": "Note", "d": "Over kube-apiserver: RBAC ci:deployers, then ValidatingAdmissionPolicy", "w": false}, {"k": "Message 4", "d": "kube-apiserver → CI pipeline: 201 Created", "w": false}, {"k": "Message 5", "d": "kubelet → kube-apiserver: TokenRequest for SA payments-api, aud vault, 600 s", "w": false}, {"k": "Message 6", "d": "kube-apiserver → kubelet: projected token (bound to pod)", "w": false}, {"k": "Message 7", "d": "SPIRE agent → kubelet: workload attestation (pod UID, SA, namespace)", "w": false}, {"k": "Message 8", "d": "SPIRE agent → SPIRE server: fetch SVID for registration entry", "w": false}, {"k": "Message 9", "d": "SPIRE server → SPIRE agent: X.509-SVID spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api", "w": false}, {"k": "Message 10", "d": "payments-api pod → EKS Pod Identity: AWS SDK credential request via the node's Pod Identity agent", "w": false}, {"k": "Message 11", "d": "EKS Pod Identity → payments-api pod: role session with kubernetes-namespace and kubernetes-service-account tags", "w": false}, {"k": "Message 12", "d": "kube-apiserver → CI pipeline: 403 denied by workload-identity-baseline", "w": true}], "intro": "10 steps between 7 participants, with 2 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 59.2 — A CI deployment and the pod's first credentials: authentication, RBAC, admission, projected token, SVID and Pod Identity, with the admission refusal.</em></p>
+<h3 id="5952-payments-api-from-commit-to-call-a-complete-walkthrough">59.5.2 payments-api from commit to call: a complete walkthrough</h3>
+<p>This walkthrough extends flagship scenario FS-06 (owned by Chapter 33, Section 33.5.3) from "a workload obtains identity and calls an external service" to the full lifecycle in the reference architecture, and passes through FS-05 (service-to-service, owner Chapter 30) at step 8.</p>
+<ol>
+<li><strong>Merge and build (C-33).</strong> A change to <code>payments-api</code> merges to main; the pipeline builds the image, signs it and pushes it by digest.</li>
+<li><strong>Authenticate to the cluster (C-33 → C-20).</strong> The deploy job, running in the protected <code>production</code> environment, obtains an OIDC token from the CI platform with audience <code>kubernetes-prod-deploy</code> and presents it to the API server. The CI authenticator matches the issuer, checks the audience, evaluates <code>claims.sub == 'repo:enterprise-one/platform-deploy:environment:production'</code>, maps the user to <code>ci:repo:…</code> and group <code>ci:deployers</code>, and the user rule confirms the <code>ci:</code> prefix.</li>
+<li><strong>Authorize (RBAC).</strong> <code>ci:deployers</code> has a RoleBinding allowing <code>apps/deployments</code> updates in namespace <code>payments</code> only.</li>
+<li><strong>Admit (ValidatingAdmissionPolicy).</strong> The pod template names service account <code>payments-api</code>, sets <code>automountServiceAccountToken: false</code> and pins the image by digest: all three validations pass. The API server's audit log records the request with the CI user (to C-38).</li>
+<li><strong>Schedule and project (kubelet → API server).</strong> The kubelet requests a projected token for <code>payments-api</code> with audience <code>https://vault.enterprise-one.example</code> and expiry 600 seconds, bound to the pod.</li>
+<li><strong>SPIFFE identity (SPIRE agent → C-22).</strong> The SPIRE agent attests the workload (namespace, service account, pod) and obtains the X.509-SVID <code>spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api</code> registered by the <code>ClusterSPIFFEID</code>; the Envoy sidecar receives it through SDS (Chapter 36).</li>
+<li><strong>AWS identity (C-23 → C-10).</strong> The application's AWS SDK obtains Pod Identity credentials for role <code>prod-payments-api</code>; the trust admitted the session only because the <code>kubernetes-namespace</code> and <code>kubernetes-service-account</code> tags matched.</li>
+<li><strong>Service call — FS-05 (C-21).</strong> <code>payments-api</code> calls <code>ledger</code> <code>POST /v1/postings</code> over mTLS; <code>ledger</code>'s sidecar verifies the SVID chain to the trust domain and the <code>AuthorizationPolicy</code> allows principal <code>prod.enterprise-one.example/ns/payments/sa/payments-api</code> for that method and path (AZ-06); <code>ledger</code> itself validates the transaction token for business context (Chapter 30).</li>
+<li><strong>Secret and certificate (C-27, C-28).</strong> The database password arrives through External Secrets; the edge certificate for <code>payments.enterprise-one.example</code> is renewed by cert-manager with a new key.</li>
+<li><strong>Human access (C-01 → C-13 → C-20).</strong> An SRE investigating latency runs <code>kubectl</code> with a token from C-01 (AAL3, <code>oidc:</code> mapping) and has read-only access; for a restart she requests a time-boxed <code>payments-operator</code> RoleBinding through C-13, approved, logged and removed after 30 minutes.</li>
+<li><strong>Final state.</strong> One workload with four short-lived credentials derived from one service account; every request attributable to a human or pipeline identity; nothing long-lived in the cluster except the trust configuration itself.</li>
+</ol>
+<p><strong>Failure branch — a pod that should not get an identity.</strong> A developer applies a debug pod in <code>payments</code> with the default service account and <code>busybox:latest</code>. The ValidatingAdmissionPolicy refuses it (named service account required; image not pinned). Had the policy been <code>failurePolicy: Ignore</code> and the API server unable to evaluate it, the pod would have received a SPIFFE ID for <code>sa/default</code> — matching nothing in the mesh policy, but able to read any Secret the default account could — which is why RA-10 fails any fail-open identity policy.</p>
+<p><strong>Attack branch — group injection.</strong> An attacker who controls a group name in the workforce IdP (a compromised group administrator) creates a group called <code>system:masters</code> and adds a stolen account to it. The token's <code>groups</code> claim contains <code>system:masters</code>; the mapping turns it into <code>oidc:system:masters</code>, which RBAC binds to nothing. If someone later "simplifies" the mapping to <code>claims.groups</code>, the user validation rule refuses the request (Lab 42). Two independent controls, each tested.</p>
+<h2 id="596-failure-modes">59.6 Failure modes</h2>
+<h3 id="5961-operational-failure-modes">59.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IdP outage</td>
+<td>C-01 down</td>
+<td>No human <code>kubectl</code></td>
+<td>Break-glass client certificate in a sealed procedure (Chapter 60); CI unaffected</td>
+</tr>
+<tr>
+<td>Authentication config error</td>
+<td>Bad CEL or issuer URL</td>
+<td>API server refuses to start or authenticator fails</td>
+<td>Lab 42-style tests in CI; staged rollout per cluster; atomic file replacement</td>
+</tr>
+<tr>
+<td>Admission policy too strict</td>
+<td>Validation blocks system workloads</td>
+<td>Deployments fail</td>
+<td>Bind to labelled namespaces; audit mode first (<code>validationActions: [Audit]</code>)</td>
+</tr>
+<tr>
+<td>SPIRE server unavailable</td>
+<td>Control-plane failure</td>
+<td>New pods get no SVID; existing SVIDs expire after TTL</td>
+<td>HA SPIRE (Chapter 32); SVID TTL longer than recovery objective</td>
+</tr>
+<tr>
+<td>Service-account issuer key rotation</td>
+<td>Cluster key rotates</td>
+<td>External verifiers reject tokens until JWKS refresh</td>
+<td>Verifiers refetch JWKS; overlap</td>
+</tr>
+<tr>
+<td>Pod Identity agent failure</td>
+<td>Node agent down</td>
+<td>No AWS credentials on that node</td>
+<td>DaemonSet health; pods fail fast</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 59.3 — Kubernetes identity failure modes.</em></p>
+<h3 id="5962-common-mistakes">59.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Pods on the default service account.</strong> Every external trust that names it trusts every such pod.</li>
+<li><strong>Automounted tokens everywhere.</strong> Most pods never call the API server.</li>
+<li><strong><code>cluster-admin</code> bound to an IdP group.</strong> Every member is a cluster owner on every sign-in.</li>
+<li><strong>Unprefixed group mapping.</strong> IdP group names collide with Kubernetes system groups.</li>
+<li><strong>Mutable image tags.</strong> Attestation selectors and admission checks become meaningless.</li>
+</ul>
+<h2 id="597-trade-offs">59.7 Trade-offs</h2>
+<h3 id="5971-decisions">59.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human authentication</td>
+<td>Cloud provider IAM authenticator; structured JWT authentication with the IdP</td>
+<td>Structured authentication for direct IdP policy (AAL3, groups); cloud IAM mapping where the provider requires it</td>
+<td>Configuration per cluster</td>
+</tr>
+<tr>
+<td>Pod-to-AWS</td>
+<td>EKS Pod Identity; IRSA</td>
+<td>Pod Identity by default; IRSA for features that need it</td>
+<td>Two patterns to support</td>
+</tr>
+<tr>
+<td>Service identity</td>
+<td>SPIRE; mesh CA; pod certificates</td>
+<td>SPIRE (spans on-prem and federation, ADR-003); pod certificates for mesh-less clusters</td>
+<td>SPIRE operations</td>
+</tr>
+<tr>
+<td>Admission</td>
+<td>VAP; webhook engine</td>
+<td>VAP for spec checks; webhook for external data</td>
+<td>Two systems</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>External Secrets; CSI driver; application fetch</td>
+<td>External Secrets for legacy secrets; federation instead where possible</td>
+<td>Secrets in etcd (encrypted, Chapter 35)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 59.4 — Reference architecture decisions.</em></p>
+<h3 id="5972-comparison-with-alternatives">59.7.2 Comparison with alternatives</h3>
+<p>Cloud-provider-only identity (Pod Identity plus mesh CA) is simpler and confined to one cloud; it cannot give on-premises workloads and partners the same identity namespace. A webhook-only admission design concentrates logic in one engine but adds a network dependency to every pod creation. Pod certificates now offer a Kubernetes-native alternative to SPIRE for certificates within a cluster; they lack SPIRE's node attestation plugins, federation and non-Kubernetes coverage.</p>
+<h3 id="5973-when-not-to-use-it">59.7.3 When not to use it</h3>
+<ul>
+<li><strong>SPIRE for a single small cluster without a mesh or external consumers.</strong> Kubernetes service-account tokens plus pod certificates (or cert-manager) are enough; SPIRE's operational cost buys nothing.</li>
+<li><strong>Structured JWT authentication where the platform team cannot test CEL.</strong> A misconfiguration can lock out every human; with no CI tests, prefer the provider's authenticator with conservative mappings.</li>
+<li><strong>A service mesh only to get mTLS.</strong> If no service needs mesh authorization, libraries with SVIDs give mTLS without sidecars (Chapter 36's correction).</li>
+<li><strong>Admission policies written in audit mode and never switched to deny.</strong> Audit-only policies document problems; they do not prevent them. Switch to deny with a date, or delete them.</li>
+<li><strong>External Secrets for credentials that can be federated.</strong> Syncing a cloud key into a Secret preserves the key; replace it with Pod Identity or workload federation.</li>
+</ul>
+<h2 id="598-production-reality">59.8 Production reality</h2>
+<h3 id="5981-architecture-at-enterprise-one">59.8.1 Architecture at Enterprise One</h3>
+<p>Four EKS clusters (prod A, prod B, non-prod, platform; Appendix A, §10.2), each with the same authentication configuration (per-cluster audiences), VAP bindings, SPIRE agents under a nested SPIRE server per cluster (ADR-003), Istio 1.32, External Secrets and cert-manager. Configuration is a Git repository with Lab 42-style tests; changes roll out non-prod first, then prod B, then prod A.</p>
+<h3 id="5982-operations">59.8.2 Operations</h3>
+<p>Kubernetes versions are upgraded within the support window (three minor versions supported; 1.37 current in November 2026). Authentication and admission changes have their own change class with two approvals. API server audit logs at <code>Metadata</code> level for all requests and <code>RequestResponse</code> for RBAC and identity objects flow to C-38. Detections: <code>cluster-admin</code> bindings, new JWT authenticators, admission policy changes, service-account token requests for unusual audiences, exec into production pods (Chapter 53).</p>
+<h3 id="5983-upgrades-and-deprecations">59.8.3 Upgrades and deprecations</h3>
+<p>Structured authentication replaced the <code>--oidc-*</code> flags on all clusters when they reached 1.34; the migration was a configuration translation tested by Lab 42's authenticator model before rollout. Pod certificates are under evaluation since 1.37 (Section 59.4.7).</p>
+<h2 id="599-security">59.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>API server and etcd; service-account signing key; authentication configuration; RBAC; admission policies; SPIRE server keys; workload credentials</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers with a foothold in a pod; compromised CI; malicious insiders with cluster roles; compromised IdP group administrators</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>API server endpoint; pod escape to node; CI tokens; IdP groups; admission webhooks</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 (runtime trust domain); TB-5 (to AWS); TB-8 (privileged cluster access)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Group injection via IdP (Elevation of privilege); stolen projected token replayed to another audience (Spoofing — refused by audience); pod on default SA inherits broad permissions (Elevation); admission bypass by fail-open (Tampering); node compromise yields all pods' tokens on that node (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Prefixed mappings and user rules; audience-bound tokens; VAP fail closed; no <code>cluster-admin</code> for humans; node isolation; short token lifetimes</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Audit log rules (Section 59.8.2); SPIRE registration changes; unexpected token audiences</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Rotate the service-account signing key (verifiers refetch); revoke RoleBindings; re-register workloads; Chapter 56</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 59.5 — Kubernetes identity threat model.</em></p>
+<h2 id="5910-practice">59.10 Practice</h2>
+<h3 id="59101-practical-implementation-lab-42">59.10.1 Practical implementation: Lab 42</h3>
+<p>Lab 42 (<code>labs/lab-42-cloud-native-reference/</code>) holds the reference as code and runs 13 tests (one skipped without terraform): structured authentication evaluated with real CEL (AAL3 rule, lifetime rule, unverified email, audience, expiry, group injection, CI environment restriction, issuer uniqueness), invariant checks over manifests and Terraform with regression tests, and admission CEL compiled and evaluated against the reference pod. Deviation (recorded): no cluster (Kind and container registries unavailable); the authenticator is a teaching model using cel-python rather than the API server's cel-go.</p>
+<h3 id="59102-exercises">59.10.2 Exercises</h3>
+<ol>
+<li>Add an <code>extra</code> mapping to the workforce authenticator that carries the user's <code>acr</code> into <code>extra["enterprise-one.example/acr"]</code>, and write an RBAC-independent check that a webhook authorizer could apply to it.</li>
+<li>Add a VAP validation that forbids <code>hostNetwork: true</code> in <code>tier: prod</code> namespaces, and a Lab 42 test for it.</li>
+<li>Write the <code>ClusterSPIFFEID</code> for agents (Chapter 52) in namespace <code>agents</code>, with a template that includes the agent registry identifier from a pod label. What must admission guarantee about that label?</li>
+<li>Migrate a cluster from <code>--oidc-*</code> flags to the configuration in Listing 59.1: list the flags you remove and the equivalent fields.</li>
+</ol>
+<h3 id="59103-investigation-ingressnightmare-cve-2025-1974-and-a-service-account-that-could-read-every-secret">59.10.3 Investigation: IngressNightmare (CVE-2025-1974) and a service account that could read every Secret</h3>
+<p>Read the Kubernetes project's post "Ingress-nginx CVE-2025-1974: What You Need to Know" (kubernetes.io blog, 24 March 2025). The post states that CVE-2025-1974, rated 9.8 CVSS, "allows anything on the Pod network to exploit configuration injection vulnerabilities via the Validating Admission Controller feature of ingress-nginx"; that "by default, ingress-nginx has access to all Secrets cluster-wide", so exploitation can often lead to complete cluster takeover; that, combined with the other vulnerabilities fixed the same day, anything on the Pod network "has a good chance of taking over your Kubernetes cluster, with no credentials or administrative access required"; that ingress-nginx v1.12.1 and v1.11.5 fix all five vulnerabilities; and that, where an upgrade is not immediately possible, turning off the controller's Validating Admission Controller feature significantly reduces the risk.</p>
+<p>No token leaked and no authentication was bypassed in the usual sense: the attacker's code ran inside a legitimate workload, and the workload's own service-account identity carried the damage. Questions, answering only from the post and its linked advisories: (a) Which identity did the attacker effectively obtain, and which of this chapter's service-account rules (Section 59.4.3: one account per workload, RBAC limited to the verbs and resources needed) bounds what that identity can read? (b) The vulnerable component is an admission webhook. Compare it with Section 59.4.9's in-process ValidatingAdmissionPolicy: which attack surface does a VAP not have, and which network control would have kept "anything on the Pod network" away from a webhook that must remain? (c) Which API server audit-log records (Section 59.8.2) would show a controller's service account reading Secrets it never read before, and which Chapter 53-style detection would you write over them? (d) After patching, which credentials must be treated as exposed (Chapter 56: list the descendants of the compromised identity), and in what order would you rotate them?</p>
+<h3 id="59104-architecture-challenge">59.10.4 Architecture challenge</h3>
+<p>Enterprise One adds a fifth cluster on premises, without EKS, to run Halden's settlement engine near its database. Design its identity: API server authentication (same IdP?), workload identity (SPIRE nested under the same trust domain or a separate one federated?), access to AWS (IAM Roles Anywhere with SPIFFE-compatible certificates?), mesh policy across the boundary, and admission. Record the trust-domain decision against ADR-003.</p>
+<h3 id="59105-review-questions">59.10.5 Review questions</h3>
+<ol>
+<li>What fields of an <code>AuthenticationConfiguration</code> JWT authenticator prevent group injection, and how?</li>
+<li>Why can <code>--authentication-config</code> and <code>--oidc-*</code> flags not be combined?</li>
+<li>Which identities does a pod derive from its service account, and what does each verifier check?</li>
+<li>What does EKS Pod Identity's trust policy need to be narrow, and how does Lab 42 test it?</li>
+<li>What did Kubernetes 1.37 make generally available for X.509 identity, and what is still required to use it?</li>
+<li>Why should identity admission policies fail closed?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The service account is the workload's name in SPIFFE, the mesh and every cloud; one per workload, never <code>default</code>.</li>
+<li>The API server is a relying party: exact issuers and audiences, CEL claim rules, prefixed mappings, user validation.</li>
+<li>Enforce identity rules at admission and fail closed.</li>
+<li>Mint every token for one audience and mount none by default.</li>
+<li>Keep the reference architecture as tested code; Lab 42 is its executable form.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Kubernetes documentation, "Authenticating" — structured authentication configuration.</li>
+<li>Kubernetes blog, "Kubernetes v1.37: Pod Certificates and Cluster Trust Bundles" (28 August 2026).</li>
+<li>Kubernetes blog, "Validating Admission Policy Is Generally Available" (24 April 2024).</li>
+<li>SPIRE controller manager API (<code>ClusterSPIFFEID</code>) and Istio's SPIRE integration guide.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Kubernetes, Authenticating (structured authentication configuration, stable since v1.34) — https://kubernetes.io/docs/reference/access-authn-authz/authentication/ (accessed 2026-11-24).</li>
+<li>Kubernetes, ValidatingAdmissionPolicy — https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/ (accessed 2026-11-24).</li>
+<li>Kubernetes blog, Pod Certificates and Cluster Trust Bundles (v1.37) — https://kubernetes.io/blog/2026/08/28/kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/ (accessed 2026-11-24).</li>
+<li>Kubernetes blog, "Ingress-nginx CVE-2025-1974: What You Need to Know" (24 March 2025) — https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/ (accessed 2026-11-24).</li>
+<li>SPIRE controller manager API v1alpha1 — https://pkg.go.dev/github.com/spiffe/spire-controller-manager/api/v1alpha1 (accessed 2026-11-24).</li>
+<li>AWS EKS Pod Identity documentation — as in Chapter 33.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch58.html">← Chapter 58</a><a href="ch60.html">Chapter 60 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#591-why">59.1 Why</a><a href="#592-foundations">59.2 Foundations</a><a href="#593-mental-models">59.3 Mental models</a><a href="#594-mechanics">59.4 Mechanics</a><a href="#595-end-to-end-flows">59.5 End-to-end flows</a><a href="#596-failure-modes">59.6 Failure modes</a><a href="#597-trade-offs">59.7 Trade-offs</a><a href="#598-production-reality">59.8 Production reality</a><a href="#599-security">59.9 Security</a><a href="#5910-practice">59.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

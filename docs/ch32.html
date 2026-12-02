@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 32 — SPIFFE and SPIRE — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html" aria-current="page"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 32 — SPIFFE and SPIRE</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>SPIFFE (the Secure Production Identity Framework For Everyone) is a set of specifications for workload identity: a URI naming scheme (the SPIFFE ID), two credential formats (X.509-SVID and JWT-SVID), a trust bundle format, a node-local API through which workloads receive their credentials without presenting any secret (the Workload API), and federation between trust domains. SPIRE (the SPIFFE Runtime Environment) is the reference implementation: a server that holds the trust domain's signing keys and registration entries, and agents on every node that attest the node and the workloads on it. Both are CNCF graduated projects (September 2022).</p>
+<p>This chapter explains the specifications and SPIRE's architecture — trust domains, node attestation, workload attestation, SVID issuance and rotation, bundles and federation — and decides Enterprise One's trust-domain layout (ADR-003). Lab 21 is a labelled teaching model of SPIRE whose Workload API attests callers with real kernel credentials and whose SVIDs are validated with the SPIFFE project's own library.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the SPIFFE specifications and how they fit together.</li>
+<li>Construct valid SPIFFE IDs and explain the X.509-SVID and JWT-SVID rules.</li>
+<li>Explain SPIRE's server, agent, node attestation and workload attestation, and how registration entries authorize issuance.</li>
+<li>Describe the Workload API's security model and why it does not authenticate callers directly.</li>
+<li>Explain trust bundles, federation and bundle endpoint profiles.</li>
+<li>Design a production SPIRE deployment: trust domains, nesting, HA, key custody and registration automation.</li>
+</ol>
+<h2 id="321-why">32.1 Why</h2>
+<h3 id="3211-historical-background">32.1.1 Historical background</h3>
+<p>Every platform once invented its own workload identity: Kerberos service principals, cloud instance roles, Kubernetes service accounts, mesh-issued certificates. None worked across platforms, and most bootstrapped from a secret. SPIFFE was created to define one portable identity and a way to deliver it by attestation instead of secrets — solving what its community calls the "bottom turtle" problem: the first credential must come from something the platform can verify about the workload, not from another credential. The project joined the CNCF sandbox in March 2018, became incubating in June 2020 and graduated in September 2022. SPIRE releases on a regular cadence; release 1.16.0 added, among other things, experimental WIT-SVID support for the WIMSE workload identity token and a <code>kmip</code> key manager (from the release notes). The IETF WIMSE working group is defining workload identifiers and credentials for multi-system environments in a way designed to interoperate with SPIFFE (Internet-Drafts).</p>
+<h3 id="3212-problems-being-solved">32.1.2 Problems being solved</h3>
+<ul>
+<li><strong>A portable workload name</strong> that does not depend on IP addresses, hosts or one platform.</li>
+<li><strong>Secretless bootstrap:</strong> workloads receive credentials without holding a secret first.</li>
+<li><strong>Short-lived, automatically rotated credentials</strong> for mTLS and application-level tokens.</li>
+<li><strong>Authorization of issuance:</strong> only the right workload on the right node receives a given identity.</li>
+<li><strong>Interoperation across trust domains</strong> and organisations.</li>
+</ul>
+<h2 id="322-foundations">32.2 Foundations</h2>
+<h3 id="3221-where-this-sits">32.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch32-where" aria-labelledby="fig-ch32-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 32.0</div><div class="ifig-title" id="fig-ch32-where-t">Where SPIFFE and SPIRE sit in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where SPIFFE and SPIRE sit in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: payments-api (workload); ledger (workload); SPIRE agent (per node); SPIRE server (C-22); HSM / KMS (C-26); Private PKI (C-25); On-prem workload (TB-6)."><defs><marker id="ch32-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch32-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch32-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch32-where-a)"/></g><g class="gf-e solid hl" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch32-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid hl" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch32-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch32-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch32-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch32-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch32-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch32-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch32-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch32-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch32-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch32-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch32-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch32-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch32-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch32-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch32-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine hl" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret.</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>SPIRE agent</td><td>AGENT</td><td>Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API. In this chapter: k8s_psat node attestation; k8s and unix workload attestation; Workload API and SDS on a socket delivered by the SPIFFE CSI driver.</td><td>→ WLA (SVID); ← C-22</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: Root server pair in the platform cluster and nested servers per production cluster; entries only from the catalogue pipeline (ADR-003).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr><tr><td>On-prem workload</td><td>ONPREM</td><td>Server in the data centre with a private-PKI certificate. In this chapter: On-premises hosts run SPIRE agents with tpm_devid node attestation (Chapter 31A).</td><td>→ C-24 (certificate)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch32-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API. In this chapter: k8s_psat node attestation; k8s and unix workload attestation; Workload API and SDS on a socket delivered by the SPIFFE CSI driver."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: Root server pair in the platform cluster and nested servers per production cluster; entries only from the catalogue pipeline (ADR-003)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate. In this chapter: On-premises hosts run SPIRE agents with tpm_devid node attestation (Chapter 31A)."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch32-where-a", "markerHl": "ch32-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 32.0 — Where SPIFFE and SPIRE sit in the machine identity architecture (CD-6).</em></p>
+<p>Figure 32.0 highlights SPIRE's place in the machine identity architecture. The SPIRE server C-22 signs SVIDs for the production trust domain TB-4 under an intermediate certified by the services issuing CA of the private PKI C-25, whose key is in C-26 (TB-9; Chapter 31). On every node a SPIRE agent attests itself to the server — EKS nodes with projected service account tokens, on-premises hosts with TPM DevIDs (Chapter 31A) — and then attests the workloads that call its Workload API, delivering X.509-SVIDs, JWT-SVIDs and trust bundles to workloads such as <code>payments-api</code> and <code>ledger</code> (AF-09). What crosses outward: X.509-SVIDs are presented in mutual TLS between services, by Envoy through the agent's SDS (AF-12; Chapters 30 and 36, mesh C-21 on CD-5); JWT-SVIDs cross L7 proxies and can be presented as OIDC-style assertions to cloud federation (Chapter 33); bundles cross trust-domain boundaries only through explicit federation (TB-7 for partners). What arrives inward: registration entries from the service catalogue pipeline (LF-06) and agent registrations (LF-10) for AI agents, which receive their workload identity here before any delegation is added (C-35; Chapters 52 and 52A). SPIRE's issuance and registration logs go to C-38 and C-29. This chapter extends flagship scenario FS-05 (Section 30.5.3) with the issuance side in Section 32.5.3.</p>
+<h3 id="3222-before-you-read">32.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 31</strong> — X.509, path validation, CA hierarchies.</li>
+<li><strong>Chapter 30</strong> — how services use SVIDs.</li>
+<li><strong>Chapter 31A</strong> — attestation roles (RATS) and TPM evidence, which SPIRE node attestors can use.</li>
+</ul>
+<h3 id="3223-key-terms">32.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust domain</td>
+<td>The identity namespace of one issuing authority, named like <code>prod.enterprise-one.example</code>.</td>
+</tr>
+<tr>
+<td>SPIFFE ID</td>
+<td><code>spiffe://&lt;trust-domain&gt;/&lt;path&gt;</code>; the path's meaning is the operator's choice.</td>
+</tr>
+<tr>
+<td>SVID</td>
+<td>SPIFFE Verifiable Identity Document: an X.509-SVID (certificate with the SPIFFE ID as its only URI SAN) or a JWT-SVID (JWT with the SPIFFE ID as <code>sub</code>).</td>
+</tr>
+<tr>
+<td>Trust bundle</td>
+<td>The public keys of a trust domain's authorities: X.509 CA certificates and JWT signing keys, in a JWK Set.</td>
+</tr>
+<tr>
+<td>Workload API</td>
+<td>The node-local gRPC API from which workloads fetch SVIDs and bundles.</td>
+</tr>
+<tr>
+<td>Workload Endpoint</td>
+<td>Where the Workload API is served (a Unix domain socket or named pipe) and its security requirements.</td>
+</tr>
+<tr>
+<td>Node attestation</td>
+<td>Proving an agent's node identity to the SPIRE server (join token, cloud instance documents, Kubernetes PSAT, TPM DevID, x509pop, …).</td>
+</tr>
+<tr>
+<td>Workload attestation</td>
+<td>The agent determining a caller's properties (selectors) from the kernel and orchestrator.</td>
+</tr>
+<tr>
+<td>Registration entry</td>
+<td>A server record mapping selectors under a parent (an agent or node set) to a SPIFFE ID, with TTLs and federation.</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>A property of a node or workload, such as <code>unix:uid:1001</code> or <code>k8s:sa:ledger</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 32.1 — SPIFFE and SPIRE terms.</em></p>
+<h2 id="323-mental-models">32.3 Mental models</h2>
+<h3 id="3231-identity-is-issued-for-what-the-platform-can-verify">32.3.1 Identity is issued for what the platform can verify</h3>
+<p>A SPIRE identity is the conclusion of two attestations: the server verifies the node (from platform evidence) and the agent verifies the workload (from kernel and orchestrator facts). A registration entry is a policy statement: "a process with these verified properties, on a node with these verified properties, is <code>spiffe://.../sa/ledger</code>." The strength of the identity is the strength of the weakest selector.</p>
+<p><strong>Rule:</strong> register entries with selectors that only the intended workload can satisfy — namespace and service account, image digest or binary path — never with a selector shared by many workloads.</p>
+<h3 id="3232-the-workload-api-trusts-the-kernel-not-the-caller">32.3.2 The Workload API trusts the kernel, not the caller</h3>
+<p>The Workload API deliberately has no authentication: a workload with no secrets cannot authenticate. Instead the agent asks the kernel who is calling (process ID, user, executable) and the orchestrator what that process is (pod, namespace, service account). The security of the scheme therefore depends on the node: a root-level compromise of a node can obtain every identity that node is authorized for — and no others.</p>
+<p><strong>Rule:</strong> treat each node's set of authorized entries as its blast radius; keep it minimal and harden nodes accordingly.</p>
+<h3 id="3233-bundles-are-the-trust-svids-are-the-claims">32.3.3 Bundles are the trust; SVIDs are the claims</h3>
+<p>An SVID is useless without the bundle that verifies it. Rotating a CA, federating with a partner or revoking trust are all bundle operations, distributed to every workload over the same Workload API that delivers SVIDs. Mis-managing the bundle is how an outage or an over-broad trust happens.</p>
+<p><strong>Rule:</strong> distribute new bundle keys before they sign anything, keep each foreign bundle tied to its trust domain, and never merge bundles.</p>
+<h3 id="3234-short-lifetimes-replace-revocation">32.3.4 Short lifetimes replace revocation</h3>
+<p>X.509-SVIDs default to a one-hour TTL in SPIRE and rotate automatically; there is no CRL to check. A stolen SVID expires within the hour; a compromised workload loses its identity when its registration entry is deleted and its current SVID expires.</p>
+<p><strong>Rule:</strong> keep SVID lifetimes short enough that expiry is the revocation mechanism, and design availability (agent caching, server HA) around that lifetime.</p>
+<h2 id="324-mechanics">32.4 Mechanics</h2>
+<h3 id="3241-the-spiffe-id">32.4.1 The SPIFFE ID</h3>
+<p>A SPIFFE ID is <code>spiffe://</code> plus a trust domain name (lowercase letters, digits, dots, hyphens and underscores; no port, user information or percent-encoding; at most 255 bytes) plus a path of segments using letters, digits, dots, hyphens and underscores, with no empty, <code>.</code> or <code>..</code> segments, no trailing slash, and no query or fragment. Implementations must support IDs up to 2,048 bytes. The trust domain is case-insensitive (and should be created lowercase); the path is case-sensitive. Trust domain names are not globally unique, so operators should use a registered domain as a suffix. Enterprise One's convention follows the Kubernetes layout Istio also uses: <code>spiffe://prod.enterprise-one.example/ns/&lt;namespace&gt;/sa/&lt;service-account&gt;</code>; agents and non-Kubernetes workloads use <code>/spire/agent/...</code> and <code>/host/&lt;name&gt;/&lt;service&gt;</code> paths.</p>
+<h3 id="3242-svids">32.4.2 SVIDs</h3>
+<p>An <strong>X.509-SVID</strong> carries exactly one URI SAN with the SPIFFE ID (validators reject more than one); a leaf has <code>cA</code> false, key usage <code>digitalSignature</code> and not <code>keyCertSign</code> or <code>cRLSign</code>, and, if extended key usage is present, both <code>serverAuth</code> and <code>clientAuth</code>. Signing certificates have <code>cA</code> true and <code>keyCertSign</code>, and if they carry a SPIFFE ID it has no path. Path validation follows RFC 5280. A <strong>JWT-SVID</strong> is a JWS-compact JWT whose <code>sub</code> is the SPIFFE ID, with a required <code>aud</code> (one value strongly recommended; trust-domain-wide audiences discouraged) and a required <code>exp</code>; <code>alg</code> must be one of RS/ES/PS 256/384/512 and <code>typ</code>, if present, <code>JWT</code> or <code>JOSE</code>. JWT-SVIDs are bearer tokens: they are for hops where mTLS identity is lost (Chapter 30), with short lifetimes and narrow audiences.</p>
+<h3 id="3243-trust-bundles">32.4.3 Trust bundles</h3>
+<p>A SPIFFE bundle is a JWK Set: each X.509 authority as a JWK with <code>use</code> <code>x509-svid</code> and exactly one certificate in <code>x5c</code> (no <code>kid</code>), each JWT signing key with <code>use</code> <code>jwt-svid</code> and a <code>kid</code>; consumers use only entries with those <code>use</code> values. Lab 21's server emits this format and a test checks it. The bundle also carries a sequence number and a refresh hint used in federation (Section 32.4.7).</p>
+<h3 id="3244-spire-architecture">32.4.4 SPIRE architecture</h3>
+<p>Figure 32.1 shows SPIRE at Enterprise One.</p>
+<figure class="ifig gf-fig" id="fig-ch32-mmd-1" aria-labelledby="fig-ch32-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 32.1</div><div class="ifig-title" id="fig-ch32-mmd-1-t">Enterprise One&#x27;s SPIRE deployment</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 837.5 681" style="max-width:871px;margin:0 auto" role="img" aria-label="Diagram: Enterprise One&#x27;s SPIRE deployment. Elements: Upstream authority services issuing CA C-25, key in HSM or KMS C-26; Root SPIRE server pair platform cluster, datastore, registration API; Nested SPIRE server prod-a; Nested SPIRE server prod-b; SPIRE agents on prod-a nodes k8s_psat node attestation; SPIRE agents on prod-b nodes; SPIRE agents on on-prem hosts tpm_devid or x509pop; Workloads Workload API on a Unix socket, k8s and unix attestors; Service catalogue pipeline LF-06; Partner trust domain; nonprod.enterprise-one.example separate servers, never federated into prod"><defs><marker id="ch32-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch32-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="TB9"><rect x="12" y="12" width="217" height="118" rx="12"/><text x="24" y="29"><tspan x="24" dy="0">TB-9 key custody</tspan></text></g><g class="gf-g" data-id="TD"><rect x="38" y="181" width="621" height="488" rx="12"/><text x="50" y="198"><tspan x="50" dy="0">TB-4 trust domain prod.enterprise-one.example</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="UP" data-to="ROOT" style="--d:110ms"><path d="M120,108 L120,111.7 C120,115.3 120,122.7 120,131.5 C120,140.3 120,150.7 120,160.8 C120,171 120,181 158.8,192.5 C197.7,204 275.3,217 353,230" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="ROOT" data-to="S1" style="--d:220ms"><path d="M353,267 L319.2,274.8 C285.3,282.7 217.7,298.3 183.8,313.7 C150,329 150,344 150,359" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="ROOT" data-to="S2" style="--d:220ms"><path d="M400,277 L391.5,283.2 C383,289.3 366,301.7 357.5,315.3 C349,329 349,344 349,359" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="ROOT" data-to="A3" style="--d:220ms"><path d="M490,277 L498.8,283.2 C507.7,289.3 525.3,301.7 534.2,314 C543,326.3 543,338.7 543,351" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="S1" data-to="A1" style="--d:330ms"><path d="M150,407 L150,412 C150,417 150,427 150,435.7 C150,444.3 150,451.7 150,459" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="S2" data-to="A2" style="--d:330ms"><path d="M349,407 L349,412 C349,417 349,427 349,437 C349,447 349,457 349,467" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e6" data-from="A1" data-to="W1" style="--d:440ms"><path d="M150,523 L150,526.7 C150,530.3 150,537.7 150,545 C150,552.3 150,559.7 150,567" marker-end="url(#ch32-mmd-1-a)"/></g><g class="gf-e solid" data-id="e7" data-from="CAT" data-to="ROOT" style="--d:110ms"><path d="M596,100 L596,105 C596,110 596,120 596,130.2 C596,140.3 596,150.7 596,160.8 C596,171 596,181 585.7,189.7 C575.3,198.3 554.7,205.7 534,213" marker-end="url(#ch32-mmd-1-a)"/><text x="596" y="165" text-anchor="middle">registration entries</text></g><g class="gf-e dotted" data-id="e8" data-from="ROOT" data-to="PARTNER" style="--d:220ms"><path d="M517,277 L531,283.2 C545,289.3 573,301.7 606.5,316.7 C640,331.7 679,349.3 718,367" marker-end="url(#ch32-mmd-1-a)"/><text x="601" y="311.5" text-anchor="middle">bundle endpoint</text><text x="601" y="324.5" text-anchor="middle">https_spiffe</text></g><g class="gf-n" data-id="UP" tabindex="0" role="button" aria-label="Upstream authority services issuing CA C-25, key in HSM or KMS C-26" style="--d:0ms"><rect class="gf-box" x="32.5" y="44" width="175" height="64" rx="8"/><text class="gf-t" x="120" y="64.2" text-anchor="middle">Upstream authority</text><text class="gf-t" x="120" y="79.8" text-anchor="middle">services issuing CA C-25,</text><text class="gf-t" x="120" y="95.2" text-anchor="middle">key in HSM or KMS C-26</text></g><g class="gf-n" data-id="ROOT" tabindex="0" role="button" aria-label="Root SPIRE server pair platform cluster, datastore, registration API" style="--d:110ms"><rect class="gf-box" x="352.5" y="213" width="185" height="64" rx="8"/><text class="gf-t" x="445" y="233.2" text-anchor="middle">Root SPIRE server pair</text><text class="gf-t" x="445" y="248.8" text-anchor="middle">platform cluster, datastore,</text><text class="gf-t" x="445" y="264.2" text-anchor="middle">registration API</text></g><g class="gf-n" data-id="S1" tabindex="0" role="button" aria-label="Nested SPIRE server prod-a" style="--d:220ms"><rect class="gf-box" x="75" y="359" width="150" height="48" rx="8"/><text class="gf-t" x="150" y="379" text-anchor="middle">Nested SPIRE server</text><text class="gf-t" x="150" y="394.5" text-anchor="middle">prod-a</text></g><g class="gf-n" data-id="S2" tabindex="0" role="button" aria-label="Nested SPIRE server prod-b" style="--d:220ms"><rect class="gf-box" x="274" y="359" width="150" height="48" rx="8"/><text class="gf-t" x="349" y="379" text-anchor="middle">Nested SPIRE server</text><text class="gf-t" x="349" y="394.5" text-anchor="middle">prod-b</text></g><g class="gf-n" data-id="A1" tabindex="0" role="button" aria-label="SPIRE agents on prod-a nodes k8s_psat node attestation" style="--d:330ms"><rect class="gf-box" x="62" y="459" width="176" height="64" rx="8"/><text class="gf-t" x="150" y="479.2" text-anchor="middle">SPIRE agents on prod-a</text><text class="gf-t" x="150" y="494.8" text-anchor="middle">nodes</text><text class="gf-t" x="150" y="510.2" text-anchor="middle">k8s_psat node attestation</text></g><g class="gf-n" data-id="A2" tabindex="0" role="button" aria-label="SPIRE agents on prod-b nodes" style="--d:330ms"><rect class="gf-box" x="266" y="467" width="166" height="48" rx="8"/><text class="gf-t" x="349" y="487" text-anchor="middle">SPIRE agents on prod-b</text><text class="gf-t" x="349" y="502.5" text-anchor="middle">nodes</text></g><g class="gf-n" data-id="A3" tabindex="0" role="button" aria-label="SPIRE agents on on-prem hosts tpm_devid or x509pop" style="--d:220ms"><rect class="gf-box" x="454.5" y="351" width="177" height="64" rx="8"/><text class="gf-t" x="543" y="371.2" text-anchor="middle">SPIRE agents on on-prem</text><text class="gf-t" x="543" y="386.8" text-anchor="middle">hosts</text><text class="gf-t" x="543" y="402.2" text-anchor="middle">tpm_devid or x509pop</text></g><g class="gf-n" data-id="W1" tabindex="0" role="button" aria-label="Workloads Workload API on a Unix socket, k8s and unix attestors" style="--d:440ms"><rect class="gf-box" x="68" y="567" width="164" height="80" rx="8"/><text class="gf-t" x="150" y="587.5" text-anchor="middle">Workloads</text><text class="gf-t" x="150" y="603" text-anchor="middle">Workload API on a Unix</text><text class="gf-t" x="150" y="618.5" text-anchor="middle">socket, k8s and unix</text><text class="gf-t" x="150" y="634" text-anchor="middle">attestors</text></g><g class="gf-n" data-id="CAT" tabindex="0" role="button" aria-label="Service catalogue pipeline LF-06" style="--d:0ms"><rect class="gf-box" x="507" y="52" width="178" height="48" rx="8"/><text class="gf-t" x="596" y="72" text-anchor="middle">Service catalogue pipeline</text><text class="gf-t" x="596" y="87.5" text-anchor="middle">LF-06</text></g><g class="gf-n" data-id="PARTNER" tabindex="0" role="button" aria-label="Partner trust domain" style="--d:220ms"><rect class="gf-box" x="680.5" y="367" width="145" height="32" rx="8"/><text class="gf-t" x="753" y="386.8" text-anchor="middle">Partner trust domain</text></g><g class="gf-n" data-id="NP" tabindex="0" role="button" aria-label="nonprod.enterprise-one.example separate servers, never federated into prod" style="--d:0ms"><rect class="gf-box" x="267.5" y="44" width="211" height="64" rx="8"/><text class="gf-t" x="373" y="64.2" text-anchor="middle">nonprod.enterprise-one.example</text><text class="gf-t" x="373" y="79.8" text-anchor="middle">separate servers, never</text><text class="gf-t" x="373" y="95.2" text-anchor="middle">federated into prod</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch32-mmd-1", {"nodes": {"UP": {"t": "Upstream authority services issuing CA C-25, key in HSM or KMS C-26", "s": "", "d": ""}, "ROOT": {"t": "Root SPIRE server pair platform cluster, datastore, registration API", "s": "", "d": ""}, "S1": {"t": "Nested SPIRE server prod-a", "s": "", "d": ""}, "S2": {"t": "Nested SPIRE server prod-b", "s": "", "d": ""}, "A1": {"t": "SPIRE agents on prod-a nodes k8s_psat node attestation", "s": "", "d": ""}, "A2": {"t": "SPIRE agents on prod-b nodes", "s": "", "d": ""}, "A3": {"t": "SPIRE agents on on-prem hosts tpm_devid or x509pop", "s": "", "d": ""}, "W1": {"t": "Workloads Workload API on a Unix socket, k8s and unix attestors", "s": "", "d": ""}, "CAT": {"t": "Service catalogue pipeline LF-06", "s": "", "d": ""}, "PARTNER": {"t": "Partner trust domain", "s": "", "d": ""}, "NP": {"t": "nonprod.enterprise-one.example separate servers, never federated into prod", "s": "", "d": ""}}, "edges": [["e0", "UP", "ROOT", ""], ["e1", "ROOT", "S1", ""], ["e2", "ROOT", "S2", ""], ["e3", "ROOT", "A3", ""], ["e4", "S1", "A1", ""], ["e5", "S2", "A2", ""], ["e6", "A1", "W1", ""], ["e7", "CAT", "ROOT", "registration entries"], ["e8", "ROOT", "PARTNER", "bundle endpoint https_spiffe"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch32-mmd-1-a", "markerHl": "ch32-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 32.1 — Enterprise One's SPIRE deployment: one production trust domain with a root server pair and nested servers per cluster, an upstream authority in key custody, agents per node, registration entries from the service catalogue, and a separate non-production trust domain (ADR-003).</em></p>
+<p>The <strong>server</strong> holds the trust domain's signing keys (managed by a key manager plugin — <code>disk</code>, <code>memory</code>, <code>aws_kms</code>, <code>hashicorp_vault</code>, <code>kmip</code>), optionally chained to an <strong>upstream authority</strong> (<code>disk</code>, <code>aws_pca</code>, <code>awssecret</code>, <code>gcp_cas</code>, <code>vault</code>, <code>spire</code>, <code>cert-manager</code>), stores registration entries and attested nodes in a datastore, and signs SVIDs. Its defaults are a one-hour X.509-SVID TTL (<code>default_x509_svid_ttl</code>) and a 24-hour CA TTL (<code>ca_ttl</code>). <strong>Agents</strong> run on every node, attest to the server, receive the entries they are authorized for, attest workloads, generate keys, obtain SVIDs and serve the Workload API — and, on the same socket, Envoy's Secret Discovery Service (SDS) for meshes (Chapter 36). <strong>Nested</strong> SPIRE servers attest to a parent server as if they were agents and act as servers for their own agents, so that one trust domain can span clusters and regions without every agent talking to one server.</p>
+<h3 id="3245-node-attestation">32.4.5 Node attestation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attestor</th>
+<th>Evidence</th>
+<th>Use at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>join_token</code></td>
+<td>A server-generated, single-use token (default TTL 600 s)</td>
+<td>Labs; break-glass bootstrap only</td>
+</tr>
+<tr>
+<td><code>k8s_psat</code></td>
+<td>A projected service account token of the agent's pod, validated against the cluster's API</td>
+<td>EKS nodes (agent DaemonSet)</td>
+</tr>
+<tr>
+<td><code>aws_iid</code></td>
+<td>AWS instance identity document</td>
+<td>Non-Kubernetes EC2 hosts</td>
+</tr>
+<tr>
+<td><code>azure_imds</code>, <code>azure_msi</code>, <code>gcp_iit</code></td>
+<td>Cloud instance identity documents</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td><code>tpm_devid</code></td>
+<td>TPM-resident DevID certificate and credential activation (Chapter 31A)</td>
+<td>On-premises servers</td>
+</tr>
+<tr>
+<td><code>x509pop</code></td>
+<td>Proof of possession of a key for a certificate from a configured CA</td>
+<td>On-premises fallback</td>
+</tr>
+<tr>
+<td><code>sshpop</code></td>
+<td>Proof of possession of an SSH host key certified by a CA</td>
+<td>Not used</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 32.2 — SPIRE server node attestors.</em></p>
+<p>A node attestor produces an agent SPIFFE ID — for join tokens <code>spiffe://&lt;td&gt;/spire/agent/join_token/&lt;token&gt;</code>, which Lab 21 reproduces — and node selectors that registration entries can target (for example, all agents in cluster <code>prod-a</code>).</p>
+<h3 id="3246-workload-attestation-and-registration">32.4.6 Workload attestation and registration</h3>
+<p>The agent's built-in workload attestors are <code>unix</code>, <code>k8s</code>, <code>docker</code>, <code>systemd</code> and <code>slurm</code>. When a process connects to the Workload API socket, the agent reads its credentials from the kernel and, for Kubernetes, asks the kubelet about the pod; the selectors (<code>k8s:ns:payments</code>, <code>k8s:sa:ledger</code>, <code>unix:uid:1001</code>, image identifiers) are matched against the registration entries the agent holds. Listing 32.1 is Lab 21's attestor, which uses the kernel's <code>SO_PEERCRED</code> and <code>/proc</code> exactly as the <code>unix</code> attestor's principle requires.</p>
+<p><em>Listing 32.1 — Workload attestation from kernel credentials (excerpt of <code>labs/lab-21-spire/src/spire_model.py</code>; Python 3.13; teaching model)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">attest</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">pid</span><span class="p">,</span> <span class="n">uid</span><span class="p">,</span> <span class="n">gid</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"3i"</span><span class="p">,</span> <span class="n">conn</span><span class="o">.</span><span class="n">getsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_PEERCRED</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">calcsize</span><span class="p">(</span><span class="s2">"3i"</span><span class="p">)))</span>
+    <span class="n">selectors</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"unix:uid:</span><span class="si">{</span><span class="n">uid</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"unix:gid:</span><span class="si">{</span><span class="n">gid</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">selectors</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unix:path:</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">readlink</span><span class="p">(</span><span class="sa">f</span><span class="s1">'/proc/</span><span class="si">{</span><span class="n">pid</span><span class="si">}</span><span class="s1">/exe'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">selectors</span>
+</code></pre></div>
+<p>The Workload Endpoint specification requires a Unix domain socket (TCP only where the server can strongly authenticate the caller by network-level assertion), forbids requiring TLS, forbids direct client authentication, and requires the gRPC metadata header <code>workload.spiffe.io: true</code>, rejecting requests without it with <code>InvalidArgument</code>; the socket address is passed in <code>SPIFFE_ENDPOINT_SOCKET</code> as <code>unix:///path</code> or <code>tcp://IP:port</code>. The header exists so that requests that did not come from a SPIFFE client — a browser or a server-side request forgery — are refused. The Workload API's RPCs are <code>FetchX509SVID</code>, <code>FetchX509Bundles</code> and <code>FetchJWTBundles</code> (server streams that resend the full set on every change) and <code>FetchJWTSVID</code> and <code>ValidateJWTSVID</code> (request/response).</p>
+<p>Registration entries are created through the server API by automation — at Enterprise One from the service catalogue (LF-06) — with SPIFFE ID, parent ID, selectors, X.509 and JWT TTLs, optional DNS names and <code>federates_with</code>. Because an entry says which agent (parent) may obtain an identity, the server must check, at signing time, that the requesting agent is entitled to the entry; Section 32.10.3 analyses a SPIRE vulnerability where that check could be bypassed.</p>
+<h3 id="3247-rotation">32.4.7 Rotation</h3>
+<p>SPIRE's default is to rotate X.509-SVIDs at half of their lifetime; an optional <code>availability_target</code> rotates when the remaining lifetime reaches a target of at least 24 hours (useful for long SVID lifetimes) and applies only if the grace period is at least 12 hours. Each rotation generates a new key. Lab 21 implements the half-lifetime policy and a test checks that the second SVID has a new key. CA rotation is a bundle operation: the server prepares the next CA key, publishes it in the bundle before using it, then switches — the same overlap discipline Chapter 35 applies to every credential. With an upstream authority, as at Enterprise One, the bundle's X.509 anchor is the upstream root, so routine rotation of the SPIRE servers' intermediate CAs does not change what relying parties trust (Section 31.5.3); JWT signing keys still roll through the bundle.</p>
+<h3 id="3248-federation">32.4.8 Federation</h3>
+<p>Federation lets workloads in one trust domain authenticate SVIDs from another. Each side configures, out of band, the foreign trust domain name, its <strong>bundle endpoint</strong> URL and the endpoint <strong>profile</strong> — these "cannot be securely inferred from each other" — and then polls the endpoint at the bundle's <code>spiffe_refresh_hint</code> (five minutes recommended if unset). The <code>https_web</code> profile authenticates the endpoint with a Web PKI certificate; <code>https_spiffe</code> requires the endpoint to present an X.509-SVID with a configured SPIFFE ID, bootstrapped with an operator-supplied bundle. Relationships are one-way (mutual authentication needs one in each direction), bundles from different trust domains must never be merged, the trust domain name must never be derived from the URL, and new keys should be published three to five refresh intervals before use. In SPIRE, registration entries list the trust domains whose bundles their workloads receive (<code>federates_with</code>); Lab 21 shows a partner bundle delivered only to entries that federate with the partner, and a partner SVID that verifies with that bundle but not with the local CA.</p>
+<h2 id="325-end-to-end-flows">32.5 End-to-end flows</h2>
+<h3 id="3251-from-node-boot-to-a-rotated-svid-af-09">32.5.1 From node boot to a rotated SVID (AF-09)</h3>
+<p>Figure 32.2 is interactive in the HTML edition and follows Lab 21 from node attestation to federation, with an attack mode.</p>
+<figure class="ifig" id="fig-ch32-spire-flow" aria-labelledby="fig-ch32-spire-flow-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 32.2</div><div class="ifig-title" id="fig-ch32-spire-flow-t">From node attestation to a rotated SVID and a federated bundle — and five attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the flow</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal flow</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Five columns: the service catalogue, the SPIRE server, the SPIRE agent, the workload and a partner trust domain. The normal flow shows node attestation, registration, workload attestation by kernel credentials, issuance, delivery, rotation and federation. The attack flow shows a reused join token, a process with the wrong uid, a request without the security header, a cross-node issuance attempt and a foreign-domain entry, each refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch32-spire-flow .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch32-spire-flow .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch32-spire-flow .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch32-spire-flow .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch32-spire-flow .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["cat", "Catalogue", "registration"], ["srv", "SPIRE Server", "keys, entries"], ["agt", "SPIRE Agent", "node"], ["wl", "Workload", "ledger process"], ["fed", "Partner domain", "bundle endpoint"]], "modes": [[{"f": "agt", "t": "srv", "l": "node attestation: join token + agent CSR", "k": "1 Node attestation", "d": "The server accepts a single-use join token (default TTL 600 s) and issues the agent SVID spiffe://prod.enterprise-one.example/spire/agent/join_token/<token>. On EKS the k8s_psat attestor plays this role."}, {"f": "cat", "t": "srv", "l": "create entry: .../ns/payments/sa/ledger", "k": "2 Registration", "d": "The catalogue pipeline creates the entry: SPIFFE ID, parent = this agent, selectors (here unix:uid; on Kubernetes namespace, service account, image), TTLs, federates_with."}, {"f": "srv", "t": "agt", "l": "authorized entries for this agent", "k": "3 Synchronisation", "d": "The agent receives only the entries whose parent it is. This set is the node's blast radius."}, {"f": "wl", "t": "agt", "l": "FetchX509SVID on the Unix socket + workload.spiffe.io: true", "k": "4 Ask without a secret", "d": "The workload presents no credential. The mandatory header blocks requests that did not come from a SPIFFE client."}, {"f": "agt", "t": "agt", "l": "SO_PEERCRED: pid, uid, gid; /proc/pid/exe", "k": "5 Workload attestation", "warn": true, "d": "Attack point: the kernel, not the caller, says who is calling. Selectors are matched against the entries. A selector shared by many workloads would give all of them this identity."}, {"f": "agt", "t": "srv", "l": "CSR for a new key; sign for entry", "k": "6 Issuance", "d": "The server checks the agent is the entry's parent (the check behind CVE-2021-27098) and signs with the entry's SPIFFE ID, ignoring names in the CSR."}, {"f": "agt", "t": "wl", "l": "X.509-SVID + key + trust bundle", "k": "7 Delivery", "d": "One URI SAN, cA false, digitalSignature; default TTL one hour. py-spiffe validates it in Lab 21."}, {"f": "agt", "t": "wl", "l": "rotation at half TTL, new key", "k": "8 Rotation", "d": "SPIRE's default rotates at half of the lifetime; the stream delivers the new SVID without a restart."}, {"f": "fed", "t": "srv", "l": "bundle (https_spiffe), refresh hint", "k": "9 Federation", "d": "The partner bundle is stored under its own trust domain name and delivered only to entries that federate with it. Bundles are never merged."}], [{"f": "agt", "t": "srv", "l": "reuse a join token", "k": "A1 Replayed bootstrap", "warn": true, "d": "Join tokens are single use and expire: refused."}, {"f": "wl", "t": "agt", "l": "process as uid 65534 asks", "k": "A2 Wrong workload", "warn": true, "d": "The kernel reports a uid that matches no entry: PermissionDenied, no identity issued."}, {"f": "wl", "t": "agt", "l": "request without the header (SSRF)", "k": "A3 Forged request", "warn": true, "d": "InvalidArgument: requests without workload.spiffe.io: true are rejected and should not be retried."}, {"f": "agt", "t": "srv", "l": "other agent asks for the ledger entry", "k": "A4 Cross-node issuance", "warn": true, "d": "The server refuses: the agent is not the entry's parent. In SPIRE before the 2021 fixes, crafted legacy Node API requests could bypass this check."}, {"f": "cat", "t": "srv", "l": "entry for spiffe://partner.example/...", "k": "A5 Foreign name", "warn": true, "d": "A server may only issue identities in its own trust domain: refused."}]], "play": "Play the flow"};
+    var root = document.getElementById("fig-ch32-spire-flow"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 32.2 — Node attestation, registration, workload attestation, SVID issuance, rotation and federation in Lab 21, and four attacks. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal flow</th>
+<th>Attack and outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Agent presents a single-use join token; server issues the agent SVID <code>.../spire/agent/join_token/&lt;token&gt;</code></td>
+<td>Token reused or older than 600 s → refused</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Catalogue pipeline creates the ledger entry: parent = this agent, selector <code>unix:uid:&lt;uid&gt;</code></td>
+<td>Entry for another trust domain → refused</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ledger process connects to the socket; agent reads SO_PEERCRED: uid, gid, executable</td>
+<td>Process running as another uid → no identity</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Request carries <code>workload.spiffe.io: true</code></td>
+<td>Missing header → InvalidArgument</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Agent generates a key, server signs the SVID with the entry's SPIFFE ID; py-spiffe validates it</td>
+<td>Another agent asks for this entry → not authorized (CVE-2021-27098 class)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>After half the TTL the agent rotates with a new key</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Federating entries receive the partner bundle</td>
+<td>Non-federating entries receive none</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3252-a-pod-on-eks">32.5.2 A pod on EKS</h3>
+<p>On <code>prod-a</code>, the SPIRE agent DaemonSet attests with <code>k8s_psat</code> to the nested server. The ledger pod's container connects to the agent socket mounted into the pod (Enterprise One uses the SPIFFE CSI driver, <code>spiffe/spiffe-csi</code>, so that pods never mount host paths directly); the agent asks the kubelet about the calling process's pod and obtains <code>k8s:ns:payments</code>, <code>k8s:sa:ledger</code> and the image digest; the entry <code>spiffe://prod.enterprise-one.example/ns/payments/sa/ledger</code> matches; the SVID is delivered to the Envoy sidecar over SDS and to the application through go-spiffe. Chapter 33 uses a JWT-SVID or the pod's projected token for AWS; Chapter 36 uses the X.509-SVID in the mesh.</p>
+<h3 id="3253-fs-05-extended-issuing-ledgers-identity-a-complete-walkthrough">32.5.3 FS-05 extended — issuing <code>ledger</code>'s identity: a complete walkthrough</h3>
+<p>Section 30.5.3 (FS-05) starts once workloads hold SVIDs. This walkthrough is the issuance side for <code>ledger</code> in cluster <code>prod-a</code>, from the catalogue record to a rotated SVID in Envoy.</p>
+<ol>
+<li><strong>Registration (catalogue pipeline → root SPIRE server, LF-06).</strong> When the <code>ledger</code> catalogue record is approved, the pipeline — the only identity allowed to call the server's registration API — creates an entry: SPIFFE ID <code>spiffe://prod.enterprise-one.example/ns/payments/sa/ledger</code>, parent = the node set of <code>prod-a</code> agents, selectors <code>k8s:ns:payments</code>, <code>k8s:sa:ledger</code> and the image digest, X.509 TTL one hour. The entry linter in CI has rejected namespace-only selectors. The server's audit log records who created the entry and from which catalogue revision.</li>
+<li><strong>Server chain (C-25 → C-22).</strong> The root SPIRE server pair holds an intermediate certified by the services issuing CA, with its key in AWS KMS; the nested server for <code>prod-a</code> holds an intermediate certified by the root servers (Section 31.5.3). The bundle's X.509 anchor is the Enterprise One root.</li>
+<li><strong>Node attestation.</strong> The agent DaemonSet pod on a new <code>prod-a</code> node presents its projected service account token to the nested server (<code>k8s_psat</code>); the server validates it against the cluster and issues an agent SVID. The agent receives only the entries whose parent includes it.</li>
+<li><strong>Socket delivery.</strong> The <code>ledger</code> pod is scheduled; the SPIFFE CSI driver mounts the agent's Workload API socket into the pod, so that no container mounts a host path.</li>
+<li><strong>Workload attestation.</strong> Envoy in the pod opens the socket with the <code>workload.spiffe.io: true</code> header; the agent reads the caller's process from the kernel and asks the kubelet for the pod, obtaining the namespace, service account and image digest selectors. All selectors of the <code>ledger</code> entry match; a process in another pod on the same node would match a different entry or none.</li>
+<li><strong>Issuance.</strong> The agent generates a key, sends a CSR to the nested server, which checks that this agent is entitled to the entry (the check behind Section 32.10.3) and signs a one-hour X.509-SVID. The agent delivers the SVID, its chain and the bundle to Envoy over SDS; the application process can fetch a JWT-SVID for a named audience when it must cross an L7 proxy.</li>
+<li><strong>Use.</strong> Envoy presents the SVID in mutual TLS to <code>payments-api</code> and validates peers against the bundle; the call continues as steps 5–8 of Section 30.5.3.</li>
+<li><strong>Rotation and records.</strong> At half the lifetime the agent rotates with a new key and pushes it over SDS without restarting Envoy. Issuance metrics per SPIFFE ID and per agent go to C-38; C-29 alerts on SVIDs issued for an ID whose entry names a different parent, on rotation failures and on registration changes not made by the pipeline.</li>
+</ol>
+<p><strong>Failure branch — root on one node.</strong> An attacker escapes a container and gains root on a <code>prod-a</code> node. Because the Workload API trusts the kernel, the attacker can impersonate any process on that node and obtain <em>every</em> identity the node's agent is authorized for — <code>ledger</code> included, if a <code>ledger</code> replica can run there — but nothing else: entries parented to other nodes, other clusters or the non-production domain are out of reach (Section 32.3.2). Detection: SVIDs for an ID fetched by an unexpected process, or used from a pod that the catalogue does not list. Recovery: cordon the node, evict its agent so that it cannot renew, and remember that the SVIDs already issued remain valid until they expire — one hour by default — while mesh deny policies close the gap. Prevention narrows the blast radius ahead of time: high-value workloads run on dedicated node pools, so few entries are parented to any one node.</p>
+<h2 id="326-failure-modes">32.6 Failure modes</h2>
+<h3 id="3261-operational-failure-modes">32.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server unavailable</td>
+<td>Outage, datastore failure</td>
+<td>No new SVIDs; workloads fail when current SVIDs expire</td>
+<td>HA servers; agents cache SVIDs; TTL longer than recovery objective</td>
+</tr>
+<tr>
+<td>Agent unavailable</td>
+<td>Crash, node pressure</td>
+<td>Workloads on the node cannot rotate</td>
+<td>DaemonSet restart; alerts on rotation failures</td>
+</tr>
+<tr>
+<td>Bundle propagation lag</td>
+<td>CA rotation or federation update</td>
+<td>Peers reject new SVIDs</td>
+<td>Publish keys several refresh intervals before use</td>
+</tr>
+<tr>
+<td>Upstream CA expiry</td>
+<td>Intermediate not renewed</td>
+<td>Server cannot mint new CA</td>
+<td>Monitor upstream chain; automate renewal</td>
+</tr>
+<tr>
+<td>Over-broad entries</td>
+<td>Selectors shared by many workloads</td>
+<td>Identities issued to the wrong workload</td>
+<td>Entry linting in the pipeline; required selector sets</td>
+</tr>
+<tr>
+<td>Datastore growth</td>
+<td>Stale attested nodes and entries</td>
+<td>Slow server, wrong entitlements</td>
+<td>Pruning; entry lifecycle tied to the catalogue</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 32.3 — Operational failure modes of SPIRE.</em></p>
+<h3 id="3262-common-mistakes">32.6.2 Common mistakes</h3>
+<ul>
+<li>Registering entries with only a namespace selector, so every pod in it obtains the identity.</li>
+<li>Exposing the Workload API socket to all containers by mounting host paths.</li>
+<li>Using join tokens in production pipelines and storing them like passwords.</li>
+<li>Merging bundles of different trust domains into one trust store.</li>
+<li>Making non-production and production one trust domain "to keep it simple".</li>
+<li>Using JWT-SVIDs with trust-domain-wide audiences.</li>
+</ul>
+<h2 id="327-trade-offs">32.7 Trade-offs</h2>
+<h3 id="3271-decisions">32.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust domains (ADR-003)</td>
+<td>One per environment with nested servers · one per cluster with federation</td>
+<td>One production domain with nested servers (Enterprise One) for uniform policy; per-cluster domains where clusters belong to different organisations</td>
+<td>Nesting operations vs federation operations and per-domain policy</td>
+</tr>
+<tr>
+<td>Upstream authority</td>
+<td>Self-signed SPIRE CA · enterprise issuing CA (aws_pca, vault, disk)</td>
+<td>Enterprise issuing CA with key in KMS/HSM (AP-09)</td>
+<td>CA availability dependency</td>
+</tr>
+<tr>
+<td>Node attestation on EKS</td>
+<td>k8s_psat · aws_iid</td>
+<td>k8s_psat (binds to cluster identity)</td>
+<td>Requires API server reachability</td>
+</tr>
+<tr>
+<td>Workload API delivery</td>
+<td>Host path mount · SPIFFE CSI driver</td>
+<td>CSI driver</td>
+<td>Additional component</td>
+</tr>
+<tr>
+<td>SVID lifetime</td>
+<td>Minutes · 1 hour (default) · longer with availability target</td>
+<td>One hour; longer only for workloads that cannot rotate often</td>
+<td>Renewal load vs exposure</td>
+</tr>
+<tr>
+<td>Identity source for the mesh</td>
+<td>SPIRE · Istio CA</td>
+<td>SPIRE (one namespace with non-mesh workloads)</td>
+<td>Integration effort (Chapter 36)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 32.4 — SPIFFE/SPIRE design decisions.</em></p>
+<p><strong>Decision recorded (ADR-003, accepted in this chapter):</strong> one production trust domain, <code>prod.enterprise-one.example</code>, with a root SPIRE server pair in the platform cluster chained to the services issuing CA, nested servers in <code>prod-a</code> and <code>prod-b</code>, <code>k8s_psat</code> for EKS nodes and <code>tpm_devid</code> for on-premises hosts; <code>nonprod.enterprise-one.example</code> separate and never federated into production; partner trust domains federated one-way with <code>https_spiffe</code> and explicit authorization (Chapter 30).</p>
+<h3 id="3272-comparison-with-alternatives">32.7.2 Comparison with alternatives</h3>
+<p>Kubernetes service account tokens are a workload identity but scoped to one cluster's issuer and not usable as TLS certificates. Mesh CAs (Istio's built-in CA) issue SPIFFE-format identities but only to meshed workloads. Cloud-provider identities (Chapter 33) authenticate to that provider's APIs, not to each other. SPIRE spans them at the cost of running a critical identity service; for a single-cluster, mesh-only estate, the mesh CA can be sufficient.</p>
+<h3 id="3273-when-not-to-use-it">32.7.3 When not to use it</h3>
+<ul>
+<li><strong>A single cluster with a service mesh and nothing outside it.</strong> Istio's built-in CA already issues SPIFFE-format identities to meshed workloads; running SPIRE adds a critical service with no new capability. Adopt SPIRE when non-mesh workloads, several clusters, on-premises hosts or federation need one identity namespace (Section 32.7.2).</li>
+<li><strong>Only to call a cloud provider's APIs.</strong> If a workload's only need is AWS, Azure or Google Cloud access, the platform's own workload identity (Chapter 33) is simpler and is what the provider's policies evaluate; JWT-SVID federation into a cloud is worth it when the same workloads also need cross-platform identity.</li>
+<li><strong>Nodes you do not control.</strong> Workload attestation trusts the kernel and the orchestrator of the node. On shared nodes administered by another party, or serverless platforms where you cannot run an agent, SPIRE's attestation proves little; use the platform's identity or a per-tenant node pool.</li>
+<li><strong>JWT-SVIDs as general-purpose API tokens.</strong> A JWT-SVID names a workload and nothing else — no user, scope or transaction — and is a bearer token. For calls that need delegated user context or cross into another organisation, use transaction tokens inside the domain or OAuth token exchange at the boundary (Chapters 30 and 15).</li>
+<li><strong>One trust domain across organisations or across production and non-production.</strong> A trust domain's issuer can mint any identity in it; spanning organisations or environments puts all of them in one blast radius. Use separate domains and one-way federation with explicit authorization of foreign IDs.</li>
+<li><strong>Join tokens as a production bootstrap.</strong> A join token is a bearer secret, which is exactly what SPIRE exists to avoid; use platform node attestors (<code>k8s_psat</code>, <code>aws_iid</code>, <code>tpm_devid</code>) and keep join tokens for labs and break-glass.</li>
+</ul>
+<h2 id="328-production-reality">32.8 Production reality</h2>
+<h3 id="3281-architecture-at-enterprise-one">32.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Servers:</strong> root pair in the platform cluster with a PostgreSQL datastore and <code>aws_kms</code> key manager; upstream authority = services issuing CA; nested servers per production cluster; registration API restricted to the catalogue pipeline's identity.</li>
+<li><strong>Agents:</strong> DaemonSets with <code>k8s_psat</code>; on-premises agents with <code>tpm_devid</code>; SPIFFE CSI driver for pods.</li>
+<li><strong>Entries:</strong> generated from the service catalogue with namespace, service account and image digest selectors; linted in CI; deleted with the catalogue entry (LF-06).</li>
+<li><strong>Consumers:</strong> Istio via SDS (Chapter 36), go-spiffe and java-spiffe for non-mesh services, AWS via EKS Pod Identity (Chapter 33).</li>
+</ul>
+<h3 id="3282-operations-monitoring-and-performance">32.8.2 Operations, monitoring and performance</h3>
+<p>Monitor SVID issuance rate and latency, rotation failures per agent, attested agents versus nodes, entries per agent (blast radius), bundle sequence numbers across clusters, upstream chain expiry, and datastore health. Agents cache SVIDs and bundles, so a short server outage is invisible to workloads; an outage longer than half the SVID TTL starts to fail rotations. SVID signing is cheap (one ECDSA signature); the scaling limits are datastore queries and agent synchronisation, which nesting distributes.</p>
+<h2 id="329-security">32.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Server signing keys and upstream CA; registration entries; agent SVIDs; Workload API sockets; bundles</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker with code execution in a pod; attacker with root on a node; insider with registration API access; compromised partner trust domain</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Workload API socket; server API; node attestation; bundle endpoints</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 (trust domain), TB-9 (key custody), node ↔ server, workload ↔ agent</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Rogue registration entry grants an identity (Elevation of privilege); node compromise obtains the node's identities (Spoofing); agent requests SVIDs for entries it does not parent (Elevation — Section 32.10.3); SSRF to the Workload API (Spoofing — blocked by the header); federation bundle substitution (Spoofing)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Restricted registration API; selector linting; minimal entries per node; mandatory header; <code>https_spiffe</code> federation; key manager in KMS/HSM; patching</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Registration change audit; issuance anomalies per SPIFFE ID; SVIDs used from unexpected nodes (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Delete entries; evict agents; rotate the CA and push bundles; terminate federation (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 32.5 — SPIFFE/SPIRE threat model.</em></p>
+<h2 id="3210-practice">32.10 Practice</h2>
+<h3 id="32101-practical-implementation-lab-21">32.10.1 Practical implementation: Lab 21</h3>
+<p>Lab 21 (<code>labs/lab-21-spire/</code>) is a labelled teaching model of SPIRE: a server with join-token node attestation, registration entries, X.509-SVID and JWT-SVID signing and SPIFFE bundles; an agent serving the Workload API on a Unix domain socket and attesting callers with <code>SO_PEERCRED</code> and <code>/proc</code>. 11 tests cover single-use and expiring join tokens, SVIDs validated with py-spiffe 0.4.0, denial for another uid (a real second process), the mandatory header, JWT-SVID audiences, the parent check behind CVE-2021-27098, trust-domain-scoped entries, rotation with new keys, rejection of an SVID with two URI SANs by py-spiffe, bundle format and federation. The lab is a teaching model of SPIRE: JSON lines instead of gRPC, one process, and join-token attestation only. Run <code>make tools</code> and <code>make test</code>.</p>
+<h3 id="32102-exercises">32.10.2 Exercises</h3>
+<ol>
+<li>Add a <code>k8s</code>-style attestor to Lab 21 that reads selectors from a file standing in for the kubelet, and show why namespace-only entries are over-broad.</li>
+<li>Implement a bundle endpoint over HTTPS for Lab 21's server and make the partner server poll it, honouring <code>spiffe_refresh_hint</code> and the sequence number.</li>
+<li>Implement CA rotation in Lab 21: publish the next CA in the bundle, wait one refresh interval, switch issuance, and test that peers accept SVIDs throughout.</li>
+<li>Write an entry linter: reject entries without a service-account selector, entries whose parent is a whole cluster for privileged IDs, and entries naming another trust domain.</li>
+<li>Run the same scenarios against real SPIRE 1.15 or 1.16 with the <code>join_token</code> node attestor and <code>unix</code> workload attestor, and compare behaviours.</li>
+</ol>
+<h3 id="32103-investigation">32.10.3 Investigation</h3>
+<p>SPIRE security advisory GHSA-h746-rm5q-8mgq (CVE-2021-27098, published 21 May 2021, CVSS 8.1) reported that specially crafted requests to the <code>FetchX509SVID</code> RPC of the SPIRE server's legacy Node API could result in the issuance of an X.509 certificate with a URI SAN for a SPIFFE ID the agent was not authorized to distribute. Exploitation required a valid agent certificate authorized for at least one SPIFFE ID, and the requested ID had to be in the same trust domain; no workaround existed, and fixes shipped in 0.8.5, 0.9.4, 0.10.2, 0.11.3 and 0.12.1. Analyse: which authorization check failed (compare Lab 21's <code>sign_x509_svid</code>); why a compromised node with a legitimate agent was the necessary starting point; what the blast radius was relative to Section 32.3.2's model; why the identity namespace check ("same trust domain") was still enforced; and which monitoring (SVIDs issued for IDs whose entries name a different parent) would have detected exploitation.</p>
+<h3 id="32104-architecture-challenge">32.10.4 Architecture challenge</h3>
+<p>Enterprise One's acquired bank (Chapter 30's challenge) runs its own SPIRE deployment. Decide between federating <code>acquired-bank.example</code> with Enterprise One's production domain and migrating its workloads into <code>prod.enterprise-one.example</code>. Cover: naming collisions, registration-entry migration, a period in which workloads hold SVIDs in both domains, mesh trust-domain aliases (Chapter 36), AWS role mappings (Chapter 33), and how to terminate the old domain safely.</p>
+<h3 id="32105-review-questions">32.10.5 Review questions</h3>
+<ol>
+<li>What are the syntax rules for a SPIFFE ID's trust domain and path?</li>
+<li>Why must an X.509-SVID carry exactly one URI SAN?</li>
+<li>Why does the Workload API not authenticate its callers, and what replaces authentication?</li>
+<li>What is the purpose of the <code>workload.spiffe.io</code> header?</li>
+<li>What do node attestation and workload attestation each establish?</li>
+<li>Why must federation configuration name the trust domain, endpoint URL and profile explicitly?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>SPIFFE defines a portable workload identity; SPIRE issues it by node and workload attestation, without bootstrap secrets.</li>
+<li>A registration entry is an authorization policy; selectors must be specific to the workload.</li>
+<li>The Workload API trusts the kernel and orchestrator, so each node's entries are its blast radius.</li>
+<li>Bundles carry the trust; distribute new keys before use and never merge domains.</li>
+<li>Short SVID lifetimes replace revocation; design availability around them.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>SPIFFE community, <em>Solving the Bottom Turtle</em> — the design rationale for SPIFFE and SPIRE.</li>
+<li>SPIFFE standards repository — SPIFFE ID, X509-SVID, JWT-SVID, Workload API, Workload Endpoint, Trust Domain and Bundle, Federation.</li>
+<li>SPIRE documentation — server and agent configuration references and plugin lists.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>SPIFFE, <em>SPIFFE ID</em>, <em>X509-SVID</em>, <em>JWT-SVID</em>, <em>SPIFFE Workload API</em>, <em>SPIFFE Workload Endpoint</em>, <em>SPIFFE Federation</em> specifications, accessed 2026-11-23 [SPIFFE-STD], [SPIFFE-ID].</li>
+<li>SPIRE, <em>Configuring SPIRE Server</em> and <em>Configuring SPIRE Agent</em>, documentation accessed 2026-11-23 [SPIRE-DOCS].</li>
+<li>SPIRE security advisory GHSA-h746-rm5q-8mgq (CVE-2021-27098), 21 May 2021 [SPIRE-GHSA-2021-27098].</li>
+<li>CNCF, <em>SPIFFE and SPIRE Projects Graduate</em>, 20 September 2022 [CNCF-SPIFFE-GRAD].</li>
+<li>IETF, <em>Workload Identifier</em>, draft-ietf-wimse-identifier-04, Internet-Draft (WG), 23 October 2026, work in progress [I-D.wimse-identifier].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch31a.html">← Chapter 31A</a><a href="ch33.html">Chapter 33 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#321-why">32.1 Why</a><a href="#322-foundations">32.2 Foundations</a><a href="#323-mental-models">32.3 Mental models</a><a href="#324-mechanics">32.4 Mechanics</a><a href="#325-end-to-end-flows">32.5 End-to-end flows</a><a href="#326-failure-modes">32.6 Failure modes</a><a href="#327-trade-offs">32.7 Trade-offs</a><a href="#328-production-reality">32.8 Production reality</a><a href="#329-security">32.9 Security</a><a href="#3210-practice">32.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

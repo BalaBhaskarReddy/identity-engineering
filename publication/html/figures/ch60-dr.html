@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch60-dr" aria-labelledby="fig-ch60-dr-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60.2</div><div class="ifig-title" id="fig-ch60-dr-t">Customer IdP (C-03) designs against five failures (Lab 45)</div></div>
+    <div class="controls"><span role="group" aria-label="Design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Five failure scenarios against three designs for the customer identity provider: active-passive with keys only in Region A, active-passive with a published key in each Region and asynchronous session replication, and active-active with replicated sessions and capacity for a storm. Outcomes follow Lab 45&#x27;s failover and capacity tests."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch60-dr .controls, #fig-ch60-dr .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch60-dr .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch60-dr .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch60-dr .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch60-dr .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch60-dr .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch60-dr .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch60-dr .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch60-dr .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Region A lost", "Signing key unavailable in B", "Session store not replicated", "Mass re-authentication storm", "Both Regions lost (provider-wide)"], "opts": [["Active-passive, keys in A", [["bad", "B cannot sign tokens"], ["bad", "Outage"], ["bad", "All users re-authenticate"], ["bad", "Undersized B"], ["bad", "Outage"]]], ["Active-passive, key per Region", [["part", "Minutes to fail over; in-flight sessions lost"], ["good", "B signs with b-key"], ["part", "RPO > 0"], ["part", "Sized for normal peak"], ["bad", "Outage; break-glass only"]]], ["Active-active, replicated", [["good", "Traffic shifts"], ["good", "Each Region signs"], ["good", "Sessions continue"], ["good", "Headroom for storm"], ["part", "Degraded: cached sessions only"]]]], "tags": {"bad": "outage", "part": "degraded", "good": "continues"}, "sum": ["continues", "degraded", "outage"]};
+    var root = document.getElementById("fig-ch60-dr"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch56-exposure" aria-labelledby="fig-ch56-exposure-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 56.2</div><div class="ifig-title" id="fig-ch56-exposure-t">How long a stolen signing key keeps working after rotation (Lab 45)</div></div>
+    <div class="controls"><span role="group" aria-label="Measured" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six relying-party behaviours after an emergency rotation, measured in Lab 45 on a simulated clock: 24-hour caches trust the stolen key for about a day; refetch on unknown kid learns new keys but does not forget old ones; a one-hour cache bounds the window; a key-revoked push closes it; pinned relying parties need a human, and some need two rotations."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch56-exposure .controls, #fig-ch56-exposure .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch56-exposure .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch56-exposure .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch56-exposure .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch56-exposure .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch56-exposure .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch56-exposure .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch56-exposure .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch56-exposure .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["24 h JWKS cache", "24 h cache + refetch on unknown kid", "1 h cache + refetch", "Key-revoked push", "Pinned (one re-pin)", "Pinned, keeps previous"], "opts": [["Exposure after rotation", [["bad", "About 23 h"], ["bad", "About 23 h: refetch adds, never removes"], ["part", "Under 1 h"], ["good", "None"], ["part", "Until an administrator re-pins"], ["bad", "Until the second rotation"]]]], "tags": {"bad": "long window", "part": "bounded", "good": "closed"}, "sum": ["closed", "bounded", "long window"]};
+    var root = document.getElementById("fig-ch56-exposure"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

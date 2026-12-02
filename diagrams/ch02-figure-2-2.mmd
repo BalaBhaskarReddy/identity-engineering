@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph CSPZ["Credential service provider"]
+        PROOF["Identity proofing<br/>applicant becomes subscriber"]
+        ACCT["Subscriber account<br/>attributes and bound authenticators"]
+        VER["Verifier<br/>checks authenticators"]
+    end
+    IDP["Identity provider<br/>issues assertions"]
+    RP["Relying party<br/>creates session, authorizes, enforces"]
+    APPL["Applicant"] -- "evidence" --> PROOF
+    PROOF -- "enroll and bind authenticators" --> ACCT
+    CLM["Claimant"] -- "authenticators" --> VER
+    VER -- "validate binding" --> ACCT
+    VER -- "authentication event" --> IDP
+    IDP -- "assertion: subject, attributes, authentication context" --> RP

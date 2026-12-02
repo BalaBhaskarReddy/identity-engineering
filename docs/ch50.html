@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 50 — Verifiable Credentials and Digital Identity Wallets — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html" aria-current="page"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IX · Decentralized and Emerging Identity</div><h1>Chapter 50 — Verifiable Credentials and Digital Identity Wallets</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>A verifiable credential is a signed statement about a subject, issued by one party, held by the subject in a wallet, and presented to anyone who needs it — a government's statement that a person exists and is over 18, a bank's statement that an account belongs to her, an accountant's statement of a firm's turnover. The verifier checks the issuer's signature and the holder's possession of a key, and learns only the claims the holder chooses to disclose. The issuer need not be online, need not know the verifier, and — done well — cannot tell when or where its credential was used.</p>
+<p>The model is old (it is what a passport is); the standards and the wallets are new. The W3C Verifiable Credentials Data Model 2.0 became a Recommendation in May 2025; OpenID for Verifiable Credential Issuance (OpenID4VCI) and OpenID for Verifiable Presentations (OpenID4VP) became OpenID Final specifications in 2025; SD-JWT is RFC 9901; and the European Digital Identity Wallet must be offered by every EU Member State from the end of 2026. This chapter explains the roles, the data models (W3C VC, SD-JWT VC, ISO mdoc), issuance and presentation protocols, selective disclosure, wallets and their attestation, revocation and status lists, the credential lifecycle and the privacy properties — and repeats Chapter 49's correction: wallets do not eliminate trust. Lab 32 issues, presents and verifies SD-JWT VCs with the IETF reference library and a token status list. The investigation analyses the forged EU Digital COVID Certificates of 2021, validly signed credentials that showed what revocation design is for.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the issuer–holder–verifier model and the trust each role must establish.</li>
+<li>Compare the W3C VC Data Model 2.0, SD-JWT VC and ISO mdoc formats.</li>
+<li>Walk through OpenID4VCI issuance and OpenID4VP presentation with DCQL.</li>
+<li>Explain selective disclosure in SD-JWT and its limits.</li>
+<li>Design revocation with token status lists or bitstring status lists.</li>
+<li>Place wallets, wallet attestation, HAIP and the EUDI Wallet ecosystem in Enterprise One's onboarding.</li>
+</ol>
+<h2 id="501-why">50.1 Why</h2>
+<h3 id="5011-historical-background">50.1.1 Historical background</h3>
+<p>Before wallets, a relying party that needed attested facts had three options, each with a limit. <strong>Documents</strong> — passports, utility bills, payslips — are presented as images and judged by people or machines; they can be forged, and generative AI makes judging them an arms race (Chapter 11). <strong>Data brokers and verification APIs</strong> check claims against a provider's database in real time; the provider sees every check and becomes a surveillance point. <strong>Federation</strong> (Chapter 17) lets an identity provider assert claims to a relying party during sign-in; the IdP must be online, learns which relying party the user visits, and each relying party must be federated with it.</p>
+<p>Verifiable credentials take the passport's properties into the digital world: the issuer signs once, the holder keeps the credential, the verifier checks the signature offline from the issuer. Early efforts (W3C VC Data Model 1.0 in 2019, many ledger-based ecosystems) proved the concept but fragmented on formats and protocols. The current generation converged: the <strong>VC 2.0 family</strong> — Data Model 2.0, Data Integrity 1.0 with EdDSA and ECDSA cryptosuites, Securing VCs using JOSE and COSE, Controlled Identifiers 1.0 and Bitstring Status List 1.0 — became W3C Recommendations on 15 May 2025; <strong>SD-JWT</strong> became RFC 9901 in November 2025; <strong>OpenID4VP 1.0</strong> became Final on 9 July 2025 and <strong>OpenID4VCI 1.0</strong> on 16 September 2025; the <strong>HAIP 1.0</strong> profile tying them together for high assurance became Final on 24 December 2025. Regulation supplied adoption: eIDAS 2.0 (Regulation (EU) 2024/1183) requires each Member State to provide an EU Digital Identity Wallet by the end of 2026, and relying parties required to use strong user authentication, including banks, must accept it on request from December 2027.</p>
+<h3 id="5012-problems-being-solved">50.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Forgeable evidence</strong>: images of documents judged by fallible checks.</li>
+<li><strong>Phone-home verification</strong>: issuers or brokers learning every use of a person's data.</li>
+<li><strong>Over-disclosure</strong>: a whole document shown to prove one fact.</li>
+<li><strong>Re-proofing everywhere</strong>: every relying party repeating the same identity checks.</li>
+<li><strong>Unverifiable organisation claims</strong>: accreditation, licences and attestations shared as PDFs.</li>
+</ul>
+<h2 id="502-foundations">50.2 Foundations</h2>
+<h3 id="5021-where-this-sits">50.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch50-where" aria-labelledby="fig-ch50-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 50.0</div><div class="ifig-title" id="fig-ch50-where-t">Where verifiable credentials and wallets sit in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where verifiable credentials and wallets sit in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Customer (P-CUST); Customer IdP / OP (C-03); HSM / KMS (C-26); Customer apps (RP · client); External issuers (PID · mDL); Customer wallet (holder); VC issuer / verifier (C-36); Trust lists (governance)."><defs><marker id="ch50-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch50-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g hl" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch50-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch50-where-a)"/></g><g class="gf-e solid" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch50-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch50-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch50-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch50-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch50-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch50-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch50-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch50-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch50-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid hl" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch50-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch50-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch50-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch50-where-a)"/></g><g class="gf-e dotted hl" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch50-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid hl" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch50-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid hl" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch50-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted hl" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch50-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid hl" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch50-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal hl" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext hl" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext hl" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce hl" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext hl" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Customer</td><td>P-CUST</td><td>Signs in at the customer IdP (AF-04).</td><td>→ C-03 (sign in)</td></tr><tr><td>Customer IdP / OP</td><td>C-03</td><td>OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6).</td><td>← P-CUST; ← C-06; → CAPPS (tokens); ← C-26; ← C-36</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Holds the customer IdP&#x27;s signing keys (TB-9).</td><td>→ C-03 (database encryption keys)</td></tr><tr><td>Customer apps</td><td>CAPPS</td><td>Customer-facing clients and their APIs.</td><td>← C-03</td></tr><tr><td>External issuers</td><td>EXTISS</td><td>Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists.</td><td>→ WALLET (issue)</td></tr><tr><td>Customer wallet</td><td>WALLET</td><td>The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP). In this chapter: Holds credentials and the hardware-bound holder key; shows the verifier and requested claims; presents only what is asked.</td><td>← EXTISS; → C-36 (present (OpenID4VP))</td></tr><tr><td>VC issuer / verifier</td><td>C-36</td><td>Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI). In this chapter: Verifier (OpenID4VP per HAIP: DCQL, signed requests, key binding, status) and issuer (OpenID4VCI, batch SD-JWT VCs signed with KMS keys) - Lab 32.</td><td>← WALLET; ← TLIST; → C-03 (verified claims)</td></tr><tr><td>Trust lists</td><td>TLIST</td><td>Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs. In this chapter: EU trusted lists for PID providers, IACA lists for mDLs, Enterprise One lists for other issuers.</td><td>→ C-36 (issuer keys)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch50-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9)."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP). In this chapter: Holds credentials and the hardware-bound holder key; shows the verifier and requested claims; presents only what is asked."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI). In this chapter: Verifier (OpenID4VP per HAIP: DCQL, signed requests, key binding, status) and issuer (OpenID4VCI, batch SD-JWT VCs signed with KMS keys) - Lab 32."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs. In this chapter: EU trusted lists for PID providers, IACA lists for mDLs, Enterprise One lists for other issuers."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch50-where-a", "markerHl": "ch50-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 50.0 — Where verifiable credentials and wallets sit in the federation trust architecture (CD-4).</em></p>
+<p>In canonical diagram CD-4, the wallet branch sits beside federation. External issuers — national PID providers, driving-licence authorities, banks — issue credentials into the customer's wallet with OpenID4VCI. At onboarding (AF-18) the customer app hands the customer to Enterprise One's verifier C-36, which sends an OpenID4VP request; the wallet presents selected claims of an SD-JWT VC or mdoc, and C-36 verifies the issuer against <strong>trust lists</strong> (EU trusted lists for PID providers, IACA certificates for mDLs, Enterprise One's own lists for other issuers), the holder binding, the requested claims and the status. Verified claims flow to the customer IdP C-03 to create the account and its credentials in the customer identity store C-04 (Chapters 6, 11, 16), with the risk engine C-05 taking the credential's assurance as a signal. Enterprise One also issues its own account-holder credential from C-36, signing with keys in HSM/KMS C-26 (Chapter 35). All inside the customer plane TB-2C; logs go to C-38 and C-29.</p>
+<h3 id="5022-before-you-read">50.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 49</strong> — DIDs and the trust triangle.</li>
+<li><strong>Chapter 11</strong> — identity proofing; wallets as SUPERIOR evidence.</li>
+<li><strong>Chapters 12A, 14</strong> — JOSE; PAR, PKCE, DPoP.</li>
+</ul>
+<h3 id="5023-key-terms">50.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verifiable credential (VC)</td>
+<td>A tamper-evident set of claims about a subject, issued and signed by an issuer.</td>
+</tr>
+<tr>
+<td>Verifiable presentation</td>
+<td>Data derived from one or more credentials, shared by the holder with a verifier, usually bound to the request.</td>
+</tr>
+<tr>
+<td>Issuer / holder / verifier</td>
+<td>The roles that sign, keep and check credentials.</td>
+</tr>
+<tr>
+<td>SD-JWT</td>
+<td>A JWT with salted, hashed claims that the holder can disclose selectively (RFC 9901).</td>
+</tr>
+<tr>
+<td>SD-JWT VC</td>
+<td>A credential format on SD-JWT with <code>vct</code> type and <code>dc+sd-jwt</code> media type (IETF draft).</td>
+</tr>
+<tr>
+<td>mdoc / mDL</td>
+<td>The ISO/IEC 18013-5 data model and the mobile driving licence built on it.</td>
+</tr>
+<tr>
+<td>Key binding (KB-JWT)</td>
+<td>Proof by the holder of possession of the key named in the credential's <code>cnf</code>, bound to a nonce and audience.</td>
+</tr>
+<tr>
+<td>DCQL</td>
+<td>Digital Credentials Query Language, the query syntax of OpenID4VP 1.0.</td>
+</tr>
+<tr>
+<td>Status list</td>
+<td>A compressed bit array, published and signed by the issuer, indicating revocation or suspension per credential index.</td>
+</tr>
+<tr>
+<td>PID</td>
+<td>Person identification data, the core identity credential of the EUDI Wallet.</td>
+</tr>
+<tr>
+<td>Wallet attestation</td>
+<td>A statement by the wallet provider about the wallet instance, used to authenticate the wallet to issuers.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 50.1 — Verifiable credential terms.</em></p>
+<h2 id="503-mental-models">50.3 Mental models</h2>
+<h3 id="5031-issuer-holder-verifier-the-triangle-of-trust">50.3.1 Issuer, holder, verifier: the triangle of trust</h3>
+<p>The verifier trusts the issuer to have checked the facts and to protect its signing key; the issuer trusts the wallet to protect the holder key; the holder trusts the wallet to show what is requested and to ask before disclosing. Every edge needs governance.</p>
+<p><strong>Rule:</strong> a verifier accepts an issuer because a governed trust list says so, not because a signature verifies.</p>
+<h3 id="5032-selective-disclosure-hides-values-not-the-credential">50.3.2 Selective disclosure hides values, not the credential</h3>
+<p>SD-JWT lets the holder reveal some claims and keep others hidden; the issuer's signature and the always-visible claims are the same every time the credential is shown, so two verifiers comparing notes can link the presentations.</p>
+<p><strong>Rule:</strong> disclose the minimum, and use batch-issued, single-use credentials where linkability matters (Chapter 51).</p>
+<h3 id="5033-possession-is-proven-per-request">50.3.3 Possession is proven per request</h3>
+<p>A credential copied from a backup is worthless if the verifier requires a key-binding proof over its nonce and its identifier, made with a key that never leaves the wallet's secure hardware.</p>
+<p><strong>Rule:</strong> require holder binding with a fresh nonce and the verifier's own identifier as audience.</p>
+<h3 id="5034-revocation-must-be-private-and-possible">50.3.4 Revocation must be private and possible</h3>
+<p>If verifiers ask the issuer about each credential, the issuer learns every use; if nothing can be asked, nothing can be revoked. Status lists answer for thousands of credentials at once.</p>
+<p><strong>Rule:</strong> publish status in lists large enough to hide the credential being checked; assign indices unpredictably.</p>
+<h2 id="504-mechanics">50.4 Mechanics</h2>
+<h3 id="5041-the-verifiable-credentials-data-model">50.4.1 The Verifiable Credentials Data Model</h3>
+<p>The W3C VC Data Model 2.0 defines a JSON-LD data model: <code>@context</code>, <code>type</code> (including <code>VerifiableCredential</code>), <code>issuer</code>, <code>validFrom</code>/<code>validUntil</code>, <code>credentialSubject</code>, optional <code>credentialStatus</code> and <code>credentialSchema</code>, secured either with embedded proofs (Data Integrity with EdDSA or ECDSA cryptosuites) or as an enveloping JOSE or COSE object. Selective disclosure in this model uses cryptosuites designed for it (ECDSA-SD, or BBS, which Chapter 51 covers). Many European and enterprise deployments instead use <strong>SD-JWT VC</strong> or <strong>ISO mdoc</strong>, which are profiled by HAIP; Enterprise One's verifier supports SD-JWT VC and mdoc, and W3C VCs from partners that require them.</p>
+<h3 id="5042-issuer">50.4.2 Issuer</h3>
+<p>The issuer proofs the subject (or already knows them as a customer), creates the credential, signs it with a key it protects and publishes the key (X.509 <code>x5c</code> chain, JWT VC issuer metadata at <code>/.well-known/jwt-vc-issuer</code>, or a DID, Chapter 49) and its status list. For SD-JWT VC, <code>vct</code> is required; <code>iss</code>, <code>nbf</code>, <code>exp</code>, <code>cnf</code>, <code>vct</code>, <code>vct#integrity</code>, <code>aka_vcts</code> and <code>status</code> must not be selectively disclosable; <code>cnf</code> is required if key binding is supported. Issuer key compromise is catastrophic: every credential it signed becomes doubtful (Section 50.10.3), so issuer keys live in HSMs and each issuing system has its own key.</p>
+<h3 id="5043-holder-and-wallet">50.4.3 Holder and wallet</h3>
+<p>The holder is usually the subject; the wallet is software on a phone (or a cloud service with device-bound access) that stores credentials and keys, displays requests, asks for consent and creates presentations. Wallet quality is a security property: whether keys are in secure hardware, whether the request's verifier is shown truthfully, whether the wallet discloses more than asked. This is why issuers and ecosystems require <strong>wallet attestation</strong> — a statement by the wallet provider about the wallet instance, used for client authentication at the issuer — and <strong>key attestation</strong>, proving the holder key is hardware-protected (both required by HAIP for issuance).</p>
+<h3 id="5044-verifier">50.4.4 Verifier</h3>
+<p>The verifier requests exactly the claims it needs, authenticates itself to the wallet (signed requests with an X.509-based client identifier, or a registered identity), and checks: issuer trusted for this credential type; signature; validity period; status; holder binding over its nonce and client identifier; requested claims present; and, for SD-JWT, that every disclosure's digest appears in the signed payload. In the EUDI ecosystem wallet-relying parties are registered under Commission Implementing Regulation (EU) 2025/848 of 6 May 2025 "as regards the registration of wallet-relying parties" (EUR-Lex), and the ARF has wallets, relying parties and issuers retrieve trust anchors from trusted lists and lists of trusted entities.</p>
+<h3 id="5045-credential-issuance-openid4vci">50.4.5 Credential issuance: OpenID4VCI</h3>
+<p>OpenID4VCI 1.0 (Final, 16 September 2025) builds issuance on OAuth. The issuer publishes metadata at <code>/.well-known/openid-credential-issuer</code> with <code>credential_configurations_supported</code>. Issuance starts either in the wallet (authorization code flow) or with a <strong>credential offer</strong> from the issuer — <code>credential_issuer</code>, <code>credential_configuration_ids</code>, and <code>grants</code> with <code>authorization_code</code> or the pre-authorized code grant <code>urn:ietf:params:oauth:grant-type:pre-authorized_code</code>, optionally protected by a transaction code (<code>tx_code</code>) sent through a second channel. The wallet obtains an access token, fetches a <code>c_nonce</code> from the optional nonce endpoint, and calls the credential endpoint with a <code>credential_configuration_id</code> (or <code>credential_identifier</code>) and <code>proofs</code> — for example a <code>jwt</code> proof of possession of the holder key over the nonce, with <code>typ</code> <code>openid4vci-proof+jwt</code> in the specification's example. Deferred and notification endpoints are optional. HAIP narrows this for high assurance: authorization code flow, PAR, PKCE with S256, DPoP, wallet attestation for client authentication and key attestation for the holder key.</p>
+<h3 id="5046-credential-presentation-openid4vp-and-dcql">50.4.6 Credential presentation: OpenID4VP and DCQL</h3>
+<p>OpenID4VP 1.0 (Final, 9 July 2025) is an OAuth-style request from verifier to wallet. The request carries <code>client_id</code> — with a <strong>client identifier prefix</strong> that says how to authenticate the verifier: <code>redirect_uri:</code> (unsigned requests only), <code>x509_san_dns:</code>, <code>x509_hash:</code>, <code>decentralized_identifier:</code>, <code>verifier_attestation:</code>, <code>openid_federation:</code> — a fresh <code>nonce</code>, a <code>response_mode</code> such as <code>direct_post</code> or the encrypted <code>direct_post.jwt</code> with a <code>response_uri</code>, and a <strong>DCQL</strong> query: a <code>credentials</code> array of queries, each with an <code>id</code>, a <code>format</code> (<code>dc+sd-jwt</code>, <code>mso_mdoc</code>), <code>meta</code> constraints (for SD-JWT VC, <code>vct_values</code>), <code>claims</code> by <code>path</code>, and optional <code>trusted_authorities</code> and <code>credential_sets</code> for alternatives. Signed request objects (RFC 9101) use <code>typ</code> <code>oauth-authz-req+jwt</code>. The response's <code>vp_token</code> is keyed by the DCQL query identifiers. HAIP requires DCQL, signed requests with the <code>x509_hash</code> prefix, <code>direct_post.jwt</code> for the redirect flow and <code>dc_api.jwt</code> with the browser API.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"x509_hash:Uvo3HtuIxuhC92rShpgqcT3YXwrqRxWEviRiA0OZszk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"response_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vp_token"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"response_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"direct_post.jwt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"response_uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://verify.enterprise-one.example/vp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nonce"</span><span class="p">:</span><span class="w"> </span><span class="s2">"n-0S6_WzA2Mj"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dcql_query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pid"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dc+sd-jwt"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"vct_values"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"urn:eudi:pid:1"</span><span class="p">]},</span>
+<span class="w">      </span><span class="nt">"claims"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"age_equal_or_over"</span><span class="p">,</span><span class="w"> </span><span class="s2">"18"</span><span class="p">]},</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"family_name"</span><span class="p">]},</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"given_name"</span><span class="p">]}]</span>
+<span class="w">    </span><span class="p">}]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>(Illustrative values. The <code>vct</code> value and claim paths are examples; real PID types are defined by the ecosystem.)</p>
+<h3 id="5047-credential-verification-and-selective-disclosure-sd-jwt-and-sd-jwt-vc">50.4.7 Credential verification and selective disclosure: SD-JWT and SD-JWT VC</h3>
+<p>In SD-JWT (RFC 9901) the issuer replaces each disclosable claim with the hash of a <strong>disclosure</strong> — a base64url-encoded array of salt, name and value — and signs the payload containing the hashes (<code>_sd</code>) and <code>_sd_alg</code>. The issued form is the JWT followed by <code>~</code>-separated disclosures. The holder presents the JWT with only the chosen disclosures, followed by a <strong>KB-JWT</strong> signed with the key in <code>cnf</code>, containing the verifier's nonce and audience and a hash over the presentation. The verifier checks the signature, recomputes each disclosure's hash and finds it in the payload, and verifies the KB-JWT. Decoy digests can hide how many claims exist. SD-JWT VC (draft revision -27, 16 November 2026, in IESG evaluation — work in progress, no RFC number) adds the <code>typ</code> <code>dc+sd-jwt</code>, the <code>vct</code> type identifier with optional type metadata, rules on which claims may be selectively disclosable, issuer-key discovery by JWT VC issuer metadata or <code>x5c</code>, and the recommendation that <code>status</code> be checked using the Token Status List.</p>
+<p><em>Listing 50.1 — The verifier's checks: trust list, typ, SD-JWT signature and KB-JWT (reference library), type, expiry, requested claims, status (excerpt of <code>labs/lab-32-verifiable-credentials/src/vc.py</code>; Python 3.13, sd-jwt 0.10.4; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">req</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"state"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">req</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"unknown or replayed state"</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">req</span><span class="p">[</span><span class="s2">"dcql_query"</span><span class="p">][</span><span class="s2">"credentials"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">presentation</span> <span class="o">=</span> <span class="n">response</span><span class="p">[</span><span class="s2">"vp_token"</span><span class="p">][</span><span class="n">q</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">unverified</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">b64u_dec</span><span class="p">(</span><span class="n">presentation</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"~"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">issuer_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trust_list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">unverified</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"iss"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">issuer_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"issuer not on the trust list"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">b64u_dec</span><span class="p">(</span><span class="n">presentation</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]))</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"typ"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"dc+sd-jwt"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"not an SD-JWT VC (typ)"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">SDJWTVerifier</span><span class="p">(</span><span class="n">presentation</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">iss</span><span class="p">,</span> <span class="n">hdr</span><span class="p">:</span> <span class="n">issuer_key</span><span class="p">,</span> <span class="n">expected_aud</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+                                <span class="n">expected_nonce</span><span class="o">=</span><span class="n">req</span><span class="p">[</span><span class="s2">"nonce"</span><span class="p">])</span><span class="o">.</span><span class="n">get_verified_payload</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>                                    <span class="c1"># signature, disclosure digest or KB-JWT failure</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"presentation invalid: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"vct"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">q</span><span class="p">[</span><span class="s2">"meta"</span><span class="p">][</span><span class="s2">"vct_values"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"credential type not requested"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"credential expired"</span><span class="p">)</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"path"</span><span class="p">])):</span> <span class="n">claim_at</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"path"</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">q</span><span class="p">[</span><span class="s2">"claims"</span><span class="p">]}</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="n">MISSING</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"requested claims not disclosed: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"status"</span><span class="p">][</span><span class="s2">"status_list"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">status_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">status_fetch</span><span class="p">(</span><span class="n">st</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">]),</span> <span class="n">issuer_key</span><span class="p">,</span> <span class="n">st</span><span class="p">[</span><span class="s2">"idx"</span><span class="p">],</span> <span class="n">st</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">],</span> <span class="n">now</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"credential revoked (status list)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">found</span>
+</code></pre></div>
+<p><strong>ISO mdoc.</strong> ISO/IEC 18013-5:2021 defines the mobile driving licence and the mdoc data model: CBOR-encoded data elements in namespaces, a Mobile Security Object (MSO) signed by the issuing authority that contains digests of each element, device-key binding, and proximity presentation over NFC, BLE or Wi-Fi Aware; ISO/IEC TS 18013-7:2025 adds online presentation, including with OpenID4VP and the Digital Credentials API. Selective disclosure in mdoc works like SD-JWT — digests of salted elements — in CBOR/COSE. Issuers are trusted through IACA (issuing authority CA) certificates distributed in trust lists. HAIP refers to the second edition of ISO/IEC 18013-5; at the time of writing ISO lists that edition as a Draft International Standard in the enquiry phase (ISO/IEC DIS 18013-5, edition 2, to replace the 2021 edition), so ISO/IEC 18013-5:2021 remains the published standard.</p>
+<h3 id="5048-digital-identity-wallets-and-the-eudi-ecosystem">50.4.8 Digital identity wallets and the EUDI ecosystem</h3>
+<p>A wallet ecosystem needs more than formats: certified wallet providers, PID providers, attestation providers, relying-party registration, trusted lists, conformance testing and liability rules. The European Digital Identity Wallet's Architecture and Reference Framework (ARF) reached version 3.0.0 on 23 July 2026; its release notes describe alignment with the latest amending implementing regulations, a new Functional Conformance Assessment Framework (Section 7.5), relying-party services, and trust-anchor retrieval from trusted lists (ETSI TS 119 612) and lists of trusted entities (LoTEs, ETSI TS 119 602) (ARF release page). In browsers, the <strong>W3C Digital Credentials API</strong> lets a web page request a credential from the platform's wallets through <code>navigator.credentials.get</code> with a digital-credential request, with OpenID4VP or ISO 18013-7 as the protocol inside; it is a W3C Working Draft (latest seen July 2026), and HAIP defines the <code>dc_api.jwt</code> response mode for it.</p>
+<h3 id="5049-revocation-and-status">50.4.9 Revocation and status</h3>
+<p>Two list formats dominate. The IETF <strong>Token Status List</strong> (draft-ietf-oauth-status-list, revision -21, IESG-approved and in the RFC Editor queue) encodes each credential's status in 1, 2, 4 or 8 bits of a byte array, compresses it with DEFLATE in ZLIB format, and publishes it as a signed JWT (<code>typ</code> <code>statuslist+jwt</code>) or CWT; a credential carries <code>status.status_list</code> with <code>idx</code> and <code>uri</code>. The W3C <strong>Bitstring Status List v1.0</strong> (Recommendation, 15 May 2025) does the same for W3C VCs. HAIP requires the Token Status List for SD-JWT VC status, with the list token's signing key in <code>x5c</code>, and requires each credential to have its own unpredictable index. Privacy comes from size: a verifier fetching a list of 100,000 entries reveals only that it is checking <em>some</em> credential from that issuer. Short-lived credentials re-issued often are the alternative to revocation for some types.</p>
+<p><em>Listing 50.2 — Reading one credential's status from a Token Status List (excerpt of <code>labs/lab-32-verifiable-credentials/src/vc.py</code>; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">status_of</span><span class="p">(</span><span class="n">status_token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">issuer_key</span><span class="p">:</span> <span class="n">JWK</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">expected_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">jwt</span><span class="o">.</span><span class="n">get_unverified_header</span><span class="p">(</span><span class="n">status_token</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"typ"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"statuslist+jwt"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"status list token has wrong typ"</span><span class="p">)</span>
+    <span class="n">claims</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">status_token</span><span class="p">,</span> <span class="n">issuer_key</span><span class="o">.</span><span class="n">export_to_pem</span><span class="p">(),</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="s2">"ES256"</span><span class="p">],</span>
+                        <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"verify_exp"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"verify_iat"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">expected_uri</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"status list token is for another list"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"status list token expired"</span><span class="p">)</span>
+    <span class="n">bits</span> <span class="o">=</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"status_list"</span><span class="p">][</span><span class="s2">"bits"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">bits</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"status list bits must be 1, 2, 4 or 8"</span><span class="p">)</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">b64u_dec</span><span class="p">(</span><span class="n">claims</span><span class="p">[</span><span class="s2">"status_list"</span><span class="p">][</span><span class="s2">"lst"</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">//</span> <span class="n">bits</span><span class="p">:</span>                  <span class="c1"># an index outside the list is an error, not "valid"</span>
+        <span class="k">raise</span> <span class="n">VCError</span><span class="p">(</span><span class="s2">"status index outside the status list"</span><span class="p">)</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">index</span> <span class="o">*</span> <span class="n">bits</span>                                    <span class="c1"># least significant bits first within each byte</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">position</span> <span class="o">//</span> <span class="mi">8</span><span class="p">]</span> <span class="o">&gt;&gt;</span> <span class="p">(</span><span class="n">position</span> <span class="o">%</span> <span class="mi">8</span><span class="p">))</span> <span class="o">&amp;</span> <span class="p">((</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">bits</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="50410-credential-lifecycle">50.4.10 Credential lifecycle</h3>
+<p>Offer → issuance (with proofing, wallet and key attestation) → storage → presentation (many times) → status changes (suspension, revocation) → expiry → re-issuance (new keys, possibly batch) → deletion by the holder. Enterprise One's own account-holder credential is issued after onboarding, valid for one year (illustrative), batch-issued as ten single-use copies, suspended when the account is frozen and revoked at closure; the customer can delete it, which ends nothing at Enterprise One — the account and its passkey remain the primary credential (Chapter 8).</p>
+<h3 id="50411-privacy-considerations">50.4.11 Privacy considerations</h3>
+<p>Wallets improve privacy only when every layer cooperates: the verifier asks for the minimum (an age predicate rather than a birthdate); the wallet shows the verifier's registered identity and the requested claims; credentials are batch-issued so that presentations cannot be linked by the issuer signature (Lab 32 demonstrates the linkage); status checks do not phone home; and issuers do not learn presentations. Verifier collusion, wallet telemetry and over-asking remain risks. Chapter 51 treats unlinkability and zero-knowledge alternatives.</p>
+<h2 id="505-end-to-end-flows">50.5 End-to-end flows</h2>
+<h3 id="5051-issuance-and-presentation">50.5.1 Issuance and presentation</h3>
+<p>Figure 50.1 shows OpenID4VCI issuance of Enterprise One's account credential and an OpenID4VP presentation of a national PID.</p>
+<figure class="ifig gf-fig" id="fig-ch50-mmd-1" aria-labelledby="fig-ch50-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 50.1</div><div class="ifig-title" id="fig-ch50-mmd-1-t">OpenID4VP presentation of a PID and OpenID4VCI issuance of Enterprise One&#x27;s credential (C-36, C-26, AF-18)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 892.5" role="img" aria-label="Sequence diagram: OpenID4VP presentation of a PID and OpenID4VCI issuance of Enterprise One&#x27;s credential (C-36, C-26, AF-18). Participants: Wallet, C-36 Issuer (Enterprise One), C-36 Verifier, PID provider (external)."><defs><marker id="ch50-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch50-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="886.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="886.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="886.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="886.5"/><g class="sq-frame"><rect x="102.5" y="388" width="478" height="69.5" rx="6"/><path class="sq-tab" d="M102.5,394 q0,-6 6,-6 h22.3 v14 l-6,6 h-28.3 z"/><text class="sq-ft" x="109.5" y="402">alt</text><text class="sq-fc" x="138.8" y="402">[revoked or untrusted]</text></g><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">Wallet</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">C-36 Issuer</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">Enterprise One</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">C-36 Verifier</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">PID provider</text><text class="sq-hs" x="775.5" y="46" text-anchor="middle">external</text></g><g class="sq-i sq-n" data-step="0" data-y="91.8"><rect x="54.5" y="81" width="791" height="25.5" rx="6"/><text class="sq-l" x="450" y="96.5" text-anchor="middle">Presentation of a national PID at onboarding (AF-18)</text></g><g class="sq-i sq-m" data-step="1" data-x1="558.5" data-x2="124.5" data-y="142"><text class="sq-l" x="341.5" y="132.5" text-anchor="middle">OpenID4VP request (x509_hash client_id, nonce, DCQL, direct_post.jwt)</text><line x1="558.5" y1="142" x2="126" y2="142" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="2" data-y="175.5"><rect x="16" y="158" width="258.5" height="39" rx="6"/><text class="sq-l" x="145.2" y="173.5" text-anchor="middle">show verifier identity and requested claims,</text><text class="sq-l" x="145.2" y="187" text-anchor="middle">user consents</text></g><g class="sq-i sq-m" data-step="3" data-x1="124.5" data-x2="558.5" data-y="232.5"><text class="sq-l" x="341.5" y="223" text-anchor="middle">POST response_uri: vp_token {pid: SD-JWT VC + disclosures + KB-JWT}</text><line x1="124.5" y1="232.5" x2="557" y2="232.5" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="4" data-y="266"><rect x="408.5" y="248.5" width="300" height="39" rx="6"/><text class="sq-l" x="558.5" y="264" text-anchor="middle">trust list (PID provider), signature, disclosure</text><text class="sq-l" x="558.5" y="277.5" text-anchor="middle">digests, KB-JWT nonce and aud</text></g><g class="sq-i sq-m" data-step="5" data-x1="558.5" data-x2="775.5" data-y="336.5"><text class="sq-l" x="667" y="313.5" text-anchor="middle">GET status list (cached, many</text><text class="sq-l" x="667" y="327" text-anchor="middle">credentials)</text><line x1="558.5" y1="336.5" x2="774" y2="336.5" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="6" data-x1="775.5" data-x2="558.5" data-y="374"><text class="sq-l" x="667" y="364.5" text-anchor="middle">statuslist+jwt</text><line x1="775.5" y1="374" x2="560" y2="374" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m warn dotted" data-step="7" data-x1="558.5" data-x2="124.5" data-y="441.5"><text class="sq-l" x="341.5" y="432" text-anchor="middle">rejected</text><line x1="558.5" y1="441.5" x2="126" y2="441.5" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="8" data-y="482.2"><rect x="54.5" y="471.5" width="357" height="25.5" rx="6"/><text class="sq-l" x="233" y="487" text-anchor="middle">Issuance of the account-holder credential (OpenID4VCI)</text></g><g class="sq-i sq-m dotted" data-step="9" data-x1="341.5" data-x2="124.5" data-y="546"><text class="sq-l" x="233" y="523" text-anchor="middle">credential offer</text><text class="sq-l" x="233" y="536.5" text-anchor="middle">(pre-authorized_code, tx_code)</text><line x1="341.5" y1="546" x2="126" y2="546" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="10" data-x1="124.5" data-x2="341.5" data-y="610.5"><text class="sq-l" x="233" y="574" text-anchor="middle">token request</text><text class="sq-l" x="233" y="587.5" text-anchor="middle">(pre-authorized_code, tx_code,</text><text class="sq-l" x="233" y="601" text-anchor="middle">wallet attestation)</text><line x1="124.5" y1="610.5" x2="340" y2="610.5" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="11" data-x1="341.5" data-x2="124.5" data-y="648"><text class="sq-l" x="233" y="638.5" text-anchor="middle">access token</text><line x1="341.5" y1="648" x2="126" y2="648" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="12" data-x1="124.5" data-x2="341.5" data-y="685.5"><text class="sq-l" x="233" y="676" text-anchor="middle">nonce request</text><line x1="124.5" y1="685.5" x2="340" y2="685.5" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="13" data-x1="341.5" data-x2="124.5" data-y="723"><text class="sq-l" x="233" y="713.5" text-anchor="middle">c_nonce</text><line x1="341.5" y1="723" x2="126" y2="723" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="14" data-x1="124.5" data-x2="341.5" data-y="774"><text class="sq-l" x="233" y="751" text-anchor="middle">credential request (proofs.jwt over</text><text class="sq-l" x="233" y="764.5" text-anchor="middle">c_nonce, key attestation)</text><line x1="124.5" y1="774" x2="340" y2="774" marker-end="url(#ch50-mmd-1-a)"/></g><g class="sq-i sq-n" data-step="15" data-y="807.5"><rect x="191.5" y="790" width="300" height="39" rx="6"/><text class="sq-l" x="341.5" y="805.5" text-anchor="middle">verify proof, nonce single-use, sign with KMS key</text><text class="sq-l" x="341.5" y="819" text-anchor="middle">(C-26)</text></g><g class="sq-i sq-m dotted" data-step="16" data-x1="341.5" data-x2="124.5" data-y="864.5"><text class="sq-l" x="233" y="855" text-anchor="middle">credentials (batch, dc+sd-jwt)</text><line x1="341.5" y1="864.5" x2="126" y2="864.5" marker-end="url(#ch50-mmd-1-a)"/></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch50-mmd-1", {"steps": [{"k": "Note", "d": "Over Wallet and PID provider: Presentation of a national PID at onboarding (AF-18)", "w": false}, {"k": "Message 2", "d": "C-36 Verifier → Wallet: OpenID4VP request (x509_hash client_id, nonce, DCQL, direct_post.jwt)", "w": false}, {"k": "Note", "d": "Over Wallet: show verifier identity and requested claims, user consents", "w": false}, {"k": "Message 4", "d": "Wallet → C-36 Verifier: POST response_uri: vp_token {pid: SD-JWT VC + disclosures + KB-JWT}", "w": false}, {"k": "Note", "d": "Over C-36 Verifier: trust list (PID provider), signature, disclosure digests, KB-JWT nonce and aud", "w": false}, {"k": "Message 6", "d": "C-36 Verifier → PID provider: GET status list (cached, many credentials)", "w": false}, {"k": "Message 7", "d": "PID provider → C-36 Verifier: statuslist+jwt", "w": false}, {"k": "Message 8", "d": "C-36 Verifier → Wallet: rejected", "w": true}, {"k": "Note", "d": "Over Wallet and C-36 Issuer: Issuance of the account-holder credential (OpenID4VCI)", "w": false}, {"k": "Message 10", "d": "C-36 Issuer → Wallet: credential offer (pre-authorized_code, tx_code)", "w": false}, {"k": "Message 11", "d": "Wallet → C-36 Issuer: token request (pre-authorized_code, tx_code, wallet attestation)", "w": false}, {"k": "Message 12", "d": "C-36 Issuer → Wallet: access token", "w": false}, {"k": "Message 13", "d": "Wallet → C-36 Issuer: nonce request", "w": false}, {"k": "Message 14", "d": "C-36 Issuer → Wallet: c_nonce", "w": false}, {"k": "Message 15", "d": "Wallet → C-36 Issuer: credential request (proofs.jwt over c_nonce, key attestation)", "w": false}, {"k": "Note", "d": "Over C-36 Issuer: verify proof, nonce single-use, sign with KMS key (C-26)", "w": false}, {"k": "Message 17", "d": "C-36 Issuer → Wallet: credentials (batch, dc+sd-jwt)", "w": false}], "intro": "12 steps between 4 participants, with 5 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 50.1 — OpenID4VP presentation of a PID and OpenID4VCI issuance of Enterprise One's credential (C-36, C-26, AF-18).</em></p>
+<h3 id="5052-the-credential-lifecycle-in-one-figure">50.5.2 The credential lifecycle in one figure</h3>
+<p>Figure 50.2 is interactive in the HTML edition: issuance, a selective presentation, and revocation.</p>
+<figure class="ifig" id="fig-ch50-lifecycle" aria-labelledby="fig-ch50-lifecycle-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 50.2</div><div class="ifig-title" id="fig-ch50-lifecycle-t">Credential lifecycle: issuance, selective presentation, revocation</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the lifecycle</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Issuance (OpenID4VCI)</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Presentation (OpenID4VP)</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Revocation</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: wallet, issuer, status list, verifier and trust list. The first flow issues a batch of SD-JWT VCs with a pre-authorized code, transaction code, nonce and proof of possession. The second presents two claims with key binding and checks the issuer against a trust list and the status list. The third revokes by setting status bits, after which a cryptographically valid presentation is rejected."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch50-lifecycle .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch50-lifecycle .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch50-lifecycle .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch50-lifecycle .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch50-lifecycle .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["wal", "Wallet", "holder key in hardware"], ["iss", "Issuer", "C-36 issuer, KMS key"], ["st", "Status list", "statuslist+jwt"], ["ver", "Verifier", "C-36 verifier"], ["tl", "Trust list", "governance"]], "modes": [[{"f": "iss", "t": "wal", "l": "credential offer: pre-authorized_code (+ tx_code via app)", "k": "1 Offer"}, {"f": "wal", "t": "iss", "l": "token request: code, tx_code, wallet attestation", "k": "2 Token", "d": "The transaction code arrives through a second channel, so a stolen offer link alone cannot redeem the credential."}, {"f": "iss", "t": "wal", "l": "access token; c_nonce from the nonce endpoint", "k": "3 Nonce"}, {"f": "wal", "t": "iss", "l": "credential request: proofs.jwt over c_nonce (+ key attestation)", "k": "4 Proof of possession", "m": "{\"typ\":\"openid4vci-proof+jwt\",\"jwk\":{...}}.{\"aud\":\"https://credentials.enterprise-one.example\",\"nonce\":\"...\",\"iat\":...}  (illustrative)"}, {"f": "iss", "t": "wal", "l": "10 x dc+sd-jwt, cnf = holder key, random status idx", "k": "5 Batch issued", "d": "Each copy is used once, so verifiers cannot link presentations by the issuer signature (Lab 32)."}], [{"f": "ver", "t": "wal", "l": "request: DCQL {age_over_18, account_holder}, nonce, client_id", "k": "1 Ask for the minimum"}, {"f": "wal", "t": "wal", "l": "show verifier identity and claims; user consents", "k": "2 Consent"}, {"f": "wal", "t": "ver", "l": "SD-JWT + 2 disclosures + KB-JWT(nonce, aud)", "k": "3 Present", "d": "Undisclosed claims (name, birth date) never leave the wallet: only their salted hashes are in the signed payload."}, {"f": "ver", "t": "tl", "l": "issuer trusted for this credential type?", "k": "4 Trust list", "d": "Wallets do not eliminate trust: governance decides which issuers count."}, {"f": "ver", "t": "ver", "l": "signature, digests, KB-JWT nonce/aud, vct, exp, claims", "k": "5 Verify"}, {"f": "ver", "t": "st", "l": "fetch list (cached); bit at idx = 0", "k": "6 Status", "d": "The verifier fetches a list covering many credentials: the issuer does not learn which one is checked."}], [{"f": "iss", "t": "iss", "l": "account frozen -> revoke credentials of this customer", "k": "1 Decision"}, {"f": "iss", "t": "st", "l": "set bits at the 10 indices; sign new statuslist+jwt", "k": "2 Publish"}, {"f": "wal", "t": "ver", "l": "presentation with a valid signature and binding", "k": "3 Present again", "warn": true, "d": "Attack point: everything cryptographic still verifies. Only status distinguishes it."}, {"f": "ver", "t": "st", "l": "fetch list: bit = 1", "k": "4 Revoked", "m": "rejected: credential revoked (status list)"}]], "play": "Play the lifecycle"};
+    var root = document.getElementById("fig-ch50-lifecycle"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 50.2 — Credential lifecycle: issuance with proof of possession, selective presentation with key binding, revocation through a status list. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Issuance</th>
+<th>Presentation</th>
+<th>Revocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Offer with pre-authorized code and tx_code</td>
+<td>Request: DCQL for age_over_18 and account_holder, nonce</td>
+<td>Account frozen at Enterprise One</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Token; c_nonce</td>
+<td>Wallet shows verifier and claims; consent</td>
+<td>Issuer sets bit idx in status list</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Proof of possession over c_nonce</td>
+<td>SD-JWT + 2 disclosures + KB-JWT</td>
+<td>New status list token published</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Batch of SD-JWT VCs bound to holder key</td>
+<td>Verifier checks signature, digests, KB-JWT, status</td>
+<td>Next presentation: bit = 1 → rejected</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5053-a-customer-opens-an-account-with-her-wallet-a-complete-walkthrough">50.5.3 A customer opens an account with her wallet: a complete walkthrough</h3>
+<p>Marta, a customer in an EU Member State, opens an Enterprise One current account on her phone using her national EUDI Wallet (flow AF-18; then AF-04). Each step names the component that acts.</p>
+<ol>
+<li><strong>Start (customer app → C-36).</strong> The app's onboarding screen offers "Verify with your digital identity wallet" first and document-plus-selfie as fallback (Chapter 11). Marta chooses the wallet.</li>
+<li><strong>Request (C-36).</strong> C-36 creates a signed OpenID4VP request (client identifier prefix <code>x509_hash</code>, its registered relying-party certificate), a fresh <code>nonce</code>, response mode <code>direct_post.jwt</code>, and a DCQL query for the PID: given name, family name, birth date, nationality and address — the claims anti-money-laundering rules require — and nothing else. On the same device the app invokes the wallet through the Digital Credentials API where supported, or the HAIP custom scheme otherwise.</li>
+<li><strong>Consent (wallet).</strong> The wallet verifies the request signature and the verifier's registration, shows "Enterprise One Bank requests: name, birth date, nationality, address" and asks Marta to confirm with her device unlock.</li>
+<li><strong>Presentation (wallet → C-36).</strong> The wallet creates an SD-JWT VC presentation of one batch-issued PID copy with five disclosures and a KB-JWT over the nonce and client identifier, encrypts the response to C-36's key and posts it to the <code>response_uri</code>.</li>
+<li><strong>Verification (C-36).</strong> C-36 decrypts; checks the issuer against the EU trusted list for PID providers (pinned per issuing state); verifies the signature, every disclosure digest and the KB-JWT; checks <code>vct</code>, validity and the requested claims; and fetches the PID provider's status list (cached for ten minutes, illustrative) — status 0.</li>
+<li><strong>Assurance and risk (C-36 → C-05 → C-03).</strong> The PID gives identity evidence at SUPERIOR strength (Chapter 11); C-05 combines it with device signals; C-03 creates the customer account in C-04 with verified attributes and their provenance (issuer, credential type, presentation time).</li>
+<li><strong>Authenticator (C-03, C-08).</strong> Marta creates a passkey for Enterprise One (Chapter 8). The wallet proved who she is; the passkey will prove it is her from now on.</li>
+<li><strong>Issuance (C-36 issuer).</strong> Enterprise One offers its own account-holder credential (OpenID4VCI, pre-authorized code with a <code>tx_code</code> shown in the app). The wallet authenticates with its wallet attestation, proves possession of a hardware key with key attestation, and receives ten single-use SD-JWT VCs signed with Enterprise One's KMS key (C-26), each with its own unpredictable status index.</li>
+<li><strong>Records (C-38).</strong> Logs record the verification result, issuer, credential type, status-list version, and the issuance — not the disclosed values, which go only into the customer record.</li>
+<li><strong>Final state.</strong> An account opened from issuer-signed data in minutes, no document image stored, a passkey for sign-in, and a credential Marta can present to others (for example a landlord) without Enterprise One learning when.</li>
+</ol>
+<p><strong>Attack branch — a copied credential.</strong> Malware on another of Marta's devices copied a backup containing her PID credential (not the hardware key). An attacker attempts onboarding at step 4 with it. The KB-JWT must be signed with the key named in <code>cnf</code>; the attacker's key does not match, and the SD-JWT library refuses the presentation (Lab 32, <code>test_holder_binding_requires_the_wallet_key</code>). The failure is logged as a holder-binding failure for that issuer and credential type; C-29 alerts on repeated failures for one credential.</p>
+<p><strong>Failure branch — the PID was revoked an hour ago.</strong> Marta reported her phone stolen yesterday and her PID provider revoked the PID on that device. Presentation from the stolen phone would fail at step 5 on the status list — provided C-36's cache is shorter than the revocation delay Enterprise One accepts. The status cache bound is therefore a policy decision, recorded beside the anti-money-laundering procedure.</p>
+<h2 id="506-failure-modes">50.6 Failure modes</h2>
+<h3 id="5061-operational-failure-modes">50.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trusted-list fetch fails</td>
+<td>List endpoint unavailable</td>
+<td>Issuers unverifiable</td>
+<td>Cache with bounded age; alert on age</td>
+</tr>
+<tr>
+<td>Status list unavailable</td>
+<td>Issuer outage</td>
+<td>Revocation unknown</td>
+<td>Policy per credential type: refuse, or accept within cache age</td>
+</tr>
+<tr>
+<td>Issuer key rotation</td>
+<td>New signing certificate</td>
+<td>Credentials from new key refused</td>
+<td>Trust anchors, not leaf keys, in lists; monitor</td>
+</tr>
+<tr>
+<td>Wallet without required features</td>
+<td>Older wallet, no key attestation</td>
+<td>Issuance refused</td>
+<td>Fallback issuance at lower assurance, or none</td>
+</tr>
+<tr>
+<td>Request too large or over-asking</td>
+<td>DCQL asks for unnecessary claims</td>
+<td>Users refuse; regulator findings</td>
+<td>Purpose-based claim sets, reviewed</td>
+</tr>
+<tr>
+<td>Format mismatch</td>
+<td>Wallet holds mdoc, verifier asks SD-JWT VC</td>
+<td>Presentation impossible</td>
+<td>DCQL <code>credential_sets</code> with alternatives</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 50.2 — Operational failure modes of credential ecosystems.</em></p>
+<h3 id="5062-common-mistakes">50.6.2 Common mistakes</h3>
+<ul>
+<li>Verifying the signature but not the issuer's place on a trust list.</li>
+<li>Accepting presentations without key binding, or with a KB-JWT whose nonce or audience is not checked.</li>
+<li>Asking for a birth date when an age predicate suffices.</li>
+<li>Status indices assigned sequentially (they leak issuance order and allow correlation).</li>
+<li>One long-lived credential presented everywhere.</li>
+<li>Treating the wallet credential as the ongoing authenticator instead of enrolling one.</li>
+</ul>
+<h2 id="507-trade-offs">50.7 Trade-offs</h2>
+<h3 id="5071-decisions">50.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential format</td>
+<td>W3C VC (Data Integrity / JOSE-COSE) · SD-JWT VC · mdoc</td>
+<td>SD-JWT VC and mdoc for EUDI/HAIP ecosystems; W3C VC where partners require JSON-LD</td>
+<td>Several verifier stacks</td>
+</tr>
+<tr>
+<td>Presentation channel</td>
+<td>Redirect (custom scheme) · Digital Credentials API · proximity</td>
+<td>DC API in browsers where available; redirect fallback; proximity for in-person</td>
+<td>Platform differences</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Token Status List · Bitstring Status List · short-lived credentials</td>
+<td>Status lists for long-lived; short validity for high-churn</td>
+<td>Hosting; privacy sizing</td>
+</tr>
+<tr>
+<td>Enterprise One as issuer</td>
+<td>No · yes</td>
+<td>Yes for account-holder proof customers share with third parties</td>
+<td>Issuer operations, liability</td>
+</tr>
+<tr>
+<td>Verifier caching</td>
+<td>None · bounded</td>
+<td>Bounded per credential type</td>
+<td>Revocation delay</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 50.3 — Verifiable credential decisions.</em></p>
+<h3 id="5072-wallets-do-not-eliminate-trust">50.7.2 Wallets do not eliminate trust</h3>
+<p>Chapter 49 owns this correction; it applies with full force to wallets. A verifier of a wallet presentation trusts the <strong>issuer</strong> (its proofing and key protection), the <strong>trust list operator</strong> and the governance behind it (national supervisory bodies, the EU trusted lists, accreditation schemes), the <strong>wallet provider</strong> (that keys are in hardware and consent screens are truthful — hence wallet certification and attestation), the <strong>holder's device</strong>, and its own <strong>status freshness</strong>. What wallets remove is the issuer's online involvement and visibility of each use, and the verifier's need to judge images. Those are large gains, achieved by moving trust into governance that must be operated and audited.</p>
+<h3 id="5073-when-not-to-use-it">50.7.3 When not to use it</h3>
+<ul>
+<li><strong>Authenticating returning customers.</strong> Use passkeys (Chapter 8); presenting a PID at every sign-in over-discloses and adds friction. Use the wallet for onboarding, recovery and step-up proofing.</li>
+<li><strong>Internal workforce authorization.</strong> Use the workforce IdP and IGA-governed roles (Chapters 22, 42); a credential in an employee's wallet cannot be revoked as fast as a group membership and adds nothing for internal access.</li>
+<li><strong>Facts that change constantly.</strong> Use an API with OAuth (a balance, a real-time risk score); credentials suit facts that are stable for months.</li>
+<li><strong>Ecosystems without governance.</strong> If no trust list or accreditation exists for an issuer type, a credential proves only that someone signed it; use bilateral federation or document verification until governance exists.</li>
+<li><strong>Replacing proofing assurance you cannot verify.</strong> A self-issued or low-assurance credential is not IAL2 evidence because it arrived in a wallet; check the issuer's assurance.</li>
+</ul>
+<h2 id="508-production-reality">50.8 Production reality</h2>
+<h3 id="5081-architecture-at-enterprise-one">50.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-36 verifier:</strong> OpenID4VP per HAIP (signed requests with <code>x509_hash</code>, DCQL, <code>direct_post.jwt</code>, <code>dc_api.jwt</code>); SD-JWT VC and mdoc; EU trusted lists and IACA lists cached with alerting; status caches of 10 minutes (illustrative); claim sets per purpose approved by compliance.</li>
+<li><strong>C-36 issuer:</strong> OpenID4VCI with authorization code + PAR + DPoP for wallet-initiated issuance and pre-authorized code with <code>tx_code</code> from the app; wallet and key attestation required; signing keys in KMS C-26 with <code>x5c</code> chains; Token Status List with random indices and lists of 100,000 entries; batch of ten.</li>
+<li><strong>Integration:</strong> C-03 consumes verified attributes with provenance; C-05 uses assurance; passkey enrolment immediately after.</li>
+</ul>
+<h3 id="5082-operations-and-monitoring">50.8.2 Operations and monitoring</h3>
+<p>Metrics: presentations by issuer and outcome; holder-binding failures; status-list fetch age; trusted-list age; issuance by wallet provider and attestation outcome; claims requested per purpose against the approved set; time from account freeze to status-list publication (target under 5 minutes, illustrative).</p>
+<h2 id="509-security">50.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Issuer signing keys; holder keys; status lists; trust lists; verified attributes</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Fraudsters with copied credentials; insiders or attackers misusing issuing systems; malicious verifiers over-asking; compromised wallets</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Issuance endpoints; issuing back-office systems; verifier request channel; status and trust list publication</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2C; between Enterprise One and external issuers, wallet providers and trust list operators</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Issuer key or issuing-system misuse produces valid forgeries (Spoofing — Section 50.10.3); credential replay without binding (Spoofing); verifier impersonation to harvest claims (Information disclosure); status-list rollback (Tampering); correlation across verifiers (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>HSM issuer keys; issuing-system access control and records of every issued credential; key binding with nonce and audience; signed requests and RP registration; signed, short-lived status lists; batch issuance</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Issuance anomalies (volume, unusual attributes); holder-binding failures; status-list age (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke via status; remove issuer from trust list; rotate issuer key and re-issue (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 50.4 — Verifiable credential threat model.</em></p>
+<h2 id="5010-practice">50.10 Practice</h2>
+<h3 id="50101-practical-implementation-lab-32">50.10.1 Practical implementation: Lab 32</h3>
+<p>Lab 32 (<code>labs/lab-32-verifiable-credentials/</code>) part B issues SD-JWT VCs with the IETF reference implementation <code>sd-jwt</code> 0.10.4 through an OpenID4VCI-shaped flow (offer, pre-authorized code with <code>tx_code</code>, nonce endpoint, <code>openid4vci-proof+jwt</code> proof, batch issuance), presents them through an OpenID4VP-shaped request (DCQL, nonce, <code>direct_post</code>) with key binding, and verifies trust list, <code>typ</code>, signature and disclosures, KB-JWT, type, expiry, claims and a Token Status List. 13 tests (nine for part B). The protocols run in-process, without JAR, encryption, the Digital Credentials API, mdoc or wallet attestation. Run <code>make tools &amp;&amp; make test</code>.</p>
+<h3 id="50102-exercises">50.10.2 Exercises</h3>
+<ol>
+<li>Add an <code>age_over_18</code>-only request to Lab 32 and assert that the birth date never appears in the response.</li>
+<li>Make the status index random and sparse in Lab 32 and measure the list size needed to hide a credential among 10,000 issued.</li>
+<li>Add <code>credential_sets</code> to the verifier so it accepts either the PID or Enterprise One's credential.</li>
+<li>Map Enterprise One's onboarding to the EU's relying-party registration: what must be registered and who approves it?</li>
+<li>Write the verifier's policy for an unavailable status list for three credential types.</li>
+</ol>
+<h3 id="50103-investigation">50.10.3 Investigation</h3>
+<p>In late October 2021 EU Digital COVID Certificates in the names of "Adolf Hitler", "SpongeBob" and others circulated with valid signatures; they were signed with several issuers' keys, mostly North Macedonian, also French and Polish. The cause was unclear at first: Eric Rescorla's analysis of 29 October 2021 distinguished a leaked private key from a compromised issuing system, noted that the system did not appear to contain a revocation mechanism for individual certificates, and that key compromise would leave revoking the signing key — invalidating every legitimate certificate it had signed — as the only clean remedy. North Macedonia's health ministry attributed its fake certificates to an attack on its system by third parties and re-generated certificates to annul them. Analyse: why valid signatures proved nothing about the facts; what an issuing-system compromise means for any credential ecosystem (Section 50.9); how per-credential status lists (Section 50.4.9) and records of every issued credential would have allowed targeted revocation; what the trade-off between revoking a key and revoking credentials means for Enterprise One's issuer design (one key per issuing system, batch sizes, validity periods); and how verifiers should behave while an issuer's trustworthiness is in doubt.</p>
+<h3 id="50104-architecture-challenge">50.10.4 Architecture challenge</h3>
+<p>Enterprise One will let business customers present a "verified director" credential issued by national business registers in five countries, and will issue its own "account in good standing" credential that suppliers can verify. Design both sides: trust lists and governance per country, formats and protocols, verifier claim sets, issuer key management and status, privacy (what the supplier learns), revocation timing when a director resigns or an account is frozen, and the fallback when a country has no issuer.</p>
+<h3 id="50105-review-questions">50.10.5 Review questions</h3>
+<ol>
+<li>What does each of issuer, holder and verifier trust, and why?</li>
+<li>How does SD-JWT hide undisclosed claims, and what remains linkable?</li>
+<li>What does a KB-JWT bind to, and which attack does it stop?</li>
+<li>What is a DCQL query, and why does it help privacy?</li>
+<li>How does a Token Status List preserve privacy while enabling revocation?</li>
+<li>Why do wallets not eliminate trust? Name four trusted parties.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Credentials move attestation from online federation to issuer signatures checked offline; the issuer need not see each use.</li>
+<li>SD-JWT VC and mdoc dominate wallet ecosystems; W3C VC 2.0 serves JSON-LD ecosystems; HAIP profiles the high-assurance set.</li>
+<li>OpenID4VCI issues with OAuth and proof of possession; OpenID4VP presents with DCQL, nonce and key binding.</li>
+<li>Status lists revoke at scale without phoning home; unpredictable indices and large lists protect privacy.</li>
+<li>Verifiers must check issuers against governed trust lists: wallets relocate trust, they do not remove it.</li>
+<li>Use wallets for onboarding and attested facts; use passkeys for signing in.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>W3C, <em>Verifiable Credentials Data Model v2.0</em> and the VC 2.0 family (Recommendations, 15 May 2025).</li>
+<li>OpenID Foundation, <em>OpenID for Verifiable Credential Issuance 1.0</em>, <em>OpenID for Verifiable Presentations 1.0</em>, <em>HAIP 1.0</em>.</li>
+<li>RFC 9901, <em>Selective Disclosure for JSON Web Tokens</em>; draft-ietf-oauth-sd-jwt-vc-27; draft-ietf-oauth-status-list-21.</li>
+<li>E. Rescorla, <em>The EU vaccine passport compromise and how to (maybe) fix it</em>, Educated Guesswork, 29 October 2021.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>W3C, <em>Verifiable Credentials Data Model v2.0</em>, Recommendation, 15 May 2025 [W3C-VCDM-2.0].</li>
+<li>W3C, <em>Bitstring Status List v1.0</em>, Recommendation, 15 May 2025 [W3C-BSL].</li>
+<li>OpenID Foundation, <em>OpenID for Verifiable Credential Issuance 1.0</em>, Final, 16 September 2025 [OIDF-OID4VCI].</li>
+<li>OpenID Foundation, <em>OpenID for Verifiable Presentations 1.0</em>, Final, 9 July 2025 [OIDF-OID4VP].</li>
+<li>OpenID Foundation, <em>OpenID4VC High Assurance Interoperability Profile 1.0</em>, Final, 24 December 2025 [OIDF-HAIP].</li>
+<li>RFC 9901, <em>Selective Disclosure for JSON Web Tokens</em>, November 2025 [RFC9901].</li>
+<li>IETF, <em>SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)</em>, draft-ietf-oauth-sd-jwt-vc-27, 16 November 2026, in IESG evaluation, work in progress [I-D.oauth-sd-jwt-vc].</li>
+<li>IETF, <em>Token Status List</em>, draft-ietf-oauth-status-list-21, in RFC Editor queue [I-D.oauth-status-list].</li>
+<li>ISO/IEC 18013-5:2021 [ISO-18013-5] (second edition at DIS stage, accessed 2026-11-23); ISO/IEC TS 18013-7:2025 [ISO-18013-7].</li>
+<li>W3C, <em>Digital Credentials</em>, Working Draft, accessed 2026-11-23 [W3C-DC-API].</li>
+<li>Regulation (EU) 2024/1183 [EU-2024-1183].</li>
+<li>European Commission, <em>EUDI Wallet Architecture and Reference Framework</em> v3.0.0, release of 23 July 2026, github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework, accessed 2026-11-23 [EUDI-ARF-3.0].</li>
+<li>Commission Implementing Regulation (EU) 2025/848 of 6 May 2025 as regards the registration of wallet-relying parties [EU-2025-848].</li>
+<li>Biometric Update, <em>Conformance framework for EU digital identity wallets arrives with ARF v3.0</em>, 28 July 2026 [BIOMETRICUPDATE-ARF3-2026].</li>
+<li>E. Rescorla, <em>The EU vaccine passport compromise and how to (maybe) fix it</em>, 29 October 2021 [RESCORLA-DCC-2021].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch49.html">← Chapter 49</a><a href="ch51.html">Chapter 51 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#501-why">50.1 Why</a><a href="#502-foundations">50.2 Foundations</a><a href="#503-mental-models">50.3 Mental models</a><a href="#504-mechanics">50.4 Mechanics</a><a href="#505-end-to-end-flows">50.5 End-to-end flows</a><a href="#506-failure-modes">50.6 Failure modes</a><a href="#507-trade-offs">50.7 Trade-offs</a><a href="#508-production-reality">50.8 Production reality</a><a href="#509-security">50.9 Security</a><a href="#5010-practice">50.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

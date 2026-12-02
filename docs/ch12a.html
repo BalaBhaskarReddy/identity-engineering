@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12A — Tokens and Assertions: JWT and the JOSE Family — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html" aria-current="page"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 12A — Tokens and Assertions: JWT and the JOSE Family</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Almost every modern identity protocol moves trust as a token: an OAuth access token presented to an API, an OpenID Connect ID token presented to a relying party, a DPoP proof, a client assertion, a logout token, a security event. Most of these are <strong>JSON Web Tokens (JWTs)</strong> protected by the <strong>JSON Object Signing and Encryption (JOSE)</strong> family of specifications. SAML (Chapter 12) did the same with XML and paid for XML's complexity in a long line of signature bugs; JOSE is simpler, but it has its own recurring failure: letting the token decide how it should be verified.</p>
+<p>This chapter explains JWS, JWE, JWK and JWA, the registered JWT claims, explicit typing, proof-of-possession key confirmation and the compact binary cousins (CBOR, COSE, CWT). Its centre is a validation algorithm that every chapter after it relies on. Lab 38 builds a hardened validator and breaks a deliberately vulnerable one with the classic attacks.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Decode a JWS and a JWE compact serialization and name every part.</li>
+<li>Explain what <code>alg</code>, <code>kid</code>, <code>typ</code>, <code>crit</code>, <code>jku</code>, <code>jwk</code> and <code>x5c</code> mean and which of them a verifier may act on.</li>
+<li>Apply the JWT validation algorithm of Section 12A.4.6 in order, and say what each step defends against.</li>
+<li>Distinguish ID tokens, access tokens and other JWTs by explicit typing, and explain cross-JWT confusion.</li>
+<li>Choose between JWT and opaque tokens, signed and encrypted tokens, and between algorithms, for a given deployment.</li>
+<li>Recognise the JWT attack catalogue — <code>none</code>, algorithm confusion, key injection, <code>kid</code> injection, zero signatures — and the design rule that defeats each.</li>
+</ol>
+<h2 id="12a1-why">12A.1 Why</h2>
+<h3 id="12a11-historical-background">12A.1.1 Historical background</h3>
+<p>Before JOSE, web protocols signed messages ad hoc: OAuth 1.0 (RFC 5849) signed HTTP requests with a bespoke base string, and SAML used XML Signature. The IETF JOSE working group produced five specifications published together in May 2015 — JSON Web Signature (JWS, RFC 7515), JSON Web Encryption (JWE, RFC 7516), JSON Web Key (JWK, RFC 7517), JSON Web Algorithms (JWA, RFC 7518) and JSON Web Token (JWT, RFC 7519), all Proposed Standards. OpenID Connect, finalised in 2014, had already adopted the drafts for its ID token.</p>
+<p>The first serious attack wave came almost at once. In 2015 several JWT libraries were shown to accept <code>"alg": "none"</code> tokens and to verify RS256 tokens with HMAC when an attacker changed the header to HS256, using the public key as the HMAC secret (Auth0 security advisory, March 2015; Section 12A.9.1). The lesson was codified in JSON Web Token Best Current Practices (RFC 8725, BCP 225, February 2020). In 2022 Java's ECDSA implementation (Java 15 to 18) was found to accept a signature whose two values were both zero, letting anyone forge ES256 JWTs (CVE-2022-21449). An update to the BCP, draft-ietf-oauth-rfc8725bis, which will obsolete RFC 8725, was in the RFC Editor queue on 21 November 2026 with no RFC number yet. It adds guidance on encryption–signature confusion, JWE decompression and PBES2 iteration limits, stricter explicit typing and server-side request forgery through header URLs.</p>
+<h3 id="12a12-problems-being-solved">12A.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Portable, verifiable claims</strong>: a resource server can verify who issued a token and what it says without calling the issuer.</li>
+<li><strong>Compactness in URLs and headers</strong>: base64url text that survives query strings, form posts and <code>Authorization</code> headers.</li>
+<li><strong>Algorithm and key agility</strong>: keys published as JWK Sets with identifiers, algorithms named per message, so keys rotate and algorithms migrate without protocol changes.</li>
+<li><strong>Confidentiality where needed</strong>: JWE encrypts claims to a recipient, including inside a signed token.</li>
+<li><strong>Proof of possession</strong>: the <code>cnf</code> claim binds a token to a key, so that a stolen token alone is not enough (Chapter 14).</li>
+</ul>
+<h2 id="12a2-foundations">12A.2 Foundations</h2>
+<h3 id="12a21-where-this-sits">12A.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch12a-where" aria-labelledby="fig-ch12a-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12A.0</div><div class="ifig-title" id="fig-ch12a-where-t">Where JWTs and the JOSE family sit in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where JWTs and the JOSE family sit in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Browser or app (client); Workforce IdP (C-01); Customer IdP (C-03); Session service (sessions); Relying parties (apps · SaaS); APIs (resource servers)."><defs><marker id="ch12a-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch12a-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch12a-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch12a-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch12a-where-a)"/></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch12a-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch12a-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch12a-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch12a-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch12a-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch12a-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch12a-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch12a-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch12a-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch12a-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce hl" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp hl" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce hl" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce hl" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Browser or app</td><td>CLIENT</td><td>The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens.</td><td>← AUTHN; → C-01; → C-03 (authentication request)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Verifier and OpenID Provider for employees (AF-01, AF-02).</td><td>← CLIENT; → C-08 (verify); → RP (ID token, SAML assertion)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Issues RFC 9068 access tokens (typ at+jwt, ES256, kid) and ID tokens (Section 12A.8.1).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>Session service</td><td>SESS</td><td>Creates and tracks the IdP session; ends it on logout, revocation or risk.</td><td>← C-03; ← C-30; → C-29 (events)</td></tr><tr><td>Relying parties</td><td>RP</td><td>Applications and SaaS that accept the ID token or SAML assertion and create their own session. In this chapter: Relying parties validate ID tokens (Chapter 16).</td><td>← C-01</td></tr><tr><td>APIs</td><td>API</td><td>Resource servers that accept access tokens (C-18 gateway first). In this chapter: The API gateway C-18 and services validate in the order of Figure 12A.1.</td><td>← C-03</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch12a-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Issues RFC 9068 access tokens (typ at+jwt, ES256, kid) and ID tokens (Section 12A.8.1)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session. In this chapter: Relying parties validate ID tokens (Chapter 16)."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first). In this chapter: The API gateway C-18 and services validate in the order of Figure 12A.1."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch12a-where-a", "markerHl": "ch12a-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 12A.0 — Where JWTs and the JOSE family sit in the authentication architecture (CD-3).</em></p>
+<p>Figure 12A.0 highlights where tokens are made and where they are read. JWTs are minted by the issuers — the customer IdP and authorization server C-03, the M2M authorization server C-07 and the workforce IdP C-01 — as ID tokens for relying parties (Chapter 16), access tokens for APIs (Chapters 13, 14) and client assertions for authenticating clients (Chapter 14). They cross TB-3 inside the client's requests and are validated by the API gateway C-18, by services behind it (which re-check audience) and by relying parties. Their signing keys live with the issuers (vendor-held for C-01; Keycloak's key provider for C-03 and C-07, the recorded custody exception) and their public halves are published as JWKS documents (Chapter 4A). Neighbouring formats meet JOSE at precise points: SAML assertions (Chapter 12) are the XML predecessor; SD-JWT verifiable credentials (Chapter 50) extend JWS with selective disclosure; COSE and CWT carry the same ideas in CBOR for WebAuthn attestation and mdoc (Section 12A.4.7); Transaction Tokens and JWT-SVIDs (Chapters 30, 32) reuse the format inside TB-4. Opaque tokens and introspection (Chapter 15) are the alternative this chapter weighs JWTs against.</p>
+<h3 id="12a22-before-you-read">12A.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — hashes, MACs, signatures, AEAD and key agreement; this chapter applies them.</li>
+<li><strong>Chapter 10</strong> — bearer versus bound state; a JWT is usually a bearer artifact.</li>
+<li><strong>Chapter 12</strong> — the SAML assertion, the XML predecessor of the ID token, and the "signed is not read" lesson.</li>
+</ul>
+<h3 id="12a23-key-terms">12A.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JOSE</td>
+<td>The family: JWS, JWE, JWK, JWA (and JWT, which uses them)</td>
+</tr>
+<tr>
+<td>JWS / JWE</td>
+<td>A signed (or MACed) object / an encrypted object</td>
+</tr>
+<tr>
+<td>Compact serialization</td>
+<td><code>header.payload.signature</code> (JWS, three parts) or five dot-separated parts (JWE)</td>
+</tr>
+<tr>
+<td>Protected header</td>
+<td>JSON header covered by the signature or authenticated by the encryption</td>
+</tr>
+<tr>
+<td>JWK / JWK Set</td>
+<td>A key as JSON / a JSON object <code>{"keys": [...]}</code> published at a <code>jwks_uri</code></td>
+</tr>
+<tr>
+<td>Claim</td>
+<td>A name–value pair in a JWT payload; registered claims are <code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code>, <code>iat</code>, <code>jti</code></td>
+</tr>
+<tr>
+<td>Explicit typing</td>
+<td>Declaring the kind of JWT in the <code>typ</code> header, for example <code>at+jwt</code></td>
+</tr>
+<tr>
+<td>Bearer token</td>
+<td>Usable by whoever holds it; contrast with a sender-constrained token</td>
+</tr>
+<tr>
+<td>Opaque token</td>
+<td>A reference with no meaning to the client or resource server; resolved by introspection</td>
+</tr>
+<tr>
+<td>COSE / CWT</td>
+<td>CBOR Object Signing and Encryption / CBOR Web Token, the binary counterparts</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.1 — Key terms — Tokens and Assertions: JWT and the JOSE Family.</em></p>
+<h2 id="12a3-mental-models">12A.3 Mental models</h2>
+<h3 id="12a31-a-jwt-is-a-letter-with-a-seal-not-a-sealed-envelope">12A.3.1 A JWT is a letter with a seal, not a sealed envelope</h3>
+<p>A signed JWT is readable by anyone who holds it: base64url is an encoding, not encryption. The signature proves who wrote it and that it was not changed.</p>
+<p><strong>Rule:</strong> never put in a signed JWT anything the holder, the browser or the logs must not read; encrypt it or leave it out.</p>
+<h3 id="12a32-the-header-is-the-attackers-input">12A.3.2 The header is the attacker's input</h3>
+<p>The header travels with the token and is chosen by whoever produced the token — including an attacker. It may <em>suggest</em> which key to use; it must never <em>decide</em> the algorithm, supply the key, or point to where keys are fetched.</p>
+<p><strong>Rule:</strong> the verifier binds each trusted key to one algorithm in configuration; the header's <code>alg</code> must match that binding, and keys never come from the token.</p>
+<h3 id="12a33-every-jwt-kind-needs-its-own-lock">12A.3.3 Every JWT kind needs its own lock</h3>
+<p>ID tokens, access tokens, logout tokens, DPoP proofs and client assertions are all JWTs, often signed by the same issuer with the same key. Without explicit types and distinct validation rules, one kind is accepted as another.</p>
+<p><strong>Rule:</strong> each consumer accepts exactly one <code>typ</code>, one issuer, one audience and the claim set of that kind.</p>
+<h3 id="12a34-self-contained-means-hard-to-take-back">12A.3.4 Self-contained means hard to take back</h3>
+<p>A signed JWT is valid until it expires, wherever it is presented; nothing in the token can be revoked.</p>
+<p><strong>Rule:</strong> keep JWT lifetimes short, bind high-value tokens to keys, and use introspection or revocation signals where immediate withdrawal matters.</p>
+<h2 id="12a4-mechanics">12A.4 Mechanics</h2>
+<h3 id="12a41-json-web-signature">12A.4.1 JSON Web Signature</h3>
+<p>A JWS in compact serialization has three base64url-encoded parts separated by dots: the protected header, the payload and the signature. The <strong>JWS Signing Input</strong> is <code>BASE64URL(header) || "." || BASE64URL(payload)</code> as ASCII bytes; the signature or MAC is computed over that input, so the header is protected as well as the payload. A JSON serialization also exists, allowing several signatures over one payload; identity protocols almost always use the compact form.</p>
+<p>The header parameters a verifier meets are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+<th>Verifier's attitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alg</code></td>
+<td>Signature or MAC algorithm</td>
+<td>Must equal the algorithm bound to the selected key</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>Key identifier</td>
+<td>Hint to select a key from the verifier's own key set</td>
+</tr>
+<tr>
+<td><code>typ</code></td>
+<td>Media type of the whole object (<code>at+jwt</code>, <code>JWT</code>)</td>
+<td>Must equal the type this consumer expects</td>
+</tr>
+<tr>
+<td><code>cty</code></td>
+<td>Content type of the payload (<code>JWT</code> for nested tokens)</td>
+<td>Used when decrypting nested tokens</td>
+</tr>
+<tr>
+<td><code>crit</code></td>
+<td>Extensions that must be understood</td>
+<td>Reject if any listed extension is not supported</td>
+</tr>
+<tr>
+<td><code>jku</code>, <code>x5u</code></td>
+<td>URL of a JWK Set or certificate chain</td>
+<td>Do not fetch; keys come from configuration or metadata</td>
+</tr>
+<tr>
+<td><code>jwk</code>, <code>x5c</code></td>
+<td>A key or certificate chain inside the header</td>
+<td>Do not trust as a verification key (except where a protocol, such as DPoP, defines it as the key being proven)</td>
+</tr>
+<tr>
+<td><code>x5t#S256</code></td>
+<td>Certificate thumbprint</td>
+<td>Hint only</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.2 — JSON Web Signature.</em></p>
+<p>▲ <strong>Attack point.</strong> Every row with "do not" exists because a library once did. The token's author controls the header.</p>
+<h3 id="12a42-json-web-algorithms">12A.4.2 JSON Web Algorithms</h3>
+<p>JWA (RFC 7518) registers algorithm names. For signatures: <code>HS256</code> (HMAC with SHA-256, a shared secret), <code>RS256</code> (RSASSA-PKCS1-v1_5 with SHA-256), <code>PS256</code> (RSASSA-PSS), <code>ES256</code> (ECDSA on P-256 with SHA-256) and <code>none</code> (an unsecured JWS, which verifiers of security tokens refuse). EdDSA was added for JOSE by RFC 8037 (January 2017); Fully-Specified Algorithms for JOSE and COSE (RFC 9864, October 2025) deprecates the polymorphic <code>EdDSA</code> name in favour of <code>Ed25519</code> and <code>Ed448</code>. ML-DSA for JOSE and COSE (RFC 9964, May 2026) adds post-quantum signatures, covered in Chapter 60A.</p>
+<p>Two details matter in practice. An ES256 signature is the raw concatenation of the two 32-byte values r and s, not the DER encoding that most crypto APIs produce, so libraries convert between them — and a verifier must check that both values are in range (CVE-2022-21449). And an HMAC algorithm verifies with the same secret that signs, so any party able to verify an HS256 token can also mint one: HMAC suits a single party issuing tokens to itself, not an issuer with many relying parties.</p>
+<h3 id="12a43-json-web-encryption">12A.4.3 JSON Web Encryption</h3>
+<p>A JWE compact serialization has five parts: protected header, encrypted key, initialization vector, ciphertext and authentication tag. The header names two algorithms. <code>alg</code> is the <strong>key management</strong> algorithm that delivers the content-encryption key (CEK) to the recipient: key transport (<code>RSA-OAEP-256</code>), key agreement (<code>ECDH-ES</code>, directly or with key wrapping as <code>ECDH-ES+A256KW</code>), key wrapping with a shared key (<code>A256KW</code>), direct use of a shared key (<code>dir</code>), or password-based (<code>PBES2-*</code>). <code>enc</code> is the <strong>content encryption</strong> algorithm, always authenticated: <code>A256GCM</code> or the CBC-plus-HMAC composites such as <code>A128CBC-HS256</code>. The protected header is the additional authenticated data, so changing it breaks decryption.</p>
+<p>A <strong>nested JWT</strong> is signed and then encrypted: the JWE plaintext is a JWS, and the JWE header carries <code>"cty": "JWT"</code>. Sign-then-encrypt lets the recipient prove to others who issued the claims; encryption alone proves nothing about the sender unless the key management mode authenticates it. RSA1_5 key transport is discouraged by RFC 8725 §3.2 ("Avoid all RSA-PKCS1 v1.5 encryption algorithms", preferring RSAES-OAEP) because of padding-oracle attacks. The bis draft adds limits on PBES2 iteration counts and on decompressed size for <code>"zip": "DEF"</code>.</p>
+<h3 id="12a44-json-web-keys-key-sets-and-thumbprints">12A.4.4 JSON Web Keys, key sets and thumbprints</h3>
+<p>A JWK represents a key as JSON. Every key has <code>kty</code> (<code>EC</code>, <code>RSA</code>, <code>OKP</code>, <code>oct</code>) and type-specific members: <code>crv</code>, <code>x</code>, <code>y</code> for elliptic curves; <code>n</code>, <code>e</code> for RSA. Optional members include <code>kid</code>, <code>use</code> (<code>sig</code> or <code>enc</code>), <code>key_ops</code>, <code>alg</code> and <code>x5c</code>. Issuers publish public keys as a <strong>JWK Set</strong> at a URL announced in their metadata (<code>jwks_uri</code>, Chapters 13 and 16). A verifier caches the set, selects by <code>kid</code>, and refreshes on an unknown <code>kid</code> — with a rate limit, so that tokens with random <code>kid</code> values cannot make it fetch the set on every request.</p>
+<p>A <strong>JWK thumbprint</strong> (RFC 7638) is a hash of a key's required members only, serialized as JSON with members in lexicographic order and no whitespace, then base64url-encoded SHA-256. It gives a stable identifier for a key regardless of optional members; DPoP uses it as <code>jkt</code> (Chapter 14). Lab 38 cross-checks its own thumbprint code against an independent library.</p>
+<h3 id="12a45-jwt-claims-and-explicit-typing">12A.4.5 JWT claims and explicit typing</h3>
+<p>RFC 7519 registers seven claims: <code>iss</code> (issuer), <code>sub</code> (subject, unique within the issuer), <code>aud</code> (audience: a string or an array), <code>exp</code> (expiration), <code>nbf</code> (not before), <code>iat</code> (issued at) and <code>jti</code> (a unique identifier). Times are NumericDate: seconds since the Unix epoch. A subject is only unique within its issuer: identity is the pair (<code>iss</code>, <code>sub</code>) — a rule Chapter 16 returns to.</p>
+<p><strong>Explicit typing</strong> (RFC 8725 §3.11) puts the kind of JWT in the <code>typ</code> header, using a media type with the <code>application/</code> prefix omitted. Registered types include <code>at+jwt</code> for JWT access tokens (RFC 9068), <code>secevent+jwt</code> for security event tokens (RFC 8417), <code>logout+jwt</code> for OpenID Connect back-channel logout tokens, <code>dpop+jwt</code> for DPoP proofs (RFC 9449) and <code>client-authentication+jwt</code> for client assertions, recommended by RFC 10070. ID tokens predate the practice and usually carry <code>typ: JWT</code> or none; their consumers must instead rely on distinct claims and audiences.</p>
+<p>The <strong>JWT Profile for OAuth 2.0 Access Tokens</strong> (RFC 9068, October 2021) standardises access-token claims: <code>iss</code>, <code>exp</code>, <code>aud</code>, <code>sub</code>, <code>client_id</code>, <code>iat</code> and <code>jti</code> are required, with optional <code>scope</code>, <code>auth_time</code>, <code>acr</code>, <code>amr</code> and authorization attributes such as <code>groups</code> and <code>roles</code> (RFC 9068 §2.2). Resource servers must check that <code>typ</code> is <code>at+jwt</code> or <code>application/at+jwt</code> (§4).</p>
+<p><strong>Proof-of-possession key semantics</strong> (RFC 7800) define the <code>cnf</code> (confirmation) claim, which names the key the presenter must prove it holds: <code>jwk</code> (the key itself), <code>kid</code>, or a thumbprint — <code>jkt</code> (RFC 9449, DPoP) or <code>x5t#S256</code> (RFC 8705, a certificate thumbprint for mutual TLS). A token with <code>cnf</code> is useless to a thief without the private key.</p>
+<h3 id="12a46-the-validation-algorithm">12A.4.6 The validation algorithm</h3>
+<p>Figure 12A.1 shows the order in which a resource server validates a JWS-protected JWT. The order matters: nothing from the payload is trusted before the signature verifies, and the header is used only to select among keys the verifier already trusts.</p>
+<figure class="ifig gf-fig" id="fig-ch12a-mmd-1" aria-labelledby="fig-ch12a-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12A.1</div><div class="ifig-title" id="fig-ch12a-mmd-1-t">JWT validation order at a resource server (Lab 38&#x27;s JwtValidator)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 764 1207" style="max-width:794.6px;margin:0 auto" role="img" aria-label="Diagram: JWT validation order at a resource server (Lab 38&#x27;s JwtValidator). Elements: Token received; Three parts? (JWS compact); Refuse; Header has jku, x5u, jwk, x5c or unknown crit?; kid in local key set? (refresh JWKS once, rate-limited); header alg equals the key&#x27;s bound alg?; typ equals expected? (at+jwt); Signature verifies?; iss, aud, required claims?; exp, nbf, iat within leeway? lifetime within policy?; cnf present? then proof of possession; Accept: pass claims to authorization"><defs><marker id="ch12a-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch12a-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="A" data-to="B" style="--d:110ms"><path d="M175.1,44 L175,46.5 C175.1,49 175.1,54 175,59 C175.1,64 175.1,69 175.1,74" marker-end="url(#ch12a-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="B" data-to="X" style="--d:1100ms"><path d="M134.2,127.3 L115.5,134.7 C96.8,142.2 59.4,157.1 40.7,174.5 C22.1,192 22.1,212 22.1,232.2 C22.1,252.3 22.1,272.7 22.1,294.2 C22.1,315.7 22.1,338.3 22.1,361.2 C22.1,384 22.1,407 22.1,428.5 C22.1,450 22.1,470 22.1,490.2 C22.1,510.3 22.1,530.7 22.1,550.8 C22.1,571 22.1,591 22.1,611.2 C22.1,631.3 22.1,651.7 22.1,670.5 C22.1,689.3 22.1,706.7 22.1,724.2 C22.1,741.7 22.1,759.3 22.1,776.8 C22.1,794.3 22.1,811.7 22.1,829.2 C22.1,846.7 22.1,864.3 22.1,883.2 C22.1,902 22.1,922 22.1,942.2 C22.1,962.3 22.1,982.7 22.1,1002.8 C22.1,1023 22.1,1043 22.1,1063.2 C22.1,1083.3 22.1,1103.7 39.2,1119.8 C56.4,1136 90.7,1148 125,1160" marker-end="url(#ch12a-mmd-1-a)"/><text x="22.1" y="676" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e2" data-from="B" data-to="C" style="--d:220ms"><path d="M200.1,135.3 L206.5,141.4 C212.8,147.5 225.4,159.8 231.7,169.7 C238.1,179.7 238.1,187.3 238.1,195" marker-end="url(#ch12a-mmd-1-a)"/><text x="238.1" y="176" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e3" data-from="C" data-to="X" style="--d:1100ms"><path d="M191.3,252.5 L175.9,259.3 C160.5,266 129.8,279.5 114.4,297.6 C99,315.7 99,338.3 99,361.2 C99,384 99,407 99,428.5 C99,450 99,470 99,490.2 C99,510.3 99,530.7 99,550.8 C99,571 99,591 99,611.2 C99,631.3 99,651.7 99,670.5 C99,689.3 99,706.7 99,724.2 C99,741.7 99,759.3 99,776.8 C99,794.3 99,811.7 99,829.2 C99,846.7 99,864.3 99,883.2 C99,902 99,922 99,942.2 C99,962.3 99,982.7 99,1002.8 C99,1023 99,1043 99,1063.2 C99,1083.3 99,1103.7 105.4,1119 C111.7,1134.3 124.4,1144.7 137.1,1155" marker-end="url(#ch12a-mmd-1-a)"/><text x="99" y="728" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e4" data-from="C" data-to="D" style="--d:330ms"><path d="M263.4,260.1 L268.3,265.6 C273.3,271.1 283.2,282 288.1,291.3 C293.1,300.7 293.1,308.3 293.1,316" marker-end="url(#ch12a-mmd-1-a)"/><text x="293.1" y="297" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e5" data-from="D" data-to="X" style="--d:1100ms"><path d="M250.3,384.4 L236.4,392 C222.6,399.6 194.8,414.8 180.9,432.4 C167.1,450 167.1,470 167,490.2 C167.1,510.3 167.1,530.7 167,550.8 C167.1,571 167.1,591 167,611.2 C167.1,631.3 167.1,651.7 167,670.5 C167.1,689.3 167.1,706.7 167,724.2 C167.1,741.7 167.1,759.3 167,776.8 C167.1,794.3 167.1,811.7 167,829.2 C167.1,846.7 167.1,864.3 167,883.2 C167.1,902 167.1,922 167,942.2 C167.1,962.3 167.1,982.7 167,1002.8 C167.1,1023 167.1,1043 167,1063.2 C167.1,1083.3 167.1,1103.7 165.9,1119 C164.7,1134.3 162.4,1144.7 160.1,1155" marker-end="url(#ch12a-mmd-1-a)"/><text x="167.1" y="781" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e6" data-from="D" data-to="E" style="--d:440ms"><path d="M318.6,393.1 L323.5,399.2 C328.4,405.4 338.2,417.7 343.1,427.7 C348.1,437.7 348.1,445.3 348.1,453" marker-end="url(#ch12a-mmd-1-a)"/><text x="348.1" y="434" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e7" data-from="E" data-to="X" style="--d:1100ms"><path d="M309.1,510.8 L296.6,517.5 C284.1,524.2 259.1,537.6 246.6,554.3 C234.1,571 234.1,591 234,611.2 C234.1,631.3 234.1,651.7 234,670.5 C234.1,689.3 234.1,706.7 234,724.2 C234.1,741.7 234.1,759.3 234,776.8 C234.1,794.3 234.1,811.7 234,829.2 C234.1,846.7 234.1,864.3 234,883.2 C234.1,902 234.1,922 234,942.2 C234.1,962.3 234.1,982.7 234,1002.8 C234.1,1023 234.1,1043 234,1063.2 C234.1,1083.3 234.1,1103.7 225.5,1119 C217.1,1134.3 200.1,1144.7 183.1,1155" marker-end="url(#ch12a-mmd-1-a)"/><text x="234.1" y="833" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e8" data-from="E" data-to="F" style="--d:550ms"><path d="M372.6,516.8 L377.9,522.5 C383.1,528.2 393.6,539.6 398.8,549.1 C404.1,558.7 404.1,566.3 404.1,574" marker-end="url(#ch12a-mmd-1-a)"/><text x="404.1" y="555" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e9" data-from="F" data-to="X" style="--d:1100ms"><path d="M367.2,633 L356.4,639.5 C345.5,646 323.8,659 312.9,674.2 C302.1,689.3 302.1,706.7 302.1,724.2 C302.1,741.7 302.1,759.3 302.1,776.8 C302.1,794.3 302.1,811.7 302.1,829.2 C302.1,846.7 302.1,864.3 302.1,883.2 C302.1,902 302.1,922 302.1,942.2 C302.1,962.3 302.1,982.7 302.1,1002.8 C302.1,1023 302.1,1043 302.1,1063.2 C302.1,1083.3 302.1,1103.7 283.2,1119.8 C264.4,1136 226.7,1148 189.1,1160" marker-end="url(#ch12a-mmd-1-a)"/><text x="302.1" y="886" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e10" data-from="F" data-to="G" style="--d:660ms"><path d="M427.8,638.3 L432.7,644 C437.6,649.6 447.3,660.8 452.2,670.2 C457.1,679.7 457.1,687.3 457.1,695" marker-end="url(#ch12a-mmd-1-a)"/><text x="457.1" y="676" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e11" data-from="G" data-to="X" style="--d:1100ms"><path d="M425.9,742.3 L416.1,748.1 C406.3,753.9 386.7,765.4 376.9,779.9 C367.1,794.3 367.1,811.7 367.1,829.2 C367.1,846.7 367.1,864.3 367.1,883.2 C367.1,902 367.1,922 367.1,942.2 C367.1,962.3 367.1,982.7 367.1,1002.8 C367.1,1023 367.1,1043 367.1,1063.2 C367.1,1083.3 367.1,1103.7 337.4,1120.5 C307.7,1137.3 248.4,1150.7 189.1,1164" marker-end="url(#ch12a-mmd-1-a)"/><text x="367.1" y="946" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e12" data-from="G" data-to="H" style="--d:770ms"><path d="M481.3,744.7 L487.6,750.1 C493.9,755.5 506.5,766.2 512.8,775.4 C519,784.7 519,792.3 519,800" marker-end="url(#ch12a-mmd-1-a)"/><text x="519" y="781" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e13" data-from="H" data-to="X" style="--d:1100ms"><path d="M488.8,849.6 L480.8,855 C472.9,860.4 457,871.2 449,886.6 C441.1,902 441.1,922 441.1,942.2 C441.1,962.3 441.1,982.7 441.1,1002.8 C441.1,1023 441.1,1043 441.1,1063.2 C441.1,1083.3 441.1,1103.7 399.1,1120.8 C357.1,1138 273.1,1152 189.1,1166" marker-end="url(#ch12a-mmd-1-a)"/><text x="441.1" y="1007" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e14" data-from="H" data-to="I" style="--d:880ms"><path d="M545.9,850.5 L552.4,855.8 C558.9,861 572,871.5 578.5,880.6 C585,889.7 585,897.3 585,905" marker-end="url(#ch12a-mmd-1-a)"/><text x="585" y="886" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e15" data-from="I" data-to="X" style="--d:1100ms"><path d="M555.7,969.2 L549.6,974.8 C543.5,980.4 531.3,991.7 525.2,1007.4 C519,1023 519,1043 519.1,1063.2 C519,1083.3 519,1103.7 464.1,1121 C409,1138.3 299.1,1152.7 189.1,1167" marker-end="url(#ch12a-mmd-1-a)"/><text x="519" y="1067" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e16" data-from="I" data-to="J" style="--d:990ms"><path d="M614.4,969.2 L620.5,974.8 C626.6,980.4 638.8,991.7 644.9,1001.2 C651,1010.7 651,1018.3 651,1026" marker-end="url(#ch12a-mmd-1-a)"/><text x="651" y="1007" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e17" data-from="J" data-to="X" style="--d:1100ms"><path d="M627.4,1091.3 L622.8,1096.8 C618.3,1102.2 609.2,1113.1 536.1,1125.9 C463,1138.7 326.1,1153.3 189.1,1168" marker-end="url(#ch12a-mmd-1-a)"/><text x="600" y="1128" text-anchor="middle">fails</text></g><g class="gf-e solid" data-id="e18" data-from="J" data-to="K" style="--d:1100ms"><path d="M661.9,1096 L663.4,1100.7 C664.9,1105.4 668,1114.7 669.5,1123.2 C671,1131.7 671,1139.3 671,1147" marker-end="url(#ch12a-mmd-1-a)"/><text x="671" y="1128" text-anchor="middle">ok</text></g><g class="gf-n" data-id="A" tabindex="0" role="button" aria-label="Token received" style="--d:0ms"><rect class="gf-box" x="118.6" y="12" width="113" height="32" rx="8"/><text class="gf-t" x="175.1" y="31.8" text-anchor="middle">Token received</text></g><g class="gf-n decision" data-id="B" tabindex="0" role="button" aria-label="Three parts? (JWS compact)" style="--d:110ms"><polygon class="gf-box" points="175.1,74 248.1,111 175.1,148 102.1,111"/><text class="gf-t" x="175.1" y="107" text-anchor="middle">Three parts?</text><text class="gf-t" x="175.1" y="122.5" text-anchor="middle">(JWS compact)</text></g><g class="gf-n" data-id="X" tabindex="0" role="button" aria-label="Refuse" style="--d:1100ms"><rect class="gf-box" x="124.6" y="1155" width="65" height="32" rx="8"/><text class="gf-t" x="157.1" y="1174.8" text-anchor="middle">Refuse</text></g><g class="gf-n decision" data-id="C" tabindex="0" role="button" aria-label="Header has jku, x5u, jwk, x5c or unknown crit?" style="--d:220ms"><polygon class="gf-box" points="238.1,195 343.1,232 238.1,269 133.1,232"/><text class="gf-t" x="238.1" y="228" text-anchor="middle">Header has jku, x5u,</text><text class="gf-t" x="238.1" y="243.5" text-anchor="middle">jwk, x5c or unknown crit?</text></g><g class="gf-n decision" data-id="D" tabindex="0" role="button" aria-label="kid in local key set? (refresh JWKS once, rate-limited)" style="--d:330ms"><polygon class="gf-box" points="293.1,316 382.1,361 293.1,406 204.1,361"/><text class="gf-t" x="293.1" y="349.2" text-anchor="middle">kid in local key set?</text><text class="gf-t" x="293.1" y="364.8" text-anchor="middle">(refresh JWKS once,</text><text class="gf-t" x="293.1" y="380.2" text-anchor="middle">rate-limited)</text></g><g class="gf-n decision" data-id="E" tabindex="0" role="button" aria-label="header alg equals the key&#x27;s bound alg?" style="--d:440ms"><polygon class="gf-box" points="348.1,453 437.1,490 348.1,527 259.1,490"/><text class="gf-t" x="348.1" y="486" text-anchor="middle">header alg equals</text><text class="gf-t" x="348.1" y="501.5" text-anchor="middle">the key&#x27;s bound alg?</text></g><g class="gf-n decision" data-id="F" tabindex="0" role="button" aria-label="typ equals expected? (at+jwt)" style="--d:550ms"><polygon class="gf-box" points="404.1,574 495.1,611 404.1,648 313.1,611"/><text class="gf-t" x="404.1" y="607" text-anchor="middle">typ equals expected?</text><text class="gf-t" x="404.1" y="622.5" text-anchor="middle">(at+jwt)</text></g><g class="gf-n decision" data-id="G" tabindex="0" role="button" aria-label="Signature verifies?" style="--d:660ms"><polygon class="gf-box" points="457.1,695 541.5,724 457.1,753 372.6,724"/><text class="gf-t" x="457.1" y="727.8" text-anchor="middle">Signature verifies?</text></g><g class="gf-n decision" data-id="H" tabindex="0" role="button" aria-label="iss, aud, required claims?" style="--d:770ms"><polygon class="gf-box" points="519,800 623,829 519,858 415,829"/><text class="gf-t" x="519" y="832.8" text-anchor="middle">iss, aud, required claims?</text></g><g class="gf-n decision" data-id="I" tabindex="0" role="button" aria-label="exp, nbf, iat within leeway? lifetime within policy?" style="--d:880ms"><polygon class="gf-box" points="585,905 695.5,942 585,979 474.5,942"/><text class="gf-t" x="585" y="938" text-anchor="middle">exp, nbf, iat within leeway?</text><text class="gf-t" x="585" y="953.5" text-anchor="middle">lifetime within policy?</text></g><g class="gf-n decision" data-id="J" tabindex="0" role="button" aria-label="cnf present? then proof of possession" style="--d:990ms"><polygon class="gf-box" points="651,1026 752,1063 651,1100 550,1063"/><text class="gf-t" x="651" y="1059" text-anchor="middle">cnf present?</text><text class="gf-t" x="651" y="1074.5" text-anchor="middle">then proof of possession</text></g><g class="gf-n" data-id="K" tabindex="0" role="button" aria-label="Accept: pass claims to authorization" style="--d:1100ms"><rect class="gf-box" x="592" y="1147" width="158" height="48" rx="8"/><text class="gf-t" x="671" y="1167" text-anchor="middle">Accept: pass claims to</text><text class="gf-t" x="671" y="1182.5" text-anchor="middle">authorization</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch12a-mmd-1", {"nodes": {"A": {"t": "Token received", "s": "", "d": ""}, "B": {"t": "Three parts? (JWS compact)", "s": "", "d": ""}, "X": {"t": "Refuse", "s": "", "d": ""}, "C": {"t": "Header has jku, x5u, jwk, x5c or unknown crit?", "s": "", "d": ""}, "D": {"t": "kid in local key set? (refresh JWKS once, rate-limited)", "s": "", "d": ""}, "E": {"t": "header alg equals the key's bound alg?", "s": "", "d": ""}, "F": {"t": "typ equals expected? (at+jwt)", "s": "", "d": ""}, "G": {"t": "Signature verifies?", "s": "", "d": ""}, "H": {"t": "iss, aud, required claims?", "s": "", "d": ""}, "I": {"t": "exp, nbf, iat within leeway? lifetime within policy?", "s": "", "d": ""}, "J": {"t": "cnf present? then proof of possession", "s": "", "d": ""}, "K": {"t": "Accept: pass claims to authorization", "s": "", "d": ""}}, "edges": [["e0", "A", "B", ""], ["e1", "B", "X", "no"], ["e2", "B", "C", "yes"], ["e3", "C", "X", "yes"], ["e4", "C", "D", "no"], ["e5", "D", "X", "no"], ["e6", "D", "E", "yes"], ["e7", "E", "X", "no"], ["e8", "E", "F", "yes"], ["e9", "F", "X", "no"], ["e10", "F", "G", "yes"], ["e11", "G", "X", "no"], ["e12", "G", "H", "yes"], ["e13", "H", "X", "no"], ["e14", "H", "I", "yes"], ["e15", "I", "X", "no"], ["e16", "I", "J", "yes"], ["e17", "J", "X", "fails"], ["e18", "J", "K", "ok"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch12a-mmd-1-a", "markerHl": "ch12a-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 12A.1 — JWT validation order at a resource server (Lab 38's <code>JwtValidator</code>). Steps C–F use only the header and local configuration; no claim is read before step G.</em></p>
+<p>Listing 12A.1 is the hardened validator from Lab 38. PyJWT performs the signature, issuer and audience checks; the code around it enforces what libraries typically leave to the caller.</p>
+<p><em>Listing 12A.1 — Hardened JWT validation (excerpt of <code>labs/lab-38-jwt-jose/src/jose_lab.py</code>; Python 3.13; teaching code; cryptography delegated to PyJWT and <code>cryptography</code>)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"not a JWS compact serialization (JWE or malformed)"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">get_unverified_header</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>  <span class="c1"># used ONLY to select a local key</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">PyJWTError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"malformed header: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"jku"</span><span class="p">,</span> <span class="s2">"x5u"</span><span class="p">,</span> <span class="s2">"jwk"</span><span class="p">,</span> <span class="s2">"x5c"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">header</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"header '</span><span class="si">{</span><span class="n">member</span><span class="si">}</span><span class="s2">' refused: keys come from configuration, not from the token"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"crit"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"unsupported critical header parameters"</span><span class="p">)</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kid"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"unknown kid"</span><span class="p">)</span>
+    <span class="n">alg</span><span class="p">,</span> <span class="n">key</span> <span class="o">=</span> <span class="n">entry</span>
+    <span class="k">if</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alg"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">alg</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alg </span><span class="si">{</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'alg'</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> is not the algorithm bound to this key"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"typ"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"application/"</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"typ </span><span class="si">{</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'typ'</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> refused: expected </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">claims</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="n">alg</span><span class="p">],</span> <span class="n">audience</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">audience</span><span class="p">,</span> <span class="n">issuer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span>
+                            <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"require"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"iss"</span><span class="p">,</span> <span class="s2">"aud"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">,</span> <span class="s2">"iat"</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">],</span>
+                                     <span class="s2">"verify_exp"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"verify_nbf"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"verify_iat"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">InvalidSignatureError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"signature invalid"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">except</span> <span class="n">jwt</span><span class="o">.</span><span class="n">PyJWTError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"claims invalid: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="c1"># PyJWT's own time checks are off (the lab applies its own leeway and lifetime rule), so its numeric-type</span>
+    <span class="c1"># checks are off too: a string or boolean exp/iat/nbf must be refused here, not raise TypeError below.</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"exp"</span><span class="p">,</span> <span class="s2">"iat"</span><span class="p">,</span> <span class="s2">"nbf"</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"claims invalid: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not a NumericDate"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">leeway</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"expired"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nbf"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">now</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">leeway</span> <span class="ow">or</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"iat"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">now</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">leeway</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"not yet valid"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"exp"</span><span class="p">]</span> <span class="o">-</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"iat"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_LIFETIME</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenError</span><span class="p">(</span><span class="s2">"lifetime exceeds policy"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">claims</span>
+</code></pre></div>
+<p>Three design choices in the listing carry most of the security. The key set maps <code>kid</code> to a pair (algorithm, key) at load time, so <code>alg</code> is compared rather than obeyed. <code>algorithms=[alg]</code> passes exactly one algorithm to the library. And the <code>require</code> option makes missing claims an error rather than a silent pass — a library that checks <code>exp</code> only when present accepts a token without one.</p>
+<h3 id="12a47-cbor-cose-and-cwt">12A.4.7 CBOR, COSE and CWT</h3>
+<p>Where bytes are scarce — authenticators, mobile documents, constrained devices — the same ideas are encoded in CBOR (RFC 8949). CBOR Object Signing and Encryption (COSE, RFC 9052, Internet Standard) defines signed and encrypted structures and COSE keys; WebAuthn public keys are COSE keys (Chapter 8). The CBOR Web Token (CWT, RFC 8392) carries JWT-like claims with integer labels. Entity Attestation Tokens (RFC 9711) and ISO mobile driving licences build on COSE (Chapters 31A and 50). The validation lessons carry over unchanged: algorithms bound to keys, explicit types, audience and time checks.</p>
+<h2 id="12a5-end-to-end-flows">12A.5 End-to-end flows</h2>
+<h3 id="12a51-an-access-token-from-issuance-to-use-with-key-rotation">12A.5.1 An access token from issuance to use, with key rotation</h3>
+<p>Figure 12A.2 follows an access token from Enterprise One's customer authorization server (C-03) to the API gateway (C-18) and through a signing-key rotation. The gateway never calls the issuer per request; it calls the issuer's JWKS endpoint only when its cache is stale or a new <code>kid</code> appears.</p>
+<figure class="ifig gf-fig" id="fig-ch12a-mmd-2" aria-labelledby="fig-ch12a-mmd-2-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12A.2</div><div class="ifig-title" id="fig-ch12a-mmd-2-t">Issuing, validating and rotating at Enterprise One (C-03 → C-18 across TB-3)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 706" role="img" aria-label="Sequence diagram: Issuing, validating and rotating at Enterprise One (C-03 → C-18 across TB-3). Participants: Mobile app, C-03 authorization server, C-18 API gateway."><defs><marker id="ch12a-mmd-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch12a-mmd-2-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="220" y1="43.5" x2="220" y2="700"/><line class="sq-life" x1="450" y1="43.5" x2="450" y2="700"/><line class="sq-life" x1="680" y1="43.5" x2="680" y2="700"/><g class="sq-head"><rect x="120" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="220" y="30.5" text-anchor="middle">Mobile app</text></g><g class="sq-head"><rect x="350" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="450" y="30.5" text-anchor="middle">C-03 authorization server</text></g><g class="sq-head"><rect x="580" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="680" y="30.5" text-anchor="middle">C-18 API gateway</text></g><g class="sq-i sq-s" data-step="0" data-x1="450" data-x2="450" data-y="87"><rect x="309.8" y="67.5" width="280.3" height="39" rx="7"/><text class="sq-l" x="457" y="83" text-anchor="middle">publish k1 in JWKS (active), k2 (next, not yet</text><text class="sq-l" x="457" y="96.5" text-anchor="middle">signing)</text><circle class="sq-num" cx="309.8" cy="87" r="9"/><text class="sq-nt" x="309.8" y="90.6" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="220" data-x2="450" data-y="142"><text class="sq-l" x="335" y="132.5" text-anchor="middle">POST /token (code, PKCE verifier)</text><line x1="230" y1="142" x2="448.5" y2="142" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="220" cy="142" r="9"/><text class="sq-nt" x="220" y="145.6" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="450" data-x2="220" data-y="193"><text class="sq-l" x="335" y="170" text-anchor="middle">access_token (JWS, typ at+jwt, kid</text><text class="sq-l" x="335" y="183.5" text-anchor="middle">k1, exp +5 min)</text><line x1="440" y1="193" x2="221.5" y2="193" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="450" cy="193" r="9"/><text class="sq-nt" x="450" y="196.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="3" data-x1="220" data-x2="680" data-y="230.5"><text class="sq-l" x="450" y="221" text-anchor="middle">GET /accounts with Authorization header</text><line x1="230" y1="230.5" x2="678.5" y2="230.5" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="220" cy="230.5" r="9"/><text class="sq-nt" x="220" y="234.1" text-anchor="middle">4</text></g><g class="sq-i sq-m" data-step="4" data-x1="680" data-x2="450" data-y="268"><text class="sq-l" x="565" y="258.5" text-anchor="middle">GET /jwks (cache empty)</text><line x1="670" y1="268" x2="451.5" y2="268" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="680" cy="268" r="9"/><text class="sq-nt" x="680" y="271.6" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="5" data-x1="450" data-x2="680" data-y="305.5"><text class="sq-l" x="565" y="296" text-anchor="middle">keys k1, k2</text><line x1="460" y1="305.5" x2="678.5" y2="305.5" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="450" cy="305.5" r="9"/><text class="sq-nt" x="450" y="309.1" text-anchor="middle">6</text></g><g class="sq-i sq-s" data-step="6" data-x1="680" data-x2="680" data-y="334.2"><rect x="543.9" y="321.5" width="272.3" height="25.5" rx="7"/><text class="sq-l" x="687" y="337" text-anchor="middle">validate in Figure 12A.1 order, cache JWKS</text><circle class="sq-num" cx="543.9" cy="334.2" r="9"/><text class="sq-nt" x="543.9" y="337.9" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="7" data-x1="680" data-x2="220" data-y="382.5"><text class="sq-l" x="450" y="373" text-anchor="middle">200 OK</text><line x1="670" y1="382.5" x2="221.5" y2="382.5" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="680" cy="382.5" r="9"/><text class="sq-nt" x="680" y="386.1" text-anchor="middle">8</text></g><g class="sq-i sq-s" data-step="8" data-x1="450" data-x2="450" data-y="418"><rect x="329.7" y="398.5" width="240.6" height="39" rx="7"/><text class="sq-l" x="457" y="414" text-anchor="middle">rotation: k2 becomes active, k1 stays</text><text class="sq-l" x="457" y="427.5" text-anchor="middle">published</text><circle class="sq-num" cx="329.7" cy="418" r="9"/><text class="sq-nt" x="329.7" y="421.6" text-anchor="middle">9</text></g><g class="sq-i sq-m" data-step="9" data-x1="220" data-x2="680" data-y="473"><text class="sq-l" x="450" y="463.5" text-anchor="middle">request with token signed by k2</text><line x1="230" y1="473" x2="678.5" y2="473" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="220" cy="473" r="9"/><text class="sq-nt" x="220" y="476.6" text-anchor="middle">10</text></g><g class="sq-i sq-s" data-step="10" data-x1="680" data-x2="680" data-y="501.8"><rect x="587.5" y="489" width="185.1" height="25.5" rx="7"/><text class="sq-l" x="687" y="504.5" text-anchor="middle">k2 already cached, validate</text><circle class="sq-num" cx="587.5" cy="501.8" r="9"/><text class="sq-nt" x="587.5" y="505.4" text-anchor="middle">11</text></g><g class="sq-i sq-n" data-step="11" data-y="546"><rect x="530" y="528.5" width="300" height="39" rx="6"/><text class="sq-l" x="680" y="544" text-anchor="middle">unknown kid would trigger one rate-limited JWKS</text><text class="sq-l" x="680" y="557.5" text-anchor="middle">refresh</text></g><g class="sq-i sq-m warn" data-step="12" data-x1="220" data-x2="680" data-y="603"><text class="sq-l" x="450" y="593.5" text-anchor="middle">forged token, kid random-123</text><line x1="230" y1="603" x2="678.5" y2="603" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="220" cy="603" r="9"/><text class="sq-nt" x="220" y="606.6" text-anchor="middle">12</text></g><g class="sq-i sq-m" data-step="13" data-x1="680" data-x2="450" data-y="640.5"><text class="sq-l" x="565" y="631" text-anchor="middle">GET /jwks (at most once per interval)</text><line x1="670" y1="640.5" x2="451.5" y2="640.5" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="680" cy="640.5" r="9"/><text class="sq-nt" x="680" y="644.1" text-anchor="middle">13</text></g><g class="sq-i sq-m warn dotted" data-step="14" data-x1="680" data-x2="220" data-y="678"><text class="sq-l" x="450" y="668.5" text-anchor="middle">401 invalid_token (unknown kid)</text><line x1="670" y1="678" x2="221.5" y2="678" marker-end="url(#ch12a-mmd-2-a)"/><circle class="sq-num" cx="680" cy="678" r="9"/><text class="sq-nt" x="680" y="681.6" text-anchor="middle">14</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch12a-mmd-2", {"steps": [{"k": "Step 1", "d": "C-03 authorization server: publish k1 in JWKS (active), k2 (next, not yet signing)", "w": false}, {"k": "Step 2", "d": "Mobile app → C-03 authorization server: POST /token (code, PKCE verifier)", "w": false}, {"k": "Step 3", "d": "C-03 authorization server → Mobile app: access_token (JWS, typ at+jwt, kid k1, exp +5 min)", "w": false}, {"k": "Step 4", "d": "Mobile app → C-18 API gateway: GET /accounts with Authorization header", "w": false}, {"k": "Step 5", "d": "C-18 API gateway → C-03 authorization server: GET /jwks (cache empty)", "w": false}, {"k": "Step 6", "d": "C-03 authorization server → C-18 API gateway: keys k1, k2", "w": false}, {"k": "Step 7", "d": "C-18 API gateway: validate in Figure 12A.1 order, cache JWKS", "w": false}, {"k": "Step 8", "d": "C-18 API gateway → Mobile app: 200 OK", "w": false}, {"k": "Step 9", "d": "C-03 authorization server: rotation: k2 becomes active, k1 stays published", "w": false}, {"k": "Step 10", "d": "Mobile app → C-18 API gateway: request with token signed by k2", "w": false}, {"k": "Step 11", "d": "C-18 API gateway: k2 already cached, validate", "w": false}, {"k": "Note", "d": "Over C-18 API gateway: unknown kid would trigger one rate-limited JWKS refresh", "w": false}, {"k": "Step 12", "d": "Mobile app → C-18 API gateway: forged token, kid random-123", "w": true}, {"k": "Step 13", "d": "C-18 API gateway → C-03 authorization server: GET /jwks (at most once per interval)", "w": false}, {"k": "Step 14", "d": "C-18 API gateway → Mobile app: 401 invalid_token (unknown kid)", "w": true}], "intro": "14 steps between 3 participants, with 1 note. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 12A.2 — Issuing, validating and rotating at Enterprise One (C-03 → C-18 across TB-3). Publishing the next key before using it lets caches pick it up without failures; old keys remain published until every token they signed has expired.</em></p>
+<h3 id="12a52-attacks-against-a-validator">12A.5.2 Attacks against a validator</h3>
+<p>Figure 12A.3 runs the attack catalogue of Section 12A.9.1 against three validators: one that trusts the header, one that only restricts algorithms, and the full algorithm of Section 12A.4.6. Each card says what the attacker achieves.</p>
+<figure class="ifig" id="fig-ch12a-attacks" aria-labelledby="fig-ch12a-attacks-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12A.3</div><div class="ifig-title" id="fig-ch12a-attacks-t">The JWT attack catalogue against three validators — choose a validator</div></div>
+    <div class="controls"><span role="group" aria-label="Validator" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Eight JWT attacks and their outcome against a validator that trusts the header, one with only an algorithm allowlist, and the full validation algorithm. Only full validation blocks all eight."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12a-attacks .controls, #fig-ch12a-attacks .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch12a-attacks .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch12a-attacks .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch12a-attacks .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch12a-attacks .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch12a-attacks .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch12a-attacks .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch12a-attacks .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch12a-attacks .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["alg: none", "HS256 with the public key as secret", "kid path or SQL injection", "Embedded jwk or jku key", "ID token presented as access token", "Token for another API", "Expired or long-lived token", "ECDSA r = s = 0 signature"], "opts": [["Trusts the header", [["bad", "The token says no signature is needed and the library agrees."], ["bad", "The library verifies an HMAC using the issuer's public key bytes, which the attacker also has."], ["bad", "kid=../../dev/null makes the key lookup return an empty secret; an injected query returns a chosen key."], ["bad", "The token carries the attacker's key, or points to the attacker's JWKS, and the library uses it."], ["bad", "Same issuer, same key, same audience: without typ checks the ID token passes as an API credential."], ["bad", "No audience check: a token minted for the cards API works at the payments API."], ["bad", "No time policy: a stolen token works for as long as the attacker likes."], ["bad", "On unpatched Java 15-18 the zero signature verifies for any payload."]]], ["Algorithm allowlist only", [["good", "none is not on the list."], ["good", "HS256 is not on the list (if the list mixes HMAC and ES256, the attack returns)."], ["part", "Outcome depends on how the key is looked up; an allowlist does not make kid safe."], ["bad", "The algorithm is allowed and the signature is valid — under the attacker's key."], ["bad", "Allowed algorithm, valid signature, wrong kind of token."], ["bad", "Allowed algorithm, valid signature, wrong audience."], ["bad", "Allowed algorithm, valid signature, no time policy."], ["part", "Depends on the crypto library underneath; the allowlist does not help."]]], ["Full validation (12A.4.6)", [["good", "The header alg must equal the algorithm bound to the selected key."], ["good", "The key k1 is bound to ES256; HS256 does not match."], ["good", "kid only selects from an in-memory map; unknown kid is refused."], ["good", "jku, x5u, jwk and x5c headers are refused; keys come from configuration."], ["good", "typ must be at+jwt; ID tokens carry JWT or nothing."], ["good", "aud must equal this API's identifier."], ["good", "exp, nbf, iat with small leeway, and a maximum lifetime."], ["good", "A patched library rejects out-of-range values; Lab 38 keeps the regression test."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch12a-attacks"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = { bad: "attacker wins", part: "limited", good: "blocked" }, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 12A.3 — The JWT attack catalogue against three validators. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Trusts the header</th>
+<th>Algorithm allowlist only</th>
+<th>Full validation (12A.4.6)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alg: none</code></td>
+<td>Attacker wins</td>
+<td>Blocked</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>HS256 with the public key as secret</td>
+<td>Attacker wins</td>
+<td>Blocked if HMAC is not allowed</td>
+<td>Blocked: alg bound to key</td>
+</tr>
+<tr>
+<td><code>kid</code> path or SQL injection</td>
+<td>Attacker wins</td>
+<td>Limited: depends on key lookup</td>
+<td>Blocked: kid only selects from local set</td>
+</tr>
+<tr>
+<td>Embedded <code>jwk</code> or <code>jku</code> key</td>
+<td>Attacker wins</td>
+<td>Attacker wins</td>
+<td>Blocked: keys from configuration</td>
+</tr>
+<tr>
+<td>ID token as access token</td>
+<td>Attacker wins</td>
+<td>Attacker wins</td>
+<td>Blocked: <code>typ</code> and audience</td>
+</tr>
+<tr>
+<td>Token for another API</td>
+<td>Attacker wins</td>
+<td>Attacker wins</td>
+<td>Blocked: <code>aud</code></td>
+</tr>
+<tr>
+<td>Expired or long-lived token</td>
+<td>Attacker wins</td>
+<td>Attacker wins</td>
+<td>Blocked: time and lifetime policy</td>
+</tr>
+<tr>
+<td>r = s = 0 signature</td>
+<td>Attacker wins on vulnerable Java</td>
+<td>Depends on the crypto library</td>
+<td>Blocked by patched library; regression test</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="12a53-one-access-token-from-issuance-to-revocation-a-complete-walkthrough">12A.5.3 One access token from issuance to revocation: a complete walkthrough</h3>
+<p>Figure 12A.2 shows the messages; this walkthrough follows one customer access token through every component that touches it, and ends where JWTs are weakest — revocation (flows AF-04, AZ-02).</p>
+<ol>
+<li><strong>Claims.</strong> At 10:00:00 the customer authorization server C-03 issues an access token to the mobile app. Header: <code>typ: at+jwt</code>, <code>alg: ES256</code>, <code>kid: k1</code>. Payload: <code>iss</code> (C-03's issuer URL), <code>sub</code> (the customer's internal identifier, not her email), <code>aud</code> (the accounts API), <code>client_id</code>, <code>scope</code>, <code>iat</code>, <code>exp</code> five minutes later, <code>jti</code>, <code>acr</code> and <code>auth_time</code> from her sign-in, and <code>cnf.jkt</code> binding it to the app's DPoP key (RFC 9068; Chapter 14). No name, email or account balance: internal access tokens carry identifiers, not personal data (Section 12A.8.1).</li>
+<li><strong>Signature.</strong> C-03 signs the JWS signing input with private key <code>k1</code> from its key provider; the public key is already in its JWKS.</li>
+<li><strong>Presentation.</strong> The app sends the token in the <code>Authorization: DPoP</code> header with a fresh DPoP proof.</li>
+<li><strong>Validation at the gateway.</strong> The API gateway C-18 runs Figure 12A.1: three parts; no <code>jku</code>, <code>x5u</code>, <code>jwk</code>, <code>x5c</code> or unknown <code>crit</code> header; <code>kid</code> found in its cached JWKS for this issuer; <code>alg</code> equal to the algorithm bound to <code>k1</code>; <code>typ</code> equal to <code>at+jwt</code>; signature valid; <code>iss</code> and <code>aud</code> as configured for this route; <code>exp</code>, <code>nbf</code>, <code>iat</code> within leeway and the lifetime within policy; DPoP proof valid and its key's thumbprint equal to <code>cnf.jkt</code>. Only now does it read any claim for routing.</li>
+<li><strong>Validation behind the gateway.</strong> The accounts service re-validates the token's audience and signature with its own library configuration, and passes <code>sub</code>, <code>client_id</code>, <code>scope</code> and <code>acr</code> to the policy decision service C-15 as <em>inputs</em> to the AZ-02 decision — may she read this account? (Chapter 27). The claims say who is asking and how strongly she authenticated; they do not say what she may do.</li>
+<li><strong>Revocation — the gap.</strong> At 10:02 she reports her phone stolen. C-03 revokes her refresh-token family and ends its session at once (Chapter 10). The access token issued at 10:00 is unaffected: its signature, issuer, audience and expiry are still valid, and nothing in steps 4–5 consults C-03. Until 10:05 it is accepted wherever it is presented — unless the gateway has received the CAEP <code>session-revoked</code> event from the Shared Signals hub C-30 and rejects the subject's earlier tokens (Section 10.5.3), or the token is DPoP-bound and the thief lacks the key, as here. Had the token been checked by introspection, step 4 would have asked C-03 (RFC 7662, Chapter 15) and the revocation would have taken effect on the next request, at the price of a call per validation or a cache that reintroduces a smaller gap. Enterprise One makes exactly that choice for its payments and administrative APIs, which introspect with a five-second result cache, while APIs such as this one validate locally and rely on CAEP (Section 15.8.1).</li>
+<li><strong>Records.</strong> C-03 logs issuance with <code>jti</code> and <code>kid</code>; the gateway and the service log validation outcomes and decisions with the same <code>jti</code>, so that every use of one token can be listed after an incident (Chapter 55).</li>
+</ol>
+<p><strong>Failure branch — decode without verify.</strong> A team behind the gateway decides that re-validation is redundant: "the gateway already checked the token", so the accounts service only base64-decodes the payload to read <code>sub</code>. A routing change then exposes the service on a path that bypasses the gateway. An attacker sends a token with <code>alg: none</code> and <code>sub</code> set to another customer; the service reads the forged <code>sub</code> and acts on it. Two controls stop this in Enterprise One: services validate tokens themselves (step 5), and the service mesh admits calls to the accounts service only from the gateway's SPIFFE ID (AZ-06, Chapter 36), so the bypass path does not exist. The gateway's monitoring (Section 12A.8.2) treats any <code>alg: none</code> token reaching it as an attack signal.</p>
+<h2 id="12a6-failure-modes">12A.6 Failure modes</h2>
+<h3 id="12a61-operational-failure-modes">12A.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotation outage</td>
+<td>New key used for signing before verifiers cached it</td>
+<td>All new tokens rejected</td>
+<td>Publish next key first; switch after the longest cache lifetime</td>
+</tr>
+<tr>
+<td>Old key removed too early</td>
+<td>Key deleted while tokens it signed are still valid</td>
+<td>Valid sessions fail</td>
+<td>Keep old public keys until max token lifetime has passed</td>
+</tr>
+<tr>
+<td>JWKS refresh storm</td>
+<td>Every unknown <code>kid</code> triggers a fetch</td>
+<td>Issuer overloaded; denial of service</td>
+<td>One refresh per interval; negative cache</td>
+</tr>
+<tr>
+<td>JWKS endpoint down</td>
+<td>Network or issuer outage</td>
+<td>New verifiers cannot start; rotations stall</td>
+<td>Serve last-known-good cache; alert; never fail open</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Unsynchronised hosts</td>
+<td>Fresh tokens rejected as not yet valid</td>
+<td>NTP; small leeway (seconds to a minute)</td>
+</tr>
+<tr>
+<td>Oversized tokens</td>
+<td>Many groups or roles in claims</td>
+<td>Header limits exceeded (often 8–16 KB)</td>
+<td>Claims by reference; per-audience claim filtering</td>
+</tr>
+<tr>
+<td>Library upgrade changes defaults</td>
+<td>New version requires or drops options</td>
+<td>Silent acceptance or sudden rejection</td>
+<td>Pin versions; regression tests like Lab 38</td>
+</tr>
+<tr>
+<td>Emergency revocation</td>
+<td>A signing key is compromised</td>
+<td>Forged tokens valid until key removed everywhere</td>
+<td>Remove key from JWKS, purge caches, short lifetimes</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.3 — Operational failure modes — Tokens and Assertions: JWT and the JOSE Family.</em></p>
+<h3 id="12a62-common-mistakes">12A.6.2 Common mistakes</h3>
+<ul>
+<li>Decoding the payload (for routing or logging) and using it before verification.</li>
+<li>Passing the header's <code>alg</code> to the library, or allowing a list that mixes HMAC and public-key algorithms.</li>
+<li>Fetching keys from <code>jku</code> or trusting <code>jwk</code> and <code>x5c</code> in the header.</li>
+<li>Accepting ID tokens as API credentials (Chapter 16) or any JWT from the right issuer as an access token.</li>
+<li>Treating <code>aud</code> as optional, or accepting an array that merely <em>contains</em> a value without considering the other audiences.</li>
+<li>Using <code>sub</code> alone, without <code>iss</code>, as an account key.</li>
+<li>Putting personal data in signed but unencrypted tokens that end up in browser history and logs.</li>
+<li>Long-lived JWT access tokens with no way to revoke them.</li>
+</ul>
+<h2 id="12a7-trade-offs">12A.7 Trade-offs</h2>
+<h3 id="12a71-decisions">12A.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token format</td>
+<td>JWT (self-contained) · opaque + introspection (RFC 7662)</td>
+<td>JWT for high-volume APIs inside one trust domain; opaque for third-party clients, sensitive claims, immediate revocation</td>
+<td>JWT: no revocation, claims visible; opaque: introspection latency and AS dependency</td>
+</tr>
+<tr>
+<td>Signature algorithm</td>
+<td>RS256 · PS256 · ES256 · Ed25519</td>
+<td>ES256 for new issuers; RS256 where interoperability requires it (OIDC default); Ed25519 where all parties support it</td>
+<td>RSA: larger tokens and keys; Ed25519: uneven library support</td>
+</tr>
+<tr>
+<td>MAC versus signature</td>
+<td>HS256 · asymmetric</td>
+<td>HS256 only when issuer and verifier are the same service</td>
+<td>Shared secrets spread forgery power</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>Signed only · nested sign-then-encrypt</td>
+<td>Encrypt when claims are personal or pass through untrusted parties</td>
+<td>Key distribution to recipients; debugging</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Minutes · hours</td>
+<td>Minutes for access tokens; refresh tokens for continuity</td>
+<td>More token requests</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td>Bearer · <code>cnf</code> (DPoP, mTLS)</td>
+<td>Bind for high-value APIs and partners (AP-05)</td>
+<td>Client key management (Chapter 14)</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>JSON (JOSE) · CBOR (COSE)</td>
+<td>COSE for constrained devices and credential formats that require it</td>
+<td>Two toolchains</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.4 — Design decisions — Tokens and Assertions: JWT and the JOSE Family.</em></p>
+<h3 id="12a72-comparison-with-alternatives">12A.7.2 Comparison with alternatives</h3>
+<p>SAML assertions (Chapter 12) carry richer, schema-validated attributes but bring XML canonicalization and signature-wrapping risk. Opaque tokens move validation to the issuer: simpler clients, real-time revocation, no claim leakage, but a call per validation (mitigated by caching and JWT introspection responses, Chapter 15). Platform-specific formats such as macaroons and Biscuit tokens support offline attenuation; they are not IETF standards and are rare in identity protocols. PASETO avoids algorithm choice in the header altogether, which removes one attack class by construction but is not used by OAuth or OpenID Connect.</p>
+<h3 id="12a73-when-not-to-use-it">12A.7.3 When not to use it</h3>
+<p><strong>JWTs are not automatically better than opaque tokens.</strong> This is the misconception the chapter most needs to correct, and it is a question of conditions, not taste. A self-contained JWT is better <em>when</em> the verifier is inside a trust domain that can tolerate minutes of staleness, needs to validate at high volume without calling the issuer, and receives only claims it is entitled to read. Each of those conditions fails somewhere:</p>
+<ul>
+<li><strong>Revocation.</strong> A JWT stays valid until <code>exp</code>, whatever happens at the issuer (Section 12A.5.3, step 6). Where an action must stop <em>now</em> — a disabled account, a stolen device, a withdrawn consent — use opaque tokens with introspection (RFC 7662), or keep JWT lifetimes to minutes and deliver revocation events to the verifiers (CAEP, Chapter 40A). "Short-lived JWT" is a bound on exposure, not revocation.</li>
+<li><strong>Size.</strong> Every claim, and an RSA or post-quantum signature, travels on every request and in every log line. Large JWTs exceed header limits in proxies and inflate cookies. Use opaque references, or keep JWTs to identifiers and let the resource server look up the rest.</li>
+<li><strong>Leakage of claims.</strong> A JWS is signed, not encrypted: the client, the browser, every proxy and every log can read it. Tokens issued to third-party clients should not carry personal or internal data. Use opaque tokens for third parties, or nested JWE where the recipient set is small and known — and prefer not putting the data in the token at all.</li>
+<li><strong>Validation mistakes.</strong> A JWT moves the security-critical code from one issuer to every verifier, and the attack catalogue of Figure 12A.3 shows how many ways that code fails. An opaque token is validated by the one component that issued it. If you cannot ensure that every verifier uses a maintained library configured per Figure 12A.1, introspection is the safer design.</li>
+</ul>
+<p><strong>Other places a JWT is the wrong tool:</strong></p>
+<ul>
+<li><strong>As a browser session cookie for a sensitive application.</strong> It cannot be ended server-side and its claims are readable; use a server-side session (Chapter 10, Section 10.7.2).</li>
+<li><strong>HS256 between different parties.</strong> A shared HMAC key lets every verifier forge tokens for all the others. Use an asymmetric algorithm whenever the verifier is not the issuer (Section 12A.7.1).</li>
+<li><strong>Long-lived credentials.</strong> Refresh tokens, API keys and long-term delegations should be opaque, server-side records that can be rotated and revoked (Chapter 13).</li>
+<li><strong>Rolling your own JWT library or parser.</strong> Use a maintained JOSE library; hand-written parsing fails Enterprise One's code review (Section 12A.8.1).</li>
+</ul>
+<h2 id="12a8-production-reality">12A.8 Production reality</h2>
+<h3 id="12a81-architecture-at-enterprise-one">12A.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Issuers.</strong> C-03 (customer authorization server) and C-07 (M2M authorization server) are Keycloak; they issue RFC 9068 access tokens with <code>typ: at+jwt</code>, five-minute lifetimes (illustrative) and ES256 signatures, with RS256 for relying parties that registered no algorithm, as recorded in Chapter 4A. Their keys live in Keycloak's key provider — the accepted exception to signing in custody (TB-9) recorded in Chapter 4A, with compensating controls. C-01 (Entra ID) holds its own keys; relying parties pin its issuer and refresh keys from its metadata.</li>
+<li><strong>Verifiers.</strong> The API gateway C-18 (TB-3) validates every access token with the Figure 12A.1 algorithm, one configuration per issuer: issuer URL, JWKS URL, expected <code>typ</code>, audience per API, algorithm per key. Services behind the gateway re-validate the token — signature and audience — and use claims only for authorization input (Part IV; Section 12A.5.3).</li>
+<li><strong>Binding.</strong> Partner and mobile tokens carry <code>cnf</code> (DPoP <code>jkt</code> or mTLS <code>x5t#S256</code>, AP-05, Chapter 14).</li>
+<li><strong>Encryption.</strong> Tokens that leave Enterprise One carrying personal attributes are nested JWTs encrypted to the recipient's published encryption key; internal access tokens carry identifiers, not personal data.</li>
+<li><strong>Libraries.</strong> Java services use a maintained JOSE library (for example Nimbus JOSE+JWT through Spring Security); hand-written JWT parsing fails code review.</li>
+</ul>
+<h3 id="12a82-operations-and-monitoring">12A.8.2 Operations and monitoring</h3>
+<p>Track validation failures per issuer and reason (signature, <code>kid</code>, <code>typ</code>, audience, expiry), JWKS fetch rate and errors, appearances of new <code>kid</code> values (a rotation or an attacker probing), the oldest <code>kid</code> still seen in traffic before removing a key, and token sizes. Alert on any token with <code>alg: none</code> or an HMAC algorithm reaching a public-key verifier: it is an attack or a misconfigured client. JOSE library versions belong in the vulnerability inventory.</p>
+<h2 id="12a9-security">12A.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Signing keys; the integrity of claims; confidentiality of claims in transit and at rest in logs</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers forging or replaying tokens; malicious clients presenting one token kind as another; insiders with log access</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Every endpoint accepting a JWT; JWKS endpoints and caches; logs and browser storage holding tokens</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-3 (identity plane to runtime), TB-9 (key custody), TB-7 for partner-issued assertions</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Forgery by header manipulation (Spoofing); claim tampering (Tampering); token theft and replay (Spoofing); cross-JWT confusion (Elevation of privilege); claim leakage (Information disclosure); JWKS storms (Denial of service)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Validation algorithm of 12A.4.6; algorithm bound to key; explicit typing; short lifetimes; sender-constraining; encryption of sensitive claims</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Validation-failure telemetry by reason; new-<code>kid</code> alerts; issuance anomaly detection at the AS (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Remove compromised key from JWKS, purge verifier caches, revoke refresh tokens, rotate (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.5 — Security considerations — Tokens and Assertions: JWT and the JOSE Family.</em></p>
+<h3 id="12a91-jwt-attack-catalogue">12A.9.1 JWT attack catalogue</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>How it works</th>
+<th>Defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alg: none</code></td>
+<td>Header set to <code>none</code>, signature empty; a naive library skips verification</td>
+<td>Never accept <code>none</code> for security tokens; algorithm bound to key</td>
+</tr>
+<tr>
+<td>Algorithm confusion</td>
+<td>RS256/ES256 token re-signed as HS256 using the public key bytes as the HMAC secret</td>
+<td>One algorithm per key; never mix HMAC and public-key algorithms for one issuer</td>
+</tr>
+<tr>
+<td>Key injection</td>
+<td>Token carries its own key in <code>jwk</code> or <code>x5c</code>, or points to one with <code>jku</code>/<code>x5u</code></td>
+<td>Keys only from configuration or verified metadata; refuse these headers</td>
+</tr>
+<tr>
+<td><code>kid</code> injection</td>
+<td><code>kid</code> used in a file path or database query: <code>../../dev/null</code> gives an empty HMAC key; SQL injection returns a chosen key</td>
+<td><code>kid</code> is a lookup key into an in-memory map, never an expression</td>
+</tr>
+<tr>
+<td>Zero or malformed signatures</td>
+<td>ECDSA r = s = 0 accepted (CVE-2022-21449)</td>
+<td>Patched library; range checks; regression test</td>
+</tr>
+<tr>
+<td>Cross-JWT confusion</td>
+<td>An ID token, logout token or SET accepted as an access token, or vice versa</td>
+<td>Explicit <code>typ</code>; distinct audiences; kind-specific claims</td>
+</tr>
+<tr>
+<td>Audience confusion</td>
+<td>Token for API A replayed to API B of the same issuer</td>
+<td><code>aud</code> check per API; resource indicators (Chapter 15)</td>
+</tr>
+<tr>
+<td>Substitution across issuers</td>
+<td>Multi-tenant verifier accepts a token from tenant A for tenant B</td>
+<td>Check <code>iss</code> against the configured issuer for that key (Section 12A.10.3)</td>
+</tr>
+<tr>
+<td>Encryption–signature confusion</td>
+<td>A JWE accepted where a JWS is required, or an unauthenticated encryption mode treated as proof of origin</td>
+<td>Require JWS format; sign then encrypt; bis-draft guidance</td>
+</tr>
+<tr>
+<td>SSRF via header URLs</td>
+<td>A verifier fetches <code>jku</code> or <code>x5u</code> from inside the network</td>
+<td>Never fetch header URLs</td>
+</tr>
+<tr>
+<td>Decompression and PBES2 bombs</td>
+<td>Huge <code>p2c</code> iteration count or deflated payload</td>
+<td>Limits on iterations and decompressed size (bis draft)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 12A.6 — JWT attack catalogue.</em></p>
+<h2 id="12a10-practice">12A.10 Practice</h2>
+<h3 id="12a101-practical-implementation-lab-38">12A.10.1 Practical implementation: Lab 38</h3>
+<p>Lab 38 (<code>labs/lab-38-jwt-jose/</code>) contains an ES256 issuer with a JWK Set, the hardened <code>JwtValidator</code> of Listing 12A.1, a hand-written <code>VulnerableValidator</code> (deliberately vulnerable — laboratory use only), forging helpers for each attack, an RFC 7638 thumbprint function cross-checked against joserfc, and nested sign-then-encrypt JWE with ECDH-ES+A256KW and A256GCM. Its 20 tests show each attack succeeding against the vulnerable validator and refused, for a stated reason, by the hardened one. The recorded deviation: the plan called for Java, Go and Python examples; this version is Python only. Run <code>make test</code>.</p>
+<h3 id="12a102-exercises">12A.10.2 Exercises</h3>
+<ol>
+<li>Decode (without verifying) a token produced by Lab 38 and label every header parameter and claim. Which values could an attacker change without breaking the signature?</li>
+<li>Add JWKS caching to <code>JwtValidator</code> with a refresh on unknown <code>kid</code>, at most once per minute, and write a test that 1,000 random <code>kid</code> values cause a single fetch.</li>
+<li>Extend the validator to accept DPoP-bound tokens: when <code>cnf.jkt</code> is present, require a proof whose JWK thumbprint matches (Chapter 14 completes the proof checks).</li>
+<li>Compare the sizes of the same claims signed with ES256, RS256 (2048-bit) and Ed25519, and as a nested JWE.</li>
+<li>Write the validation configuration (issuer, JWKS URL, <code>typ</code>, audience, algorithms) for three different consumers of tokens from C-03: the API gateway, the back-channel logout endpoint, and a relying party validating ID tokens.</li>
+</ol>
+<h3 id="12a103-investigation">12A.10.3 Investigation</h3>
+<p>In April 2022 CVE-2022-21449 showed that Java 15 to 18 accepted ECDSA signatures with r = s = 0 for any message and key. Read the original disclosure and Oracle's advisory, then answer: which JWT algorithms were affected and which were not; why an attacker needed no key material at all; why the check the library skipped is a one-line range test; and which test in Lab 38 would have caught it in a CI pipeline. Finally, compare it with the 2023 Storm-0558 intrusion (Chapter 17), where a correctly verified signature from the wrong key was accepted: which step of Figure 12A.1 failed in each case?</p>
+<h3 id="12a104-architecture-challenge">12A.10.4 Architecture challenge</h3>
+<p>Enterprise One runs four token issuers (C-01, C-03, C-07 and the token exchange service C-17) and forty APIs behind C-18, some of which also receive tokens from two partner authorization servers. Design the token-validation configuration as code: one record per issuer and token kind, the algorithm-to-key bindings, the JWKS caching and refresh policy, the audience scheme for the forty APIs, the rule for when an API requires sender-constrained tokens, and the procedure for an emergency key withdrawal that reaches every verifier within five minutes. State what fails closed and what fails open, and why.</p>
+<h3 id="12a105-review-questions">12A.10.5 Review questions</h3>
+<ol>
+<li>What exactly does a JWS signature cover, and why does that matter for the header?</li>
+<li>Why must a verifier bind algorithms to keys rather than read <code>alg</code> from the header?</li>
+<li>What is cross-JWT confusion, and how do <code>typ</code> and <code>aud</code> prevent it?</li>
+<li>When is HS256 appropriate, and why is it dangerous for an issuer with many relying parties?</li>
+<li>What does <code>cnf</code> add to an access token, and what must the resource server do when it is present?</li>
+<li>Name two situations where an opaque token is the better choice than a JWT.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A JWT is a readable, signed letter: verify before reading, encrypt what must not be read.</li>
+<li>The header is attacker input; keys and algorithms come from configuration, never from the token.</li>
+<li>Validate in a fixed order — format, header policy, key, algorithm, type, signature, issuer and audience, time, binding — and require the claims you rely on.</li>
+<li>Type every JWT and give every consumer exactly one kind to accept.</li>
+<li>Short lifetimes, sender-constraining and published-before-used key rotation keep self-contained tokens manageable.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 8725, <em>JSON Web Token Best Current Practices</em>, and draft-ietf-oauth-rfc8725bis — short, and the source of most of Section 12A.9.1.</li>
+<li>RFC 9068 — what a resource server must check in a JWT access token.</li>
+<li>Neil Madden's analysis of CVE-2022-21449 ("Psychic signatures", April 2022) — the disclosure used in Section 12A.10.3.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF, RFC 7515 <em>JSON Web Signature (JWS)</em>; RFC 7516 <em>JSON Web Encryption (JWE)</em>; RFC 7517 <em>JSON Web Key (JWK)</em>; RFC 7518 <em>JSON Web Algorithms (JWA)</em>; RFC 7519 <em>JSON Web Token (JWT)</em>, Proposed Standards, May 2015 [RFC7515] [RFC7516] [RFC7517] [RFC7518] [RFC7519].</li>
+<li>IETF, RFC 7638 <em>JSON Web Key (JWK) Thumbprint</em> [RFC7638]; RFC 7800 <em>Proof-of-Possession Key Semantics for JWTs</em> [RFC7800].</li>
+<li>IETF, RFC 8725 <em>JSON Web Token Best Current Practices</em>, BCP 225 [RFC8725]; draft-ietf-oauth-rfc8725bis-10, in RFC Editor queue (work in progress) [I-D.oauth-rfc8725bis].</li>
+<li>IETF, RFC 9068 <em>JWT Profile for OAuth 2.0 Access Tokens</em> [RFC9068]; RFC 9864 <em>Fully-Specified Algorithms for JOSE and COSE</em> [RFC9864].</li>
+<li>IETF, RFC 9052 <em>COSE: Structures and Process</em> [RFC9052]; RFC 8392 <em>CBOR Web Token (CWT)</em> [RFC8392].</li>
+<li>CVE-2022-21449, Java ECDSA signature verification [CVE-2022-21449].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch12.html">← Chapter 12</a><a href="ch13.html">Chapter 13 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#12a1-why">12A.1 Why</a><a href="#12a2-foundations">12A.2 Foundations</a><a href="#12a3-mental-models">12A.3 Mental models</a><a href="#12a4-mechanics">12A.4 Mechanics</a><a href="#12a5-end-to-end-flows">12A.5 End-to-end flows</a><a href="#12a6-failure-modes">12A.6 Failure modes</a><a href="#12a7-trade-offs">12A.7 Trade-offs</a><a href="#12a8-production-reality">12A.8 Production reality</a><a href="#12a9-security">12A.9 Security</a><a href="#12a10-practice">12A.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

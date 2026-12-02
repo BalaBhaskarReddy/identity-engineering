@@ -1,0 +1,67 @@
+<figure class="ifig" id="fig-ch03-tax" aria-labelledby="fig-ch03-tax-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 3.1</div><div class="ifig-title" id="fig-ch03-tax-t">Twelve identity types at Enterprise One — compare them along one dimension, or open one</div></div>
+    <div class="controls" role="group" aria-label="Choose a dimension"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="groups"></div>
+    <div class="panel" aria-live="polite"></div>
+    <div class="note">Population figures are Enterprise One planning assumptions (reference architecture, §1 and §5). Each type is specified in the chapters shown.</div>
+  </div>
+  <style>
+    #fig-ch03-tax .groups { display: grid; gap: 10px; }
+    #fig-ch03-tax .grp h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    #fig-ch03-tax .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+    #fig-ch03-tax .card { text-align: left; font: inherit; color: inherit; border: 1px solid var(--rule); border-radius: 9px; padding: 8px 10px; background: var(--paper);
+      cursor: pointer; font-size: 13px; line-height: 1.38; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch03-tax .card b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    #fig-ch03-tax .card .v { color: var(--ink); }
+    #fig-ch03-tax .card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch03-tax .card.flash { background: var(--accent-soft); }
+    #fig-ch03-tax .panel { margin-top: 12px; }
+    #fig-ch03-tax dl { display: grid; grid-template-columns: 11em 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; }
+    #fig-ch03-tax dt { color: var(--muted); }
+    #fig-ch03-tax dd { margin: 0; }
+    @media (max-width: 640px) { #fig-ch03-tax dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch03-tax"), B = window.Book, D = {"groups": ["Human", "Non-human: registrations and accounts", "Non-human: running software and hardware", "Hybrid: agents and holder-held credentials"], "types": [{"k": "workforce", "n": "Workforce", "g": 0, "what": "Employees and contractors working for Enterprise One.", "e1": "10,000 people, including about 1,500 contractors", "src": "HR system (C-12); vendor management and a sponsor for contractors", "cred": "Device-bound passkeys on managed devices", "asr": "Identity proofing at hiring to identity assurance level 2 (IAL2); authentication assurance level 2 (AAL2) at sign-in", "life": "HR joiner, mover and leaver events (LF-01 to LF-03)", "risk": "Phishing, push fatigue and help-desk recovery abuse; leavers left active", "ch": "5, 8, 41, 44"}, {"k": "consumer", "n": "Consumer", "g": 0, "what": "Retail customers using web and mobile channels.", "e1": "2,000,000 customers", "src": "Self-registration, with identity proofing for regulated products", "cred": "Synced passkeys; password plus one-time code as fallback", "asr": "IAL per product; AAL1 for browsing, AAL2 for payments and profile changes", "life": "Customer-driven registration, recovery and closure (LF-04, LF-05)", "risk": "Account takeover, credential stuffing, fraud at registration and recovery", "ch": "6–8, 11, 20, 51"}, {"k": "partner", "n": "Partner", "g": 0, "what": "Staff of business partners using Enterprise One portals.", "e1": "Users of 500 partner organizations", "src": "The partner's own identity provider, under contract", "cred": "The partner's credentials, federated through the broker (C-06)", "asr": "Contractual minimums; authentication context carried in the assertion; federation assurance level 2 (FAL2) target", "life": "Partner's processes plus partner onboarding and offboarding (LF-08)", "risk": "Partner leavers who can still sign in; over-broad trust; local fallback accounts", "ch": "17, 48"}, {"k": "privileged", "n": "Privileged", "g": 0, "what": "Dedicated administrative accounts of workforce people, separate from their everyday accounts.", "e1": "About 300 administrators", "src": "HR plus role assignment in identity governance (C-11)", "cred": "Hardware security keys; just-in-time elevation through privileged access management (PAM, C-13)", "asr": "AAL3", "life": "Role assignment, time-bound elevation and periodic certification", "risk": "Standing privilege; privilege on everyday accounts; hijacked admin sessions", "ch": "43"}, {"k": "application", "n": "Application", "g": 1, "what": "Registrations of software with an identity provider or authorization server: OAuth clients and SAML service providers.", "e1": "300 internal applications plus external clients", "src": "Application registry with an accountable owner", "cred": "Private-key JSON Web Token (JWT) or mutual Transport Layer Security (TLS) client authentication; SAML metadata signing keys", "asr": "Registration review; strength of client authentication", "life": "Application onboarding and decommissioning (LF-07)", "risk": "Leaked client secrets; over-scoped consent; abandoned registrations", "ch": "13, 14, 29"}, {"k": "service", "n": "Service account", "g": 1, "what": "Account records created for software in an identity store: a directory, database, software-as-a-service (SaaS) tenant or cluster.", "e1": "Legacy directory, database and SaaS service accounts", "src": "The requesting team, recorded with an owner in identity governance", "cred": "Administered passwords or keytabs; passwords managed by the directory (group Managed Service Accounts) where supported", "asr": "Owner attestation and periodic review", "life": "Request, periodic review and retirement", "risk": "Never-expiring passwords; shared or human use; orphaned accounts", "ch": "18, 29, 35, 44"}, {"k": "machine", "n": "Machine (host)", "g": 2, "what": "Hosts: servers and operating-system instances, physical or virtual, with their computer accounts and host certificates.", "e1": "About 2,000 on-premises servers", "src": "Configuration management database (CMDB)", "cred": "Machine certificates from the private public key infrastructure (PKI, C-25); Kerberos computer accounts (C-02)", "asr": "Enrollment during provisioning; hardware key protection where available", "life": "Provisioning, certificate renewal and decommissioning", "risk": "Expired certificates causing outages; certificates of retired hosts left valid", "ch": "18, 31"}, {"k": "device", "n": "Device", "g": 2, "what": "Physical endpoints: laptops, phones, appliances and Internet of Things (IoT) devices.", "e1": "About 17,000 managed devices", "src": "Unified endpoint management (UEM, C-31)", "cred": "Device certificates with keys in a Trusted Platform Module (TPM) or secure enclave; IEEE 802.1AR identifiers where supported", "asr": "Hardware attestation and device posture", "life": "Device enrollment and retirement (LF-11)", "risk": "Keys extracted from unprotected devices; lost devices; posture drift", "ch": "31A"}, {"k": "workload", "n": "Workload", "g": 2, "what": "Identifiers for running software, issued by a workload identity platform after it verifies the workload.", "e1": "200 microservices, plus cloud workloads and continuous integration and delivery (CI/CD) pipelines", "src": "Service catalogue, deployment manifests and infrastructure as code", "cred": "SPIFFE Verifiable Identity Documents (SVIDs) from the SPIFFE Runtime Environment (SPIRE, C-22); AWS Security Token Service (STS) sessions via Amazon Elastic Kubernetes Service (EKS) Pod Identity or IAM Roles for Service Accounts (IRSA, C-23); OpenID Connect tokens from the CI platform (C-33)", "asr": "Platform attestation", "life": "Deployment (LF-06); short-lived credentials renewed automatically (actual acceptance periods are platform-dependent)", "risk": "Theft and replay of platform-issued tokens; stored secrets instead of attestation; one identity shared by many workloads", "ch": "29–33, 36"}, {"k": "api", "n": "API (resource)", "g": 1, "what": "A protected resource, identified so that tokens can be issued for it and checked by it.", "e1": "100 externally exposed APIs", "src": "API catalogue", "cred": "None presented to callers as a principal; a resource identifier used as token audience, plus a TLS server certificate", "asr": "Audience restriction; integrity of its metadata", "life": "API publication and retirement", "risk": "Tokens accepted for the wrong audience; undocumented (shadow) APIs", "ch": "21, 45"}, {"k": "agent", "n": "AI agent", "g": 3, "what": "Software that decides which actions to take, acting for a person or organization.", "e1": "Tens of internal agent types, a customer-facing agent, partner-operated agents", "src": "Agent registry for Enterprise One's agents (run on C-35); partner onboarding for partner-operated agents", "cred": "Enterprise One agents: own workload identity plus delegated tokens from token exchange (C-17); partner agents: the partner's OAuth client credentials from the machine-to-machine (M2M) authorization server (C-07) with agent-identifier claims", "asr": "Workload attestation plus delegation policy; for partner agents, client authentication plus contract", "life": "Agent registration and retirement (LF-10) or partner offboarding (LF-08); a delegation per task", "risk": "Over-broad delegation; injected instructions turning it into a confused deputy; holding user credentials", "ch": "52, 52A"}, {"k": "decentralized", "n": "Decentralized", "g": 3, "what": "A trust model rather than a population: identifiers and credentials held and presented by their subject.", "e1": "Optional customer onboarding with wallet credentials", "src": "Credential issuers (for example governments and banks); the holder controls the wallet", "cred": "Wallet-held verifiable credentials (SD-JWT-based credentials, ISO mobile documents); decentralized identifiers (DIDs)", "asr": "Trust in the issuer plus proof that the presenter is the holder", "life": "Issuance and status by the issuer; presentation by the holder", "risk": "Issuer trust management; revocation and status checking; correlation across verifiers", "ch": "49–51"}], "dims": [["src", "Authoritative source"], ["cred", "Credential"], ["asr", "Assurance"], ["life", "Lifecycle trigger"], ["risk", "Characteristic risk"]]};
+    var head = root.querySelector(".controls"), wrap = root.querySelector(".groups"), panel = root.querySelector(".panel");
+    var dim = "src", sel = null, cards = {};
+    D.groups.forEach(function (g, gi) {
+      var sec = document.createElement("div"); sec.className = "grp";
+      sec.innerHTML = "<h5>" + g + "</h5><div class='cards'></div>";
+      var box = sec.querySelector(".cards");
+      D.types.filter(function (t) { return t.g === gi; }).forEach(function (t) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "card"; b.setAttribute("aria-pressed", "false");
+        b.innerHTML = "<b>" + t.n + "</b><span class='v'></span>";
+        b.onclick = function () { open(t.k); };
+        box.appendChild(b); cards[t.k] = b;
+      });
+      wrap.appendChild(sec);
+    });
+    var dbtns = D.dims.map(function (d) {
+      var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = d[1];
+      b.onclick = function () { setDim(d[0]); }; head.appendChild(b); return [d[0], b];
+    });
+    function setDim(k) {
+      dim = k;
+      dbtns.forEach(function (p) { p[1].setAttribute("aria-pressed", p[0] === k ? "true" : "false"); });
+      D.types.forEach(function (t, i) {
+        var c = cards[t.k], set = function () { c.querySelector(".v").textContent = t[k]; c.classList.add("flash"); setTimeout(function () { c.classList.remove("flash"); }, 400); };
+        if (B.reducedMotion()) set(); else setTimeout(set, i * 35);
+      });
+    }
+    function open(k) {
+      sel = k;
+      var t = D.types.filter(function (x) { return x.k === k; })[0];
+      Object.keys(cards).forEach(function (x) { cards[x].setAttribute("aria-pressed", x === k ? "true" : "false"); });
+      var rows = [["What it is", t.what], ["At Enterprise One", t.e1]].concat(D.dims.map(function (d) { return [d[1], t[d[0]]]; })).concat([["Chapters", t.ch]]);
+      panel.innerHTML = "<span class='k'>" + D.groups[t.g] + "</span><strong>" + t.n + "</strong><dl>" +
+        rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
+    }
+    setDim("src"); open("workload");
+  })();
+  </script>
+</figure>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 55 — Identity Security Monitoring and Audit — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html" aria-current="page"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part X · Identity Threat Modelling and Security Operations</div><h1>Chapter 55 — Identity Security Monitoring and Audit</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Chapter 53 asked what identity logs can <em>detect</em>. This chapter asks what they can <em>prove</em>. The same record — AD FS event 1203 for a sprayed account, a broker login for a forged assertion, a denied agent tool call — serves three readers: the detection engineer who writes a rule over it, the incident responder who reconstructs a timeline from it, and the auditor or supervisor who asks whether Enterprise One's controls operated. Each reader needs different things from the record: speed, completeness, integrity, retention, privacy.</p>
+<p>The chapter builds Enterprise One's identity telemetry: what each component must log, a common schema (OCSF), collection through OpenTelemetry, tamper evidence, retention and privacy, and the mapping from records to audit evidence under PCI DSS v4.0.1, SOC 2, Sarbanes–Oxley, DORA and NIS2. The Halyard case from Chapter 53 becomes an evidence trail and a regulatory timeline.</p>
+<blockquote>
+<p><strong>Precision note.</strong> Control numbers below were checked against the sources named in Section 55.10 and the research register; where a requirement is paraphrased, its official text governs. Which regime applies to which Enterprise One entity is a legal determination (Chapter 61), not an engineering one.</p>
+</blockquote>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>List the identity events Enterprise One must log by category, with the fields that make each record usable as evidence.</li>
+<li>Normalise vendor logs to a common schema and explain what normalisation loses.</li>
+<li>Make an identity log store tamper-evident and prove it to an auditor.</li>
+<li>Map identity records to PCI DSS v4.0.1 Requirement 10 and related requirements, SOC 2 common criteria, SOX Section 404 testing, DORA and its RTS on ICT risk management, and NIS2 Article 21 and 23.</li>
+<li>Design retention and pseudonymisation that satisfy both evidence and data-protection obligations.</li>
+<li>Run an incident from first alert to regulatory reporting deadlines with evidence preserved.</li>
+</ol>
+<h2 id="551-why">55.1 Why</h2>
+<h3 id="5511-the-problem-accountability-needs-records-that-hold-up">55.1.1 The problem: accountability needs records that hold up</h3>
+<p>Every control in this book makes a promise — only approved people hold privileged roles, leavers lose access within minutes, high-risk agent actions need approval — and every promise is worthless to an auditor, a regulator or a court unless it can be shown to have operated. Identity records are how it is shown. They are also how an incident is reconstructed: when the Cyber Safety Review Board examined the Storm-0558 intrusion, the State Department's detection of anomalous mail access on 15 June 2023 started the response, and Microsoft's additional logs showed the intrusion began on 15 May or earlier — logs that, as reported, covered only the preceding 30 days (Section 55.10.3). What was not retained could not be reconstructed.</p>
+<h3 id="5512-what-came-before-and-its-limits">55.1.2 What came before, and its limits</h3>
+<p><strong>Per-system audit logs.</strong> Every product wrote its own audit trail, in its own format, kept for its own default period. <em>Limit:</em> reconstructing one sign-in across an IdP, a broker and an application meant three exports, three time zones and three vocabularies, usually after the shortest retention had expired.</p>
+<p><strong>Syslog to a central server.</strong> Central collection solved access, not meaning. <em>Limit:</em> records arrived as text; fields were parsed by fragile patterns; integrity depended on administrators not editing files.</p>
+<p><strong>Compliance-driven logging.</strong> Logs were enabled to satisfy a checklist item and never queried. <em>Limit:</em> the first real query happened during an incident, and found gaps.</p>
+<p>Modern identity telemetry treats logs as a product: specified events, a common schema, guaranteed delivery, integrity, retention by data class, and queries that are tested before they are needed.</p>
+<h3 id="5513-problems-being-solved">55.1.3 Problems being solved</h3>
+<ol>
+<li><strong>Completeness:</strong> every identity control emits a record of its decision (AP-08).</li>
+<li><strong>Meaning:</strong> one schema across products, so detections and evidence queries are written once.</li>
+<li><strong>Integrity:</strong> records that administrators cannot silently alter.</li>
+<li><strong>Retention with restraint:</strong> long enough for investigations and regulation, no longer than purpose allows.</li>
+<li><strong>Evidence on demand:</strong> control operation shown by a query with integrity proof, not by screenshots.</li>
+</ol>
+<h2 id="552-foundations">55.2 Foundations</h2>
+<h3 id="5521-where-this-sits">55.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch55-where" aria-labelledby="fig-ch55-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 55.0</div><div class="ifig-title" id="fig-ch55-where-t">Where identity monitoring and audit evidence sit in the enterprise identity platform</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="Where identity monitoring and audit evidence sit in the enterprise identity platform. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: MCP gateway (C-34); Workforce IdP (C-01); Customer IdP / AS (C-03); Federation broker (C-06); AWS IAM (C-10); IGA / CIEM (C-11); SCIM services (C-37); PAM (C-13); Directory (AD) (C-02); HSM / KMS (C-26); Logging pipeline (C-38); SIEM / ITDR (C-29); Shared Signals (C-30)."><defs><marker id="ch55-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch55-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g hl" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g hl" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g hl" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g hl" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch55-where-a)"/></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch55-where-a)"/></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch55-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch55-where-a)"/></g><g class="gf-e solid hl" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch55-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch55-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>MCP gateway</td><td>C-34</td><td>PEP for agent tool calls.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO.</td><td></td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer sign-in, tokens.</td><td></td></tr><tr><td>Federation broker</td><td>C-06</td><td>Partner federation.</td><td></td></tr><tr><td>AWS IAM</td><td>C-10</td><td>Cloud authorization.</td><td></td></tr><tr><td>IGA / CIEM</td><td>C-11</td><td>Joiner-mover-leaver, certification. In this chapter: Lifecycle and certification evidence (SOC 2 CC6.2/CC6.3, DORA RTS access reviews).</td><td>← C-12; → C-37</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Provisioning.</td><td>← C-11</td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation. In this chapter: Privileged session records and approvals (PCI DSS 10.2.1.2).</td><td></td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises directory and KDC.</td><td></td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody. In this chapter: Key usage logs: who signed what with which key.</td><td>→ C-25</td></tr><tr><td>Logging pipeline</td><td>C-38</td><td>Identity telemetry. In this chapter: Collects authentication, authorization, federation, token, certificate, privileged and lifecycle events; normalises; seals with a hash chain (Lab 44).</td><td>→ C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detection and response. In this chapter: Detection and correlation on the same records the auditor sees.</td><td>← C-38; → C-30</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>CAEP and RISC events.</td><td>← C-29</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch55-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification. In this chapter: Lifecycle and certification evidence (SOC 2 CC6.2/CC6.3, DORA RTS access reviews)."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation. In this chapter: Privileged session records and approvals (PCI DSS 10.2.1.2)."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody. In this chapter: Key usage logs: who signed what with which key."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry. In this chapter: Collects authentication, authorization, federation, token, certificate, privileged and lifecycle events; normalises; seals with a hash chain (Lab 44)."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response. In this chapter: Detection and correlation on the same records the auditor sees."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch55-where-a", "markerHl": "ch55-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 55.0 — Where identity monitoring and audit evidence sit in the enterprise identity platform (CD-8).</em></p>
+<p>In canonical diagram CD-8 the logging pipeline C-38 sits beneath every capability layer. It receives authentication records from C-01, C-03 and C-02 (Chapters 16, 44), federation records from C-06 (AF-06; Chapter 17), token-issuance and refresh records from C-03 and C-07 (Chapters 13, 34), lifecycle and certification records from C-11 and C-37 (LF-01…LF-03; Chapters 41, 42), privileged-session records and approvals from C-13 (AF-07, AZ-08; Chapter 43), key-usage records from C-26 (TB-9; Chapter 35), cloud identity records from C-10 (Chapter 58) and agent decisions from C-34 (AZ-09; Chapter 52A). C-38 normalises them, delivers them to C-29 for detection (Chapter 53) and to the evidence store, and C-30 records the Shared Signals events Enterprise One sends and receives (Chapter 40A). What crosses each edge is a log record over an authenticated transport; what leaves the evidence store is a query result with an integrity proof.</p>
+<h3 id="5522-before-you-read">55.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 53</strong> — what the records are used to detect.</li>
+<li><strong>Chapter 42</strong> — access governance and certification, whose evidence this chapter stores.</li>
+<li><strong>Chapter 43</strong> — privileged access and session recording.</li>
+<li><strong>Chapter 51</strong> — privacy engineering, pseudonymisation and minimisation.</li>
+</ul>
+<h3 id="5523-key-terms">55.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audit log</td>
+<td>A record of an action or decision, attributable to a principal, kept as evidence.</td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td>All machine-generated observations; audit logs are the subset kept as evidence.</td>
+</tr>
+<tr>
+<td>OCSF</td>
+<td>Open Cybersecurity Schema Framework: a vendor-neutral event schema with classes such as Authentication (3002).</td>
+</tr>
+<tr>
+<td>Normalisation</td>
+<td>Mapping a vendor record to the common schema; lossy by design.</td>
+</tr>
+<tr>
+<td>Hash chain</td>
+<td>Each record's hash includes the previous hash; altering one breaks all later links.</td>
+</tr>
+<tr>
+<td>Seal</td>
+<td>A signed statement of the chain head at a point in time.</td>
+</tr>
+<tr>
+<td>Evidence pack</td>
+<td>A query result per control with counts, sample record hashes and an integrity proof (Lab 44).</td>
+</tr>
+<tr>
+<td>Legal hold</td>
+<td>Suspension of deletion for records relevant to an incident or dispute.</td>
+</tr>
+<tr>
+<td>Pseudonymisation</td>
+<td>Replacing identifiers with values that need additional information to re-identify (GDPR Art 4(5)).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.1 — Monitoring and audit terms.</em></p>
+<h2 id="553-mental-models">55.3 Mental models</h2>
+<h3 id="5531-a-record-is-evidence-only-if-it-is-five-things">55.3.1 A record is evidence only if it is five things</h3>
+<p>A log record proves something only if it is <strong>complete</strong> (the event class is always logged), <strong>accurate</strong> (correct time, correct principal), <strong>attributable</strong> (to an individual, not a shared account), <strong>protected</strong> (cannot be altered undetectably) and <strong>retrievable</strong> (still exists, and can be found, when asked for). Each property has its own failure: a disabled diagnostic setting, a drifting clock, a generic administrator account, a writable log share, a 30-day retention.</p>
+<p><strong>Rule:</strong> design each identity log stream for all five properties, and test each one.</p>
+<h3 id="5532-one-schema-many-dialects">55.3.2 One schema, many dialects</h3>
+<p>Entra, Okta, Keycloak, AD FS and Windows describe a failed sign-in in five dialects. A common schema lets one query answer "invalid logical access attempts" across all of them. Normalisation always loses detail, so the raw record is kept alongside, at least for the hot period.</p>
+<p><strong>Rule:</strong> normalise for queries, keep the raw record for disputes.</p>
+<h3 id="5533-identity-logs-are-personal-data">55.3.3 Identity logs are personal data</h3>
+<p>Every identity record names a person, where they were and what they did. Data-protection law applies to the logs as much as to the systems they describe. Retention must have a purpose; access must be limited; analytics should use pseudonyms.</p>
+<p><strong>Rule:</strong> log everything the purpose requires and nothing it does not; keep it only as long as the purpose lasts.</p>
+<h3 id="5534-evidence-is-a-query-not-a-folder">55.3.4 Evidence is a query, not a folder</h3>
+<p>Auditors traditionally receive screenshots and exports. Each is a one-off, unverifiable artefact. An evidence pack generated by a reviewed query over a sealed store is repeatable: the same query next quarter, with a proof that the records were not altered.</p>
+<p><strong>Rule:</strong> express each control's evidence as a versioned query with an integrity proof.</p>
+<h3 id="5535-missing-evidence-is-a-finding-not-a-gap-to-explain-away">55.3.5 Missing evidence is a finding, not a gap to explain away</h3>
+<p>When a source stops sending, the honest evidence pack says "no evidence" for the controls it supported. That is uncomfortable and correct; Lab 44's pack does exactly this when the MFA adapter's enrolment events disappear.</p>
+<p><strong>Rule:</strong> report the absence of evidence explicitly and treat it as a control failure.</p>
+<h2 id="554-mechanics">55.4 Mechanics</h2>
+<h3 id="5541-what-to-log-by-category">55.4.1 What to log, by category</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Events (examples)</th>
+<th>Sources at Enterprise One</th>
+<th>Essential fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>success, failure, MFA challenge and result, method, step-up</td>
+<td>C-01, C-03, C-02, partner IdPs, C-08</td>
+<td>principal, time (UTC), result and reason, method/AAL, source address, device, client application, session ID</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>permit/deny with policy version; consent grants</td>
+<td>C-15, C-18, C-21, C-34, C-01 (consent)</td>
+<td>subject, action, resource, decision, policy revision, request ID</td>
+</tr>
+<tr>
+<td>Federation</td>
+<td>assertion or token accepted from an external issuer; metadata and key changes</td>
+<td>C-06, C-01</td>
+<td>issuer, subject, audience, assertion ID, signing key ID, partner tenant</td>
+</tr>
+<tr>
+<td>Token issuance</td>
+<td>issue, refresh, revoke, exchange, introspection</td>
+<td>C-03, C-07, C-17</td>
+<td>client, subject, audience, scopes, <code>jti</code> or token family, binding (<code>cnf</code>)</td>
+</tr>
+<tr>
+<td>Certificate</td>
+<td>issuance, revocation, renewal, failures</td>
+<td>C-25, C-28, C-22</td>
+<td>subject, issuer CA, serial, profile, requester, validity</td>
+</tr>
+<tr>
+<td>Privileged access</td>
+<td>elevation request, approval, session start and end, recording reference</td>
+<td>C-13, C-09</td>
+<td>requester, approver, ticket, target, time window</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>joiner, mover, leaver, provisioning, deprovisioning, certification decisions</td>
+<td>C-12, C-11, C-37</td>
+<td>identity, entitlement, action, actor, approval, campaign</td>
+</tr>
+<tr>
+<td>Key usage</td>
+<td>sign, decrypt, key creation, rotation, deletion</td>
+<td>C-26</td>
+<td>key ID, operation, caller, purpose</td>
+</tr>
+<tr>
+<td>Agent actions</td>
+<td>tool decision, approval, delegated subject</td>
+<td>C-34, C-35</td>
+<td>agent identity, human subject, tool, parameters hash, approval ID</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.2 — Identity events Enterprise One logs, by category.</em></p>
+<p>Two principles govern the table. Every <em>decision</em> is logged by the component that makes it — not reconstructed later from side effects. And every record carries an identifier that links it to the next hop (session ID, <code>jti</code>, assertion ID, request ID), so a request can be followed across components.</p>
+<h3 id="5542-a-common-event-schema">55.4.2 A common event schema</h3>
+<p>Enterprise One normalises to the Open Cybersecurity Schema Framework (OCSF). OCSF 1.7.0 places identity events in the Identity &amp; Access Management category (3), with classes Account Change (3001), Authentication (3002), Authorize Session (3003), Entity Management (3004), User Access Management (3005) and Group Management (3006); agent tool calls and cloud API calls fit Application Activity's API Activity (6003); detections are Findings' Detection Finding (2004). Authentication's <code>activity_id</code> distinguishes Logon (1), Logoff (2), Authentication Ticket (3), Service Ticket Request (4), Service Ticket Renew (5) and Preauth (6); <code>auth_protocol_id</code> distinguishes NTLM (1), Kerberos (2), OpenID (4), SAML (5) and OAuth 2.0 (6), among others; <code>status_id</code> is Success (1) or Failure (2).</p>
+<p>Lab 44's normaliser maps six synthetic sources: AD FS events 1203/1202/1200 to Authentication failures, successes and an "Other: Token Issued" activity; push-MFA events to Authentication with <code>is_mfa</code>; factor registration to Account Change "MFA Factor Enable" (activity 10, as verified in the OCSF 1.3.0 enumeration; confirm it against the 1.7.0 schema the lab targets before relying on it); Windows event 4769 to Authentication "Service Ticket Request" with the ticket encryption type kept in <code>unmapped</code>; broker events to Authentication with SAML or OAuth 2.0; and agent decisions and CloudTrail calls to API Activity. Normalisation is lossy on purpose: the encryption type has no OCSF field and survives only in <code>unmapped</code>, and AD FS's "token issued" has no exact activity. Unknown shapes raise errors rather than being dropped (Lab 44 <code>test_unknown_record_shape_is_refused_not_dropped</code>).</p>
+<h3 id="5543-collection-and-transport">55.4.3 Collection and transport</h3>
+<p>C-38 is an OpenTelemetry Collector deployment fed by agents on Enterprise One hosts and by API pullers for SaaS sources (Entra diagnostic settings, partner feeds). Transport is authenticated with mutual TLS (Chapter 31) and buffered, so a SIEM outage delays rather than loses records. Lab 44 emits each normalised event through the real OpenTelemetry Python SDK as a log record whose attributes carry the OCSF class and the Enterprise One component; the in-memory exporter stands in for OTLP to the collector (recorded deviation).</p>
+<p>Sources must be complete. For Microsoft Entra, Enterprise One streams the diagnostic categories that carry identity evidence — <code>SignInLogs</code>, <code>NonInteractiveUserSIgnInLogs</code>, <code>ServicePrincipalSignInLogs</code>, <code>ManagedIdentitySignInLogs</code>, <code>AuditLogs</code>, <code>ProvisioningLogs</code>, <code>RiskyUsers</code>, <code>UserRiskEvents</code>, <code>MicrosoftGraphActivityLogs</code> — because sign-in and audit categories alone miss token replay and Graph abuse. For Keycloak, both user events and admin events are enabled. For AD FS, auditing of events 1200–1207 is enabled on every farm, including partners' that are federated in.</p>
+<h3 id="5544-integrity">55.4.4 Integrity</h3>
+<p>PCI DSS v4.0.1 states the intent precisely: audit log files are protected to prevent modifications by individuals (10.3.2), promptly backed up to a central server or media that is difficult to modify (10.3.3), and watched by file integrity monitoring or change detection so that existing log data cannot be changed without generating alerts (10.3.4). Enterprise One meets this in three layers: write-once object storage with retention locks for the archive; a hash chain over each day's records, with an hourly seal signed by a KMS-held key (Lab 44 uses an in-memory Ed25519 key); and separation of duties — the identity administrators who generate records cannot alter the store.</p>
+<p><em>Listing 55.1 — Verifying the chain and seals (excerpt of <code>labs/lab-44-identity-telemetry/src/pipeline.py</code>; Python 3.13, cryptography 50.0.1; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="n">prev</span><span class="p">,</span> <span class="n">pub</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="o">.</span><span class="n">public_key</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">prev</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="o">+</span> <span class="n">canonical</span><span class="p">(</span><span class="n">e</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">!=</span> <span class="n">h</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"chain broken at record </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="n">h</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">seals</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"head"</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"sealed head missing: records were removed or rewritten"</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">pub</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"sig"</span><span class="p">]),</span> <span class="n">s</span><span class="p">[</span><span class="s2">"head"</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">InvalidSignature</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>                  <span class="c1"># a bad seal is a result, not a crash</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"seal over record </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'count'</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> has an invalid signature"</span>
+    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ok"</span>
+</code></pre></div>
+<p>The chain detects edits (Lab 44 <code>test_hash_chain_detects_modification</code>); the seals detect truncation — deleting the newest records, which a chain alone cannot see (<code>test_seal_detects_truncation</code>).</p>
+<h3 id="5545-time">55.4.5 Time</h3>
+<p>Correlation and evidence both depend on time. PCI DSS v4.0.1 10.6.1–10.6.3 require time synchronisation technology, designated central time servers receiving time from industry-accepted sources based on TAI or UTC, and protection of time settings. Enterprise One records every event in UTC with millisecond precision, keeps both event time and receipt time, and monitors per-source clock offset; Lab 44's <code>clock_findings()</code> flags a source drifting beyond two seconds (illustrative tolerance).</p>
+<h3 id="5546-siem-integration-and-dashboards">55.4.6 SIEM integration and dashboards</h3>
+<p>C-29 receives the normalised stream for detection (Chapter 53). Dashboards serve three audiences: the SOC (alert queues, case status, source health), the identity platform team (authentication methods in use, legacy protocol use, MFA coverage, leaver latency), and governance (control evidence status per period). A dashboard is never evidence by itself; the query behind it is.</p>
+<h3 id="5547-detection-engineering-and-alert-correlation">55.4.7 Detection engineering and alert correlation</h3>
+<p>Detection engineering consumes the schema: rules are written against OCSF fields, tested on fixtures, and versioned (Section 53.8.2). Correlation joins records by the linking identifiers of Section 55.4.1. Two schema decisions make correlation possible: every record carries the principal in a consistent form (Lab 44 maps <code>HALDEN\user042</code> to <code>user042@halden.example</code>), and every federation record carries the partner tenant.</p>
+<h3 id="5548-audit-evidence-mapping-records-to-controls">55.4.8 Audit evidence: mapping records to controls</h3>
+<p>Table 55.3 maps Enterprise One's identity records to the controls they evidence. Paraphrases are short; the official texts govern.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Control</th>
+<th>What it asks (paraphrase)</th>
+<th>Identity evidence at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCI DSS v4.0.1</td>
+<td>10.2.1</td>
+<td>Audit logs enabled and active for all system components and cardholder data</td>
+<td>Source-health report for every in-scope identity component</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.1</td>
+<td>All individual user access to cardholder data</td>
+<td>Authorization records from CDE services (AZ-02)</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.2</td>
+<td>All actions by individuals with administrative access, including interactive use of application or system accounts</td>
+<td>C-13 session records and approvals; high-risk agent actions (Lab 44 control <code>PCI-10.2.1.2</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.3</td>
+<td>All access to audit logs</td>
+<td>Evidence-store access log</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.4</td>
+<td>All invalid logical access attempts</td>
+<td>Authentication failures across sources (Lab 44: 293 on the Halyard day)</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.5</td>
+<td>All changes to identification and authentication credentials, including creation of accounts, elevation of privileges, changes to administrative accounts</td>
+<td>Account Change records; C-11 grants; C-13 elevations</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.1.6, 10.2.1.7</td>
+<td>Initialisation, stopping or pausing of audit logs; creation and deletion of system-level objects</td>
+<td>Diagnostic-setting changes; collector start/stop</td>
+</tr>
+<tr>
+<td></td>
+<td>10.2.2</td>
+<td>Per event: user identification, type, date and time, success or failure, origination, affected component</td>
+<td>Required OCSF fields (Lab 44 field completeness)</td>
+</tr>
+<tr>
+<td></td>
+<td>10.3.1–10.3.4</td>
+<td>Read access limited; protection from modification; prompt central backup; change detection</td>
+<td>Store permissions; hash chain and seals; WORM archive</td>
+</tr>
+<tr>
+<td></td>
+<td>10.4.1, 10.4.1.1</td>
+<td>Daily review of security events and critical components; automated mechanisms for reviews</td>
+<td>C-29 detections and case records</td>
+</tr>
+<tr>
+<td></td>
+<td>10.5.1</td>
+<td>Retain audit log history at least 12 months, with the most recent three months immediately available</td>
+<td>Retention policy <code>cde_auth</code> (Table 55.4)</td>
+</tr>
+<tr>
+<td></td>
+<td>10.6.1–10.6.3</td>
+<td>Time synchronisation and protection</td>
+<td>Clock-offset monitoring</td>
+</tr>
+<tr>
+<td></td>
+<td>10.7.2</td>
+<td>Failures of critical security control systems (including logical access controls and audit logging) detected, alerted and addressed promptly</td>
+<td>Source-silence and collector-failure alerts</td>
+</tr>
+<tr>
+<td></td>
+<td>7.2.4; 8.2.6</td>
+<td>Review user accounts and privileges at least every six months; remove or disable inactive accounts within 90 days</td>
+<td>C-11 certification records; inactivity reports</td>
+</tr>
+<tr>
+<td>SOC 2 (TSC 2017, points of focus revised 2022)</td>
+<td>CC6.1, CC6.2, CC6.3</td>
+<td>Logical access security; registering and authorising users before access; role-based access with least privilege and separation of duties</td>
+<td>Lifecycle records LF-01…LF-03; certifications; RBAC assignments (Chapter 42)</td>
+</tr>
+<tr>
+<td></td>
+<td>CC7.2, CC7.3</td>
+<td>Monitoring components for anomalies; evaluating security events to determine incidents</td>
+<td>Detection coverage; case records (Chapter 53)</td>
+</tr>
+<tr>
+<td>SOX</td>
+<td>Section 404</td>
+<td>Management's assessment of internal control over financial reporting; auditor attestation</td>
+<td>Access-control evidence for financial applications: provisioning approvals, certifications, privileged access, change records</td>
+</tr>
+<tr>
+<td>DORA (Regulation (EU) 2022/2554)</td>
+<td>Art 9(4)(c), (d)</td>
+<td>Policies limiting physical or logical access to information and ICT assets; policies and protocols for strong authentication mechanisms</td>
+<td>Access-policy records; authentication-method coverage</td>
+</tr>
+<tr>
+<td></td>
+<td>Art 10(1)</td>
+<td>Mechanisms to promptly detect anomalous activities</td>
+<td>Detection coverage and case records</td>
+</tr>
+<tr>
+<td></td>
+<td>Art 12; Art 19</td>
+<td>Backup and restoration; reporting of major ICT-related incidents</td>
+<td>Recovery drills (Chapter 60); incident timeline (Section 55.5.3)</td>
+</tr>
+<tr>
+<td>RTS (Commission Delegated Regulation (EU) 2024/1774)</td>
+<td>Art 20; Art 21</td>
+<td>Identity management; access control: need-to-know and least privilege, no unjustified generic accounts, privileged and emergency access on need-to-use, withdrawal without undue delay, access-right reviews at least yearly and at least every six months for systems supporting critical or important functions, strong authentication for remote, privileged and critical access</td>
+<td>Certification cadence; break-glass records (Chapter 60); leaver latency</td>
+</tr>
+<tr>
+<td>NIS2 (Directive (EU) 2022/2555)</td>
+<td>Art 21(2)(i), (j)</td>
+<td>Human resources security, access control policies and asset management; multi-factor or continuous authentication</td>
+<td>Access-policy records; MFA coverage</td>
+</tr>
+<tr>
+<td></td>
+<td>Art 23(4)</td>
+<td>Early warning within 24 h of awareness; incident notification within 72 h; final report within one month of the notification</td>
+<td>Incident timeline</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.3 — Identity evidence for selected controls. PCI DSS text as quoted in Microsoft's Entra PCI DSS mapping; DORA, RTS and NIS2 from EUR-Lex; SOC 2 criterion titles from secondary renderings of the AICPA criteria.</em></p>
+<p>Lab 44's <code>evidence_pack()</code> implements four rows — PCI 10.2.1.2, 10.2.1.4, 10.2.1.5 and SOC 2 CC7.2 — as queries over the sealed store, with the chain verification result and three sample record hashes per control. An auditor can recompute any sample hash from the record.</p>
+<h3 id="5549-retention-and-privacy">55.4.9 Retention and privacy</h3>
+<p>Retention is set per data class, not per source.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data class</th>
+<th>Hot (immediately available)</th>
+<th>Total</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDE authentication and access (<code>cde_auth</code>)</td>
+<td>90 days</td>
+<td>12 months</td>
+<td>PCI DSS 10.5.1 minimum</td>
+</tr>
+<tr>
+<td>Workforce identity (<code>workforce_auth</code>)</td>
+<td>90 days</td>
+<td>~13 months</td>
+<td>Annual audit cycle plus investigation margin</td>
+</tr>
+<tr>
+<td>Pseudonymised analytics</td>
+<td>30 days</td>
+<td>180 days</td>
+<td>UEBA baselines (Chapter 53)</td>
+</tr>
+<tr>
+<td>Raw debug traces</td>
+<td>7 days</td>
+<td>7 days</td>
+<td>Troubleshooting only; may contain tokens</td>
+</tr>
+<tr>
+<td>Records under legal hold</td>
+<td>—</td>
+<td>until released</td>
+<td>Incident or dispute</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.4 — Retention at Enterprise One (illustrative policy).</em></p>
+<p>The GDPR's data-minimisation principle (Art 5(1)(c)) and storage limitation apply to identity logs. Enterprise One's analytics tier holds pseudonymised copies: users replaced by keyed HMAC pseudonyms, IPv4 addresses truncated to /24 (Lab 44 <code>pseudonymise()</code>); rotating the pseudonymisation key per period unlinks old analytics from new. The SOC tier keeps identities, with access limited to cases. Debug traces are the danger zone: they capture headers, and headers carry tokens — the Okta incident's HAR files contained session tokens (Chapter 54). Enterprise One redacts <code>Authorization</code>, <code>Cookie</code>, <code>DPoP</code> and SAML response bodies at collection.</p>
+<h3 id="55410-incident-forensics">55.4.10 Incident forensics</h3>
+<p>When a case opens, three things happen to its records. A <strong>legal hold</strong> suspends deletion for the case's entities and time range, overriding Table 55.4. A <strong>snapshot</strong> exports raw and normalised records with their chain positions and the covering seals, so that later analysis can prove it worked on unaltered data. A <strong>timeline</strong> is built from normalised records ordered by event time, annotated with receipt time where they differ. Chain of custody records who exported what, when, and with which hash.</p>
+<h2 id="555-end-to-end-flows">55.5 End-to-end flows</h2>
+<h3 id="5551-from-raw-record-to-evidence">55.5.1 From raw record to evidence</h3>
+<p>Figure 55.1 is interactive in the HTML edition: the normal pipeline, a tampering attempt and a silent source.</p>
+<figure class="ifig" id="fig-ch55-evidence" aria-labelledby="fig-ch55-evidence-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 55.1</div><div class="ifig-title" id="fig-ch55-evidence-t">From raw identity log to audit evidence: normal, tampering, a silent source</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the pipeline</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Tampering</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Silent source</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 220" role="img" aria-label="Five columns: log sources, the collector, the evidence store, the SIEM and the auditor. The first flow normalises, seals, detects and produces an evidence pack. The second shows an edited record caught by the hash chain. The third shows a source that stopped sending, which the evidence pack reports as missing evidence."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch55-evidence .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch55-evidence .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch55-evidence .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch55-evidence .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch55-evidence .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["src", "Sources", "IdPs, DCs, broker, C-34"], ["col", "Collector C-38", "normalise to OCSF"], ["store", "Evidence store", "hash chain + seals"], ["siem", "SIEM C-29", "detections"], ["aud", "Auditor", "evidence pack"]], "modes": [[{"f": "src", "t": "col", "l": "raw: AD FS 1203, 4769 0x17, Keycloak REFRESH_TOKEN_ERROR ...", "k": "1 Collect"}, {"f": "col", "t": "col", "l": "class_uid 3002/3001/6003, user, src_endpoint, time, status", "k": "2 Normalise", "d": "Unknown shapes are refused, not dropped (Lab 44)."}, {"f": "col", "t": "store", "l": "append: h_n = SHA-256(h_n-1 || record); hourly signed seal", "k": "3 Seal"}, {"f": "store", "t": "siem", "l": "same records feed detections (Lab 35)", "k": "4 Detect"}, {"f": "store", "t": "aud", "l": "PCI 10.2.1.4: 293 records; 10.2.1.5: 1; chain verified", "k": "5 Evidence", "m": "evidence_pack(): control -> count, sample hashes, integrity"}], [{"f": "store", "t": "store", "l": "insider edits record 40 (failure -> success)", "k": "1 Tamper", "warn": true, "d": "Attack point: an administrator hides a failed sign-in."}, {"f": "aud", "t": "store", "l": "verify(): recompute chain", "k": "2 Verify"}, {"f": "store", "t": "aud", "l": "chain broken at record 40", "k": "3 Detected"}], [{"f": "src", "t": "col", "l": "MFA adapter stops sending enrolment events", "k": "1 Silent source", "warn": true, "d": "Attack point: the most common audit failure is not tampering but a source that quietly stopped."}, {"f": "store", "t": "aud", "l": "PCI 10.2.1.5: NO EVIDENCE", "k": "2 Pack says so"}, {"f": "siem", "t": "siem", "l": "source-silence alert (PCI 10.7.2 intent)", "k": "3 Failure of a control is itself detected"}]], "play": "Play the pipeline"};
+    var root = document.getElementById("fig-ch55-evidence"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 212, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 55.1 — From raw identity log to audit evidence: normal, tampering, a silent source. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal</th>
+<th>Tampering</th>
+<th>Silent source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Collect raw records</td>
+<td>Insider edits record 40</td>
+<td>MFA adapter stops sending enrolments</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Normalise to OCSF</td>
+<td>Auditor runs verify()</td>
+<td>Evidence pack: 10.2.1.5 NO EVIDENCE</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Append to chain; hourly seal</td>
+<td>Chain broken at record 40</td>
+<td>Source-silence alert (10.7.2 intent)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Detections on the same records</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Evidence pack with integrity proof</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5552-an-evidence-request">55.5.2 An evidence request</h3>
+<p>Figure 55.2 shows a quarterly evidence request from Enterprise One's governance function, including the failure path in which the store fails verification.</p>
+<figure class="ifig gf-fig" id="fig-ch55-mmd-1" aria-labelledby="fig-ch55-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 55.2</div><div class="ifig-title" id="fig-ch55-mmd-1-t">An evidence request: query, chain and seal verification, independent recomputation, and the failure path</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 532.5" role="img" aria-label="Sequence diagram: An evidence request: query, chain and seal verification, independent recomputation, and the failure path. Participants: Governance (C-11 evidence owner), Evidence store (C-38), Seal key (C-26), External auditor."><defs><marker id="ch55-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch55-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="526.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="526.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="526.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="526.5"/><g class="sq-frame"><rect x="10" y="384" width="353.5" height="122.5" rx="6"/><path class="sq-tab" d="M10,390 q0,-6 6,-6 h22.3 v14 l-6,6 h-28.3 z"/><text class="sq-ft" x="17" y="398">alt</text><text class="sq-fc" x="46.3" y="398">[chain broken or seal missing]</text></g><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="30.5" text-anchor="middle">Governance</text><text class="sq-hs" x="124.5" y="46" text-anchor="middle">C-11 evidence owner</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">Evidence store</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">C-38</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="30.5" text-anchor="middle">Seal key</text><text class="sq-hs" x="558.5" y="46" text-anchor="middle">C-26</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="37.2" text-anchor="middle">External auditor</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="116"><text class="sq-l" x="233" y="93" text-anchor="middle">run evidence query v3 for PCI</text><text class="sq-l" x="233" y="106.5" text-anchor="middle">10.2.1.4, period Q4</text><line x1="124.5" y1="116" x2="340" y2="116" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-s" data-step="1" data-x1="341.5" data-x2="341.5" data-y="144.8"><rect x="243.2" y="132" width="196.6" height="25.5" rx="7"/><text class="sq-l" x="341.5" y="147.5" text-anchor="middle">recompute hash chain for period</text></g><g class="sq-i sq-m" data-step="2" data-x1="341.5" data-x2="558.5" data-y="206.5"><text class="sq-l" x="450" y="183.5" text-anchor="middle">verify seal signatures over chain</text><text class="sq-l" x="450" y="197" text-anchor="middle">heads</text><line x1="341.5" y1="206.5" x2="557" y2="206.5" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="3" data-x1="558.5" data-x2="341.5" data-y="244"><text class="sq-l" x="450" y="234.5" text-anchor="middle">signatures valid</text><line x1="558.5" y1="244" x2="343" y2="244" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="4" data-x1="341.5" data-x2="124.5" data-y="295"><text class="sq-l" x="233" y="272" text-anchor="middle">pack with counts, sample hashes,</text><text class="sq-l" x="233" y="285.5" text-anchor="middle">chain verified</text><line x1="341.5" y1="295" x2="126" y2="295" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="5" data-x1="124.5" data-x2="775.5" data-y="332.5"><text class="sq-l" x="450" y="323" text-anchor="middle">pack plus query text plus seal public key</text><line x1="124.5" y1="332.5" x2="774" y2="332.5" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-m" data-step="6" data-x1="775.5" data-x2="341.5" data-y="370"><text class="sq-l" x="558.5" y="360.5" text-anchor="middle">recompute sample record hashes independently</text><line x1="775.5" y1="370" x2="343" y2="370" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-m dotted" data-step="7" data-x1="341.5" data-x2="124.5" data-y="437.5"><text class="sq-l" x="233" y="428" text-anchor="middle">verification failed at record n</text><line x1="341.5" y1="437.5" x2="126" y2="437.5" marker-end="url(#ch55-mmd-1-a)"/></g><g class="sq-i sq-s" data-step="8" data-x1="124.5" data-x2="124.5" data-y="473"><rect x="16" y="453.5" width="256.9" height="39" rx="7"/><text class="sq-l" x="144.4" y="469" text-anchor="middle">raise control failure, open incident (Chapter</text><text class="sq-l" x="144.4" y="482.5" text-anchor="middle">56)</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch55-mmd-1", {"steps": [{"k": "Message 1", "d": "Governance → Evidence store: run evidence query v3 for PCI 10.2.1.4, period Q4", "w": false}, {"k": "Action 2", "d": "Evidence store: recompute hash chain for period", "w": false}, {"k": "Message 3", "d": "Evidence store → Seal key: verify seal signatures over chain heads", "w": false}, {"k": "Message 4", "d": "Seal key → Evidence store: signatures valid", "w": false}, {"k": "Message 5", "d": "Evidence store → Governance: pack with counts, sample hashes, chain verified", "w": false}, {"k": "Message 6", "d": "Governance → External auditor: pack plus query text plus seal public key", "w": false}, {"k": "Message 7", "d": "External auditor → Evidence store: recompute sample record hashes independently", "w": false}, {"k": "Message 8", "d": "Evidence store → Governance: verification failed at record n", "w": false}, {"k": "Action 9", "d": "Governance: raise control failure, open incident (Chapter 56)", "w": false}], "intro": "9 steps between 4 participants. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 55.2 — An evidence request: query, chain and seal verification, independent recomputation, and the failure path.</em></p>
+<h3 id="5553-halyard-from-alerts-to-evidence-and-deadlines-a-complete-walkthrough">55.5.3 Halyard: from alerts to evidence and deadlines — a complete walkthrough</h3>
+<p>This walkthrough continues Chapter 53's Halyard case (Section 53.5.2) after the correlation at 04:14 UTC on 7 November 2026 (synthetic). It follows the records, not the containment (Chapter 56).</p>
+<ol>
+<li><strong>Preservation (C-29 → C-38).</strong> The case's entities — <code>user042</code>, <code>user101</code>, <code>emp031</code>, <code>tenant:halden</code>, the six source address ranges — and the window 00:00–06:00 are placed under legal hold. C-38 exports the 1,808 normalised records of the day with their chain positions and the covering seals; the export's SHA-256 is recorded in the case with the exporter's identity.</li>
+<li><strong>Raw retrieval (C-38 → sources).</strong> The raw AD FS, MFA-adapter and domain-controller records from Halden are pulled from the collector's raw archive (hot period). Halden's own AD FS servers keep their event logs only as long as the local log size allows; because C-38 collected them from day one of the acquisition, the issuance-correlation evidence for ITDR-05 exists. Had Halden not been connected, the forged-assertion finding would rest on the absence of records nobody could prove were ever collected.</li>
+<li><strong>Integrity proof (C-38, C-26).</strong> <code>verify()</code> recomputes the chain and checks every seal for the period: verified. This statement goes into the case record before any analysis, so that later findings can be shown to rest on unaltered data.</li>
+<li><strong>Timeline (C-29).</strong> The responders build the timeline of Figure 53.1 from normalised records ordered by event time, and annotate where receipt time differs (illustrative values: the partner feed arrives up to 40 seconds late; the clock offset of Halden's domain controllers is 0.3 s, within tolerance).</li>
+<li><strong>Classification (incident team, legal).</strong> The team assesses the incident against DORA's classification criteria for ICT-related incidents: a partner-facing service was accessed with forged credentials, settlement reports for Halden merchants were viewed, no payment was altered. Assume, for this walkthrough, that it is classified as major at 09:30.</li>
+<li><strong>Initial notification (legal, CISO).</strong> Commission Delegated Regulation (EU) 2025/301 Article 5 requires the initial notification within four hours of classification and no later than 24 hours from becoming aware of the incident: here, by 13:30 on 7 November (awareness at 04:14 sets the 24-hour outer bound at 04:14 on 8 November). Evidence attached: the case summary and timeline, not raw records.</li>
+<li><strong>Intermediate report.</strong> Within 72 hours of the initial notification. By then Chapter 56's recovery is under way; the report includes containment actions, each referenced to its log records (trust disabled at C-06, sessions revoked through C-30, AD FS isolated).</li>
+<li><strong>Final report.</strong> No later than one month after the latest intermediate report: root cause (weak service-account password, software-held token-signing key, push MFA without number matching), the evidence pack, and remediation.</li>
+<li><strong>Audit trail of the response itself (C-13, C-38).</strong> Every privileged action during response — disabling the broker trust, resetting <code>krbtgt</code>, rotating keys — runs through C-13 and is logged; the incident's own administrative actions are evidence for PCI 10.2.1.2 and for the RTS's privileged-access requirements.</li>
+<li><strong>Final state.</strong> A sealed, held record set; an evidence pack per affected control; a regulatory timeline met with timestamps; and a list of evidence gaps found (below).</li>
+</ol>
+<p><strong>Failure branch — the partner source was never connected.</strong> Suppose C-38 had not collected Halden's AD FS logs. ITDR-05 could not run, and the forged <code>user101</code> session would look like a normal partner login. During the investigation, Halden's local logs have rolled over. The final report then states that the forged-assertion hypothesis is inferred from the stolen key and the attacker's capabilities, not demonstrated from records — a materially weaker statement to a supervisor, and a finding against Enterprise One's own control "partner IdPs with privileged roles share issuer logs" (Section 53.8.3).</p>
+<p><strong>Failure branch — tampering.</strong> Suppose an attacker with Halden domain administrator rights had cleared the domain controllers' Security logs at 03:00. The records already collected by C-38 are unaffected; the event "audit log cleared" itself is evidence (PCI 10.2.1.6 intent), and the gap in the source's sequence is visible as source silence.</p>
+<h2 id="556-failure-modes">55.6 Failure modes</h2>
+<h3 id="5561-operational-failure-modes">55.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source silent</td>
+<td>Diagnostic setting removed; agent stopped; API credential expired</td>
+<td>Missing evidence; blind detections</td>
+<td>Heartbeats; expected-volume alerts; credential expiry monitoring</td>
+</tr>
+<tr>
+<td>Retention shorter than investigation</td>
+<td>Vendor default retention; cost cuts</td>
+<td>Incident cannot be reconstructed</td>
+<td>Retention by data class in C-38, not at sources</td>
+</tr>
+<tr>
+<td>Clock drift</td>
+<td>Unmanaged time source</td>
+<td>Correlation errors; disputed timelines</td>
+<td>10.6 controls; offset monitoring</td>
+</tr>
+<tr>
+<td>Schema drift</td>
+<td>Vendor changes field names</td>
+<td>Queries return nothing silently</td>
+<td>Parser tests; refuse unknown shapes</td>
+</tr>
+<tr>
+<td>Sensitive data in logs</td>
+<td>Debug traces with tokens</td>
+<td>Logs become an attack target</td>
+<td>Redaction at collection; short retention for debug</td>
+</tr>
+<tr>
+<td>Store not verifiable</td>
+<td>Seal key lost</td>
+<td>Integrity cannot be proven</td>
+<td>Seal key in KMS with backup; seals replicated</td>
+</tr>
+<tr>
+<td>Evidence query wrong</td>
+<td>Query changed without review</td>
+<td>Wrong evidence presented</td>
+<td>Versioned, reviewed queries; test fixtures</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.5 — Operational failure modes of identity monitoring.</em></p>
+<h3 id="5562-common-mistakes">55.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Screenshots as evidence.</strong> Unrepeatable, unverifiable.</li>
+<li><strong>Logging tokens.</strong> Access tokens, refresh tokens and SAML responses in logs turn the log store into a credential store.</li>
+<li><strong>Shared administrator accounts.</strong> Records cannot be attributed (PCI 8.2.2; RTS Art 21 on generic accounts).</li>
+<li><strong>Retention set by the SIEM licence.</strong> The licence is a cost; the retention requirement is a control.</li>
+<li><strong>Only enabling interactive sign-in logs.</strong> Most token use is non-interactive.</li>
+</ul>
+<h2 id="557-trade-offs">55.7 Trade-offs</h2>
+<h3 id="5571-decisions">55.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Store</td>
+<td>SIEM only; SIEM + data lake; data lake with SIEM for hot data</td>
+<td>Lake for retention and evidence, SIEM for 90-day detection at Enterprise One</td>
+<td>Two systems; consistency between them</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Vendor-native; OCSF; in-house</td>
+<td>OCSF where it covers the event; <code>unmapped</code> for the rest</td>
+<td>Mapping effort; lossy fields</td>
+</tr>
+<tr>
+<td>Raw retention</td>
+<td>Keep raw for full retention; raw hot only</td>
+<td>Raw for the hot period, normalised for the rest, except legal holds</td>
+<td>Disputes after 90 days rely on normalised records</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>WORM storage only; hash chain + seals; both</td>
+<td>Both for evidence classes</td>
+<td>Seal key management</td>
+</tr>
+<tr>
+<td>Pseudonymisation</td>
+<td>None; analytics tier only; everywhere</td>
+<td>Analytics tier</td>
+<td>Re-identification needs a controlled process</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.6 — Monitoring and evidence decisions.</em></p>
+<h3 id="5572-comparison-with-alternatives">55.7.2 Comparison with alternatives</h3>
+<p>A SIEM alone is the simplest design and the most expensive at 12-month retention, because SIEM pricing usually follows ingested and retained volume. A data lake alone is cheap and slow for detection. Most regulated estates, Enterprise One included, split hot detection from cold evidence. OCSF versus a vendor schema is a lock-in question: a SIEM's own schema is convenient until the SIEM changes.</p>
+<h3 id="5573-when-not-to-use-it">55.7.3 When not to use it</h3>
+<ul>
+<li><strong>Hash chains for high-volume debug telemetry.</strong> Integrity machinery costs; debug traces kept for seven days do not need it. Use it for evidence classes only.</li>
+<li><strong>Normalisation as the only copy during an investigation's hot period.</strong> Disputes turn on raw details; keep raw records while they matter.</li>
+<li><strong>Pseudonymisation in the SOC tier.</strong> Analysts investigating a case need identities; pseudonymise analytics, not cases.</li>
+<li><strong>Collecting everything "in case".</strong> Unbounded collection of personal data without purpose is a data-protection failure and a breach liability. Collect per Table 55.2 and justify additions.</li>
+<li><strong>Building a bespoke evidence platform when the GRC tool can run the queries.</strong> The pattern (versioned query, integrity proof) matters, not the product.</li>
+</ul>
+<h2 id="558-production-reality">55.8 Production reality</h2>
+<h3 id="5581-architecture-at-enterprise-one">55.8.1 Architecture at Enterprise One</h3>
+<p>C-38 runs OpenTelemetry Collectors per Region (E1-A2) and on premises (E1-A3), with persistent queues. Records flow to the SIEM (hot, 90 days) and to object storage with retention locks (archive), with a daily hash chain per stream and hourly seals signed by a KMS key in a separate security account (TB-9). Evidence queries live in a repository with fixtures; quarterly packs are generated automatically and reviewed by the control owners before release to auditors.</p>
+<h3 id="5582-operations">55.8.2 Operations</h3>
+<p>Source health is a dashboard and an alert: every expected source has an expected volume band per hour. New identity components are not production-ready until their log stream is in C-38 and has passed parser tests. Subsidiaries and partners with privileged roles connect to C-38 on day one (Chapter 53, Section 53.8.3).</p>
+<h3 id="5583-cost">55.8.3 Cost</h3>
+<p>Identity logs are high volume but small per record; the cost drivers are SIEM ingestion and long hot retention. Enterprise One reduces cost by filtering low-value records before the SIEM (keeping them in the lake), by normalising before ingestion, and by keeping only 90 days hot. Costs are reviewed against the evidence requirements, never in place of them.</p>
+<h2 id="559-security">55.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Identity records (personal data and evidence); seal keys; evidence queries; legal holds</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker covering tracks; insider altering records; curious employee browsing colleagues' activity; external party seeking logs for intelligence</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Source diagnostic settings; collectors; storage permissions; query interfaces</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2W/TB-2C to SECOPS; TB-7 partner feeds; TB-9 seal keys</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Disable or reduce logging (Repudiation); edit or delete records (Tampering); inject false records (Spoofing); read logs for reconnaissance or surveillance (Information disclosure); flood collectors (Denial of service)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Logging configuration via PAM with two-person approval; mutual TLS from collectors; WORM storage; least-privilege query access with case-based justification; redaction of secrets</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Diagnostic-setting change alerts; chain verification; access-to-logs logging (PCI 10.2.1.3); volume anomalies</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Restore configuration from code; replay from collector queues; document gaps in evidence honestly</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 55.7 — Threat model of the identity monitoring system.</em></p>
+<h2 id="5510-practice">55.10 Practice</h2>
+<h3 id="55101-practical-implementation-lab-44">55.10.1 Practical implementation: Lab 44</h3>
+<p>Lab 44 (<code>labs/lab-44-identity-telemetry/</code>) generates the synthetic Halyard and benign days, normalises six sources to OCSF classes, ships them through the real OpenTelemetry SDK, seals them in a hash-chained store, pseudonymises an analytics copy, applies retention and produces an evidence pack. Its 12 tests cover refusal of unknown and non-synthetic records, transport fidelity, modification and truncation detection, pseudonymisation, PCI 10.5.1 retention, clock drift, and honest reporting of missing evidence. Deviation (recorded): the collector and OpenSearch are replaced by the SDK's in-memory exporter and a Python store.</p>
+<h3 id="55102-exercises">55.10.2 Exercises</h3>
+<ol>
+<li>Add <code>PCI-10.2.1.3</code> (access to audit logs) to <code>evidence_pack()</code>: what must the store log about its own readers?</li>
+<li>Extend the normaliser to Keycloak admin events (realm and identity-provider changes) and write the evidence query for "federation configuration changes in the period".</li>
+<li>Design the pseudonymisation key rotation: who holds the key, when is it rotated, and how does an analyst request re-identification for a case?</li>
+<li>A regulator asks for all sign-ins of a former employee from 14 months ago. Which data classes still hold them under Table 55.4, and what would you answer?</li>
+</ol>
+<h3 id="55103-investigation-storm-0558-and-the-logs-that-were-there">55.10.3 Investigation: Storm-0558 and the logs that were there</h3>
+<p>Read the Cyber Safety Review Board's "Review of the Summer 2023 Microsoft Exchange Online Intrusion" (published April 2024) [INC-2024-CSRB-M365]. The report sets out that the State Department's security operations centre noticed anomalous mail access on 15 June 2023; Microsoft later provided additional logs showing the intrusion began on 15 May or earlier; those logs covered only the preceding 30 days; the Board found the intrusion "preventable" and Microsoft's security culture "inadequate".</p>
+<p>Questions: (a) Which of Section 55.3.1's five properties did the State Department's logs have that made detection possible, and which property limited the reconstruction? (b) Write Enterprise One's requirement for SaaS providers' audit-log retention and export in one paragraph. (c) What evidence would you need to distinguish "token signed by the right key for the wrong audience" from "token never issued"? (d) Which records in Table 55.2 would Enterprise One need from Microsoft, as a customer, to answer that?</p>
+<h3 id="55104-architecture-challenge">55.10.4 Architecture challenge</h3>
+<p>Design the evidence architecture for Halden's migration period (Chapter 60): two identity providers (Halden AD FS and C-01) serve the same users for the length of the migration (14 weeks in Chapter 60's plan; design for it stretching to six months). Specify how records from both are normalised to one principal, how the evidence pack for SOC 2 CC6.2 (registration and authorisation) covers users who exist in both, and how you will prove to an auditor that no Halden account existed only in AD FS after the cutover date.</p>
+<h3 id="55105-review-questions">55.10.5 Review questions</h3>
+<ol>
+<li>Name the five properties a log record needs to be evidence, and one failure for each.</li>
+<li>Why is normalisation lossy, and what does Enterprise One keep to compensate?</li>
+<li>What does a seal detect that a hash chain alone does not?</li>
+<li>Which PCI DSS v4.0.1 requirement sets the 12-month/three-month retention, and how does Table 55.4 meet it?</li>
+<li>Under Commission Delegated Regulation (EU) 2025/301, when are the initial notification, intermediate report and final report due?</li>
+<li>Why are debug traces the most dangerous identity logs?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Identity records serve detection, investigation and audit; design them for all three.</li>
+<li>One schema (OCSF) for queries, raw records for disputes; refuse unknown shapes instead of dropping them.</li>
+<li>Integrity is a chain plus signed seals plus separation of duties; prove it before analysis.</li>
+<li>Map controls to versioned queries with integrity proofs: evidence is a query, not a folder.</li>
+<li>Retention is per data class and has a purpose; pseudonymise analytics, not cases.</li>
+<li>Missing evidence is a finding; connect subsidiaries and partners before you need their logs.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OCSF schema documentation (1.7.0) — the Identity &amp; Access Management category and Authentication class.</li>
+<li>Microsoft, "Microsoft Entra ID and PCI-DSS Requirement 10" — requirement-by-requirement mapping that quotes the requirement text.</li>
+<li>Cyber Safety Review Board, "Review of the Summer 2023 Microsoft Exchange Online Intrusion" (2024) — detection and logging lessons at scale.</li>
+<li>Commission Delegated Regulation (EU) 2024/1774 (RTS on ICT risk management framework) — Articles 20 and 21 on identity management and access control.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>PCI Security Standards Council, PCI DSS v4.0.1 (June 2024) — Requirements 7, 8 and 10 (text as quoted at https://learn.microsoft.com/entra/standards/pci-requirement-10; accessed 2026-11-24).</li>
+<li>AICPA, 2017 Trust Services Criteria (revised points of focus, 2022) — CC6.1–CC6.3, CC7.2–CC7.3.</li>
+<li>Regulation (EU) 2022/2554 (DORA), Articles 9, 10, 12, 19 — https://eur-lex.europa.eu/eli/reg/2022/2554/oj (accessed 2026-11-24).</li>
+<li>Commission Delegated Regulation (EU) 2024/1774, Articles 20, 21 — https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj (accessed 2026-11-24).</li>
+<li>Commission Delegated Regulation (EU) 2025/301, Article 5 — https://eur-lex.europa.eu/eli/reg_del/2025/301/oj (accessed 2026-11-24).</li>
+<li>Directive (EU) 2022/2555 (NIS2), Articles 21(2)(i)–(j), 23(4) — https://eur-lex.europa.eu/eli/dir/2022/2555/oj (accessed 2026-11-24).</li>
+<li>Regulation (EU) 2016/679 (GDPR), Articles 4(5), 5(1)(c) — https://eur-lex.europa.eu/eli/reg/2016/679/oj.</li>
+<li>OCSF 1.7.0 classes — https://schema.ocsf.io/ (class UIDs as rendered at docs.tenzir.com/reference/ocsf/1-7-0/classes; accessed 2026-11-24).</li>
+<li>Microsoft, Entra diagnostic settings log categories — https://learn.microsoft.com/entra/identity/monitoring-health/concept-diagnostic-settings-logs-options (accessed 2026-11-24).</li>
+<li>OpenTelemetry Python SDK 1.45.2 — https://opentelemetry.io/docs/languages/python/.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch54.html">← Chapter 54</a><a href="ch56.html">Chapter 56 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#551-why">55.1 Why</a><a href="#552-foundations">55.2 Foundations</a><a href="#553-mental-models">55.3 Mental models</a><a href="#554-mechanics">55.4 Mechanics</a><a href="#555-end-to-end-flows">55.5 End-to-end flows</a><a href="#556-failure-modes">55.6 Failure modes</a><a href="#557-trade-offs">55.7 Trade-offs</a><a href="#558-production-reality">55.8 Production reality</a><a href="#559-security">55.9 Security</a><a href="#5510-practice">55.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

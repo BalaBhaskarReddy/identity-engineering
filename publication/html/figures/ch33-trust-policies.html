@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch33-trust-policies" aria-labelledby="fig-ch33-trust-policies-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 33.2</div><div class="ifig-title" id="fig-ch33-trust-policies-t">Who can assume the role? Four trust-policy configurations — choose one</div></div>
+    <div class="controls"><span role="group" aria-label="Trust-policy configuration" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six requesters evaluated against four web-identity trust policies, as in Lab 22: exact sub and aud conditions, a wildcard sub, no aud condition, and no conditions. Only exact conditions admit the intended workload alone; a wildcard admits other service accounts and repositories, a missing aud admits tokens minted for other audiences, and no conditions admit every token."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch33-trust-policies .controls, #fig-ch33-trust-policies .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch33-trust-policies .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch33-trust-policies .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch33-trust-policies .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch33-trust-policies .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch33-trust-policies .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch33-trust-policies .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch33-trust-policies .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch33-trust-policies .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Intended workload (ledger SA / production environment)", "Other service account in the namespace", "Pull request from a fork of the repository", "Another repository in the organisation", "Intended sub, token minted for another audience", "Any token from the same issuer"], "opts": [["Exact sub and aud (StringEquals)", [["good", "Allowed: sub system:serviceaccount:payments:ledger or repo:enterprise-one/payments-infra:environment:production, aud sts.amazonaws.com."], ["good", "Denied: condition not satisfied on sub."], ["good", "Denied: sub is repo:...:pull_request, not the production environment."], ["good", "Denied: different repository in sub."], ["good", "Denied: condition not satisfied on aud."], ["good", "Denied: only one sub value is listed."]]], ["Wildcard sub (StringLike)", [["good", "Allowed."], ["bad", "Allowed: system:serviceaccount:*:* or a namespace wildcard matches every service account."], ["bad", "Allowed: repo:enterprise-one/* matches the pull request's subject; untrusted code assumes the role."], ["bad", "Allowed: any repository in the organisation matches."], ["good", "Denied: aud is still checked exactly."], ["part", "Many tokens match the wildcard; only those with the right aud get in."]]], ["No aud condition", [["good", "Allowed."], ["good", "Denied: sub is exact."], ["good", "Denied: sub is exact."], ["good", "Denied: sub is exact."], ["bad", "Allowed: a token the workload obtained for another service (another audience) is replayed to STS."], ["good", "Denied unless the sub matches."]]], ["No conditions", [["good", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed: every token the issuer signs — every pod in the cluster, every job on the CI platform — assumes the role."]]]], "tags": {"bad": "role assumed by the wrong party", "part": "partly exposed", "good": "correct decision"}, "sum": ["correct", "partly exposed", "wrong party"]};
+    var root = document.getElementById("fig-ch33-trust-policies"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch46-clients" aria-labelledby="fig-ch46-clients-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 46.2</div><div class="ifig-title" id="fig-ch46-clients-t">Three client designs against six client-side attacks — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Client design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six client-side attacks evaluated for three designs: a single-page application holding tokens in browser storage, the same application behind a Backend-for-Frontend, and Enterprise One&#x27;s native app using the system browser, a hardware keystore, DPoP-bound tokens and app attestation. The token-holding SPA loses tokens to script and infostealers; the BFF confines script to hijacking while the page is open; the native design blocks or flags the rest."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch46-clients .controls, #fig-ch46-clients .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch46-clients .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch46-clients .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch46-clients .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch46-clients .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch46-clients .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch46-clients .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch46-clients .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch46-clients .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Injected script in the page (XSS or compromised dependency)", "Infostealer copies browser or app storage", "Malicious app registers the same redirect", "Login page shown in an embedded web view", "Repackaged client calls the API with real tokens", "Device lost while signed in"], "opts": [["SPA, tokens in browser", [["bad", "Script reads localStorage and sends the refresh token away; it is redeemed from the attacker's machine (Lab 48)."], ["bad", "Tokens copied from the profile are replayed until they expire or rotate."], ["part", "Not applicable to a web origin; the redirect goes to the SPA's own https URL."], ["part", "Not applicable: the browser shows the IdP's real origin."], ["bad", "Any script can call the API with a stolen token; nothing distinguishes it."], ["part", "Session lasts until token expiry unless the user revokes it from another device."]]], ["SPA + BFF", [["part", "Nothing to steal: tokens stay server-side and the cookie is HttpOnly. Script can still drive the app while open (client hijacking); step-up stops large payments."], ["part", "The session cookie can be replayed until it expires; device-bound sessions (DBSC) narrow this."], ["part", "Not applicable: the BFF is a confidential web client."], ["part", "Not applicable."], ["good", "The BFF is the only OAuth client; there is no client token to repackage."], ["good", "Revoke the session from another device; the BFF revokes the refresh token."]]], ["Native app: system browser, keystore, DPoP, attestation", [["good", "No page script holds tokens; login happens in the system browser."], ["good", "Tokens are bound to a non-exportable keystore key: copies are useless elsewhere."], ["good", "Verified App Links / Universal Links route the response only to the verified app."], ["good", "Refused by design: RFC 8252 forbids embedded user-agents for authorization."], ["good", "Attestation fails for the repackaged build; the risk engine demands step-up or refuses."], ["good", "Revoke the token family and deregister the DPoP key from the web."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch46-clients"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

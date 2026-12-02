@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25 — Policy-Based Authorization — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html" aria-current="page"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IV · Authorization Engineering</div><h1>Chapter 25 — Policy-Based Authorization</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Chapters 22 to 24 described <em>models</em> — roles, attributes, relationships. This chapter is about the <em>policies</em> that use them, treated as engineering artefacts: written in a language, stored in a repository, reviewed, tested, versioned, distributed to decision points, evaluated, measured and eventually retired. "Policy-based authorization" (also called policy as code, or externalised authorization) means that authorization rules live outside application code, in a form that can be analysed and governed on its own.</p>
+<p>The chapter covers policy models and languages, policy administration, evaluation semantics, versioning and distribution, the policy lifecycle, dynamic policies, conflicts and how combining rules resolve them, and governance. It has no lab of its own; Labs 11, 13 and 14 exercise the pipeline it describes, and Lab 15 adds decision logs carrying policy versions.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain what externalised, policy-based authorization adds over authorization in application code.</li>
+<li>Compare the main families of policy languages and their evaluation semantics.</li>
+<li>Design a policy lifecycle: authoring, review, testing, versioning, signed distribution, rollout and rollback.</li>
+<li>Explain policy conflicts and choose a combining approach.</li>
+<li>Design dynamic policies (data-driven, templated, risk-adaptive) without losing reviewability.</li>
+<li>Set up governance: ownership, change control, evidence and metrics.</li>
+</ol>
+<h2 id="251-why">25.1 Why</h2>
+<h3 id="2511-historical-background">25.1.1 Historical background</h3>
+<p>Early systems compiled authorization into code or stored it as ACLs. Policy languages separated the rules from the program: XACML (OASIS, 2003 onwards) offered an XML language, a reference architecture and combining algorithms; enterprise "entitlement management" products built PAPs around it. XACML's verbosity and tooling limited its reach outside large enterprises, and the 2010s brought general-purpose policy engines designed for cloud-native systems: Open Policy Agent with the Rego language (a CNCF graduated project), AWS's Cedar language (open-sourced in May 2023 and a CNCF Sandbox project since late 2025) behind Amazon Verified Permissions, and Zanzibar-style relationship systems. Cloud IAM policy languages became the most widely written authorization policies of all.</p>
+<p>The engineering practices followed software: policies in Git, pull requests, unit tests, continuous integration, signed artefacts, progressive rollout and observability. The failure modes followed too: untested defaults, unreviewed changes and drift between what is written and what runs.</p>
+<h3 id="2512-problems-being-solved">25.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Change without redeployment</strong> — authorization rules change faster than the services they protect.</li>
+<li><strong>One rule, many enforcement points</strong> — the same policy at the gateway, in services and in batch jobs.</li>
+<li><strong>Review and evidence</strong> — auditors and security engineers read and test policy separately from application code.</li>
+<li><strong>Analysis</strong> — "who can approve payments?" and "what changed on 3 March?" become answerable.</li>
+<li><strong>Separation of duties for authorization itself</strong> — those who change policy are not those who benefit from it.</li>
+</ul>
+<h2 id="252-foundations">25.2 Foundations</h2>
+<h3 id="2521-where-this-sits">25.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch25-where" aria-labelledby="fig-ch25-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 25.0</div><div class="ifig-title" id="fig-ch25-where-t">Where policy-based authorization sits in the authorization architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where policy-based authorization sits in the authorization architecture. Canonical diagram CD-5 (Authorization decision and enforcement architecture) with these components highlighted: Policy administration (C-14); Policy decision (C-15); IGA (C-11); ReBAC store (C-16); Systems of record (PIP); Decision log (C-38); SIEM / ITDR (C-29)."><defs><marker id="ch25-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch25-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="PEPS"><rect x="208" y="16.8" width="154" height="406.5" rx="12"/><text x="220" y="33.8"><tspan x="220" dy="0">Policy</tspan><tspan x="220" dy="13">enforcement</tspan><tspan x="220" dy="13">points</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="410" y="22" width="160" height="251.2" rx="12"/><text x="422" y="39"><tspan x="422" dy="0">Authorization</tspan><tspan x="422" dy="13">platform</tspan></text></g><g class="gf-g hl" data-id="PIPS"><rect x="624" y="36.8" width="152" height="346.5" rx="12"/><text x="636" y="53.8"><tspan x="636" dy="0">Policy</tspan><tspan x="636" dy="13">information</tspan><tspan x="636" dy="13">points</tspan></text></g><g class="gf-e solid" data-id="C-03&gt;P-CALLER" data-from="C-03" data-to="P-CALLER" style="--d:210ms"><path d="M90,119 L90,218.8" marker-end="url(#ch25-where-a)"/><text x="90" y="169" text-anchor="middle">access token</text></g><g class="gf-e solid" data-id="P-CALLER&gt;C-18" data-from="P-CALLER" data-to="C-18" style="--d:210ms"><path d="M155,232 L177,232 Q185,232 185,224 L185,173 Q185,165 193,165 L220,165" marker-end="url(#ch25-where-a)"/><text x="185" y="204" text-anchor="middle">request + token</text></g><g class="gf-e solid" data-id="C-17&gt;P-CALLER" data-from="C-17" data-to="P-CALLER" style="--d:420ms"><path d="M90,361 L90,261.2" marker-end="url(#ch25-where-a)"/><text x="90" y="319" text-anchor="middle">narrowed token</text></g><g class="gf-e solid" data-id="C-19&gt;C-15" data-from="C-19" data-to="C-15" style="--d:280ms"><path d="M350,90 L376,90 Q384,90 384,98 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:280ms"><path d="M350,165 L376,165 Q384,165 384,173 L384,232 Q384,240 392,240 L422,240" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;C-15" data-from="C-21" data-to="C-15" style="--d:280ms"><path d="M350,240 L384,240 L384,240 L422,240" marker-end="url(#ch25-where-a)"/><text x="402" y="234" text-anchor="middle">AuthZEN</text></g><g class="gf-e solid" data-id="SVC&gt;C-15" data-from="SVC" data-to="C-15" style="--d:350ms"><path d="M350,315 L376,315 Q384,315 384,307 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;C-15" data-from="C-34" data-to="C-15" style="--d:455ms"><path d="M350,390 L376,390 Q384,390 384,382 L384,248 Q384,240 392,240 L422,240" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:280ms"><path d="M490,119 L490,218.8" marker-end="url(#ch25-where-a)"/><text x="490" y="169" text-anchor="middle">signed bundles</text></g><g class="gf-e solid hl" data-id="C-11&gt;C-15" data-from="C-11" data-to="C-15" style="--d:280ms"><path d="M636,110 L608,110 Q600,110 600,118 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid hl" data-id="C-16&gt;C-15" data-from="C-16" data-to="C-15" style="--d:280ms"><path d="M636,190 L608,190 Q600,190 600,198 L600,240 Q600,248 592,248 L558,248" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid" data-id="C-05&gt;C-15" data-from="C-05" data-to="C-15" style="--d:315ms"><path d="M636,270 L608,270 Q600,270 600,262 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch25-where-a)"/><text x="600" y="304" text-anchor="middle">attributes</text></g><g class="gf-e solid hl" data-id="SOR&gt;C-15" data-from="SOR" data-to="C-15" style="--d:385ms"><path d="M636,350 L608,350 Q600,350 600,342 L600,256 Q600,248 592,248 L558,248" marker-end="url(#ch25-where-a)"/></g><g class="gf-e solid hl" data-id="C-15&gt;C-38" data-from="C-15" data-to="C-38" style="--d:490ms"><path d="M490,261.2 L490,378.8" marker-end="url(#ch25-where-a)"/><text x="490" y="334" text-anchor="middle">decisions</text></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:525ms"><path d="M490,421.2 L490,458.8" marker-end="url(#ch25-where-a)"/></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Authorization server (C-03 · C-07): Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)." style="--d:0ms"><rect class="gf-box" x="25" y="61" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="79.5" text-anchor="middle">Authorization</text><text class="gf-t" x="90" y="95" text-anchor="middle">server</text><text class="gf-id" x="90" y="111" text-anchor="middle">C-03 · C-07</text></g><g class="gf-n L-principal" data-id="P-CALLER" tabindex="0" role="button" aria-label="Caller (principal): A user&#x27;s client, a workload or an agent presenting a token." style="--d:210ms"><rect class="gf-box" x="25" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="237.2" text-anchor="middle">Caller</text><text class="gf-id" x="90" y="253.2" text-anchor="middle">principal</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange / TTS (C-17): Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)." style="--d:420ms"><rect class="gf-box" x="25" y="361" width="130" height="58" rx="8"/><rect class="gf-bar" x="26" y="362" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="379.5" text-anchor="middle">Token exchange /</text><text class="gf-t" x="90" y="395" text-anchor="middle">TTS</text><text class="gf-id" x="90" y="411" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Workforce PEP for web applications (AZ-04, AZ-13)." style="--d:35ms"><rect class="gf-box" x="220" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="87.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="285" y="103.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse admission: token, audience, scope, client (AZ-01). Fails closed." style="--d:140ms"><rect class="gf-box" x="220" y="143.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="162.2" text-anchor="middle">API gateway</text><text class="gf-id" x="285" y="178.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Service-to-service policy on SPIFFE IDs (AZ-06)." style="--d:245ms"><rect class="gf-box" x="220" y="218.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="237.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="285" y="253.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Service (resource server): Object-level business authorization (AZ-02) and data filtering." style="--d:350ms"><rect class="gf-box" x="220" y="293.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="294.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="312.2" text-anchor="middle">Service</text><text class="gf-id" x="285" y="328.2" text-anchor="middle">resource server</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool invocation (AZ-09); human approval for high-risk actions." style="--d:455ms"><rect class="gf-box" x="220" y="368.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="221" y="369.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="285" y="387.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="285" y="403.2" text-anchor="middle">C-34</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Policy administration (C-14): PAP: policy repository, review, tests and signed bundles (Ch 25)." style="--d:70ms"><rect class="gf-box" x="422" y="61" width="136" height="58" rx="8"/><rect class="gf-bar" x="423" y="62" width="4" height="56" rx="2"/><text class="gf-t" x="490" y="79.5" text-anchor="middle">Policy</text><text class="gf-t" x="490" y="95" text-anchor="middle">administration</text><text class="gf-id" x="490" y="111" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations." style="--d:280ms"><rect class="gf-box" x="422" y="218.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="237.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="490" y="253.2" text-anchor="middle">C-15</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Roles, groups and entitlements (PIP)." style="--d:105ms"><rect class="gf-box" x="636" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="107.2" text-anchor="middle">IGA</text><text class="gf-id" x="700" y="123.2" text-anchor="middle">C-11</text></g><g class="gf-n L-authz hl" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)." style="--d:175ms"><rect class="gf-box" x="636" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="187.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="700" y="203.2" text-anchor="middle">C-16</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Session and transaction risk (PIP)." style="--d:315ms"><rect class="gf-box" x="636" y="248.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="249.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="267.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="700" y="283.2" text-anchor="middle">C-05</text></g><g class="gf-n L-enforce hl" data-id="SOR" tabindex="0" role="button" aria-label="Systems of record (PIP): Account ownership, classification, amounts (PIP)." style="--d:385ms"><rect class="gf-box" x="636" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="637" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="700" y="347.2" text-anchor="middle">Systems of record</text><text class="gf-id" x="700" y="363.2" text-anchor="middle">PIP</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Decision log (C-38): Logging pipeline: every decision with inputs and policy version." style="--d:490ms"><rect class="gf-box" x="422" y="378.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="397.2" text-anchor="middle">Decision log</text><text class="gf-id" x="490" y="413.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects denial spikes, unusual permits and policy drift." style="--d:525ms"><rect class="gf-box" x="422" y="458.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="423" y="459.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="490" y="477.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="490" y="493.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Policy administration</td><td>C-14</td><td>PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Policy administration: Git, CI (tests, schema validation, decision diffs), signed bundles, immutable bundle server (Section 25.8.1).</td><td>→ C-15 (signed bundles)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations. In this chapter: OPA and Cedar replicas verify bundle signatures and report bundle revision; fail closed on payment paths without a valid bundle.</td><td>← C-19; ← C-18; ← C-21; ← SVC; ← C-34; ← C-14; ← C-11; ← C-16; ← C-05; ← SOR; → C-38 (decisions)</td></tr><tr><td>IGA</td><td>C-11</td><td>Roles, groups and entitlements (PIP).</td><td>→ C-15</td></tr><tr><td>ReBAC store</td><td>C-16</td><td>Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03).</td><td>→ C-15</td></tr><tr><td>Systems of record</td><td>SOR</td><td>Account ownership, classification, amounts (PIP).</td><td>→ C-15</td></tr><tr><td>Decision log</td><td>C-38</td><td>Logging pipeline: every decision with inputs and policy version. In this chapter: Decision logs carry bundle revision and policy identifiers (AP-08).</td><td>← C-15; → C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detects denial spikes, unusual permits and policy drift.</td><td>← C-38</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch25-where", {"nodes": {"C-03": {"t": "Authorization server", "s": "C-03 · C-07", "d": "Issues access tokens with audience and scopes (customer AS C-03; M2M AS C-07 for partners)."}, "P-CALLER": {"t": "Caller", "s": "principal", "d": "A user's client, a workload or an agent presenting a token."}, "C-17": {"t": "Token exchange / TTS", "s": "C-17", "d": "Exchanges and narrows tokens for downstream calls; issues transaction tokens (Ch 15, 30)."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Workforce PEP for web applications (AZ-04, AZ-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse admission: token, audience, scope, client (AZ-01). Fails closed."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Service-to-service policy on SPIFFE IDs (AZ-06)."}, "SVC": {"t": "Service", "s": "resource server", "d": "Object-level business authorization (AZ-02) and data filtering."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool invocation (AZ-09); human approval for high-risk actions."}, "C-14": {"t": "Policy administration", "s": "C-14", "d": "PAP: policy repository, review, tests and signed bundles (Ch 25). In this chapter: Policy administration: Git, CI (tests, schema validation, decision diffs), signed bundles, immutable bundle server (Section 25.8.1)."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas evaluating Rego and Cedar policies behind the AuthZEN API; permit, deny, obligations. In this chapter: OPA and Cedar replicas verify bundle signatures and report bundle revision; fail closed on payment paths without a valid bundle."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Roles, groups and entitlements (PIP)."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship tuples: ownership, sharing, delegation (PIP and PDP, AZ-03)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Session and transaction risk (PIP)."}, "SOR": {"t": "Systems of record", "s": "PIP", "d": "Account ownership, classification, amounts (PIP)."}, "C-38": {"t": "Decision log", "s": "C-38", "d": "Logging pipeline: every decision with inputs and policy version. In this chapter: Decision logs carry bundle revision and policy identifiers (AP-08)."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects denial spikes, unusual permits and policy drift."}}, "edges": [["C-03>P-CALLER", "C-03", "P-CALLER", "access token"], ["P-CALLER>C-18", "P-CALLER", "C-18", "request + token"], ["C-17>P-CALLER", "C-17", "P-CALLER", "narrowed token"], ["C-19>C-15", "C-19", "C-15", ""], ["C-18>C-15", "C-18", "C-15", ""], ["C-21>C-15", "C-21", "C-15", "AuthZEN"], ["SVC>C-15", "SVC", "C-15", ""], ["C-34>C-15", "C-34", "C-15", ""], ["C-14>C-15", "C-14", "C-15", "signed bundles"], ["C-11>C-15", "C-11", "C-15", ""], ["C-16>C-15", "C-16", "C-15", ""], ["C-05>C-15", "C-05", "C-15", "attributes"], ["SOR>C-15", "SOR", "C-15", ""], ["C-15>C-38", "C-15", "C-38", "decisions"], ["C-38>C-29", "C-38", "C-29", ""]], "intro": "<strong>CD-5 · Authorization decision and enforcement architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch25-where-a", "markerHl": "ch25-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 25.0 — Where policy-based authorization sits in the authorization architecture (CD-5).</em></p>
+<p>Figure 25.0 highlights the policy lifecycle around the decision point. Policy administration C-14 is where policy is written, reviewed, tested and released: a Git repository with per-domain owners, a CI pipeline that runs unit tests, schema validation and decision diffs against replayed decision logs, and a release job that signs bundles with a key held in HSM/KMS C-26 under dual control (AP-09; Chapter 35). Signed bundles flow to the PDP replicas of the policy decision service C-15 next to each service (AP-06), which verify the signature before loading and report the revision they run (Chapter 26). Policies reference data from policy information points — roles from IGA C-11 (Chapter 22), relationships from C-16 (Chapter 24), resource attributes from systems of record (Chapter 23) — and every decision is logged with the bundle revision to the logging pipeline C-38 and SIEM/ITDR C-29, which is how an auditor traces a regulation to a rule to a decision. Upstream, the requirements come from risk, compliance and product owners; downstream, enforcement points apply decisions and obligations (Chapter 27). Tampering with this pipeline is attack AT-13 of the attack-surface diagram (CD-9; Section 25.9).</p>
+<h3 id="2522-before-you-read">25.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 21</strong> — PEP/PDP/PIP/PAP and the authorization lifecycle.</li>
+<li><strong>Chapters 22–24</strong> — the models policies express.</li>
+<li><strong>Chapter 23, Section 23.4.7</strong> — applicability, conflicts and undefined results.</li>
+</ul>
+<h3 id="2523-key-terms">25.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy as code</td>
+<td>Authorization policy kept as versioned, tested, reviewed source files</td>
+</tr>
+<tr>
+<td>Policy language</td>
+<td>A language for authorization rules: declarative (Rego, Cedar, XACML) or general-purpose code</td>
+</tr>
+<tr>
+<td>Effect</td>
+<td>The outcome a rule contributes: permit or deny (forbid)</td>
+</tr>
+<tr>
+<td>Combining algorithm</td>
+<td>The rule that resolves several applicable rules (deny-overrides, permit-overrides, first-applicable)</td>
+</tr>
+<tr>
+<td>Policy bundle</td>
+<td>A versioned, usually signed, package of policies and data distributed to PDPs</td>
+</tr>
+<tr>
+<td>Policy template</td>
+<td>A policy with placeholders instantiated per grant (Cedar templates)</td>
+</tr>
+<tr>
+<td>Shadow evaluation</td>
+<td>Evaluating a candidate policy alongside the live one and comparing decisions without enforcing the candidate</td>
+</tr>
+<tr>
+<td>Decision diff</td>
+<td>The set of requests whose decision changes between two policy versions</td>
+</tr>
+<tr>
+<td>Policy owner</td>
+<td>The accountable person or team for a policy's content and its evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 25.1 — Policy-based authorization terms.</em></p>
+<h2 id="253-mental-models">25.3 Mental models</h2>
+<h3 id="2531-policy-is-code-that-grants-access">25.3.1 Policy is code that grants access</h3>
+<p>A policy change is a deployment that changes who can do what in production. It deserves the same review, testing and rollout discipline as code — more, because its failures are silent: a wrong permit raises no error.</p>
+<p><strong>Rule:</strong> no policy reaches a PDP without review by someone other than its author, passing tests, and a recorded version.</p>
+<h3 id="2532-test-decisions-not-lines">25.3.2 Test decisions, not lines</h3>
+<p>A policy test that checks "the rule compiles" proves little. Useful tests assert decisions for representative and adversarial requests, including denials and missing attributes, and the decision diff between versions shows what a change actually does.</p>
+<p><strong>Rule:</strong> for every policy change, review the decision diff on recorded or synthetic traffic, not only the text diff.</p>
+<h3 id="2533-conflicts-are-design-decisions">25.3.3 Conflicts are design decisions</h3>
+<p>When one rule permits and another denies, the combining semantics decide. Deny-wins makes exceptions explicit; permit-wins makes exceptions dangerous; first-applicable makes order a security property.</p>
+<p><strong>Rule:</strong> pick deny-overrides (forbid wins) with default deny, and model exceptions as narrower permits or explicit carve-outs that are themselves reviewed.</p>
+<h3 id="2534-every-pdp-must-know-which-policy-it-runs">25.3.4 Every PDP must know which policy it runs</h3>
+<p>A decision is evidence only if it can be tied to the exact policy version that produced it. Fleets of PDPs drift: one replica fails to download the new bundle and keeps the old one.</p>
+<p><strong>Rule:</strong> sign and version every bundle, log the version with every decision, and alert on version skew across PDPs.</p>
+<h2 id="254-mechanics">25.4 Mechanics</h2>
+<h3 id="2541-policy-models">25.4.1 Policy models</h3>
+<p>Policies express one or more of the models of Chapters 22–24, and most real policy sets mix them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model expressed</th>
+<th>Typical policy form</th>
+<th>Example (Enterprise One)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RBAC</td>
+<td>Role-to-permission tables; "permit if role in subject.roles"</td>
+<td>AZ-04 workforce application roles</td>
+</tr>
+<tr>
+<td>ABAC</td>
+<td>Conditions over subject, resource, action, environment</td>
+<td>AZ-05 classification and device posture</td>
+</tr>
+<tr>
+<td>ReBAC</td>
+<td>Relationship lookups (<code>principal in resource.owners</code>, calls to C-16)</td>
+<td>AZ-03 sharing</td>
+</tr>
+<tr>
+<td>Obligation-bearing</td>
+<td>Permit or deny plus actions for the PEP</td>
+<td>AZ-13 step-up obligation</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>A token carries the grant; policy validates the token's caveats</td>
+<td>Chapter 28</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 25.2 — Policy models and their typical forms.</em></p>
+<h3 id="2542-policy-languages">25.4.2 Policy languages</h3>
+<p>Four families matter in 2026:</p>
+<ul>
+<li><strong>XACML 3.0</strong> (OASIS Standard): XML policies with targets, rules, combining algorithms, obligations and advice, and attribute designators resolved through PIPs. Mature, expressive, verbose; still found in large enterprise and government deployments (Chapter 26).</li>
+<li><strong>Rego</strong> (Open Policy Agent): a declarative query language over JSON input and data, general enough for any structured decision (authorization, admission control, configuration checks). Rego v1 syntax became the default with OPA 1.0.</li>
+<li><strong>Cedar</strong>: a purpose-built authorization language with <code>permit</code> and <code>forbid</code> policies over principal, action, resource and context; schemas for validation; deliberately limited expressiveness so policies can be analysed; semantics specified and formally verified in the Lean theorem prover.</li>
+<li><strong>Relationship models</strong>: OpenFGA and SpiceDB schemas (Chapter 24), which describe derivation of relations rather than rules.</li>
+</ul>
+<p>General-purpose code (a library function per decision) is also a policy language — the least analysable one. Chapter 26 compares the engines; Labs 13 and 14 express the same Enterprise One policy in Rego and Cedar.</p>
+<h3 id="2543-policy-administration">25.4.3 Policy administration</h3>
+<p>The PAP is where policies are authored and published. At Enterprise One, C-14 is a Git repository with one directory per policy domain (payments, data, customer APIs), CODEOWNERS files naming policy owners, branch protection requiring approval by an owner who is not the author, CI that runs tests and analysis, and a release job that builds and signs bundles. Graphical PAPs (vendor consoles, Amazon Verified Permissions' policy store) offer the same functions with different ergonomics; whatever the tool, the PAP must record who changed what, when, why and who approved it.</p>
+<p>▲ <strong>Attack point.</strong> The PAP is the most privileged authorization component: whoever can merge to the policy repository or sign bundles can grant themselves anything. It needs its own strong authentication, separation of duties and monitoring (TB-8).</p>
+<h3 id="2544-policy-evaluation">25.4.4 Policy evaluation</h3>
+<p>Evaluation semantics differ in ways that change outcomes:</p>
+<ul>
+<li><strong>Default:</strong> all mainstream languages can express default deny; Cedar <em>is</em> default deny (a request is allowed only if at least one <code>permit</code> applies and no <code>forbid</code> applies). In Rego, default deny is the policy author's <code>default allow := false</code>.</li>
+<li><strong>Undefined and errors:</strong> in Rego, an expression over a missing value is undefined and the rule simply does not fire (Chapter 23's fail-open negation); in Cedar, a policy whose condition raises an error is skipped and the error reported in diagnostics, so an erroring <code>permit</code> does not allow and an erroring <code>forbid</code> does not deny; in XACML, errors produce <em>Indeterminate</em>, which the PEP must treat as deny.</li>
+<li><strong>Determinism:</strong> decisions must not depend on evaluation order, time of day (unless time is an input) or external calls without timeouts.</li>
+</ul>
+<h3 id="2545-policy-versioning">25.4.5 Policy versioning</h3>
+<p>Each published policy set carries a version (a Git commit, a semantic version, or an engine-native revision). OPA bundles carry a manifest revision that appears in each decision-log event as <code>bundles.&lt;name&gt;.revision</code>; Amazon Verified Permissions stores policies with identifiers and change history in a policy store. Versioning applies to <strong>data</strong> too: a role-to-permission table or a list of high-risk countries is policy, and its changes need the same treatment. Enterprise One's decision record carries the bundle revision, the policy identifiers that applied, and the data revision.</p>
+<h3 id="2546-policy-distribution">25.4.6 Policy distribution</h3>
+<p>Distribution moves policies from the PAP to PDPs. Three patterns: <strong>pull</strong> (PDPs poll a bundle server and verify signatures before activation; OPA's bundle service and signed bundles), <strong>push</strong> (a control plane pushes to PDPs, as in managed services), and <strong>embedded</strong> (policy compiled into the application artefact, updated by redeployment). Whatever the pattern, the PDP must verify integrity (signature from the PAP's key), authenticity (expected signer), freshness (bundle not older than a limit) and compatibility (schema and engine version), and must keep serving the last good bundle — or fail closed — if a new one is invalid. Figure 25.1 shows Enterprise One's pipeline.</p>
+<figure class="ifig gf-fig" id="fig-ch25-mmd-1" aria-labelledby="fig-ch25-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 25.1</div><div class="ifig-title" id="fig-ch25-mmd-1-t">Enterprise One&#x27;s policy pipeline (C-14 to C-15)</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 898.5 276" style="max-width:934.4px;margin:0 auto" role="img" aria-label="Diagram: Enterprise One&#x27;s policy pipeline (C-14 to C-15). Elements: Policy author branch and pull request; Review policy owner, not author; CI unit tests, schema validation, decision diff, analysis; Release build bundle, sign with KMS key; Bundle server versioned, immutable; Shadow PDPs evaluate candidate, compare; Canary PDPs 5 percent of traffic; All PDP replicas C-15; Decision logs bundle revision per decision; SIEM C-29"><defs><marker id="ch25-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch25-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="DEV" data-to="REV" style="--d:330ms"><path d="M172,52 L194,52" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="REV" data-to="CI" style="--d:550ms"><path d="M360,52 L380.5,52" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="CI" data-to="SIGN" style="--d:770ms"><path d="M533.5,52 L559,52" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="SIGN" data-to="BS" style="--d:880ms"><path d="M715,52 L737.5,52" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="BS" data-to="SH" style="--d:880ms"><path d="M812,76 L812,200" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="SH" data-to="CAN" style="--d:880ms"><path d="M743,232 L664.5,232" marker-end="url(#ch25-mmd-1-a)"/><text x="704" y="207.5" text-anchor="middle">diff within</text><text x="704" y="220.5" text-anchor="middle">expectation</text></g><g class="gf-e solid" data-id="e6" data-from="CAN" data-to="ALL" style="--d:660ms"><path d="M529.5,232 L482,232" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e7" data-from="ALL" data-to="LOG" style="--d:440ms"><path d="M332,232 L289.5,232" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e solid" data-id="e8" data-from="LOG" data-to="SIEM" style="--d:220ms"><path d="M154.5,232 L117.5,232" marker-end="url(#ch25-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e9" data-from="ALL" data-to="BS" style="--d:880ms"><path d="M407,216 L407,150 Q407,142 415,142 L759,142 Q767,142 767,134 L767,77"/><text x="587" y="131.5" text-anchor="middle">verify signature, keep</text><text x="587" y="144.5" text-anchor="middle">last good bundle</text></g><g class="gf-n" data-id="DEV" tabindex="0" role="button" aria-label="Policy author branch and pull request" style="--d:110ms"><rect class="gf-box" x="12" y="28" width="160" height="48" rx="8"/><text class="gf-t" x="92" y="48" text-anchor="middle">Policy author</text><text class="gf-t" x="92" y="63.5" text-anchor="middle">branch and pull request</text></g><g class="gf-n" data-id="REV" tabindex="0" role="button" aria-label="Review policy owner, not author" style="--d:330ms"><rect class="gf-box" x="194" y="28" width="166" height="48" rx="8"/><text class="gf-t" x="277" y="48" text-anchor="middle">Review</text><text class="gf-t" x="277" y="63.5" text-anchor="middle">policy owner, not author</text></g><g class="gf-n" data-id="CI" tabindex="0" role="button" aria-label="CI unit tests, schema validation, decision diff, analysis" style="--d:550ms"><rect class="gf-box" x="380.5" y="12" width="153" height="80" rx="8"/><text class="gf-t" x="457" y="32.5" text-anchor="middle">CI</text><text class="gf-t" x="457" y="48" text-anchor="middle">unit tests, schema</text><text class="gf-t" x="457" y="63.5" text-anchor="middle">validation,</text><text class="gf-t" x="457" y="79" text-anchor="middle">decision diff, analysis</text></g><g class="gf-n" data-id="SIGN" tabindex="0" role="button" aria-label="Release build bundle, sign with KMS key" style="--d:770ms"><rect class="gf-box" x="559" y="20" width="156" height="64" rx="8"/><text class="gf-t" x="637" y="40.2" text-anchor="middle">Release</text><text class="gf-t" x="637" y="55.8" text-anchor="middle">build bundle, sign with</text><text class="gf-t" x="637" y="71.2" text-anchor="middle">KMS key</text></g><g class="gf-n" data-id="BS" tabindex="0" role="button" aria-label="Bundle server versioned, immutable" style="--d:880ms"><rect class="gf-box" x="737.5" y="28" width="149" height="48" rx="8"/><text class="gf-t" x="812" y="48" text-anchor="middle">Bundle server</text><text class="gf-t" x="812" y="63.5" text-anchor="middle">versioned, immutable</text></g><g class="gf-n" data-id="SH" tabindex="0" role="button" aria-label="Shadow PDPs evaluate candidate, compare" style="--d:880ms"><rect class="gf-box" x="743" y="200" width="138" height="64" rx="8"/><text class="gf-t" x="812" y="220.2" text-anchor="middle">Shadow PDPs</text><text class="gf-t" x="812" y="235.8" text-anchor="middle">evaluate candidate,</text><text class="gf-t" x="812" y="251.2" text-anchor="middle">compare</text></g><g class="gf-n" data-id="CAN" tabindex="0" role="button" aria-label="Canary PDPs 5 percent of traffic" style="--d:660ms"><rect class="gf-box" x="529.5" y="208" width="135" height="48" rx="8"/><text class="gf-t" x="597" y="228" text-anchor="middle">Canary PDPs</text><text class="gf-t" x="597" y="243.5" text-anchor="middle">5 percent of traffic</text></g><g class="gf-n" data-id="ALL" tabindex="0" role="button" aria-label="All PDP replicas C-15" style="--d:440ms"><rect class="gf-box" x="332" y="216" width="150" height="32" rx="8"/><text class="gf-t" x="407" y="235.8" text-anchor="middle">All PDP replicas C-15</text></g><g class="gf-n" data-id="LOG" tabindex="0" role="button" aria-label="Decision logs bundle revision per decision" style="--d:220ms"><rect class="gf-box" x="154.5" y="200" width="135" height="64" rx="8"/><text class="gf-t" x="222" y="220.2" text-anchor="middle">Decision logs</text><text class="gf-t" x="222" y="235.8" text-anchor="middle">bundle revision per</text><text class="gf-t" x="222" y="251.2" text-anchor="middle">decision</text></g><g class="gf-n" data-id="SIEM" tabindex="0" role="button" aria-label="SIEM C-29" style="--d:0ms"><rect class="gf-box" x="26.5" y="216" width="91" height="32" rx="8"/><text class="gf-t" x="72" y="235.8" text-anchor="middle">SIEM C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch25-mmd-1", {"nodes": {"DEV": {"t": "Policy author branch and pull request", "s": "", "d": ""}, "REV": {"t": "Review policy owner, not author", "s": "", "d": ""}, "CI": {"t": "CI unit tests, schema validation, decision diff, analysis", "s": "", "d": ""}, "SIGN": {"t": "Release build bundle, sign with KMS key", "s": "", "d": ""}, "BS": {"t": "Bundle server versioned, immutable", "s": "", "d": ""}, "SH": {"t": "Shadow PDPs evaluate candidate, compare", "s": "", "d": ""}, "CAN": {"t": "Canary PDPs 5 percent of traffic", "s": "", "d": ""}, "ALL": {"t": "All PDP replicas C-15", "s": "", "d": ""}, "LOG": {"t": "Decision logs bundle revision per decision", "s": "", "d": ""}, "SIEM": {"t": "SIEM C-29", "s": "", "d": ""}}, "edges": [["e0", "DEV", "REV", ""], ["e1", "REV", "CI", ""], ["e2", "CI", "SIGN", ""], ["e3", "SIGN", "BS", ""], ["e4", "BS", "SH", ""], ["e5", "SH", "CAN", "diff within expectation"], ["e6", "CAN", "ALL", ""], ["e7", "ALL", "LOG", ""], ["e8", "LOG", "SIEM", ""], ["e9", "ALL", "BS", "verify signature, keep last good bundle"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch25-mmd-1-a", "markerHl": "ch25-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 25.1 — Enterprise One's policy pipeline (C-14 to C-15): reviewed changes are tested, signed, evaluated in shadow, rolled out by canary, and every decision records the bundle revision.</em></p>
+<h3 id="2547-dynamic-policies">25.4.7 Dynamic policies</h3>
+<p>"Dynamic" covers three different things, each with its own governance:</p>
+<ul>
+<li><strong>Data-driven policies</strong> — the rule is fixed, the data changes ("deny transfers to countries in the high-risk list"). Govern the data's authority and freshness like an attribute (Chapter 23).</li>
+<li><strong>Templated policies</strong> — one reviewed template, many instances created at run time: Cedar templates link a policy with placeholders such as <code>?principal</code> and <code>?resource</code> to concrete entities when a user shares a document; the placeholders may appear only in the policy scope, not in <code>when</code> or <code>unless</code> conditions. The template is reviewed once and instances are audited as grants — but linked policies stay linked, so a change to the template changes every instance at once and must be reviewed as a mass permission change.</li>
+<li><strong>Risk-adaptive policies</strong> — thresholds that move with risk signals (Chapter 23, Section 23.4.8). Review the signal and its bounds, not each threshold value.</li>
+</ul>
+<p>Policies that are rewritten at run time by programs, without review, are not dynamic policies but an unguarded PAP.</p>
+<h3 id="2548-policy-conflicts">25.4.8 Policy conflicts</h3>
+<p>Conflicts arise when several rules apply with different effects. XACML defines combining algorithms including deny-overrides, permit-overrides, first-applicable, only-one-applicable (for policies only), deny-unless-permit and permit-unless-deny, plus ordered variants of the first two. Cedar fixes one semantics: forbid overrides permit, and no permit means deny. Rego leaves combination to the author, who must write it explicitly (for example <code>allow if { some_permit; not any_forbid }</code>). Figure 25.2 shows how the same six rules produce different outcomes under different combining approaches.</p>
+<figure class="ifig" id="fig-ch25-combining" aria-labelledby="fig-ch25-combining-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 25.2</div><div class="ifig-title" id="fig-ch25-combining-t">The same rules under four combining approaches — choose an approach</div></div>
+    <div class="controls"><span role="group" aria-label="Combining approach" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six conflicting-rule situations evaluated under deny-overrides, permit-overrides, first-applicable and Cedar&#x27;s forbid-wins with default deny. Permit-overrides lets one mistaken permit override every deny; first-applicable makes rule order a security property."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch25-combining .controls, #fig-ch25-combining .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch25-combining .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch25-combining .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch25-combining .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch25-combining .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch25-combining .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch25-combining .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch25-combining .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch25-combining .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Fraud hold (deny) vs owner may transfer (permit)", "No rule applies", "Break-glass permit vs separation-of-duty deny", "A rule errors on a missing attribute", "Two teams add overlapping permits", "A broad permit is added by mistake"], "opts": [["Deny-overrides", [["good", "Deny wins: the hold stops the transfer."], ["part", "Result is NotApplicable: safe only if every PEP maps it to deny."], ["good", "Deny wins; break-glass must be modelled as a narrower rule the deny excludes."], ["good", "An erroring deny rule yields Indeterminate, never Permit; the PEP denies."], ["good", "Harmless: both permit the same requests."], ["good", "Existing denies still hold; the mistake widens only where nothing denies."]]], ["Permit-overrides", [["bad", "Any permit wins: the owner transfers despite the fraud hold."], ["part", "NotApplicable again; the PEP must deny."], ["bad", "Any permit wins, so every break-glass permit defeats every SoD rule, not just in emergencies."], ["bad", "An erroring deny rule is ignored as soon as any permit applies: the hold is lost."], ["good", "Harmless."], ["bad", "One mistaken permit overrides every deny in the policy set."]]], ["First-applicable", [["part", "Correct only if the hold rule is ordered before the owner rule; a reordering flips it."], ["part", "NotApplicable; the PEP must deny."], ["part", "Depends on order; reviewers must read the whole list to know."], ["part", "Indeterminate at the first rule stops evaluation."], ["good", "Harmless, though order may hide one of them."], ["bad", "If inserted near the top, it wins over everything below."]]], ["Cedar: forbid wins, default deny", [["good", "forbid overrides permit: the hold wins."], ["good", "No permit means deny; no extra PEP logic needed."], ["good", "Deny, unless the forbid's condition explicitly excludes the break-glass principal: the exception is visible in review."], ["part", "An erroring policy is skipped and reported: an erroring forbid does not deny, so forbids must be written defensively."], ["good", "Harmless."], ["good", "Every forbid still holds; analysis tools can show what the new permit adds."]]]], "tags": {"bad": "unsafe outcome", "part": "depends", "good": "intended outcome"}, "sum": ["intended", "depends", "unsafe"]};
+    var root = document.getElementById("fig-ch25-combining"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 25.2 — Six conflicting-rule situations under four combining approaches. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Deny-overrides</th>
+<th>Permit-overrides</th>
+<th>First-applicable</th>
+<th>Cedar (forbid wins, default deny)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fraud hold (deny) vs owner may transfer (permit)</td>
+<td>Deny ✔</td>
+<td>Permit ✘</td>
+<td>Depends on order</td>
+<td>Deny ✔</td>
+</tr>
+<tr>
+<td>No rule applies</td>
+<td>Not applicable → PEP must deny</td>
+<td>Same</td>
+<td>Same</td>
+<td>Deny ✔</td>
+</tr>
+<tr>
+<td>Break-glass permit vs separation-of-duty deny</td>
+<td>Deny (break-glass must be modelled as narrower rule)</td>
+<td>Permit (any permit wins, too broad)</td>
+<td>Depends on order</td>
+<td>Deny unless the forbid excludes break-glass explicitly</td>
+</tr>
+<tr>
+<td>A rule errors on a missing attribute</td>
+<td>An erroring deny rule gives Indeterminate, never Permit → PEP denies</td>
+<td>An erroring deny rule is ignored when any permit applies ✘</td>
+<td>Indeterminate at the first rule stops evaluation</td>
+<td>Erroring policy skipped; reported</td>
+</tr>
+<tr>
+<td>Two teams add overlapping permits</td>
+<td>Harmless</td>
+<td>Harmless</td>
+<td>Harmless</td>
+<td>Harmless</td>
+</tr>
+<tr>
+<td>A broad permit is added by mistake</td>
+<td>Existing denies still hold</td>
+<td>Overrides all denies ✘</td>
+<td>Depends on order</td>
+<td>Existing forbids still hold</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="255-end-to-end-flows">25.5 End-to-end flows</h2>
+<h3 id="2551-changing-the-aal3-threshold">25.5.1 Changing the AAL3 threshold</h3>
+<p>Risk asks to lower the AZ-13 step-up threshold from 25,000 EUR to 10,000 EUR (illustrative values). The policy owner opens a pull request changing one constant and the tests that pin it. CI runs the unit tests and replays a day of anonymised decision inputs from the decision log against old and new bundles: 3,412 approvals now return the <code>step_up:aal3</code> obligation instead of a permit; no new permits appear. A second reviewer from risk approves. The release job signs the bundle with a KMS key (C-26); shadow PDPs confirm the diff on live traffic for 24 hours; canary PDPs serve 5% for a day; all replicas follow. Decision logs show the new bundle revision, and the step-up completion rate is watched for user friction.</p>
+<h3 id="2552-a-bad-bundle">25.5.2 A bad bundle</h3>
+<p>A developer's change inverts a condition in the customer-API policy. Tests catch it only partly; the decision diff in CI shows 18% of reads flipping from permit to deny, and the pipeline stops for an explicit override. Had it reached production, the canary's deny-rate alert would have rolled it back automatically; had it been a permit-widening change, the diff would have been the only line of defence — which is why decision diffs are mandatory for every change.</p>
+<h3 id="2553-a-policy-change-from-pull-request-to-production-a-complete-walkthrough">25.5.3 A policy change from pull request to production: a complete walkthrough</h3>
+<p>Section 25.5.1's threshold change, step by step, with the component that acts at each step and the evidence each produces.</p>
+<ol>
+<li><strong>Request.</strong> Risk raises a change request to lower the AZ-13 step-up threshold from 25,000 to 10,000 EUR (illustrative), with the control it implements.</li>
+<li><strong>Change.</strong> The policy owner for the payments domain opens a pull request in policy administration C-14, changing one constant and the tests that pin it; the pull request references the change request.</li>
+<li><strong>Static checks.</strong> CI runs <code>opa check --strict</code> and formatting for the Rego policies and schema validation for the Cedar ones, then the unit tests, including the missing-attribute cases (Chapter 23, Section 23.5.2).</li>
+<li><strong>Decision diff.</strong> CI replays a day of anonymised decision inputs from the decision log against the current and proposed bundles: 3,412 approvals change from <em>permit</em> to <em>deny with <code>step_up:aal3</code></em>; no new permits appear. A change that widened access would show permits appearing — the most important line in the report.</li>
+<li><strong>Review.</strong> A second reviewer from risk approves; domain ownership rules require it.</li>
+<li><strong>Build and sign.</strong> The release job builds the bundle (policy only, tests excluded) with a revision identifier and a manifest, and signs it with a key in HSM/KMS C-26 held under dual control; the bundle goes to the immutable bundle server.</li>
+<li><strong>Shadow.</strong> Shadow PDPs load the new bundle, verify its signature, and evaluate live traffic in parallel without enforcing; for 24 hours the observed diff is compared with step 4's prediction.</li>
+<li><strong>Canary and rollout.</strong> Canary PDP replicas of C-15 serve 5% of traffic for a day; then all replicas load the bundle. Each replica verifies the signature, reports the revision it runs, and fails closed on payment paths if it has no valid bundle (Section 25.8.1).</li>
+<li><strong>Evidence.</strong> Decision logs in C-38 and SIEM/ITDR C-29 now carry the new revision; the step-up completion rate is watched for friction. An auditor can trace regulation → change request → pull request → tests and diff → signed revision → decisions.</li>
+</ol>
+<p><strong>Failure branch — a tampered bundle.</strong> An attacker who has compromised a CI runner's credentials, but not the signing key, uploads a modified bundle to the distribution path with one line removed from the AZ-13 policy — the separation-of-duty check — so that initiators can approve their own payments (attack AT-13, policy tampering). At step 8 each PDP verifies the bundle's signature before loading it: the policy file's digest no longer matches the signed manifest, and the PDP refuses the bundle — exactly what Lab 13 demonstrates with the real OPA engine — keeps serving the last valid revision, and reports the failure. C-29 alerts on a verification failure and on a bundle that appears on the server without a matching release-job record. Without signing, the same change would have been applied faithfully by every replica, and only a decision diff against live behaviour — run by someone looking — could have revealed it.</p>
+<h2 id="256-failure-modes">25.6 Failure modes</h2>
+<h3 id="2561-operational-failure-modes">25.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version skew</td>
+<td>Some PDPs fail to fetch the new bundle</td>
+<td>Inconsistent decisions; old permits survive</td>
+<td>Bundle revision in health checks; alert on skew; maximum bundle age</td>
+</tr>
+<tr>
+<td>Invalid bundle</td>
+<td>Syntax error, schema mismatch, unsupported engine version</td>
+<td>PDP refuses to load or loads partial policy</td>
+<td>Validate in CI with the production engine version; keep last good bundle</td>
+</tr>
+<tr>
+<td>Signature failure</td>
+<td>Key rotation not propagated</td>
+<td>PDPs reject all new bundles</td>
+<td>Overlapping key validity; staged rotation</td>
+</tr>
+<tr>
+<td>Silent permit widening</td>
+<td>Logic error that grants more</td>
+<td>Over-privilege without errors</td>
+<td>Decision diffs; deny-rate and permit-rate monitoring</td>
+</tr>
+<tr>
+<td>Data dependency drift</td>
+<td>Policy data (lists, tables) updated outside review</td>
+<td>Untracked policy change</td>
+<td>Treat data as policy: versioned and reviewed</td>
+</tr>
+<tr>
+<td>Emergency change bypass</td>
+<td>Pressure during incidents</td>
+<td>Unreviewed policy in production</td>
+<td>Break-glass change path with retrospective review and expiry</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 25.3 — Operational failure modes of policy-based authorization.</em></p>
+<h3 id="2562-common-mistakes">25.6.2 Common mistakes</h3>
+<ul>
+<li>Policies without owners; nobody can say whether a rule is still needed.</li>
+<li>Testing only that policies compile; no denial or missing-attribute tests.</li>
+<li>Permit-overrides or order-dependent combining for security policies.</li>
+<li>Rewriting policies at run time from application code.</li>
+<li>One giant policy file that every team edits.</li>
+<li>Decision logs without policy versions.</li>
+<li>Defaults that permit (a new resource type, a new API) until someone writes a rule.</li>
+</ul>
+<h2 id="257-trade-offs">25.7 Trade-offs</h2>
+<h3 id="2571-decisions">25.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Rego · Cedar · XACML · code</td>
+<td>Cedar where its model fits and analysability matters; Rego for broad, data-heavy or non-authorization policy; XACML for existing estates</td>
+<td>Skills, tooling, engine choice (Chapter 26)</td>
+</tr>
+<tr>
+<td>Repository layout</td>
+<td>Monorepo · per-domain repos</td>
+<td>Monorepo with per-domain ownership for a single PDP fleet</td>
+<td>Merge contention vs fragmentation</td>
+</tr>
+<tr>
+<td>Combining</td>
+<td>Forbid-wins · permit-wins · ordered</td>
+<td>Forbid-wins with default deny</td>
+<td>Exceptions must be modelled explicitly</td>
+</tr>
+<tr>
+<td>Rollout</td>
+<td>Immediate · shadow then canary</td>
+<td>Shadow and canary for customer-facing and payment policies</td>
+<td>Time to change</td>
+</tr>
+<tr>
+<td>Dynamic behaviour</td>
+<td>Data-driven · templates · risk-adaptive</td>
+<td>Templates for user-created grants; data-driven for lists; risk-adaptive within reviewed bounds</td>
+<td>Each needs its own governance</td>
+</tr>
+<tr>
+<td>Emergency changes</td>
+<td>Normal path only · break-glass path</td>
+<td>Break-glass with expiry and retrospective review</td>
+<td>Process overhead</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 25.4 — Policy-based authorization decisions.</em></p>
+<h3 id="2572-comparison-with-alternatives">25.7.2 Comparison with alternatives</h3>
+<p>Authorization in application code is fast to start, invisible to reviewers outside the team, impossible to analyse across services and changes only with deployments. Configuration-driven authorization (role tables in a database) changes quickly but without review or tests. Policy as code costs a pipeline and new skills; it pays back in evidence, consistency and safer change. The right boundary is pragmatic: keep trivial, local checks in code if they are tested, and externalise everything that auditors, other teams or other enforcement points need to see.</p>
+<h3 id="2573-when-not-to-use-it">25.7.3 When not to use it</h3>
+<p>Policy as code, with a pipeline, is the right way to run authorization policy that several services, teams or auditors depend on. It is overhead, or the wrong tool, in these situations:</p>
+<ul>
+<li><strong>A trivial, local check owned by one team.</strong> "Owner may read" inside one service, tested in that service's test suite, gains nothing from a policy repository, a bundle and a PDP (Section 25.7.2). Externalise when other teams, enforcement points or auditors need to see or change the rule.</li>
+<li><strong>Business logic dressed as policy.</strong> Payment limits that depend on account balances, fee calculations or workflow state belong in the business service, which owns the data and its consistency. A policy that re-implements business rules from copied data drifts from the system it imitates (Chapter 1, Section 1.7.2).</li>
+<li><strong>Rapidly changing per-user grants.</strong> "Ravi may see this document" is data, not policy: model it as relationships (Chapter 24) or template-linked policies (Cedar templates), not as edits to the policy source that each need review and release (Section 25.4.7).</li>
+<li><strong>Shadow and canary rollout for every change.</strong> For internal low-risk policies the full shadow-then-canary sequence adds days to each change; keep it for customer-facing, payment and privileged policies, and use tests plus decision diffs for the rest (Table 25.4).</li>
+<li><strong>Risk-adaptive policy without bounds.</strong> A policy that lets a model's score decide outcomes unbounded is a policy nobody reviewed. Let risk <em>raise</em> requirements within reviewed bounds (Chapter 7, Section 7.4.4), and keep the bounds in the policy.</li>
+<li><strong>Unsigned bundles or a mutable bundle server.</strong> Without signatures, anyone who can write to the distribution path can change every decision — and the PDPs will apply the change faithfully (Section 25.5.3). If signing cannot be done, policy as code loses most of its integrity argument.</li>
+</ul>
+<h2 id="258-production-reality">25.8 Production reality</h2>
+<h3 id="2581-architecture-at-enterprise-one">25.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-14 PAP:</strong> Git with per-domain owners, CI (unit tests, Cedar schema validation, <code>opa check --strict</code>, decision diffs against replayed logs), bundles signed with a KMS key held under dual control (C-26, AP-09), immutable bundle server.</li>
+<li><strong>C-15 PDPs:</strong> OPA and Cedar replicas next to services (AP-06), verifying signatures, reporting bundle revision, failing closed on payment and privileged paths when no valid bundle is present (AP-07).</li>
+<li><strong>Evidence:</strong> every decision is logged with bundle revision, policy identifiers and reasons to C-38 and C-29 (AP-08); policy changes are linked to change tickets and control identifiers, so an auditor can trace "AAL3 above threshold" from regulation to rule to decisions.</li>
+<li><strong>Inventory:</strong> a policy catalogue lists each policy, owner, models used, attributes referenced, tests and last review date.</li>
+</ul>
+<h3 id="2582-operations-and-monitoring">25.8.2 Operations and monitoring</h3>
+<p>Track change lead time and the share of changes with decision diffs reviewed, bundle version skew across replicas, bundle activation failures, permit and deny rates per policy before and after each change, unused rules (never matched in 90 days), and break-glass changes. Review policies with no matches and policies whose owner has left.</p>
+<h2 id="259-security">25.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Policy repository, signing keys, bundle server, PDP configuration, policy data</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Insiders granting themselves access; attackers with CI or repository access; careless authors</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Pull requests, CI runners, signing service, bundle server, PDP management APIs, policy data sources</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-8 (privileged administration), TB-9 (key custody), TB-4 (bundle delivery)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Self-approved policy change (Elevation of privilege); malicious bundle served to PDPs (Tampering); signing key theft (Spoofing); downgrade to an old permissive bundle (Tampering); policy data poisoning (Tampering); verbose policy errors leaking structure (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Owner review, branch protection, signed bundles verified by PDPs, KMS-held keys with dual control, bundle freshness and anti-rollback checks, policy data under review</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Alerts on policy merges outside business process, skew and rollback detection, decision-rate anomalies after changes</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revert to last known good, rotate signing keys, replay logs to find decisions made under a bad policy</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 25.5 — Policy-based authorization threat model.</em></p>
+<h2 id="2510-practice">25.10 Practice</h2>
+<h3 id="25101-practical-implementation">25.10.1 Practical implementation</h3>
+<p>This chapter has no lab of its own. The pipeline is practised in Lab 11 (Rego unit tests, <code>opa check --strict</code>, <code>opa fmt</code>), Lab 13 (signed OPA bundles and coverage), Lab 14 (Cedar schema validation and a cross-engine decision table) and Lab 15 (decision logs with policy versions).</p>
+<h3 id="25102-exercises">25.10.2 Exercises</h3>
+<ol>
+<li>Write the CODEOWNERS and branch-protection settings for C-14 so that no one can approve their own payment-policy change.</li>
+<li>Design a decision-diff job: inputs, sampling, privacy controls for logged attributes, and the threshold that blocks a merge.</li>
+<li>Write a break-glass policy-change procedure with expiry and retrospective review.</li>
+<li>Express "fraud hold overrides everything except the fraud team's investigation access" under forbid-wins semantics.</li>
+<li>Define the fields of the policy catalogue and a query that finds policies referencing attributes without an authority.</li>
+</ol>
+<h3 id="25103-investigation">25.10.3 Investigation</h3>
+<p>In August 2021 UpGuard reported that Microsoft Power Apps portals had exposed some 38 million records across hundreds of portals — COVID-19 contact-tracing and vaccination data, job applicants' Social Security numbers, employee records — because lists exposed through the portals' OData feeds were anonymously accessible unless the developer enabled <em>table permissions</em>, which were off by default for lists. Microsoft, which had initially considered the behaviour "by design", released a portal-checker tool and changed new portals to enable table permissions by default. Analyse the incident as a policy failure: what the effective default policy was; why each portal owner's configuration was a policy nobody reviewed; which controls in Section 25.4 (defaults, tests, decision diffs, inventory) would have caught it; and how platform providers should choose defaults for authorization settings.</p>
+<h3 id="25104-architecture-challenge">25.10.4 Architecture challenge</h3>
+<p>Enterprise One is merging two policy estates: a legacy XACML PDP that protects the lending platform and the OPA/Cedar fleet of C-15. Design the migration: how you inventory and translate the XACML policies, how you prove equivalence (decision diffs over recorded traffic, including Indeterminate results), how you handle XACML obligations, how long both run in parallel, and how evidence for auditors stays continuous across the cut-over.</p>
+<h3 id="25105-review-questions">25.10.5 Review questions</h3>
+<ol>
+<li>What makes a policy change riskier than a code change, and what compensates?</li>
+<li>How do Rego, Cedar and XACML treat missing attributes and errors?</li>
+<li>Why should every decision log record the policy version?</li>
+<li>Compare deny-overrides, permit-overrides and first-applicable.</li>
+<li>What are the three kinds of dynamic policy and how is each governed?</li>
+<li>What must a PDP verify before activating a new bundle?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Policy as code turns authorization into reviewable, testable, versioned artefacts — and makes the PAP the most privileged component.</li>
+<li>Test decisions and review decision diffs, not only text.</li>
+<li>Use forbid-wins with default deny; model exceptions explicitly.</li>
+<li>Sign, version and log policy bundles; alert on skew and rollback.</li>
+<li>Govern policy data, templates and risk signals as policy.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Open Policy Agent documentation, <em>Bundles</em>, <em>Decision Logs</em> and <em>Policy Testing</em>.</li>
+<li>Cedar documentation, <em>Policy templates</em> and <em>Validation</em>; Cutler et al., <em>Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization</em>, OOPSLA 2024.</li>
+<li>UpGuard, <em>By Design: How Default Permissions on Microsoft Power Apps Exposed Millions</em>, 2021.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OASIS, XACML Version 3.0 [OASIS-XACML-3].</li>
+<li>Open Policy Agent documentation [OPA-DOCS].</li>
+<li>Cedar documentation and language specification [CEDAR-DOCS]; AWS, <em>Cedar joins CNCF as a Sandbox project</em>, December 2025 [AWS-CEDAR-CNCF-2025].</li>
+<li>UpGuard, Power Apps portals data exposure, August 2021 [UPGUARD-POWERAPPS-2021].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch24.html">← Chapter 24</a><a href="ch26.html">Chapter 26 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#251-why">25.1 Why</a><a href="#252-foundations">25.2 Foundations</a><a href="#253-mental-models">25.3 Mental models</a><a href="#254-mechanics">25.4 Mechanics</a><a href="#255-end-to-end-flows">25.5 End-to-end flows</a><a href="#256-failure-modes">25.6 Failure modes</a><a href="#257-trade-offs">25.7 Trade-offs</a><a href="#258-production-reality">25.8 Production reality</a><a href="#259-security">25.9 Security</a><a href="#2510-practice">25.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

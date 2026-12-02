@@ -1,0 +1,73 @@
+{
+  "realm": "e1-workforce",
+  "enabled": true,
+  "displayName": "Enterprise One Workforce (lab)",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(15) and notUsername",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 3600,
+  "ssoSessionMaxLifespan": 86400,
+  "clients": [
+    {
+      "clientId": "e1-hr-portal",
+      "fullScopeAllowed": false,
+      "name": "HR portal (browser app, public client)",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["https://hr.enterprise-one.test/callback"],
+      "webOrigins": ["https://hr.enterprise-one.test"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://hr.enterprise-one.test/"
+      }
+    },
+    {
+      "clientId": "e1-reporting-service",
+      "fullScopeAllowed": false,
+      "name": "Reporting service (confidential client, private_key_jwt)",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "clientAuthenticatorType": "client-jwt",
+      "defaultClientScopes": ["basic"],
+      "optionalClientScopes": [],
+      "attributes": {
+        "use.jwks.url": "false",
+        "use.jwks.string": "true",
+        "jwks.string": "@@REPORTING_JWKS@@",
+        "token.endpoint.auth.signing.alg": "ES256"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience-reports-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "https://api.enterprise-one.test/reports",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "asha",
+      "enabled": true,
+      "email": "asha@enterprise-one.example",
+      "emailVerified": true,
+      "firstName": "Asha",
+      "lastName": "Example",
+      "credentials": [{ "type": "password", "value": "@@ASHA_PASSWORD@@", "temporary": false }]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch48-tenant" aria-labelledby="fig-ch48-tenant-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 48.1</div><div class="ifig-title" id="fig-ch48-tenant-t">Tenant resolution, token validation and tenant-scoped authorization</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the sign-in</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Partner sign-in</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Any-tenant token</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Support access</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: user, identity provider, federation broker, partner portal and OpenFGA. The first flow routes a partner user by verified domain to the partner&#x27;s IdP, derives the tenant from the configured issuer and authorizes within that tenant only. The second shows a validly signed token from an unregistered directory being refused. The third shows a tenant administrator granting time-boxed, view-only support access to an Enterprise One engineer."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch48-tenant .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch48-tenant .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch48-tenant .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch48-tenant .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch48-tenant .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["user", "User", "partner or attacker"], ["idp", "IdP", "partner's or a large IdP"], ["broker", "Broker", "C-06"], ["portal", "Partner portal", "tenant resolution"], ["fga", "OpenFGA", "C-16, AZ-10"]], "modes": [[{"f": "user", "t": "portal", "l": "bo@acme.example", "k": "1 Home-realm discovery", "d": "The typed domain is only a hint: it routes the sign-in to the IdP of the tenant that verified acme.example."}, {"f": "user", "t": "idp", "l": "authenticate at Acme's IdP (MFA)", "k": "2 Partner authenticates"}, {"f": "idp", "t": "broker", "l": "assertion: iss = Acme IdP, sub, amr = [pwd, mfa]", "k": "3 Assertion"}, {"f": "broker", "t": "portal", "l": "portal token (iss = Acme issuer, sub, amr)", "k": "4 Token"}, {"f": "portal", "t": "portal", "l": "issuer -> tenant acme; verify with Acme's key; key (iss, sub)", "k": "5 Resolve tenant", "d": "The tenant comes from the verified issuer, configured at onboarding - not from the e-mail, URL or a request field."}, {"f": "portal", "t": "fga", "l": "check bo can_view settlement_report:acme-2026-11", "k": "6 Authorize", "m": "allowed (member of tenant:acme)"}, {"f": "portal", "t": "fga", "l": "check bo can_view settlement_report:globex-2026-11", "k": "7 Isolation", "m": "denied: no path through tenant:globex"}], [{"f": "user", "t": "idp", "l": "attacker signs in in their own free directory", "k": "1 Own directory", "d": "Large IdPs host millions of directories; anyone can create one."}, {"f": "idp", "t": "portal", "l": "token for the portal audience, validly signed", "k": "2 Valid token", "warn": true, "d": "Attack point: signature and audience are correct. An application that stops here accepts any tenant (the BingBang failure)."}, {"f": "portal", "t": "portal", "l": "issuer / tenant not onboarded -> refuse", "k": "3 Registry check", "d": "Lab 51: test_unknown_issuer_refused. The deny is logged with the unknown issuer."}], [{"f": "user", "t": "portal", "l": "Acme admin opens a 4-hour support window", "k": "1 Tenant grants", "d": "Enterprise One staff have no standing access to tenant data."}, {"f": "portal", "t": "fga", "l": "write support tuple with within_window(opened, 4h)", "k": "2 Conditional tuple"}, {"f": "user", "t": "portal", "l": "engineer opens Acme's report at 10:00", "k": "3 Use", "m": "can_view: allowed  can_download: denied"}, {"f": "user", "t": "portal", "l": "engineer tries Globex's report", "k": "4 Other tenant", "m": "denied: the grant is on tenant:acme only"}, {"f": "user", "t": "portal", "l": "14:00:01: window closed", "k": "5 Expiry", "m": "can_view: denied by condition"}]], "play": "Play the sign-in"};
+    var root = document.getElementById("fig-ch48-tenant"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

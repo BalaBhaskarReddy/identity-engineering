@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 31 — PKI, X.509 and Mutual TLS — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html" aria-current="page"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 31 — PKI, X.509 and Mutual TLS</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Public key infrastructure binds names to keys so that a party who has never met another can verify it. Every TLS connection, every mutual-TLS service call, every device on the corporate Wi-Fi and every SPIFFE SVID depends on it. This chapter explains the parts: certificate authorities and their hierarchy, the X.509 certificate and its extensions, certificate signing requests, path validation, revocation with CRLs and OCSP and the industry's turn away from OCSP towards short-lived certificates, the TLS 1.3 handshake with client authentication, and the lifecycle that keeps it all from expiring at 3 a.m.</p>
+<p>Lab 20 builds a private CA with root, issuing CA, issuance profiles, CRLs and an OCSP responder, and cross-checks validation failures with <code>openssl verify</code>; Lab 19 runs mutual TLS 1.3 between two services on real sockets and separates authentication from authorization.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the trust model of a CA hierarchy and the role of root, intermediate and issuing CAs.</li>
+<li>Read an X.509 certificate's fields and extensions and explain how each affects validation.</li>
+<li>Explain RFC 5280 path validation and the separate step of revocation checking.</li>
+<li>Compare CRLs, OCSP, OCSP stapling and short-lived certificates, and explain the 2023–2026 changes in the public Web PKI.</li>
+<li>Walk through a TLS 1.3 handshake with client certificate authentication.</li>
+<li>Design a private PKI with issuance profiles and automated renewal.</li>
+</ol>
+<h2 id="311-why">31.1 Why</h2>
+<h3 id="3111-historical-background">31.1.1 Historical background</h3>
+<p>The X.509 standard (ITU-T Recommendation X.509, first edition November 1988) defined certificates for the X.500 directory; the IETF profiled version 3 certificates for the Internet, most recently in RFC 5280 (May 2008, Proposed Standard). The Web PKI grew around TLS: browser and operating-system vendors maintain root programmes, and the CA/Browser Forum's Baseline Requirements govern publicly trusted TLS certificates. Its history is a sequence of failures and tightening. In 2011 the Dutch CA DigiNotar was breached and issued more than 500 fraudulent certificates, including one for <code>*.google.com</code> used against users in Iran; browsers removed its roots and the company went bankrupt (Section 31.10.3). Certificate Transparency followed, making issuance publicly auditable.</p>
+<p>Revocation never worked well. CRLs grew large; OCSP added latency and leaked browsing to the CA; browsers soft-failed when responders were unreachable. The industry has since moved to shorter lifetimes. CA/Browser Forum ballot SC-063 (2023) made OCSP optional for CAs, required CRLs, and introduced short-lived certificates (initially at most 10 days, at most 7 days for certificates issued from 15 March 2026) that need not be revoked. Let's Encrypt removed OCSP URLs from its certificates on 7 May 2025 and turned off its responders on 6 August 2025, citing privacy and simplicity. Ballot SC-081v3 (April 2025) reduces the maximum validity of public TLS certificates to 200 days from 15 March 2026, 100 days from 15 March 2027 and 47 days from 15 March 2029. Let's Encrypt made 160-hour certificates generally available in January 2026 through an ACME profile named <code>shortlived</code>, and plans to shorten its default from 90 to 45 days over the next few years. TLS 1.3 itself was revised: RFC 9846 (July 2026) obsoletes RFC 8446.</p>
+<h3 id="3112-problems-being-solved">31.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Binding names to keys</strong> for parties with no prior relationship.</li>
+<li><strong>Scalable trust:</strong> relying parties trust a handful of roots instead of every key.</li>
+<li><strong>Delegated issuance with limits:</strong> issuing CAs constrained by path length, name constraints and policy.</li>
+<li><strong>Withdrawing trust</strong> when keys are compromised or names change hands.</li>
+<li><strong>Mutual authentication</strong> for services and devices without shared secrets.</li>
+<li><strong>Operating it</strong> without outages as lifetimes shrink (R-12).</li>
+</ul>
+<h2 id="312-foundations">31.2 Foundations</h2>
+<h3 id="3121-where-this-sits">31.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch31-where" aria-labelledby="fig-ch31-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31.0</div><div class="ifig-title" id="fig-ch31-where-t">Where PKI, X.509 and mutual TLS sit in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where PKI, X.509 and mutual TLS sit in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: Device management (C-31); payments-api (workload); ledger (workload); SPIRE server (C-22); cert-manager (C-28); HSM / KMS (C-26); Private PKI (C-25); IAM Roles Anywhere (C-24); On-prem workload (TB-6)."><defs><marker id="ch31-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch31-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch31-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch31-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch31-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch31-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch31-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch31-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch31-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch31-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch31-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch31-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch31-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch31-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch31-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch31-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid hl" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch31-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch31-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch31-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch31-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine hl" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine hl" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine hl" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine hl" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Device management</td><td>C-31</td><td>UEM: enrols devices, requests TPM-attested device certificates, reports posture.</td><td>→ P-DEV (device certificate); ← C-25</td></tr><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Presents its X.509-SVID chain in the TLS 1.3 handshake; ledger validates the path, then the SPIFFE ID, then authorizes (Section 31.5.3).</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>cert-manager</td><td>C-28</td><td>Certificates for ingress and non-SPIFFE workloads from the issuing CA.</td><td>← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control. In this chapter: Root key in the on-premises HSM pair; ceremonies with two custodians (AP-09).</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE. In this chapter: Offline root and issuing CAs per purpose: services (pathLen 2, SPIRE below), devices and the Roles Anywhere trust anchor (Figure 31.1).</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr><tr><td>IAM Roles Anywhere</td><td>C-24</td><td>X.509 from the private CA in exchange for temporary credentials (AF-11).</td><td>← ONPREM; → C-10</td></tr><tr><td>On-prem workload</td><td>ONPREM</td><td>Server in the data centre with a private-PKI certificate.</td><td>→ C-24 (certificate)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch31-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Presents its X.509-SVID chain in the TLS 1.3 handshake; ledger validates the path, then the SPIFFE ID, then authorizes (Section 31.5.3)."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control. In this chapter: Root key in the on-premises HSM pair; ceremonies with two custodians (AP-09)."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE. In this chapter: Offline root and issuing CAs per purpose: services (pathLen 2, SPIRE below), devices and the Roles Anywhere trust anchor (Figure 31.1)."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch31-where-a", "markerHl": "ch31-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 31.0 — Where PKI, X.509 and mutual TLS sit in the machine identity architecture (CD-6).</em></p>
+<p>Figure 31.0 highlights the parts of the machine identity architecture that rest on X.509. The private PKI C-25 — an offline root whose key is held in the HSM pair C-26 inside key custody TB-9 — certifies one issuing CA per purpose. The services CA is the upstream authority of the SPIRE server C-22, which signs the X.509-SVIDs that workloads such as <code>payments-api</code> and <code>ledger</code> present to each other in mutual TLS (AF-09, AF-12, TB-4; Chapters 30 and 32); it also issues, through cert-manager C-28, the certificates of ingress endpoints and other non-SPIFFE workloads (Chapter 35). The device CA issues TPM-backed certificates requested by device management C-31 for 802.1X (AF-08; Chapter 31A). A third CA is the trust anchor of IAM Roles Anywhere C-24, which exchanges an on-premises workload's certificate for AWS role credentials (AF-11, TB-6; Chapter 33). Outside this diagram, the public edge (TB-0) uses certificates from a public CA under the CA/Browser Forum's rules, and certificate-bound access tokens carry the thumbprint of a client certificate to resource servers (RFC 8705; Chapters 14 and 34). Mutual TLS gives every relying party an authenticated peer name; what that peer may do is decided afterwards by the mesh and the services (AZ-06; Chapters 30 and 36).</p>
+<h3 id="3122-before-you-read">31.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — signatures, key types, hash functions, key management.</li>
+<li><strong>Chapter 14</strong> — mTLS client authentication and certificate-bound tokens (RFC 8705).</li>
+<li><strong>Chapter 3</strong> — what a workload, device and service identity are.</li>
+</ul>
+<h3 id="3123-key-terms">31.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificate authority (CA)</td>
+<td>An entity that signs certificates binding subject names to public keys.</td>
+</tr>
+<tr>
+<td>Root CA / trust anchor</td>
+<td>A self-signed CA certificate a relying party trusts directly.</td>
+</tr>
+<tr>
+<td>Intermediate (issuing) CA</td>
+<td>A CA certified by another CA; issuing CAs sign end-entity certificates.</td>
+</tr>
+<tr>
+<td>End-entity (leaf) certificate</td>
+<td>A certificate for a server, client, device or workload; not a CA.</td>
+</tr>
+<tr>
+<td>Certificate signing request (CSR)</td>
+<td>A PKCS #10 request: subject, public key, requested extensions, signed by the private key (proof of possession).</td>
+</tr>
+<tr>
+<td>Path validation</td>
+<td>The RFC 5280 §6 algorithm checking a chain from leaf to trust anchor.</td>
+</tr>
+<tr>
+<td>CRL</td>
+<td>A signed list of revoked serial numbers with <code>thisUpdate</code>/<code>nextUpdate</code>.</td>
+</tr>
+<tr>
+<td>OCSP</td>
+<td>Online Certificate Status Protocol (RFC 6960): a signed status for one certificate.</td>
+</tr>
+<tr>
+<td>OCSP stapling</td>
+<td>The server attaches a fresh OCSP response to its handshake.</td>
+</tr>
+<tr>
+<td>Short-lived certificate</td>
+<td>A certificate whose lifetime is short enough that it need not be revoked.</td>
+</tr>
+<tr>
+<td>Mutual TLS (mTLS)</td>
+<td>TLS in which the client also authenticates with a certificate.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.1 — PKI terms.</em></p>
+<h2 id="313-mental-models">31.3 Mental models</h2>
+<h3 id="3131-a-certificate-is-a-signed-claim-with-conditions">31.3.1 A certificate is a signed claim with conditions</h3>
+<p>A certificate says: "the issuer asserts that this public key belongs to this name, for these purposes, during this period, under these constraints." Every field is a condition the relying party must evaluate; a certificate that verifies cryptographically but fails one condition — wrong purpose, wrong name, expired — is not valid for this use.</p>
+<p><strong>Rule:</strong> validate every condition — chain, signature, validity, constraints, purpose (EKU), name and revocation — with a maintained library, never with hand-written checks.</p>
+<h3 id="3132-trust-flows-down-constraints-flow-down-with-it">31.3.2 Trust flows down; constraints flow down with it</h3>
+<p>A root trusts an intermediate only as far as the intermediate's certificate allows: <code>pathLenConstraint</code> limits further CAs, name constraints limit names, EKU limits purposes. The relying party enforces those limits; a CA operator's mistake in a constrained CA is caught at validation. Path length and name constraints are part of RFC 5280 path validation; an EKU in a CA certificate is not defined there as a constraint, but many validators (and the CA/Browser Forum's profile) treat it as one, so a private PKI that relies on it must test its own relying parties.</p>
+<p><strong>Rule:</strong> constrain every intermediate to the minimum (path length, names, purposes) and keep the root offline.</p>
+<h3 id="3133-revocation-is-a-race-you-usually-lose">31.3.3 Revocation is a race you usually lose</h3>
+<p>A revoked certificate is still accepted by every relying party that has not yet fetched fresh status — up to a CRL's <code>nextUpdate</code>, an OCSP response's validity, or forever if checks soft-fail. Short lifetimes bound the exposure without the relying party doing anything.</p>
+<p><strong>Rule:</strong> prefer short-lived certificates with automated renewal; use revocation where lifetimes must be long, and fail closed where the risk warrants it.</p>
+<h3 id="3134-authentication-is-not-authorization">31.3.4 Authentication is not authorization</h3>
+<p>A successful mTLS handshake proves the peer holds the key for a certificate issued by a trusted CA. It does not say what the peer may do. Lab 19's service accepts any valid client certificate from the Enterprise One CA and then refuses operations the caller is not listed for.</p>
+<p><strong>Rule:</strong> after the handshake, authorize on the certificate's identity (SAN, SPIFFE ID), and keep the set of trusted CAs for client authentication as small as possible.</p>
+<h2 id="314-mechanics">31.4 Mechanics</h2>
+<h3 id="3141-ca-hierarchy">31.4.1 CA hierarchy</h3>
+<p>Figure 31.1 shows Enterprise One's private PKI (C-25).</p>
+<figure class="ifig gf-fig" id="fig-ch31-mmd-1" aria-labelledby="fig-ch31-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31.1</div><div class="ifig-title" id="fig-ch31-mmd-1-t">Enterprise One&#x27;s private PKI</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 725.5 452" style="max-width:754.5px;margin:0 auto" role="img" aria-label="Diagram: Enterprise One&#x27;s private PKI. Elements: Offline root CA key in HSM C-26, dual control 15-20 years; Issuing CA - services and mTLS pathLen 2 for SPIRE CAs, name constraints enterprise-one.example; Issuing CA - devices pathLen 0, EKU clientAuth; Issuing CA - IAM Roles Anywhere trust anchor pathLen 0; Server and client certificates 30-90 days, ACME or cert-manager C-28; TPM-backed device certificates via EST from UEM C-31; On-prem workload certificates AF-11; Relying parties; SPIRE upstream authority C-22"><defs><marker id="ch31-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch31-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="TB9"><rect x="67.5" y="12" width="394" height="134" rx="12"/><text x="79.5" y="29"><tspan x="79.5" dy="0">TB-9 key custody</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="ROOT" data-to="ISS1" style="--d:110ms"><path d="M367.5,124 L374,127.7 C380.5,131.3 393.5,138.7 400,146 C406.5,153.3 406.5,160.7 423.2,170.5 C439.8,180.3 473.2,192.7 506.5,205" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="ROOT" data-to="ISS2" style="--d:110ms"><path d="M296.5,124 L296.5,127.7 C296.5,131.3 296.5,138.7 296.5,146 C296.5,153.3 296.5,160.7 296.5,172 C296.5,183.3 296.5,198.7 296.5,214" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="ROOT" data-to="ISS3" style="--d:110ms"><path d="M219.5,108 L198.8,114.3 C178.2,120.7 136.8,133.3 116.2,143.3 C95.5,153.3 95.5,160.7 95.5,170.7 C95.5,180.7 95.5,193.3 95.5,206" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="ISS1" data-to="LEAF1" style="--d:220ms"><path d="M620.5,286 L623.7,292.2 C626.8,298.3 633.2,310.7 636.3,323 C639.5,335.3 639.5,347.7 639.5,360" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="ISS2" data-to="LEAF2" style="--d:220ms"><path d="M296.5,262 L296.5,272.2 C296.5,282.3 296.5,302.7 296.5,320.3 C296.5,338 296.5,353 296.5,368" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="ISS3" data-to="LEAF3" style="--d:220ms"><path d="M95.5,270 L95.5,278.8 C95.5,287.7 95.5,305.3 95.5,321.7 C95.5,338 95.5,353 95.5,368" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e6" data-from="ISS1" data-to="RP" style="--d:220ms"><path d="M531.5,286 L523.2,292.2 C514.8,298.3 498.2,310.7 489.8,327 C481.5,343.3 481.5,363.7 481.5,384" marker-end="url(#ch31-mmd-1-a)"/><text x="481.5" y="320.5" text-anchor="middle">CRL every 24 h, OCSP</text><text x="481.5" y="333.5" text-anchor="middle">optional</text></g><g class="gf-e solid" data-id="e7" data-from="SPIRE" data-to="ISS1" style="--d:110ms"><path d="M623.5,108 L623.5,114.3 C623.5,120.7 623.5,133.3 623.5,143.3 C623.5,153.3 623.5,160.7 622,168 C620.5,175.3 617.5,182.7 614.5,190" marker-end="url(#ch31-mmd-1-a)"/></g><g class="gf-n" data-id="ROOT" tabindex="0" role="button" aria-label="Offline root CA key in HSM C-26, dual control 15-20 years" style="--d:0ms"><rect class="gf-box" x="220" y="44" width="153" height="80" rx="8"/><text class="gf-t" x="296.5" y="64.5" text-anchor="middle">Offline root CA</text><text class="gf-t" x="296.5" y="80" text-anchor="middle">key in HSM C-26, dual</text><text class="gf-t" x="296.5" y="95.5" text-anchor="middle">control</text><text class="gf-t" x="296.5" y="111" text-anchor="middle">15-20 years</text></g><g class="gf-n" data-id="ISS1" tabindex="0" role="button" aria-label="Issuing CA - services and mTLS pathLen 2 for SPIRE CAs, name constraints enterprise-one.example" style="--d:110ms"><rect class="gf-box" x="506.5" y="190" width="178" height="96" rx="8"/><text class="gf-t" x="595.5" y="210.8" text-anchor="middle">Issuing CA - services and</text><text class="gf-t" x="595.5" y="226.2" text-anchor="middle">mTLS</text><text class="gf-t" x="595.5" y="241.8" text-anchor="middle">pathLen 2 for SPIRE CAs,</text><text class="gf-t" x="595.5" y="257.2" text-anchor="middle">name constraints</text><text class="gf-t" x="595.5" y="272.8" text-anchor="middle">enterprise-one.example</text></g><g class="gf-n" data-id="ISS2" tabindex="0" role="button" aria-label="Issuing CA - devices pathLen 0, EKU clientAuth" style="--d:110ms"><rect class="gf-box" x="207.5" y="214" width="178" height="48" rx="8"/><text class="gf-t" x="296.5" y="234" text-anchor="middle">Issuing CA - devices</text><text class="gf-t" x="296.5" y="249.5" text-anchor="middle">pathLen 0, EKU clientAuth</text></g><g class="gf-n" data-id="ISS3" tabindex="0" role="button" aria-label="Issuing CA - IAM Roles Anywhere trust anchor pathLen 0" style="--d:110ms"><rect class="gf-box" x="12" y="206" width="167" height="64" rx="8"/><text class="gf-t" x="95.5" y="226.2" text-anchor="middle">Issuing CA - IAM Roles</text><text class="gf-t" x="95.5" y="241.8" text-anchor="middle">Anywhere trust anchor</text><text class="gf-t" x="95.5" y="257.2" text-anchor="middle">pathLen 0</text></g><g class="gf-n" data-id="LEAF1" tabindex="0" role="button" aria-label="Server and client certificates 30-90 days, ACME or cert-manager C-28" style="--d:220ms"><rect class="gf-box" x="566" y="360" width="147" height="80" rx="8"/><text class="gf-t" x="639.5" y="380.5" text-anchor="middle">Server and client</text><text class="gf-t" x="639.5" y="396" text-anchor="middle">certificates</text><text class="gf-t" x="639.5" y="411.5" text-anchor="middle">30-90 days, ACME or</text><text class="gf-t" x="639.5" y="427" text-anchor="middle">cert-manager C-28</text></g><g class="gf-n" data-id="LEAF2" tabindex="0" role="button" aria-label="TPM-backed device certificates via EST from UEM C-31" style="--d:220ms"><rect class="gf-box" x="215" y="368" width="163" height="64" rx="8"/><text class="gf-t" x="296.5" y="388.2" text-anchor="middle">TPM-backed device</text><text class="gf-t" x="296.5" y="403.8" text-anchor="middle">certificates</text><text class="gf-t" x="296.5" y="419.2" text-anchor="middle">via EST from UEM C-31</text></g><g class="gf-n" data-id="LEAF3" tabindex="0" role="button" aria-label="On-prem workload certificates AF-11" style="--d:220ms"><rect class="gf-box" x="30" y="368" width="131" height="64" rx="8"/><text class="gf-t" x="95.5" y="388.2" text-anchor="middle">On-prem workload</text><text class="gf-t" x="95.5" y="403.8" text-anchor="middle">certificates</text><text class="gf-t" x="95.5" y="419.2" text-anchor="middle">AF-11</text></g><g class="gf-n" data-id="RP" tabindex="0" role="button" aria-label="Relying parties" style="--d:220ms"><rect class="gf-box" x="425.5" y="384" width="112" height="32" rx="8"/><text class="gf-t" x="481.5" y="403.8" text-anchor="middle">Relying parties</text></g><g class="gf-n" data-id="SPIRE" tabindex="0" role="button" aria-label="SPIRE upstream authority C-22" style="--d:0ms"><rect class="gf-box" x="533.5" y="60" width="180" height="48" rx="8"/><text class="gf-t" x="623.5" y="80" text-anchor="middle">SPIRE upstream authority</text><text class="gf-t" x="623.5" y="95.5" text-anchor="middle">C-22</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch31-mmd-1", {"nodes": {"ROOT": {"t": "Offline root CA key in HSM C-26, dual control 15-20 years", "s": "", "d": ""}, "ISS1": {"t": "Issuing CA - services and mTLS pathLen 2 for SPIRE CAs, name constraints enterprise-one.example", "s": "", "d": ""}, "ISS2": {"t": "Issuing CA - devices pathLen 0, EKU clientAuth", "s": "", "d": ""}, "ISS3": {"t": "Issuing CA - IAM Roles Anywhere trust anchor pathLen 0", "s": "", "d": ""}, "LEAF1": {"t": "Server and client certificates 30-90 days, ACME or cert-manager C-28", "s": "", "d": ""}, "LEAF2": {"t": "TPM-backed device certificates via EST from UEM C-31", "s": "", "d": ""}, "LEAF3": {"t": "On-prem workload certificates AF-11", "s": "", "d": ""}, "RP": {"t": "Relying parties", "s": "", "d": ""}, "SPIRE": {"t": "SPIRE upstream authority C-22", "s": "", "d": ""}}, "edges": [["e0", "ROOT", "ISS1", ""], ["e1", "ROOT", "ISS2", ""], ["e2", "ROOT", "ISS3", ""], ["e3", "ISS1", "LEAF1", ""], ["e4", "ISS2", "LEAF2", ""], ["e5", "ISS3", "LEAF3", ""], ["e6", "ISS1", "RP", "CRL every 24 h, OCSP optional"], ["e7", "SPIRE", "ISS1", ""]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch31-mmd-1-a", "markerHl": "ch31-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 31.1 — Enterprise One's private PKI: an offline root in the HSM (TB-9), constrained issuing CAs per purpose, and short-lived leaves. SPIRE uses the services issuing CA as its upstream authority, so that CA allows two further CA levels — the root SPIRE server and the nested cluster servers (Chapter 32).</em></p>
+<p>The root signs only intermediates and CRLs for intermediates, in a ceremony with dual control (AP-09). Issuing CAs are separated by purpose so that a compromise or policy change in one does not affect the others. Path length is set per purpose: the device and Roles Anywhere CAs issue only leaves (<code>pathLenConstraint</code> 0), but the services CA carries <code>pathLenConstraint</code> 2, because SPIRE servers are themselves CAs below it — the root SPIRE server and, under it, the nested server in each production cluster (ADR-003). A <code>pathLenConstraint</code> of 0 there would make every SVID chain fail validation at basic constraints.</p>
+<p>Separation by issuing CA does not by itself keep relying parties apart. A relying party whose trust store holds the root accepts a valid chain from <em>any</em> issuing CA under it, so each relying party enforces its population after path validation: the mesh accepts only X.509-SVIDs — exactly one SPIFFE URI SAN in its own trust domain (Chapter 32) — and network access control accepts only chains through the device CA (Chapter 31A). Name constraints on each issuing CA back this up, and relying parties that can anchor on an issuing CA instead of the root should do so.</p>
+<h3 id="3142-the-x509-certificate">31.4.2 The X.509 certificate</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field or extension</th>
+<th>Purpose</th>
+<th>Validation consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serialNumber</code></td>
+<td>Unique per issuer; revocation key</td>
+<td>Looked up in CRL or OCSP</td>
+</tr>
+<tr>
+<td><code>issuer</code>, <code>subject</code></td>
+<td>Names of signer and subject</td>
+<td>Chain building matches issuer to subject</td>
+</tr>
+<tr>
+<td><code>validity</code> (<code>notBefore</code>, <code>notAfter</code>)</td>
+<td>Lifetime</td>
+<td>Outside the window → invalid</td>
+</tr>
+<tr>
+<td><code>subjectPublicKeyInfo</code></td>
+<td>The key being certified</td>
+<td>Verifies the peer's handshake signature</td>
+</tr>
+<tr>
+<td><code>basicConstraints</code> (critical)</td>
+<td><code>cA</code> flag and <code>pathLenConstraint</code></td>
+<td>Leaves must not be CAs; path length bounds depth</td>
+</tr>
+<tr>
+<td><code>keyUsage</code> (critical)</td>
+<td><code>digitalSignature</code>, <code>keyCertSign</code>, <code>cRLSign</code>, …</td>
+<td>Key used only for listed operations</td>
+</tr>
+<tr>
+<td><code>extendedKeyUsage</code></td>
+<td><code>serverAuth</code>, <code>clientAuth</code>, …</td>
+<td>Purpose must match use (a client certificate cannot serve)</td>
+</tr>
+<tr>
+<td><code>subjectAltName</code></td>
+<td>DNS names, IP addresses, URIs (SPIFFE IDs), e-mail</td>
+<td>Identity is taken from SANs, not from the CN (RFC 9525)</td>
+</tr>
+<tr>
+<td><code>nameConstraints</code> (CA only)</td>
+<td>Permitted and excluded name subtrees</td>
+<td>Leaves below must comply</td>
+</tr>
+<tr>
+<td><code>authorityKeyIdentifier</code> / <code>subjectKeyIdentifier</code></td>
+<td>Key identifiers</td>
+<td>Chain building across rollover</td>
+</tr>
+<tr>
+<td><code>cRLDistributionPoints</code>, <code>authorityInfoAccess</code></td>
+<td>Where to fetch CRL, OCSP, issuer</td>
+<td>Revocation and chain completion</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.2 — X.509 fields that drive validation.</em></p>
+<h3 id="3143-certificate-signing-requests-and-issuance-profiles">31.4.3 Certificate signing requests and issuance profiles</h3>
+<p>A CSR (PKCS #10) carries a subject, a public key and requested extensions, signed with the private key — proof that the requester holds it. It does not authorize anything: the CA decides what to issue from a <strong>profile</strong> and the requester's registration, ignoring requested extensions it does not allow. Lab 20's profiles fix EKU and maximum lifetime per class (<code>server</code> 90 days, <code>client</code> 30 days, <code>workload</code> 1 day), copy only SANs from the CSR after checking them against the names the registration may request, and ignore a requested <code>cA</code> flag (a test proves the issued certificate has <code>cA</code> false). In ACME (RFC 8555), the CA checks control of each DNS name before issuing; private CAs need an equivalent registration check — for workloads, attestation (Chapter 32); for devices, enrollment with device evidence (Chapter 31A).</p>
+<h3 id="3144-path-validation">31.4.4 Path validation</h3>
+<p>RFC 5280 §6 path validation, as implemented in Lab 20 through the <code>cryptography</code> library's verifier, checks for each certificate from the trust anchor down: signature by the next certificate's key; validity at the validation time; issuer and subject name chaining; basic constraints and path length; key usage; name constraints; and policy. For the leaf, the application additionally checks extended key usage for the intended purpose and the peer's name (server name for TLS clients; SAN or SPIFFE ID for authorization). Listing 31.1 is Lab 20's validator; note that revocation is a separate loop after path validation.</p>
+<p><em>Listing 31.1 — Path validation followed by explicit revocation checking (excerpt of <code>labs/lab-20-ca-pki/src/ca.py</code>; Python 3.13; cryptography 50.0.1; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_chain</span><span class="p">(</span><span class="n">leaf</span><span class="p">:</span> <span class="n">x509</span><span class="o">.</span><span class="n">Certificate</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">x509</span><span class="o">.</span><span class="n">Certificate</span><span class="p">],</span> <span class="n">roots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">x509</span><span class="o">.</span><span class="n">Certificate</span><span class="p">],</span>
+                   <span class="n">now</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">purpose</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dns_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">crls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">x509</span><span class="o">.</span><span class="n">CertificateRevocationList</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">require_crl</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">x509</span><span class="o">.</span><span class="n">Certificate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""RFC 5280 path validation (signature, validity, basic constraints, name constraints, EKU, name),</span>
+<span class="sd">    then revocation against the supplied CRLs. Returns the validated chain or raises ValueError with the reason.</span>
+<span class="sd">    require_crl=False soft-fails when no CRL is supplied for an issuer (short-lived certificates, Chapter 32);</span>
+<span class="sd">    require_crl=True hard-fails instead (long-lived device certificates, Chapter 31A)."""</span>
+    <span class="n">policy</span> <span class="o">=</span> <span class="n">PolicyBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="n">Store</span><span class="p">(</span><span class="n">roots</span><span class="p">))</span><span class="o">.</span><span class="n">time</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">purpose</span> <span class="o">==</span> <span class="s2">"server"</span><span class="p">:</span>
+            <span class="n">chain</span> <span class="o">=</span> <span class="n">policy</span><span class="o">.</span><span class="n">build_server_verifier</span><span class="p">(</span><span class="n">x509</span><span class="o">.</span><span class="n">DNSName</span><span class="p">(</span><span class="n">dns_name</span><span class="p">))</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">leaf</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">chain</span> <span class="o">=</span> <span class="n">policy</span><span class="o">.</span><span class="n">build_client_verifier</span><span class="p">()</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">leaf</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">)</span><span class="o">.</span><span class="n">chain</span>
+    <span class="k">except</span> <span class="n">VerificationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"path validation failed: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">for</span> <span class="n">cert</span><span class="p">,</span> <span class="n">issuer</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chain</span><span class="p">,</span> <span class="n">chain</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">crl</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">crls</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">issuer</span> <span class="o">==</span> <span class="n">issuer</span><span class="o">.</span><span class="n">subject</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">crl</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">require_crl</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no CRL for the issuer: revocation status unknown"</span><span class="p">)</span>
+            <span class="k">continue</span>                                             <span class="c1"># soft-fail: stated, never silent by accident</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">crl</span><span class="o">.</span><span class="n">is_signature_valid</span><span class="p">(</span><span class="n">issuer</span><span class="o">.</span><span class="n">public_key</span><span class="p">()):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CRL signature invalid"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">crl</span><span class="o">.</span><span class="n">next_update_utc</span> <span class="ow">and</span> <span class="n">crl</span><span class="o">.</span><span class="n">next_update_utc</span> <span class="o">&lt;</span> <span class="n">now</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CRL is past its nextUpdate: revocation status unknown"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">crl</span><span class="o">.</span><span class="n">get_revoked_certificate_by_serial_number</span><span class="p">(</span><span class="n">cert</span><span class="o">.</span><span class="n">serial_number</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"certificate </span><span class="si">{</span><span class="n">cert</span><span class="o">.</span><span class="n">serial_number</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2"> is revoked"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chain</span>
+</code></pre></div>
+<p>Interactive Figure 31.2 lets the reader toggle common failures and see which step rejects each.</p>
+<figure class="ifig" id="fig-ch31-chain-validation" aria-labelledby="fig-ch31-chain-validation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31.2</div><div class="ifig-title" id="fig-ch31-chain-validation-t">Where certificate validation fails — choose a test certificate from Lab 20</div></div>
+    <div class="controls"><span role="group" aria-label="Test certificate" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Seven validation steps evaluated for eight Lab 20 certificates: a valid server certificate and seven faulty ones. Each faulty certificate fails at exactly one step — chain building, validity, basic constraints, name constraints, extended key usage, name match or revocation — and later steps are not reached."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch31-chain-validation .controls, #fig-ch31-chain-validation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch31-chain-validation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch31-chain-validation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch31-chain-validation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch31-chain-validation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch31-chain-validation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch31-chain-validation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch31-chain-validation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch31-chain-validation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["1 Build the chain to a trust anchor", "2 Signatures and validity periods", "3 Basic constraints and path length", "4 Name constraints", "5 Extended key usage for this purpose", "6 Name matches the peer", "7 Revocation (CRL or OCSP)"], "opts": [["Valid server certificate", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."]]], ["Intermediate not supplied", [["bad", "No path to a trust anchor: the issuing CA certificate was not sent and is not in the store."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Expired", [["good", "Checked: no problem at this step."], ["bad", "notAfter is in the past at validation time (openssl: certificate has expired)."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Sub-CA below pathLen 0", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "The issuing CA has pathLenConstraint 0, so no CA may appear below it."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Name outside constrained CA", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "www.example.com is outside the CA's permitted subtree enterprise-one.test."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Client certificate as server", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "EKU is clientAuth only; a TLS server needs serverAuth (openssl: unsuitable certificate purpose)."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Wrong host name", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "SAN api.enterprise-one.test does not match payments.enterprise-one.test (openssl: hostname mismatch)."], ["part", "Not evaluated: validation already failed."]]], ["Revoked", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "The serial number is on the issuing CA's current CRL (openssl: certificate revoked)."]]]], "tags": {"bad": "fails here", "part": "not reached", "good": "passes"}, "sum": ["passes", "not reached", "fails here"]};
+    var root = document.getElementById("fig-ch31-chain-validation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 31.2 — Certificate validation steps against seven test certificates from Lab 20, showing where each failure is caught. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Certificate</th>
+<th>Fails at</th>
+<th>Lab 20 test (and <code>openssl verify</code> message)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid server certificate</td>
+<td>—</td>
+<td><code>test_valid_chain_accepted_by_both_validators</code></td>
+</tr>
+<tr>
+<td>Expired</td>
+<td>Validity</td>
+<td><code>test_expired_certificate_rejected</code> ("certificate has expired")</td>
+</tr>
+<tr>
+<td>Client certificate used as server</td>
+<td>Extended key usage</td>
+<td><code>test_client_certificate_cannot_act_as_server</code> ("unsuitable certificate purpose")</td>
+</tr>
+<tr>
+<td>Wrong host name</td>
+<td>Name match</td>
+<td><code>test_name_mismatch_rejected</code> ("hostname mismatch")</td>
+</tr>
+<tr>
+<td>Intermediate not supplied</td>
+<td>Chain building</td>
+<td><code>test_missing_intermediate_and_untrusted_root_rejected</code></td>
+</tr>
+<tr>
+<td>Sub-CA below a pathLen 0 CA</td>
+<td>Basic constraints</td>
+<td><code>test_path_length_constraint_enforced</code></td>
+</tr>
+<tr>
+<td>Name outside a constrained CA</td>
+<td>Name constraints</td>
+<td><code>test_name_constraints_enforced</code></td>
+</tr>
+<tr>
+<td>Revoked (CRL)</td>
+<td>Revocation</td>
+<td><code>test_crl_revocation_and_staleness</code> ("certificate revoked")</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3145-revocation-crl-and-ocsp">31.4.5 Revocation: CRL and OCSP</h3>
+<p>A CRL is signed by the issuer (or a delegated CRL issuer), lists revoked serials with dates and reasons, and states <code>nextUpdate</code>; after <code>nextUpdate</code> the relying party does not know the status — Lab 20 rejects with "revocation status unknown" rather than silently accepting. When no CRL is supplied for an issuer at all, Listing 31.1 soft-fails by default (the right choice for short-lived certificates, Chapter 32) and hard-fails with <code>require_crl=True</code>, which a relying party should set for long-lived certificates such as device certificates (Chapter 31A). OCSP (RFC 6960) answers for one certificate with <code>good</code>, <code>revoked</code> or <code>unknown</code>, signed by the CA or a delegated responder, valid between <code>thisUpdate</code> and <code>nextUpdate</code>; a nonce prevents replay of old responses. Lab 20's responder and checker implement these checks, and <code>openssl ocsp</code> verifies the response independently.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Freshness</th>
+<th>Privacy</th>
+<th>Availability coupling</th>
+<th>Status in the public Web PKI (2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRL</td>
+<td>Up to <code>nextUpdate</code> (SC-063: new CRL within 24 h of a revocation)</td>
+<td>Good</td>
+<td>CRL distribution point</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>OCSP</td>
+<td>Up to response validity</td>
+<td>Poor (CA sees each lookup)</td>
+<td>Responder online</td>
+<td>Optional; Let's Encrypt ended it in 2025</td>
+</tr>
+<tr>
+<td>OCSP stapling</td>
+<td>As OCSP</td>
+<td>Good</td>
+<td>Server fetches</td>
+<td>Declining with OCSP</td>
+</tr>
+<tr>
+<td>Browser-pushed revocation sets (Chrome CRLSets, Firefox CRLite)</td>
+<td>Vendor update cycle (CRLSets daily)</td>
+<td>Good</td>
+<td>Browser vendor</td>
+<td>CRLSets: a curated subset of revocations; CRLite: comprehensive, on for all Firefox desktop users since Firefox 137</td>
+</tr>
+<tr>
+<td>Short-lived certificates</td>
+<td>Lifetime (≤ 7 days from 15 Mar 2026 under SC-063)</td>
+<td>Good</td>
+<td>Issuer for renewal</td>
+<td>Optional; 160-hour Let's Encrypt profile</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.3 — Revocation mechanisms.</em></p>
+<p>For private PKIs the same logic applies, with one difference: the relying parties are yours, so you can require hard-fail CRL checking where lifetimes are long (device certificates, Chapter 31A) and use hour-scale lifetimes where automation exists (SVIDs, Chapter 32).</p>
+<h3 id="3146-tls-13-with-client-authentication">31.4.6 TLS 1.3 with client authentication</h3>
+<p>Figure 31.3 shows the TLS 1.3 handshake (RFC 9846) with a certificate request, as used by Lab 19.</p>
+<figure class="ifig gf-fig" id="fig-ch31-mmd-2" aria-labelledby="fig-ch31-mmd-2-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31.3</div><div class="ifig-title" id="fig-ch31-mmd-2-t">TLS 1.3 mutual authentication</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 662" role="img" aria-label="Sequence diagram: TLS 1.3 mutual authentication. Participants: Client (payments), Server (ledger)."><defs><marker id="ch31-mmd-2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch31-mmd-2-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="335" y1="57" x2="335" y2="656"/><line class="sq-life" x1="565" y1="57" x2="565" y2="656"/><g class="sq-head"><rect x="235" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="335" y="30.5" text-anchor="middle">Client</text><text class="sq-hs" x="335" y="46" text-anchor="middle">payments</text></g><g class="sq-head"><rect x="465" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="565" y="30.5" text-anchor="middle">Server</text><text class="sq-hs" x="565" y="46" text-anchor="middle">ledger</text></g><g class="sq-i sq-m" data-step="0" data-x1="335" data-x2="565" data-y="129.5"><text class="sq-l" x="450" y="93" text-anchor="middle">ClientHello - key_share,</text><text class="sq-l" x="450" y="106.5" text-anchor="middle">supported_versions 1.3,</text><text class="sq-l" x="450" y="120" text-anchor="middle">signature_algorithms, server_name</text><line x1="345" y1="129.5" x2="563.5" y2="129.5" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="335" cy="129.5" r="9"/><text class="sq-nt" x="335" y="133.1" text-anchor="middle">1</text></g><g class="sq-i sq-m dotted" data-step="1" data-x1="565" data-x2="335" data-y="180.5"><text class="sq-l" x="450" y="157.5" text-anchor="middle">ServerHello - key_share (handshake</text><text class="sq-l" x="450" y="171" text-anchor="middle">keys derived)</text><line x1="555" y1="180.5" x2="336.5" y2="180.5" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="565" cy="180.5" r="9"/><text class="sq-nt" x="565" y="184.1" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="565" data-x2="335" data-y="218"><text class="sq-l" x="450" y="208.5" text-anchor="middle">EncryptedExtensions</text><line x1="555" y1="218" x2="336.5" y2="218" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="565" cy="218" r="9"/><text class="sq-nt" x="565" y="221.6" text-anchor="middle">3</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="565" data-x2="335" data-y="282.5"><text class="sq-l" x="450" y="246" text-anchor="middle">CertificateRequest -</text><text class="sq-l" x="450" y="259.5" text-anchor="middle">signature_algorithms,</text><text class="sq-l" x="450" y="273" text-anchor="middle">certificate_authorities (optional)</text><line x1="555" y1="282.5" x2="336.5" y2="282.5" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="565" cy="282.5" r="9"/><text class="sq-nt" x="565" y="286.1" text-anchor="middle">4</text></g><g class="sq-i sq-m dotted" data-step="4" data-x1="565" data-x2="335" data-y="333.5"><text class="sq-l" x="450" y="310.5" text-anchor="middle">Certificate (ledger chain) +</text><text class="sq-l" x="450" y="324" text-anchor="middle">CertificateVerify + Finished</text><line x1="555" y1="333.5" x2="336.5" y2="333.5" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="565" cy="333.5" r="9"/><text class="sq-nt" x="565" y="337.1" text-anchor="middle">5</text></g><g class="sq-i sq-n" data-step="5" data-y="367"><rect x="185" y="349.5" width="300" height="39" rx="6"/><text class="sq-l" x="335" y="365" text-anchor="middle">Validate server chain, EKU serverAuth, name</text><text class="sq-l" x="335" y="378.5" text-anchor="middle">ledger.enterprise-one.test</text></g><g class="sq-i sq-m" data-step="6" data-x1="335" data-x2="565" data-y="437.5"><text class="sq-l" x="450" y="414.5" text-anchor="middle">Certificate (payments chain) +</text><text class="sq-l" x="450" y="428" text-anchor="middle">CertificateVerify + Finished</text><line x1="345" y1="437.5" x2="563.5" y2="437.5" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="335" cy="437.5" r="9"/><text class="sq-nt" x="335" y="441.1" text-anchor="middle">6</text></g><g class="sq-i sq-n" data-step="7" data-y="471"><rect x="415" y="453.5" width="300" height="39" rx="6"/><text class="sq-l" x="565" y="469" text-anchor="middle">Validate client chain against client-auth trust store,</text><text class="sq-l" x="565" y="482.5" text-anchor="middle">EKU clientAuth, CRL if configured</text></g><g class="sq-i sq-n" data-step="8" data-y="524"><rect x="415" y="506.5" width="300" height="39" rx="6"/><text class="sq-l" x="565" y="522" text-anchor="middle">Authorize - SAN payments.enterprise-one.test</text><text class="sq-l" x="565" y="535.5" text-anchor="middle">allowed for post-entry?</text></g><g class="sq-i sq-m" data-step="9" data-x1="335" data-x2="565" data-y="581"><text class="sq-l" x="450" y="571.5" text-anchor="middle">Application data (encrypted)</text><line x1="345" y1="581" x2="563.5" y2="581" marker-end="url(#ch31-mmd-2-a)"/><circle class="sq-num" cx="335" cy="581" r="9"/><text class="sq-nt" x="335" y="584.6" text-anchor="middle">7</text></g><g class="sq-i sq-n warn" data-step="10" data-y="614.5"><rect x="265" y="597" width="370" height="39" rx="6"/><text class="sq-l" x="450" y="612.5" text-anchor="middle">Error path - no client certificate or untrusted chain gives a</text><text class="sq-l" x="450" y="626" text-anchor="middle">certificate_required or bad_certificate alert</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch31-mmd-2", {"steps": [{"k": "Step 1", "d": "Client → Server: ClientHello - key_share, supported_versions 1.3, signature_algorithms, server_name", "w": false}, {"k": "Step 2", "d": "Server → Client: ServerHello - key_share (handshake keys derived)", "w": false}, {"k": "Step 3", "d": "Server → Client: EncryptedExtensions", "w": false}, {"k": "Step 4", "d": "Server → Client: CertificateRequest - signature_algorithms, certificate_authorities (optional)", "w": false}, {"k": "Step 5", "d": "Server → Client: Certificate (ledger chain) + CertificateVerify + Finished", "w": false}, {"k": "Note", "d": "Over Client: Validate server chain, EKU serverAuth, name ledger.enterprise-one.test", "w": false}, {"k": "Step 6", "d": "Client → Server: Certificate (payments chain) + CertificateVerify + Finished", "w": false}, {"k": "Note", "d": "Over Server: Validate client chain against client-auth trust store, EKU clientAuth, CRL if configured", "w": false}, {"k": "Note", "d": "Over Server: Authorize - SAN payments.enterprise-one.test allowed for post-entry?", "w": false}, {"k": "Step 7", "d": "Client → Server: Application data (encrypted)", "w": false}, {"k": "Note", "d": "Over Client and Server: Error path - no client certificate or untrusted chain gives a certificate_required or bad_certificate alert", "w": true}], "intro": "7 steps between 2 participants, with 4 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 31.3 — TLS 1.3 mutual authentication. The server's CertificateRequest invites the client certificate; each side proves key possession with CertificateVerify over the handshake transcript; authorization follows authentication.</em></p>
+<p>TLS 1.3 encrypts the certificates (unlike TLS 1.2), so passive observers do not see client identities. The client's <code>CertificateVerify</code> signs the transcript, binding the certificate to this handshake — the property RFC 8705 uses for certificate-bound access tokens, whose <code>cnf</code> claim carries <code>x5t#S256</code>, the base64url SHA-256 thumbprint of the client certificate (Lab 19 computes it; Chapter 34 uses it).</p>
+<h3 id="3147-lifecycle-and-automated-renewal">31.4.7 Lifecycle and automated renewal</h3>
+<p>A certificate's life is: key generation (on the device, in the workload, or in an HSM — never at the CA for someone else), CSR, registration check, issuance, deployment, monitoring, renewal before expiry, and revocation or expiry. ACME (RFC 8555) automates it for DNS names; the ACME Renewal Information extension (ARI, RFC 9773, June 2025) lets a CA tell clients when to renew, including early renewal before a mass revocation. In clusters, cert-manager (C-28) runs the same loop against ACME, private CAs or Vault; SPIRE runs it for SVIDs; EST does it for devices (Chapter 31A). Renewal at about two-thirds of the lifetime, with jitter, leaves time to recover from failures. Chapter 35 builds rotation with overlapping validity (Lab 25).</p>
+<h2 id="315-end-to-end-flows">31.5 End-to-end flows</h2>
+<h3 id="3151-issuing-and-using-a-service-certificate">31.5.1 Issuing and using a service certificate</h3>
+<p>The ledger service's pod generates a P-256 key, creates a CSR for <code>ledger.enterprise-one.test</code>, and cert-manager submits it to the issuing CA under the <code>server</code> profile; the CA checks the requester's registration allows that name, issues a 30-day certificate with EKU <code>serverAuth</code>, and cert-manager stores it for the pod. The payments service obtains a <code>client</code> certificate the same way. When payments connects (Figure 31.3), each side validates the other; ledger's server context trusts only the services issuing CA for client authentication, requires a client certificate, and checks the CRL; after the handshake ledger authorizes <code>payments.enterprise-one.test</code> for <code>post-entry</code>. Lab 19 runs exactly this, and shows six ways it fails: no client certificate, an untrusted CA, a server-only certificate used as a client, an expired certificate, a revoked certificate, and a wrong server name.</p>
+<h3 id="3152-revoking-after-a-key-compromise">31.5.2 Revoking after a key compromise</h3>
+<p>A ledger node is compromised. Operations revoke its certificate (reason <code>keyCompromise</code>); the issuing CA publishes a new CRL immediately (SC-063's 24-hour rule is the public-PKI ceiling; Enterprise One publishes within minutes); OCSP, where deployed, answers <code>revoked</code> at once. Relying parties with cached CRLs still accept the certificate until they refresh — the reason Enterprise One keeps service certificates at 30 days or less and SVIDs at one hour.</p>
+<h3 id="3153-the-chain-beneath-a-workload-handshake-a-complete-walkthrough">31.5.3 The chain beneath a workload handshake: a complete walkthrough</h3>
+<p>Section 30.5.3 (FS-05) follows a payment through <code>payments-api</code> and <code>ledger</code>; this walkthrough follows the certificates beneath one of its hops, from the root ceremony to the authorization decision.</p>
+<ol>
+<li><strong>Root ceremony (C-26, TB-9).</strong> Two custodians activate the offline root's key in the on-premises HSM and sign the services issuing CA's certificate: <code>cA</code> true, <code>pathLenConstraint</code> 2, key usage <code>keyCertSign</code> and <code>cRLSign</code>, name constraints for DNS names and URIs under <code>enterprise-one.example</code> and <code>enterprise-one.test</code>, and the CRL distribution point of the root's quarterly CRL. The ceremony record and the HSM's key-use log are retained as audit evidence (AP-09).</li>
+<li><strong>SPIRE's upstream intermediate (C-25 → C-22).</strong> The root SPIRE server generates its CA key with its key manager and, through its upstream authority plugin, has the services issuing CA sign a CA certificate for it with the server's CA lifetime (24 hours by default). The nested servers in <code>prod-a</code> and <code>prod-b</code> obtain their CA certificates from the root SPIRE server in the same way. The issuing CA logs each signature.</li>
+<li><strong>SVID issuance (AF-09).</strong> The agent on <code>ledger</code>'s node returns an X.509-SVID signed by the <code>prod-a</code> server's CA: <code>cA</code> false, key usage <code>digitalSignature</code> (critical), extended key usage <code>serverAuth</code> and <code>clientAuth</code>, exactly one URI SAN <code>spiffe://prod.enterprise-one.example/ns/payments/sa/ledger</code>, lifetime one hour. With it comes the chain of intermediates and the trust bundle, whose anchor is the Enterprise One root.</li>
+<li><strong>Handshake (TLS 1.3, RFC 9846).</strong> <code>payments-api</code>'s proxy connects; <code>ledger</code>'s proxy sends a CertificateRequest. Each side sends its <code>Certificate</code> message — the leaf plus the <code>prod-a</code> server CA, the root SPIRE server CA and the services issuing CA — and a <code>CertificateVerify</code> signature over the handshake transcript, proving possession of the leaf key for this connection (Figure 31.3).</li>
+<li><strong>Path validation (relying party).</strong> <code>ledger</code>'s proxy builds the path leaf → <code>prod-a</code> CA → root SPIRE server CA → services issuing CA → root and checks, at each level, the signature, the validity period, <code>cA</code> and path length (the services CA's <code>pathLenConstraint</code> 2 allows exactly the two SPIRE CAs below it), key usage and name constraints (the URI's host, <code>prod.enterprise-one.example</code>, falls under <code>enterprise-one.example</code>); then extended key usage <code>clientAuth</code> on the leaf. It does not fetch a CRL: one-hour SVIDs make revocation unnecessary (Section 31.4.5).</li>
+<li><strong>SPIFFE checks and authorization (AZ-06).</strong> The proxy then applies the SPIFFE rules — exactly one URI SAN, trust domain equal to its own — and hands the peer SPIFFE ID to authorization: only <code>payments-api</code> may call <code>post-entry</code> (Chapter 36). Path validation said who the peer is; this step decides what it may do.</li>
+<li><strong>Records (C-38 → C-29).</strong> Proxies count handshake failures by reason (unknown CA, expired, constraint violation); the issuing CA, the SPIRE servers and the HSM log every signature. The SIEM alerts on an issuance spike at any CA and on constraint-violation failures, which indicate either a misconfigured CA or a forged chain.</li>
+<li><strong>Renewal.</strong> The agent renews the SVID at half its lifetime; the SPIRE servers renew their CA certificates from their upstream before expiry. The trust anchor does not change, so no relying party has to do anything.</li>
+</ol>
+<p><strong>Failure branch — a valid certificate from the wrong population.</strong> An attacker enrols a rogue device and obtains a genuine TPM-backed certificate from the device CA (Chapter 31A), then presents it to <code>ledger</code> as a client certificate. Step 5 <em>succeeds</em>: the chain is valid up to the same Enterprise One root, and the certificate carries <code>clientAuth</code>. Step 6 refuses it: the certificate has no SPIFFE URI SAN in <code>prod.enterprise-one.example</code>, so it is not an SVID, and no authorization policy names it. The refusal is logged as a SPIFFE-validation failure and correlated with the device's enrolment record. Had <code>ledger</code> authorized on "valid chain to our root" — the mistake listed in Section 31.6.2 — the device would have been accepted. The operational twin of this branch is a constraint error: if the services issuing CA had been issued with <code>pathLenConstraint</code> 0, step 5 would fail for every SVID in the trust domain at once, which is why CA profiles are tested against real SVID chains before a ceremony.</p>
+<h2 id="316-failure-modes">31.6 Failure modes</h2>
+<h3 id="3161-operational-failure-modes">31.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificate expiry</td>
+<td>Manual renewal forgotten</td>
+<td>Outage (R-12)</td>
+<td>Automation; ARI; expiry monitoring at 30/14/7 days and in CT logs for public names</td>
+</tr>
+<tr>
+<td>Intermediate expiry or rollover</td>
+<td>Chains not updated</td>
+<td>Validation failures on some clients</td>
+<td>Overlapping intermediates; serve full chains; test old clients</td>
+</tr>
+<tr>
+<td>CRL too large or stale</td>
+<td>Long lifetimes, many revocations</td>
+<td>Slow validation; unknown status</td>
+<td>Short lifetimes; partitioned CRLs; monitor <code>nextUpdate</code></td>
+</tr>
+<tr>
+<td>OCSP responder outage</td>
+<td>Responder down</td>
+<td>Soft-fail clients accept anything; hard-fail clients fail</td>
+<td>CRLs; stapling; short-lived certificates</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Device or VM clock wrong</td>
+<td>Valid certificates rejected (not yet valid / expired)</td>
+<td>NTP; small <code>notBefore</code> backdating at issuance (Lab 20 backdates 5 minutes)</td>
+</tr>
+<tr>
+<td>Root rollover</td>
+<td>New root not in all trust stores</td>
+<td>Clients reject new chains</td>
+<td>Cross-signing; distribute the new root years ahead</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.4 — Operational failure modes of PKI.</em></p>
+<h3 id="3162-common-mistakes">31.6.2 Common mistakes</h3>
+<ul>
+<li>Disabling verification "temporarily" (<code>verify=False</code>, <code>InsecureSkipVerify</code>), which becomes permanent.</li>
+<li>Matching identity on the CN instead of SANs, or with substring matching.</li>
+<li>Trusting the whole public Web PKI for client authentication to internal services.</li>
+<li>Generating private keys centrally and distributing them.</li>
+<li>Unconstrained issuing CAs that can issue for any name or purpose.</li>
+<li>Soft-failing revocation for high-value client authentication.</li>
+<li>Treating a valid client certificate as authorization.</li>
+</ul>
+<h2 id="317-trade-offs">31.7 Trade-offs</h2>
+<h3 id="3171-decisions">31.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private CA platform</td>
+<td>Cloud private CA · step-ca · Vault/OpenBao PKI · in-house</td>
+<td>Cloud private CA for AWS workloads and IAM Roles Anywhere; step-ca in labs; OpenBao where on-prem</td>
+<td>Cost per certificate; operations</td>
+</tr>
+<tr>
+<td>Hierarchy depth</td>
+<td>Root → issuing · root → policy → issuing</td>
+<td>Two tiers for Enterprise One</td>
+<td>More tiers add constraint points and failure points</td>
+</tr>
+<tr>
+<td>Leaf lifetime</td>
+<td>Hours · days · months</td>
+<td>Hours for SVIDs; 30 days for services; one year for TPM-backed devices with CRLs</td>
+<td>Renewal load versus revocation dependence</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>CRL · OCSP · none (short-lived)</td>
+<td>Short-lived where automation exists; CRL hard-fail for devices</td>
+<td>Distribution and availability</td>
+</tr>
+<tr>
+<td>Key algorithm</td>
+<td>ECDSA P-256 · RSA-3072 · Ed25519 · ML-DSA (future)</td>
+<td>P-256 today; hybrid or ML-DSA when supported (Chapter 60A)</td>
+<td>Interoperability</td>
+</tr>
+<tr>
+<td>mTLS termination</td>
+<td>At each service · at the mesh · at a gateway</td>
+<td>Mesh for east-west; gateway for partners (C-18)</td>
+<td>Identity lost at terminating hops</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.5 — PKI design decisions.</em></p>
+<h3 id="3172-comparison-with-alternatives">31.7.2 Comparison with alternatives</h3>
+<p>Pre-shared keys and bearer tokens avoid PKI operations but do not scale to thousands of peers and cannot prove possession across a handshake. Raw public keys (RFC 7250) avoid certificates when peers are provisioned out of band, at the cost of building your own key distribution. SPIFFE keeps X.509 but replaces DNS names with workload URIs and hour-scale lifetimes, removing most revocation needs. For people, passkeys (Chapter 8) replaced client certificates in browsers because enrollment and portability were simpler; for machines and devices, certificates remain the best general mechanism.</p>
+<h3 id="3173-when-not-to-use-it">31.7.3 When not to use it</h3>
+<ul>
+<li><strong>mTLS as authorization.</strong> A successful handshake proves that the peer holds a key certified by a CA you trust; it says nothing about what the peer may do, and a trust store holding a shared root accepts every population under it (Section 31.5.3). This is the correction this chapter owns: mutual TLS does not solve authorization. Use it to authenticate, then decide on the certificate's identity (SAN or SPIFFE ID) with an explicit policy — in the mesh (Chapter 36), the service (Chapter 30) or the PDP (Chapter 27).</li>
+<li><strong>Client certificates for people in browsers.</strong> Enrolment, renewal, portability across devices and the browser's certificate-selection prompts made client certificates a poor user experience and a support burden; for workforce and customer sign-in, use passkeys (Chapter 8). Smart cards remain where regulation requires them.</li>
+<li><strong>A private PKI for a handful of internal endpoints.</strong> Running a root ceremony, issuing CAs, revocation and monitoring for three services costs more than it protects. Use a managed private CA, a mesh's built-in CA, or platform identity (Chapter 33) until the population justifies a PKI of your own.</li>
+<li><strong>Revocation as the primary control.</strong> CRLs and OCSP are slow, fragile and, for OCSP, privacy-leaking; relying on them for long-lived certificates means accepting a window you do not control. Where automation exists, use short-lived certificates (hours to days) and treat revocation as the exception path for long-lived device certificates.</li>
+<li><strong>The public Web PKI for internal client authentication.</strong> Trusting public roots for client certificates lets any domain holder anywhere authenticate to you, and public lifetimes are falling to 47 days by 2029. Use a private CA with a minimal client-authentication trust store.</li>
+<li><strong>Certificates where a raw key or a platform token suffices.</strong> Between two peers provisioned together (an appliance and its controller), raw public keys (RFC 7250) avoid a CA; for calls into a cloud provider, the platform's workload federation (Chapter 33) is simpler than issuing and anchoring certificates — IAM Roles Anywhere exists for workloads that have no platform token.</li>
+</ul>
+<h2 id="318-production-reality">31.8 Production reality</h2>
+<h3 id="3181-architecture-at-enterprise-one">31.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Root:</strong> offline, key in the on-premises HSM pair (C-26), ceremonies with two custodians, CRL for intermediates re-signed quarterly (TB-9, AP-09).</li>
+<li><strong>Issuing CAs:</strong> services and mTLS (constrained to <code>enterprise-one.example</code> and <code>enterprise-one.test</code>), devices (client authentication only), and the IAM Roles Anywhere trust anchor (AF-11), each with its own CRL and audit log.</li>
+<li><strong>Automation:</strong> cert-manager (C-28) in clusters, SPIRE (C-22) for SVIDs with the services CA as upstream authority, EST via UEM for devices, ACME with a public CA for TB-0 names.</li>
+<li><strong>Policy:</strong> lifetimes per class; no central key generation; SANs only; CT monitoring for every public name under <code>enterprise-one.example</code>; algorithm inventory for crypto agility (AP-10).</li>
+</ul>
+<h3 id="3182-operations-monitoring-and-performance">31.8.2 Operations, monitoring and performance</h3>
+<p>Monitor expiries by class, renewal failures, CRL publication age and size, OCSP latency where used, handshake failure reasons, and issuance volume per CA (a spike can mean a compromised registration). As public lifetimes fall towards 47 days (2029), every manual renewal becomes an outage risk; the inventory of certificates — where each is deployed, who owns it, how it renews — is the control (R-12). TLS 1.3 full handshakes with P-256 cost one ECDHE and two signatures per side; session resumption and connection reuse make mTLS cheap on east-west paths.</p>
+<h2 id="319-security">31.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Root and issuing CA keys; issuance profiles and registration data; trust stores; private keys of leaves; CRLs and OCSP keys</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers seeking a trusted certificate for a name they do not own; insiders misusing CA access; network attackers attempting interception</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>CA APIs and enrollment endpoints; registration processes; trust store management; disabled verification in clients</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-9 (key custody), TB-0 (public edge), TB-4 (runtime trust domains)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>CA compromise issuing rogue certificates (Spoofing); enrollment abuse obtaining a certificate for another name (Spoofing); revoked certificate accepted due to soft-fail (Elevation); client verification disabled (Spoofing); CA key extraction (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Offline root in HSM; constrained intermediates; registration checks; short lifetimes; strict validation libraries; minimal client-auth trust stores</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>CT monitoring; issuance anomaly alerts; handshake failure trends; CA audit logs (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke and reissue; distrust a compromised intermediate; root rollover plan (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31.6 — PKI threat model.</em></p>
+<h2 id="3110-practice">31.10 Practice</h2>
+<h3 id="31101-practical-implementation-labs-20-and-19">31.10.1 Practical implementation: Labs 20 and 19</h3>
+<p>Lab 20 (<code>labs/lab-20-ca-pki/</code>) builds an offline-style root and a constrained issuing CA with the <code>cryptography</code> library, issues from CSRs under profiles, publishes CRLs and runs an OCSP responder with nonces; 11 tests cover a valid chain, expiry, wrong EKU, name mismatch, missing intermediate and untrusted root, path length, name constraints, CSR profile refusals, an ignored <code>cA</code> request, CRL revocation and staleness, and OCSP good/revoked/replay/stale — cross-checked with <code>openssl verify</code> and <code>openssl ocsp</code>. Lab 19 (<code>labs/lab-19-mtls-services/</code>) runs mTLS 1.3 on loopback sockets with Lab 20 certificates; 10 tests cover mutual authentication, authenticated-but-unauthorized, missing, untrusted, server-only, expired and revoked client certificates, server name verification, TLS 1.2 refusal and the RFC 8705 thumbprint. The CAs are built with Python <code>cryptography</code> and OpenSSL rather than step-ca; the TLS stack is real. Run <code>make test</code> in each.</p>
+<h3 id="31102-exercises">31.10.2 Exercises</h3>
+<ol>
+<li>Add a second issuing CA to Lab 20 and show that Lab 19's server, trusting only the first, rejects clients from the second.</li>
+<li>Implement a delegated OCSP responder certificate (EKU <code>OCSPSigning</code>) and update <code>check_ocsp</code> to accept it only when issued by the CA.</li>
+<li>Simulate an intermediate rollover: issue leaves from a new intermediate and show which clients fail if servers do not send the new chain.</li>
+<li>Measure Lab 19's handshake time with and without CRL checking for a CRL of 100,000 entries.</li>
+<li>Write a monitor that reads every certificate in a directory and reports those within 14 days of expiry, grouped by issuer.</li>
+</ol>
+<h3 id="31103-investigation">31.10.3 Investigation</h3>
+<p>DigiNotar, a Dutch certificate authority trusted by browsers and used by the Dutch government, was breached in 2011. The attacker issued more than 500 fraudulent certificates; a rogue <code>*.google.com</code> certificate was used for interception, and Fox-IT's investigation ("Operation Black Tulip") found that more than 99 percent of the OCSP requests for it came from Iran, involving around 300,000 Iranian IP addresses. Browsers distrusted DigiNotar's roots and the company was declared bankrupt on 20 September 2011. Analyse: why revocation of individual certificates was not enough; which controls (offline roots, separation of CA systems, issuance logging, Certificate Transparency, name constraints, CAA) would have prevented or exposed the issuance; why OCSP logs became the evidence of the victims' location — and what that says about OCSP's privacy; and how Enterprise One's separation of issuing CAs by purpose limits the blast radius of an issuing-CA compromise.</p>
+<h3 id="31104-architecture-challenge">31.10.4 Architecture challenge</h3>
+<p>Enterprise One must reissue every service certificate within 24 hours after discovering that an issuing CA's key may have been exposed. Design the procedure and the architecture that makes it possible: inventory, a standby issuing CA already in trust stores, ARI-style early-renewal signalling to automation, ordering of trust-store updates and reissuance, verification that old certificates are no longer presented, and the communication plan for partners that pin the old intermediate.</p>
+<h3 id="31105-review-questions">31.10.5 Review questions</h3>
+<ol>
+<li>What does <code>pathLenConstraint</code> 0 on an issuing CA prevent?</li>
+<li>Why is revocation checking a separate step from path validation?</li>
+<li>What changed in the public Web PKI under SC-063 and SC-081v3, and why?</li>
+<li>What does the client's CertificateVerify message prove in TLS 1.3?</li>
+<li>Why must a CA ignore extensions requested in a CSR that its profile does not allow?</li>
+<li>Why should a successful mTLS handshake be followed by an authorization decision?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A certificate is a signed claim with conditions; validate all of them with maintained libraries.</li>
+<li>Keep roots offline and constrain intermediates by path length, names and purpose.</li>
+<li>Revocation is slow and fragile; short-lived certificates with automation bound exposure — and the public Web PKI is moving that way.</li>
+<li>TLS 1.3 mutual authentication proves key possession; authorization must follow.</li>
+<li>Lifetimes are shrinking; inventory and automated renewal are now availability controls.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 5280 §6 — the path validation algorithm.</li>
+<li>CA/Browser Forum ballots SC-063 and SC-081v3 — the rationale for optional OCSP and shorter lifetimes.</li>
+<li>Let's Encrypt, <em>Ending OCSP Support in 2025</em> and <em>6-day and IP Address Certificates Generally Available</em> (January 2026).</li>
+<li>Fox-IT, <em>Black Tulip</em> report on the DigiNotar breach (2012).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF RFC 5280, <em>Internet X.509 PKI Certificate and CRL Profile</em>, Proposed Standard, May 2008 [RFC5280].</li>
+<li>IETF RFC 6960, <em>X.509 Internet PKI Online Certificate Status Protocol — OCSP</em>, Proposed Standard, June 2013 [RFC6960].</li>
+<li>IETF RFC 9846, <em>The Transport Layer Security (TLS) Protocol Version 1.3</em>, Proposed Standard, July 2026 (obsoletes RFC 8446) [RFC9846].</li>
+<li>IETF RFC 8555, <em>Automatic Certificate Management Environment (ACME)</em>, Proposed Standard, March 2019 [RFC8555].</li>
+<li>IETF RFC 9773, <em>ACME Renewal Information (ARI) Extension</em>, Proposed Standard, June 2025 [RFC9773].</li>
+<li>IETF RFC 8705, <em>OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</em>, Proposed Standard, February 2020 [RFC8705].</li>
+<li>IETF RFC 9525, <em>Service Identity in TLS</em>, Proposed Standard, November 2023 [RFC9525].</li>
+<li>CA/Browser Forum, <em>Ballot SC-063 v4: Make OCSP Optional, Require CRLs, and Incentivize Automation</em>, July 2023 [CABF-SC063].</li>
+<li>CA/Browser Forum, <em>Ballot SC-081v3</em>, April 2025 [CABF-SC081].</li>
+<li>Let's Encrypt, <em>Ending OCSP Support in 2025</em>, 5 December 2024; <em>6-day and IP Address Certificates Generally Available</em>, 15 January 2026 [LE-OCSP-END], [LE-SHORTLIVED-GA].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch30.html">← Chapter 30</a><a href="ch31a.html">Chapter 31A →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#311-why">31.1 Why</a><a href="#312-foundations">31.2 Foundations</a><a href="#313-mental-models">31.3 Mental models</a><a href="#314-mechanics">31.4 Mechanics</a><a href="#315-end-to-end-flows">31.5 End-to-end flows</a><a href="#316-failure-modes">31.6 Failure modes</a><a href="#317-trade-offs">31.7 Trade-offs</a><a href="#318-production-reality">31.8 Production reality</a><a href="#319-security">31.9 Security</a><a href="#3110-practice">31.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph EXT["Principals"]
+        EMP["Employees"]
+        CUST["Customers"]
+        PART["Partners"]
+        AGT["AI agents"]
+        WL["Workloads and pipelines"]
+    end
+    subgraph IDP["Identity control plane - TB-2W workforce, TB-2C customer, TB-7 partner"]
+        WIDP["Workforce identity plane"]
+        CIAM["Customer identity plane"]
+        BRK["Partner federation broker"]
+        WID["Workload identity"]
+        PDP["Authorization decisions"]
+    end
+    subgraph RUN["Data plane - TB-0 edge, TB-4 runtime"]
+        GW["API gateway and access proxy"]
+        SVC["Applications, APIs and microservices"]
+        CLOUD["AWS accounts"]
+    end
+    SOC["Security operations: telemetry, detection, response"]
+    EMP --> WIDP
+    CUST --> CIAM
+    PART --> BRK
+    AGT --> WID
+    WL --> WID
+    BRK --> WIDP
+    BRK --> CIAM
+    WIDP -- "tokens" --> GW
+    CIAM -- "tokens" --> GW
+    WIDP -. "delegated tokens" .-> AGT
+    CIAM -. "delegated tokens" .-> AGT
+    WID -- "workload credentials" --> SVC
+    WID -- "temporary credentials" --> CLOUD
+    GW --> SVC
+    SVC --> PDP
+    GW --> PDP
+    IDP --> SOC
+    RUN --> SOC

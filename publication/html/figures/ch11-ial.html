@@ -1,0 +1,45 @@
+<figure class="ifig" id="fig-ch11-ial" aria-labelledby="fig-ch11-ial-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 11.1</div><div class="ifig-title" id="fig-ch11-ial-t">Which identity assurance level can this evidence reach? (SP 800-63A-4)</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="pick">
+      <label>FAIR evidence <select data-k="fair"><option>0</option><option>1</option><option>2</option></select></label>
+      <label>STRONG evidence <select data-k="strong"><option>0</option><option>1</option><option>2</option></select></label>
+      <label>SUPERIOR evidence <select data-k="sup"><option>0</option><option>1</option></select></label>
+      <label><input type="checkbox" data-k="onsite"> On-site attended session</label>
+      <label><input type="checkbox" data-k="bio"> Biometric collected</label>
+    </div>
+    <div class="meter" aria-hidden="true"><span>None</span><span>IAL1</span><span>IAL2</span><span>IAL3</span></div>
+    <div class="panel" aria-live="polite"></div>
+    <p class="note">Simplified from SP 800-63A-4 §2.4 and §4: a FAIR item counts for IAL1 only if digitally validatable or carrying a portrait; every IAL also needs a government identifier among the core attributes, validation of each item, and verification of the applicant against the strongest item.</p>
+  </div>
+  <style>
+    #fig-ch11-ial .pick { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; }
+    #fig-ch11-ial select { margin-left: 6px; }
+    #fig-ch11-ial .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 6px; }
+    #fig-ch11-ial .meter span { text-align: center; padding: 8px 0; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); font-weight: 600; font-size: 13px;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease; }
+    #fig-ch11-ial .meter span.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #fig-ch11-ial .panel { font-size: 14px; min-height: 3em; }
+    #fig-ch11-ial .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch11-ial"), spans = root.querySelectorAll(".meter span"), panel = root.querySelector(".panel");
+    function v(k) { var el = root.querySelector("[data-k=" + k + "]"); return el.type === "checkbox" ? el.checked : +el.value; }
+    function render() {
+      var f = v("fair"), s = v("strong"), p = v("sup"), on = v("onsite"), bio = v("bio"), lvl = 0, why;
+      var ial2ev = (f >= 1 && s >= 1) || s >= 2 || p >= 1;
+      if (f + s + p === 0) why = "No evidence: no identity proofing has taken place (IAL0 in some deployments).";
+      else if (!ial2ev) { lvl = 1; why = "IAL1: one piece of evidence. Enough to show the identity exists and is plausibly the applicant's; limits scaled and synthetic-identity attacks."; }
+      else if (ial2ev && on && bio) { lvl = 3; why = "IAL3: IAL2-strength evidence, an on-site attended session with a trained proofing agent (co-located, or remote agent at a CSP-controlled kiosk) and at least one biometric collected and retained."; }
+      else { lvl = 2; why = "IAL2: one FAIR + one STRONG, two STRONG, or one SUPERIOR. Delivered remotely or on site, by a non-biometric, digital-evidence or biometric verification pathway; the CSP records which pathway was used." + (on && !bio ? " Add a biometric to reach IAL3." : !on && bio ? " IAL3 also needs an on-site attended session." : ""); }
+      for (var i = 0; i < spans.length; i++) spans[i].classList.toggle("on", lvl === 0 ? i === 0 : (i >= 1 && i <= lvl));
+      panel.textContent = why;
+    }
+    root.querySelectorAll("select, input").forEach(function (el) { el.addEventListener("change", render); });
+    render();
+  })();
+  </script>
+</figure>

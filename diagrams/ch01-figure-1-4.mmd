@@ -1,0 +1,29 @@
+flowchart TB
+    P["Principals<br/>people, workloads, devices, agents"]
+    subgraph CP["Identity control plane"]
+        L1["1. Lifecycle and governance<br/>sources of truth, provisioning, certification"]
+        L2["2. Credentials and authentication<br/>authenticators, proofing, recovery, attestation"]
+        L3["3. Federation and token services<br/>IdPs, authorization servers, brokers, token exchange"]
+        L4["4. Authorization decisions<br/>policies, policy decision points, relationship data"]
+        L8["8. Key and trust custody<br/>HSM, KMS, PKI, trust anchors"]
+    end
+    subgraph DP["Data plane"]
+        L5["5. Enforcement<br/>gateways, meshes, applications, cloud APIs"]
+    end
+    subgraph OBS["Assurance loop"]
+        L6["6. Signals and continuous evaluation<br/>risk, posture, shared security events"]
+        L7["7. Telemetry, detection and audit<br/>logs, ITDR, evidence"]
+    end
+    P --> L2
+    L1 --> L2
+    L2 --> L3
+    L3 -- "tokens, assertions, certificates" --> L5
+    L4 -- "decisions" --> L5
+    L8 -. "signs and anchors" .-> L3
+    L8 -. "anchors" .-> L2
+    L5 --> L7
+    L3 --> L7
+    L7 --> L6
+    L6 --> L3
+    L6 --> L4
+    L1 --> L4

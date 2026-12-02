@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 43 — Privileged Access Management — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html" aria-current="page"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VII · Enterprise Identity Management</div><h1>Chapter 43 — Privileged Access Management</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Privileged access is access that can change the rules for everyone else: administrator rights on directories, identity providers, cloud control planes, clusters, databases and the security tools themselves. It is the target of almost every serious intrusion, because one privileged credential turns a foothold into control. Privileged access management (PAM) is the set of controls that makes privilege rare, short-lived, attributable and recorded: no standing administrator rights, elevation just in time with approval, credentials kept in a vault and rotated after use, commands limited to what the task needs, sessions recorded, and emergency access that is loud and reviewed.</p>
+<p>This chapter explains PAM architecture and each of its parts — privileged accounts, privileged sessions, credential vaulting, just-in-time access, just-enough administration, session recording, break-glass accounts, the privileged identity lifecycle and administrative access monitoring — and shows them in Enterprise One's privileged elevation flow (AF-07, AZ-08). Lab 47 builds a just-in-time broker, a vault that rotates on check-in, command allow-lists and tamper-evident recording of real pseudo-terminal sessions. The investigation analyses the 2022 LastPass breach, in which a privileged engineer's home computer was the way in.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify privileged accounts and explain why each class is targeted.</li>
+<li>Describe PAM architecture: broker, vault, session gateway, recording, discovery.</li>
+<li>Design just-in-time elevation with eligibility, approval, expiry and AAL3.</li>
+<li>Apply just-enough administration and privileged access workstations.</li>
+<li>Design break-glass access that works when everything else fails and is reviewed every time.</li>
+<li>Monitor administrative access and govern the privileged identity lifecycle.</li>
+</ol>
+<h2 id="431-why">43.1 Why</h2>
+<h3 id="4311-historical-background">43.1.1 Historical background</h3>
+<p>Administration used to run on shared accounts: <code>root</code>, the local <code>Administrator</code>, the database's <code>sa</code>, a team's "admin" password in a spreadsheet. Shared accounts made actions unattributable and passwords permanent, and every administrator who left took the passwords with them.</p>
+<p>The answers came in layers, each fixing the last one's limits. <strong>Password vaults</strong> stored shared credentials, checked them out to named people and rotated them — attribution and rotation, but administrators still held standing rights. <strong>Jump hosts and session managers</strong> funnelled administrative connections through monitored servers and recorded them — visibility, but the administrator's own laptop, often used for e-mail and browsing, remained the weak point. <strong>Privileged access workstations</strong> separated administration from daily work. <strong>Just-in-time</strong> access then removed standing privilege: administrators are <em>eligible</em> for roles and <em>activate</em> them for a period, with approval and strong authentication. Microsoft's Privileged Identity Management, for example, provides just-in-time and time-bound access to Entra ID and Azure resource roles, approval-based activation, MFA to activate, justification, notifications, access reviews and audit history, and distinguishes <strong>eligible</strong> assignments (an action such as activation is needed before use) from <strong>active</strong> ones. Standards codified the controls: PCI DSS v4.0.1 limits shared accounts to exceptional, time-bound, approved and attributable use (8.2.2) and requires MFA for all non-console administrative access into the cardholder data environment (8.4.1); NIST SP 800-53 includes privileged accounts (AC-6(5)) and logging the use of privileged functions (AC-6(9)).</p>
+<h3 id="4312-problems-being-solved">43.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Standing privilege</strong>: administrator rights held permanently, ready for whoever compromises the account (R-08).</li>
+<li><strong>Known passwords</strong>: privileged credentials that people have seen, copied and kept.</li>
+<li><strong>Unattributable actions</strong>: shared accounts and unrecorded sessions.</li>
+<li><strong>Compromised administration endpoints</strong>: privileged sessions from machines used for e-mail and browsing.</li>
+<li><strong>Emergency access</strong> that bypasses every control and is never reviewed.</li>
+</ul>
+<h2 id="432-foundations">43.2 Foundations</h2>
+<h3 id="4321-where-this-sits">43.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch43-where" aria-labelledby="fig-ch43-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 43.0</div><div class="ifig-title" id="fig-ch43-where-t">Where privileged access management sits in the enterprise identity platform</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="Where privileged access management sits in the enterprise identity platform. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: Workforce (P-EMP); Workforce IdP (C-01); AWS IAM (C-10); PAM (C-13); Directory (AD) (C-02); HSM / KMS (C-26); Secrets mgmt (C-27); Identity Center (C-09); Logging pipeline (C-38); SIEM / ITDR (C-29)."><defs><marker id="ch43-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch43-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g hl" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g hl" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g hl" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch43-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch43-where-a)"/></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch43-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch43-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch43-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch43-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp hl" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Workforce</td><td>P-EMP</td><td>10,000 employees and contractors.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO.</td><td></td></tr><tr><td>AWS IAM</td><td>C-10</td><td>Cloud authorization.</td><td></td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation. In this chapter: PAM: eligible roles, just-in-time activation with approval, vaulted credentials rotated on check-in, recorded sessions (Lab 47).</td><td></td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises directory and KDC.</td><td></td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody.</td><td>→ C-25</td></tr><tr><td>Secrets mgmt</td><td>C-27</td><td>Secrets and dynamic credentials.</td><td></td></tr><tr><td>Identity Center</td><td>C-09</td><td>Federation into AWS accounts. In this chapter: AWS administration only through permission sets activated just in time; no standing administrator roles.</td><td></td></tr><tr><td>Logging pipeline</td><td>C-38</td><td>Identity telemetry.</td><td>→ C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detection and response. In this chapter: Alerts on break-glass use, elevation outside change windows and privileged actions without a session record.</td><td>← C-38; → C-30</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch43-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation. In this chapter: PAM: eligible roles, just-in-time activation with approval, vaulted credentials rotated on check-in, recorded sessions (Lab 47)."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts. In this chapter: AWS administration only through permission sets activated just in time; no standing administrator roles."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response. In this chapter: Alerts on break-glass use, elevation outside change windows and privileged actions without a session record."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch43-where-a", "markerHl": "ch43-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 43.0 — Where privileged access management sits in the enterprise identity platform (CD-8).</em></p>
+<p>In canonical diagram CD-8, PAM is the governance capability that sits between the workforce and the systems that control everything else. An administrator authenticates to the workforce IdP C-01 with a hardware security key at AAL3 (AP-03, C-08; Chapter 8) from a privileged access workstation enrolled in device management C-31 (Chapter 31A), then asks the PAM platform C-13 to activate an eligible role (AF-07). C-13 applies the approval workflow and just-in-time policy (AZ-08), injects vaulted credentials into recorded sessions to Active Directory C-02 (Chapter 44), databases and clusters C-20, and turns on time-bound AWS access through IAM Identity Center C-09 and IAM C-10 (TB-5; Chapter 33). The vault's keys are held in HSM/KMS C-26 (AP-09; Chapter 35); application secrets that workloads use belong in secrets management C-27, not in PAM (Section 43.7.3). Every elevation, checkout and session goes to the logging pipeline C-38 and to SIEM/ITDR C-29, which alerts on break-glass use and on privileged actions without a PAM session. Eligibility itself is granted and certified by IGA C-11 (Chapter 42) and removed by the lifecycle engine when people move or leave (Chapter 41). All of this is the administration plane, trust boundary TB-8.</p>
+<h3 id="4322-before-you-read">43.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 22</strong> — roles and separation of duties.</li>
+<li><strong>Chapter 37</strong> — Zero Trust principles; least privilege in scope, time and path.</li>
+<li><strong>Chapter 35</strong> — secrets and credential lifecycle.</li>
+<li><strong>Chapter 8</strong> — hardware-bound authenticators and AAL3.</li>
+</ul>
+<h3 id="4323-key-terms">43.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privileged account</td>
+<td>An account whose rights can change security configuration, other accounts' access or large volumes of data.</td>
+</tr>
+<tr>
+<td>Standing privilege</td>
+<td>Privilege that is always active for an account.</td>
+</tr>
+<tr>
+<td>Zero standing privilege (ZSP)</td>
+<td>No account holds privilege until it is activated for a bounded time.</td>
+</tr>
+<tr>
+<td>Eligible assignment</td>
+<td>A role a user may activate, after the required steps, but does not hold until then.</td>
+</tr>
+<tr>
+<td>Just-in-time (JIT) access</td>
+<td>Privilege activated for a limited period on request, with approval or policy.</td>
+</tr>
+<tr>
+<td>Just-Enough Administration (JEA)</td>
+<td>Limiting an administrative session to the commands a task needs; also the name of a PowerShell technology.</td>
+</tr>
+<tr>
+<td>Credential vaulting</td>
+<td>Storing privileged credentials so that they are released only under policy and rotated after use.</td>
+</tr>
+<tr>
+<td>Privileged access workstation (PAW)</td>
+<td>A hardened device used only for administration.</td>
+</tr>
+<tr>
+<td>Session recording</td>
+<td>Capturing the content of privileged sessions for review and evidence.</td>
+</tr>
+<tr>
+<td>Break-glass account</td>
+<td>An emergency account usable when normal privileged access paths are unavailable.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 43.1 — Privileged access terms.</em></p>
+<h2 id="433-mental-models">43.3 Mental models</h2>
+<h3 id="4331-privilege-is-an-event-not-an-attribute">43.3.1 Privilege is an event, not an attribute</h3>
+<p>An administrator is a person who sometimes performs administrative actions — not a person who is permanently an administrator. Modelling privilege as a bounded event (activate, act, expire) removes the window in which a compromised account is automatically a privileged one.</p>
+<p><strong>Rule:</strong> grant eligibility, not privilege; make every activation time-bound, justified and attributable.</p>
+<h3 id="4332-the-administrator-should-never-know-the-password">43.3.2 The administrator should never know the password</h3>
+<p>A password that a person has seen can be written down, reused, phished or keylogged. If the session gateway injects the credential and rotates it afterwards, the administrator has nothing to lose.</p>
+<p><strong>Rule:</strong> inject vaulted credentials into sessions and rotate them on check-in; where a person must see a secret, rotate it as soon as the task ends.</p>
+<h3 id="4333-the-workstation-is-part-of-the-privilege">43.3.3 The workstation is part of the privilege</h3>
+<p>Strong authentication from a compromised machine still gives the attacker the session. The device from which privilege is exercised must be at least as trustworthy as what it administers.</p>
+<p><strong>Rule:</strong> exercise tier-0 privilege only from privileged access workstations; never from devices that browse the web or read e-mail.</p>
+<h3 id="4334-break-glass-must-be-loud-rare-and-tested">43.3.4 Break-glass must be loud, rare and tested</h3>
+<p>Emergency access exists because the normal path can fail. Unmonitored, it becomes the convenient path; untested, it fails in the emergency.</p>
+<p><strong>Rule:</strong> make every break-glass use alert immediately and require review within a day, and test the procedure on a schedule.</p>
+<h3 id="4335-protect-the-control-plane-first">43.3.5 Protect the control plane first</h3>
+<p>The systems that control identity — directories, IdPs, PAM, the policy engine, KMS — control everything else. Microsoft's enterprise access model generalises its earlier Active Directory tier model into a control plane, a management plane and a data/workload plane, with user and application access paths, and requires that lower planes cannot control higher ones (Chapter 44).</p>
+<p><strong>Rule:</strong> apply the strongest privileged controls to the control plane, including to PAM itself.</p>
+<h2 id="434-mechanics">43.4 Mechanics</h2>
+<h3 id="4341-pam-architecture">43.4.1 PAM architecture</h3>
+<p>A PAM platform has five functions, which products package differently:</p>
+<ol>
+<li><strong>Discovery</strong>: find privileged accounts and credentials — local administrators, service accounts, SSH keys, cloud root accounts, database administrators — across the estate.</li>
+<li><strong>Vault</strong>: store privileged credentials encrypted under keys in an HSM or KMS (C-26), release them under policy, rotate them.</li>
+<li><strong>Broker (JIT)</strong>: hold eligibility, process activation requests, approvals and expiry, and grant time-bound rights in target systems (group membership, role assignment, permission set).</li>
+<li><strong>Session gateway</strong>: proxy administrative protocols (SSH, RDP, database, Kubernetes API), inject credentials, enforce command policy, record sessions.</li>
+<li><strong>Analytics and audit</strong>: alerts, recordings review, reports.</li>
+</ol>
+<p>Enterprise One's C-13 is product-neutral in this book; its own administration is tier 0 and protected by the same controls it provides.</p>
+<h3 id="4342-privileged-accounts">43.4.2 Privileged accounts</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Examples</th>
+<th>Why targeted</th>
+<th>Enterprise One control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal administrator accounts</td>
+<td><code>adm-</code> accounts for directory, IdP, cloud administrators</td>
+<td>Direct path to control</td>
+<td>Separate from daily accounts; eligibility only; AAL3; PAW</td>
+</tr>
+<tr>
+<td>Built-in and shared accounts</td>
+<td><code>root</code>, local <code>Administrator</code>, database <code>postgres</code></td>
+<td>Shared, often unrotated</td>
+<td>Vaulted; injected; rotated on check-in; PCI DSS 8.2.2 exceptions only</td>
+</tr>
+<tr>
+<td>Service accounts with privilege</td>
+<td>Backup, monitoring, provisioning connectors</td>
+<td>Long-lived, broad rights</td>
+<td>Replace with workload identity (Chapter 29) or managed accounts; vault and rotate what remains</td>
+</tr>
+<tr>
+<td>Cloud root and organisation management</td>
+<td>AWS root users, management account</td>
+<td>Unlimited by design</td>
+<td>Hardware MFA, sealed credentials, break-glass only</td>
+</tr>
+<tr>
+<td>Emergency accounts</td>
+<td>Break-glass for IdP and cloud</td>
+<td>Bypass normal controls</td>
+<td>Section 43.4.8</td>
+</tr>
+<tr>
+<td>Identity-plane administrators</td>
+<td>IdP, PAM, IGA, PDP, KMS administrators</td>
+<td>Control of everyone's access</td>
+<td>Tier 0: dual approval, PAW, full recording</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 43.2 — Classes of privileged accounts.</em></p>
+<h3 id="4343-privileged-sessions-and-workstations">43.4.3 Privileged sessions and workstations</h3>
+<p>Privileged sessions go through the session gateway, never directly: targets accept administrative connections only from the gateway's addresses and only with credentials the gateway injects. The gateway enforces the grant's scope (which targets, which accounts), command policy (Section 43.4.6) and recording. Administrators connect from <strong>privileged access workstations</strong> — managed, hardened devices with no e-mail or web browsing, enrolled with TPM-backed device certificates (Chapter 31A) and admitted by device-aware policy (Chapter 40). Cloud consoles and APIs are reached through the IdP with activated roles; their audit logs (for example AWS CloudTrail) complement gateway recordings.</p>
+<h3 id="4344-credential-vaulting">43.4.4 Credential vaulting</h3>
+<p>Onboarding a privileged account means the vault sets a new random password that no person sees. From then on: <strong>checkout</strong> only under an active grant whose scope includes the account; <strong>exclusive checkout</strong> so two sessions do not share one credential; <strong>injection</strong> by the gateway where the protocol allows; <strong>rotation on check-in</strong> so that whatever a person saw or a keylogger captured is useless afterwards. The vault's encryption keys live in KMS or HSM (AP-09), not on the vault's servers. Listing 43.1 is Lab 47's check-in.</p>
+<p><em>Listing 43.1 — Rotation on check-in: the checked-out credential becomes useless (excerpt of <code>labs/lab-47-jit-pam/src/pam.py</code>; Python 3.13, cryptography 50; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">checkin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grant</span><span class="p">,</span> <span class="n">target_name</span><span class="p">,</span> <span class="n">account</span><span class="p">,</span> <span class="n">now</span><span class="p">):</span>
+    <span class="n">item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">[(</span><span class="n">target_name</span><span class="p">,</span> <span class="n">account</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"out"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">grant</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PamError</span><span class="p">(</span><span class="s2">"credential was not checked out under this grant"</span><span class="p">)</span>
+    <span class="n">new</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">24</span><span class="p">)</span>
+    <span class="n">item</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span><span class="o">.</span><span class="n">set_password</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>         <span class="c1"># rotate: the checked-out value is now useless</span>
+    <span class="n">item</span><span class="p">[</span><span class="s2">"blob"</span><span class="p">],</span> <span class="n">item</span><span class="p">[</span><span class="s2">"out"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_seal</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">account</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">new</span><span class="p">),</span> <span class="kc">None</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">now</span><span class="p">,</span> <span class="s2">"checkin+rotate"</span><span class="p">,</span> <span class="n">grant</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">account</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="4345-just-in-time-access">43.4.5 Just-in-time access</h3>
+<p>JIT replaces standing assignment with <strong>eligibility</strong> plus <strong>activation</strong>. An activation request names the role, the duration (bounded by the role's maximum), the justification and a change or incident ticket; it requires strong, fresh authentication (AAL3 with a hardware key at Enterprise One); it is approved by an authorised approver who is not the requester — or, for low-risk roles, auto-approved within policy and announced. On approval the broker grants the right in the target (adds the group, assigns the role or permission set) with an expiry; at expiry it removes it. Microsoft PIM implements this model for Entra roles, Azure resource roles and group membership or ownership (PIM for Groups); Enterprise One applies the same model to AWS permission sets through groups that C-13 toggles and to database and cluster access through the gateway. Expiry in a target is not always revocation: removing the group in IAM Identity Center stops <em>new</em> role sessions, but IAM role sessions already obtained through the permission set remain valid until their session duration ends, and AWS's documented way to cut them short is a deny policy naming the user, kept in place until the longest session could have expired. Enterprise One therefore sets each permission set's session duration no longer than the role's maximum activation, and C-13's early-revocation action applies that deny policy.</p>
+<h3 id="4346-just-enough-administration">43.4.6 Just-Enough Administration</h3>
+<p>Even an activated role should allow only the commands the task needs. Mechanisms differ by platform: Windows PowerShell's <strong>JEA</strong> limits users to specific cmdlets, functions and external commands, can run them under virtual accounts or group-managed service accounts on the user's behalf, and records transcripts; on Linux, <code>sudo</code> rules with explicit command lists; in Kubernetes, narrowly scoped RBAC roles (Chapter 59); in databases, task-specific roles rather than superuser; at the session gateway, command allow-lists (Lab 47 refuses commands outside the role's list). JEA turns "administrator" into a set of named operations, which is also what makes recordings reviewable.</p>
+<h3 id="4347-session-recording">43.4.7 Session recording</h3>
+<p>Recordings serve three purposes: deterrence, investigation and evidence. To serve the last two they must be complete, attributable and tamper-evident. Lab 47 records a real pseudo-terminal session in the asciicast v2 format and chains a SHA-256 hash over every line, signing the final hash with Ed25519; Listing 43.2 verifies it, and any edit fails verification.</p>
+<p><em>Listing 43.2 — Verifying a hash-chained, signed session recording (excerpt of <code>labs/lab-47-jit-pam/src/pam.py</code>; Python 3.13; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rec</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span> <span class="o">*</span> <span class="mi">32</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"cast"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">line</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">h</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span> <span class="o">!=</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"final"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">public_key</span><span class="p">()</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">rec</span><span class="p">[</span><span class="s2">"signature"</span><span class="p">]),</span> <span class="n">h</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span> <span class="n">InvalidSignature</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<p>In production, recordings go to append-only storage with retention matching audit requirements, the signing key is held in KMS, and recordings are indexed by command so that reviewers can find "every <code>DROP</code> on the ledger database" rather than watching hours of video. Recordings capture personal data and sometimes secrets typed on screen; access to them is itself privileged and logged.</p>
+<h3 id="4348-break-glass-accounts">43.4.8 Break-glass accounts</h3>
+<p>Break-glass accounts exist for the failure of the normal path: the IdP is down, PAM is down, approvers are unreachable, the conditional-access policy locks everyone out. Enterprise One's design:</p>
+<ul>
+<li><strong>Few and specific</strong>: two accounts per control plane (IdP tenant, AWS organisation), cloud-only where the plane is in the cloud, not dependent on the systems they recover.</li>
+<li><strong>Strong, split custody</strong>: hardware security keys and credentials sealed in two physical safes held by different custodians.</li>
+<li><strong>Loud</strong>: any sign-in raises a critical alert to the security operations centre and the CISO's on-call; every use requires a review within 24 hours (Lab 47).</li>
+<li><strong>Recorded and rotated</strong>: sessions still recorded where possible; credentials rotated and resealed after use.</li>
+<li><strong>Tested</strong>: the procedure is exercised quarterly, including the alert.</li>
+</ul>
+<p>Break-glass <em>accounts</em> are for the failure of C-01 or C-13 themselves. A different, lighter path covers the case where PAM works but no approver can be reached: <strong>emergency activation</strong> of a person's own eligible role inside C-13 — a one-hour grant without approval, a critical alert and a review within 24 hours (Lab 47 calls it <code>break_glass</code>). Section 43.7.3 explains why frequent use of it is a design defect, not a procedure.</p>
+<h3 id="4349-privileged-identity-lifecycle">43.4.9 Privileged identity lifecycle</h3>
+<p>Eligibility for privileged roles is an entitlement like any other, but stricter: requested through IGA with owner approval (Chapter 42), certified by the role owner every six months, removed automatically at a move or departure (Chapter 41), and suspended when the person's personal risk is high (Chapter 40). Personal administrator accounts (<code>adm-</code> accounts) are separate identities linked to their owner's primary identity, created and deleted with the eligibility, never used for e-mail. Privileged service accounts follow the non-human lifecycle with a human owner (Chapter 29).</p>
+<h3 id="43410-administrative-access-monitoring">43.4.10 Administrative access monitoring</h3>
+<p>Monitoring looks for privilege used outside its controls: privileged actions in target audit logs without a corresponding PAM session or activation; activations outside change windows or without tickets; break-glass sign-ins; changes to eligibility, approver groups and PAM policy; sessions from devices that are not PAWs; recordings with commands outside the role's normal pattern. NIST SP 800-53's AC-6(9) asks organisations to log the use of privileged functions; the useful part is correlating that log with the grant that should explain it.</p>
+<h2 id="435-end-to-end-flows">43.5 End-to-end flows</h2>
+<h3 id="4351-the-elevation-in-one-figure">43.5.1 The elevation in one figure</h3>
+<p>Figure 43.2 is interactive in the HTML edition: just-in-time elevation, emergency activation and five attacks.</p>
+<figure class="ifig" id="fig-ch43-jit" aria-labelledby="fig-ch43-jit-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 43.2</div><div class="ifig-title" id="fig-ch43-jit-t">Just-in-time elevation through PAM — normal, emergency activation and five attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the elevation</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Just-in-time elevation</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Emergency activation</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: the administrator on a privileged access workstation, the PAM broker, the approver, the vault and session gateway, and the target database. The first flow shows request, approval, a recorded session with an injected credential and rotation at the end. The second shows emergency activation without approval, with an alert and review. The third shows a stolen session, self-approval, a bypass attempt, a keylogger and evidence tampering, each refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch43-jit .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch43-jit .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch43-jit .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch43-jit .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch43-jit .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["adm", "Administrator", "PAW + hardware key"], ["pam", "PAM broker", "C-13"], ["apr", "Approver", "team lead"], ["gw", "Vault + session gateway", "C-13, recorded"], ["tgt", "Target", "ledger-db-01"]], "modes": [[{"f": "adm", "t": "pam", "l": "activate db-admin, 2 h, CHG-4471, AAL3", "k": "1 Request", "d": "The DBA is eligible for db-admin, not assigned it. She signs in on a privileged access workstation with a hardware security key and asks for two hours with a change ticket.", "m": "{\"role\":\"db-admin\",\"hours\":2,\"ticket\":\"CHG-4471\",\"justification\":\"vacuum ledger tables\",\"acr\":\"aal3\"}"}, {"f": "pam", "t": "apr", "l": "approval request", "k": "2 Approve", "d": "An authorised approver who is not the requester approves. Self-approval and approval by someone outside the approver group are refused."}, {"f": "apr", "t": "pam", "l": "approved", "k": "3 Grant", "d": "A grant exists from now until now + 2 h. Nothing was standing before; nothing will be standing after."}, {"f": "adm", "t": "gw", "l": "open session to ledger-db-01 as postgres", "k": "4 Session through the gateway", "d": "The gateway checks the grant, checks out the vaulted credential and injects it; the administrator never sees the password."}, {"f": "gw", "t": "tgt", "l": "connect with vaulted credential; allowed commands only", "k": "5 Recorded work", "d": "Commands outside the role's allow-list are refused; the session is recorded, hash-chained and signed."}, {"f": "gw", "t": "tgt", "l": "session end: rotate postgres password", "k": "6 Rotate on check-in", "d": "The credential used in the session is rotated, so any copy (screen, clipboard, keylogger) is useless."}, {"f": "pam", "t": "pam", "l": "grant expires; recording archived", "k": "7 Expiry and evidence"}], [{"f": "adm", "t": "pam", "l": "emergency activation: approvers unreachable", "k": "1 Emergency", "d": "During an incident the on-call administrator cannot reach an approver and activates her own eligible role through PAM's emergency path. (Sealed break-glass accounts are for when the IdP or PAM itself is down.)"}, {"f": "pam", "t": "pam", "l": "1-hour grant, no approval; CRITICAL alert", "k": "2 Grant with alarm", "warn": true, "d": "Emergency activation skips approval, so it must be loud: SIEM alert, notification to the CISO's on-call, review due in 24 hours."}, {"f": "adm", "t": "gw", "l": "recorded session as usual", "k": "3 Still recorded", "d": "Emergency access is not unrecorded access."}, {"f": "gw", "t": "tgt", "l": "credential rotated after use", "k": "4 Rotate"}, {"f": "pam", "t": "apr", "l": "post-incident review within 24 h", "k": "5 Review", "d": "The review confirms the emergency, checks the recording and records lessons. Unreviewed emergency access is itself an incident."}], [{"f": "adm", "t": "pam", "l": "phished admin session tries to elevate", "k": "A1 Stolen session", "warn": true, "d": "Activation needs a fresh AAL3 hardware-key gesture on a managed workstation: a replayed cookie cannot produce it."}, {"f": "adm", "t": "pam", "l": "admin approves own request", "k": "A2 Self-approval", "warn": true, "d": "Refused: approver must differ from requester."}, {"f": "adm", "t": "tgt", "l": "direct connection to ledger-db-01 bypassing PAM", "k": "A3 Bypass", "warn": true, "d": "The target accepts administrative connections only from the gateway's network, and nobody knows the current password."}, {"f": "adm", "t": "gw", "l": "keylogger on a home PC captures the vault master password", "k": "A4 LastPass pattern", "warn": true, "d": "Vault access is bound to managed devices and hardware keys; a typed secret alone is not enough (Section 43.10.3)."}, {"f": "adm", "t": "gw", "l": "edit the session recording", "k": "A5 Evidence tampering", "warn": true, "d": "The hash chain and signature no longer verify; recordings are written to append-only storage."}]], "play": "Play the elevation"};
+    var root = document.getElementById("fig-ch43-jit"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 43.2 — Just-in-time elevation through PAM: normal, emergency activation and five attacks. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Just-in-time elevation</th>
+<th>Emergency activation</th>
+<th>Attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Activate db-admin, 2 h, ticket, AAL3, from a PAW</td>
+<td>Approvers unreachable during an outage</td>
+<td>Phished session cannot produce a fresh AAL3 gesture</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Approval by an authorised approver, not the requester</td>
+<td>1-hour grant, no approval, critical alert</td>
+<td>Self-approval refused</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Grant exists until expiry</td>
+<td>Session still recorded</td>
+<td>Direct connection to the target refused (gateway only; password unknown)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Session through the gateway; credential injected</td>
+<td>Credential rotated after use</td>
+<td>Keylogged vault password insufficient without managed device and hardware key</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Allowed commands only; recorded, hash-chained, signed</td>
+<td>Review within 24 hours</td>
+<td>Edited recording fails verification</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Credential rotated at session end</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Grant expires; recording archived</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4352-standing-versus-eligible">43.5.2 Standing versus eligible</h3>
+<p>Enterprise One measures standing privilege directly: the number of identities holding an active privileged role at a random moment outside incidents. The target is zero for human identities in the control plane; Lab 47's broker reports <code>standing()</code> for the same purpose.</p>
+<h3 id="4353-a-database-administrator-fixes-the-ledger-at-night-a-complete-walkthrough">43.5.3 A database administrator fixes the ledger at night: a complete walkthrough</h3>
+<p>At 01:40 the ledger database's replication lag alarms. The on-call database administrator, <code>u-dba-1</code>, must vacuum and re-index two tables on <code>ledger-db-01</code> (privileged elevation flow AF-07, decision AZ-08).</p>
+<ol>
+<li><strong>Workstation and sign-in (C-31, C-01, C-08).</strong> She opens her privileged access workstation — managed by C-31, TPM-attested, no e-mail or browser for general use — and signs in to C-01 with her <code>adm-</code> identity and a hardware security key (AAL3).</li>
+<li><strong>Activation request (C-13).</strong> In C-13 she activates her eligible role <code>db-admin</code> for two hours, citing incident <code>INC-20931</code> and the justification "replication lag; vacuum and reindex ledger_entries". C-13 checks: eligible (granted through IGA, certified in May); duration within the role's four-hour maximum; AAL3 and a PAW device in the token's context.</li>
+<li><strong>Approval (C-13).</strong> On-call roles at night use a pre-agreed pattern: the incident commander, an authorised approver, approves from his phone. The request cannot be approved by the requester or by anyone outside the approver group (Lab 47). The grant runs until 03:42.</li>
+<li><strong>Session (C-13 gateway → ledger-db-01).</strong> She opens a database session through C-13's gateway. The gateway checks the grant, checks out the vaulted <code>postgres</code> credential — unknown to any person since onboarding — and injects it; <code>ledger-db-01</code> accepts administrative connections only from the gateway.</li>
+<li><strong>Work under command policy.</strong> The role's command policy allows <code>VACUUM</code>, <code>REINDEX</code>, <code>ANALYZE</code> and read queries on system views; a <code>DROP</code> or a change to roles would be refused. The session is recorded and hash-chained.</li>
+<li><strong>Rotation and expiry (C-13).</strong> She ends the session at 02:25. The gateway checks the credential in, and C-13 rotates the <code>postgres</code> password; at 03:42 the grant expires. Nothing she saw during the session is usable tomorrow, and she holds no privilege.</li>
+<li><strong>Records (C-13 → C-38 → C-29).</strong> The activation, approval, checkout, recording (with its signed final hash), rotation and expiry go to C-38. C-29 correlates the database's own audit log with the PAM session: every privileged statement in the database log falls inside a recorded session with an approved grant.</li>
+<li><strong>Review.</strong> The next morning the incident review links <code>INC-20931</code> to the recording; the reviewer checks the commands used against the justification.</li>
+</ol>
+<p><strong>Failure branch — the approver who could not be reached, and the session that was not PAM's.</strong> (a) At 01:45 the incident commander does not answer. Waiting is not acceptable for a payment system, so she uses C-13's emergency activation of her own eligible role (Section 43.4.8): a one-hour grant without approval, a critical alert to the security operations centre and the CISO's on-call, a review due within 24 hours, and the same gateway, recording and rotation (Lab 47). The sealed break-glass accounts are not touched — C-01 and C-13 are working. The review the next day confirms the emergency and records two findings: the approver rota had a gap, and — per Section 43.7.3 — on-call database repair is a candidate for pre-approved self-activation rather than a recurring emergency. (b) A week later, C-29 sees privileged statements in <code>ledger-db-01</code>'s audit log at 14:10 with no PAM session. The source is a reporting server whose old maintenance script still connects with a long-forgotten database superuser created before PAM onboarding. Discovery (Section 43.4.1) had missed it because the account was created inside the database, not in the directory. The response is to vault and rotate the account, replace the script's credential with a workload identity and a read-only role (Chapter 35), and add database-level account discovery. Monitoring caught it because it compared the <em>use</em> of privilege with the <em>grants</em> that should explain it.</p>
+<h2 id="436-failure-modes">43.6 Failure modes</h2>
+<h3 id="4361-operational-failure-modes">43.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAM outage</td>
+<td>Vault or broker unavailable</td>
+<td>No privileged access during an incident</td>
+<td>HA; break-glass path independent of PAM; tested</td>
+</tr>
+<tr>
+<td>Approval delay</td>
+<td>Approvers unavailable</td>
+<td>Slow incident response; pressure for standing access</td>
+<td>On-call approver rotas; policy-based auto-approval with alerts for low-risk roles</td>
+</tr>
+<tr>
+<td>Rotation failure</td>
+<td>Target unreachable at check-in</td>
+<td>Credential seen by a person stays valid</td>
+<td>Retry; mark account "rotation pending"; block new checkouts until rotated</td>
+</tr>
+<tr>
+<td>Undiscovered accounts</td>
+<td>Local accounts, embedded credentials</td>
+<td>Privilege outside PAM</td>
+<td>Continuous discovery; compare privileged use with grants</td>
+</tr>
+<tr>
+<td>Recording gaps</td>
+<td>Protocols not proxied; direct access left open</td>
+<td>Unattributable actions</td>
+<td>Gateway-only network access to targets; alerts on direct connections</td>
+</tr>
+<tr>
+<td>Break-glass rot</td>
+<td>Untested credentials, expired keys</td>
+<td>Emergency access fails in the emergency</td>
+<td>Scheduled tests; key inventory</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 43.3 — Operational failure modes of PAM.</em></p>
+<h3 id="4362-common-mistakes">43.6.2 Common mistakes</h3>
+<ul>
+<li>Vaulting passwords but leaving administrators with standing group membership.</li>
+<li>Privileged sessions from daily-use laptops.</li>
+<li>Break-glass accounts that depend on the IdP or PAM they are meant to recover.</li>
+<li>Approval workflows that let administrators approve each other's requests in pairs without oversight.</li>
+<li>Recording everything and reviewing nothing.</li>
+<li>Leaving PAM's own administrators outside PAM.</li>
+</ul>
+<h2 id="437-trade-offs">43.7 Trade-offs</h2>
+<h3 id="4371-decisions">43.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privilege model</td>
+<td>Standing · eligible with self-activation · eligible with approval</td>
+<td>Approval for control-plane roles; self-activation with MFA and alert for low-risk operational roles</td>
+<td>Approver availability</td>
+</tr>
+<tr>
+<td>Credential handling</td>
+<td>Show password · inject · certificate/ephemeral credentials</td>
+<td>Inject where protocols allow; ephemeral certificates (SSH, Chapter 38) where supported</td>
+<td>Gateway protocol support</td>
+</tr>
+<tr>
+<td>Cloud elevation</td>
+<td>PAM proxy · native JIT (PIM, permission sets toggled by PAM)</td>
+<td>Native mechanisms with PAM orchestration and logs</td>
+<td>Several control points</td>
+</tr>
+<tr>
+<td>Recording scope</td>
+<td>All privileged sessions · risk-based</td>
+<td>All control-plane and production data sessions</td>
+<td>Storage; privacy</td>
+</tr>
+<tr>
+<td>Command control</td>
+<td>None · allow-lists (JEA)</td>
+<td>Allow-lists for routine roles; full shells only with dual approval</td>
+<td>Role design effort</td>
+</tr>
+<tr>
+<td>Break-glass custody</td>
+<td>Single holder · split custody</td>
+<td>Split custody with alerting</td>
+<td>Slower access</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 43.4 — Privileged access decisions.</em></p>
+<h3 id="4372-comparison-with-alternatives">43.7.2 Comparison with alternatives</h3>
+<p>Native just-in-time features in IdPs and clouds (for example PIM for Entra and Azure roles) cover their own control planes well; PAM suites add vaulting and session control for heterogeneous on-premises systems, databases and network devices. Ephemeral credentials — short-lived SSH certificates, database credentials issued per session by a secrets engine (Chapter 35) — remove the need to rotate shared passwords at all and are preferable where targets support them. Workload identity (Chapters 29–33) removes privileged service-account passwords from PAM's scope altogether.</p>
+<h3 id="4373-when-not-to-use-it">43.7.3 When not to use it</h3>
+<ul>
+<li><strong>Vaulting service-account passwords that could be workload identities.</strong> A vaulted password fetched by a workload is still a long-lived secret; use platform-attested workload identity and short-lived credentials (Chapters 29, 33, 35) and keep PAM for human privilege.</li>
+<li><strong>Recording sessions that are not privileged.</strong> Recording ordinary users' work raises privacy and labour-law issues and costs storage without security value; limit recording to privileged sessions and say so in policy.</li>
+<li><strong>Approval for every on-call activation.</strong> Where an approval delay endangers availability, use pre-approved eligibility with self-activation, AAL3, a short maximum duration and an immediate alert — and review afterwards — rather than training people to use break-glass.</li>
+<li><strong>A PAM proxy in front of cloud control planes with good native controls.</strong> Proxying cloud APIs breaks tooling and duplicates native audit; use native JIT (role activation, permission sets) orchestrated and logged by PAM.</li>
+<li><strong>Local administrator rights on developer laptops.</strong> PAM sessions are the wrong tool for "install this tool"; use endpoint privilege management or managed software catalogues and keep developers as standard users.</li>
+<li><strong>PAM as the only protection of the identity plane.</strong> PAM is itself tier 0; its compromise is total. Protect it with separate administrators, PAWs, hardware keys and monitoring, and keep break-glass independent of it.</li>
+</ul>
+<h2 id="438-production-reality">43.8 Production reality</h2>
+<h3 id="4381-architecture-at-enterprise-one">43.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-13</strong> in two regions; vault keys in KMS/HSM (C-26); gateways for SSH, RDP, PostgreSQL and the Kubernetes API; recordings to append-only storage, signed with a KMS key.</li>
+<li><strong>Eligibility</strong> for all human privileged roles (directory, IdP, AWS, clusters, databases, PAM, IGA, KMS); zero standing privilege for human control-plane administrators.</li>
+<li><strong>Activation:</strong> AAL3 from PAWs; approval for control-plane roles; self-activation with alert for operational roles; maximum durations 2–8 hours by role (illustrative).</li>
+<li><strong>AWS:</strong> permission sets assigned through groups that C-13 toggles (C-09), with session durations no longer than the activation maximum and a deny-policy action for early revocation; root users sealed (break-glass only).</li>
+<li><strong>Break-glass:</strong> two accounts per control plane, split custody, critical alerts, quarterly tests.</li>
+</ul>
+<h3 id="4382-operations-and-monitoring">43.8.2 Operations and monitoring</h3>
+<p>Metrics: standing privileged assignments (target zero); activations per role per week and their durations; activations without tickets; privileged actions without PAM sessions; rotation failures outstanding; break-glass uses and review completion; recordings reviewed against a sample plan.</p>
+<h2 id="439-security">43.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Vaulted credentials and vault keys; eligibility and approval policy; recordings and their signing key; PAWs</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers seeking privilege; malicious administrators; attackers with a foothold on an administrator's device</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Administrator sign-in; approval channel; gateway; vault API; break-glass procedure; PAM administration</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-8 administration plane; TB-9 key custody; TB-5 AWS accounts</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Stolen admin session activates a role (Spoofing); approver collusion (Elevation of privilege); keylogger on an endpoint captures vault access (Spoofing — Section 43.10.3); bypass of the gateway to targets (Elevation); recording tampering (Repudiation); PAM compromise (Elevation, total)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Eligibility not standing; AAL3 with hardware keys; PAWs; separate approvers; injection and rotation; gateway-only target access; JEA</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Privileged use without grants; break-glass alerts; approval anomalies; recordings indexed by command</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke eligibility; rotate all vaulted credentials; rebuild PAWs; review recordings (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 43.5 — PAM threat model.</em></p>
+<h2 id="4310-practice">43.10 Practice</h2>
+<h3 id="43101-practical-implementation-lab-47">43.10.1 Practical implementation: Lab 47</h3>
+<p>Lab 47 (<code>labs/lab-47-jit-pam/</code>) implements a just-in-time broker (eligibility, AAL3, justification and ticket, maximum duration, approver who is not the requester, automatic expiry, break-glass with alert and review), a vault (AES-256-GCM under an in-memory key; checkout only under an active grant; exclusive checkout; rotation on check-in) and a recorder that runs a real command in a pseudo-terminal, writes an asciicast v2 recording with a hash chain and an Ed25519 signature, and enforces a command allow-list. 9 tests. The broker is a teaching implementation of what Vault/OpenBao and recorded SSH provide. Run <code>make test</code>.</p>
+<h3 id="43102-exercises">43.10.2 Exercises</h3>
+<ol>
+<li>Add dual approval for control-plane roles to Lab 47 (two distinct approvers, neither the requester).</li>
+<li>Extend the recorder to index commands and produce a review report of all commands matching a pattern.</li>
+<li>Implement "rotation pending": if rotation fails at check-in, block new checkouts until it succeeds.</li>
+<li>Write Enterprise One's break-glass test plan, including how you verify that the alert fired.</li>
+<li>List the privileged accounts in a system you know and classify them with Table 43.2.</li>
+</ol>
+<h3 id="43103-investigation">43.10.3 Investigation</h3>
+<p>LastPass's updates of December 2022 and February–March 2023 describe a second incident built on the first: using information from an August 2022 compromise, the threat actor targeted a senior DevOps engineer, one of four with access to a corporate vault holding decryption keys. The attacker exploited a remote-code-execution vulnerability in a third-party media software package on the engineer's home computer, installed a keylogger, and captured the engineer's master password as it was typed after MFA, gaining access to the corporate vault and its highly restricted shared folders; with the keys and AWS access keys found there, the attacker reached cloud storage containing production backups, including encrypted customer vault data, until 26 October 2022. LastPass's own update of 1 March 2023 confirms that restricted secrets for cloud-based backup storage were stolen and lists the data taken. Analyse: which PAM principle each step violated (privileged access from a non-PAW device; a typed secret as the only barrier after MFA; standing access to decryption keys held by four people; long-lived cloud access keys inside a vault); how device-bound access to the vault (Chapter 40), hardware-key reauthentication for each checkout, just-in-time access to the key folders, and short-lived cloud credentials (Chapter 33) would have changed the attacker's path; and why "the engineer completed MFA" was not a defence.</p>
+<h3 id="43104-architecture-challenge">43.10.4 Architecture challenge</h3>
+<p>Enterprise One will move from a password-vault-only PAM to zero standing privilege across Active Directory, Entra ID, AWS, Kubernetes and databases within a year. Design the programme: discovery and onboarding order; which roles get approval and which self-activation; the PAW rollout; how emergency access works for each control plane; how recordings are reviewed without watching them all; how eligibility is governed with IGA; and the metrics that show standing privilege falling to zero.</p>
+<h3 id="43105-review-questions">43.10.5 Review questions</h3>
+<ol>
+<li>What is the difference between eligible and active assignments?</li>
+<li>Why should administrators never know vaulted passwords, and what makes that possible?</li>
+<li>What does a privileged access workstation protect against?</li>
+<li>What makes a session recording usable as evidence?</li>
+<li>Name five properties of a good break-glass design.</li>
+<li>What does administrative access monitoring compare?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Privilege is an event: eligibility plus time-bound activation with AAL3, justification and an independent approver.</li>
+<li>Inject vaulted credentials and rotate on check-in, so that nothing a person saw stays valid.</li>
+<li>Exercise control-plane privilege only from privileged access workstations, with commands limited to the task.</li>
+<li>Record privileged sessions tamper-evidently; make break-glass loud, rare, reviewed and tested.</li>
+<li>Compare privileged use with grants — and protect PAM itself as tier 0.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Microsoft Learn, <em>What is Microsoft Entra Privileged Identity Management?</em> — eligible versus active assignments.</li>
+<li>Microsoft Learn, <em>Enterprise access model</em> and <em>Just Enough Administration overview</em>.</li>
+<li>NIST SP 800-53 Rev. 5, AC-6 and its enhancements (5) and (9).</li>
+<li>LastPass, "Security Incident Update and Recommended Actions", 1 March 2023.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>Microsoft, <em>What is Microsoft Entra Privileged Identity Management?</em>, Microsoft Learn, accessed 2026-11-23 [MS-PIM].</li>
+<li>Microsoft, <em>Just Enough Administration</em>, Microsoft Learn, accessed 2026-11-23 [MS-JEA].</li>
+<li>PCI Security Standards Council, <em>PCI DSS v4.0.1</em>, June 2024, Requirements 8.2.2 and 8.4.1 [PCI-DSS-4.0.1].</li>
+<li>NIST SP 800-53 Rev. 5, AC-6(5), AC-6(9) [NIST-SP-800-53r5].</li>
+<li>LastPass, <em>Security Incident Update and Recommended Actions</em>, 1 March 2023 [LASTPASS-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch42.html">← Chapter 42</a><a href="ch44.html">Chapter 44 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#431-why">43.1 Why</a><a href="#432-foundations">43.2 Foundations</a><a href="#433-mental-models">43.3 Mental models</a><a href="#434-mechanics">43.4 Mechanics</a><a href="#435-end-to-end-flows">43.5 End-to-end flows</a><a href="#436-failure-modes">43.6 Failure modes</a><a href="#437-trade-offs">43.7 Trade-offs</a><a href="#438-production-reality">43.8 Production reality</a><a href="#439-security">43.9 Security</a><a href="#4310-practice">43.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 34 — Machine-to-Machine OAuth — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html" aria-current="page"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 34 — Machine-to-Machine OAuth</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>When no user is involved — a partner's settlement system calling Enterprise One's accounts API, a nightly batch job, an internal service calling an API in another trust domain — OAuth's client credentials grant lets a confidential client obtain an access token in its own name. The grant is simple; the engineering is in what surrounds it: how the client authenticates (a shared secret, a signed JWT, a TLS certificate, or a federated workload token), how its keys and secrets are registered and rotated, which resources and scopes it may obtain tokens for, whether those tokens are bearer or sender-constrained, and how the authorization server, gateway and APIs enforce all of it.</p>
+<p>Lab 17 runs a client credentials authorization server over real HTTPS with three authentication methods, secret rotation with overlap, resource indicators and certificate-bound tokens; Lab 18 extends Lab 05's Private Key JWT with JWKS rotation and bounded refresh.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the client credentials grant and its limits (no user, no refresh token).</li>
+<li>Compare client authentication methods — <code>client_secret_basic</code>, <code>private_key_jwt</code>, <code>tls_client_auth</code>, <code>self_signed_tls_client_auth</code>, and federated workload assertions.</li>
+<li>Register M2M clients with keys, allowed resources and scopes; rotate secrets and keys without outages.</li>
+<li>Issue and enforce sender-constrained (certificate-bound) access tokens.</li>
+<li>Decide when token exchange is required instead of client credentials.</li>
+<li>Apply M2M security patterns from FAPI 2.0 and the OWASP NHI Top 10.</li>
+</ol>
+<h2 id="341-why">34.1 Why</h2>
+<h3 id="3411-historical-background">34.1.1 Historical background</h3>
+<p>Before OAuth, APIs authenticated machines with API keys or HTTP Basic credentials sent on every request. OAuth 2.0 (RFC 6749, 2012) added the client credentials grant (§4.4): the client authenticates to the authorization server and receives a short-lived access token, so the long-term credential is shown only to the AS. Client authentication started with shared secrets (<code>client_secret_basic</code>, <code>client_secret_post</code>). RFC 7523 (2015) defined JWT client assertions (Private Key JWT), updated in 2026 by RFC 10070, which makes the AS's issuer identifier the assertion's sole audience after research showed audience ambiguity attacks. RFC 8705 (2020) defined mutual-TLS client authentication and certificate-bound access tokens; RFC 8707 (2020) defined resource indicators; RFC 9068 (2021) a JWT profile for access tokens; RFC 9449 (2023) DPoP. FAPI 2.0 (OpenID Final, 2025) requires confidential clients to authenticate with <code>private_key_jwt</code> or mTLS and requires sender-constrained tokens (Chapter 20). Meanwhile, the most damaging M2M incidents involved OAuth tokens held by integrations: in August 2025, tokens of the Salesloft Drift integration were stolen and used to export data from many Salesforce instances (Section 34.10.3).</p>
+<h3 id="3412-problems-being-solved">34.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Authenticate machines</strong> without sending long-term secrets to every API.</li>
+<li><strong>Least privilege</strong> per client: which APIs (resources) and which operations (scopes).</li>
+<li><strong>Credential strength:</strong> move from shared secrets to keys that never leave the client.</li>
+<li><strong>Replay resistance:</strong> tokens that are useless if stolen.</li>
+<li><strong>Rotation</strong> of secrets and keys without coordinated downtime.</li>
+<li><strong>Governance</strong> of hundreds of partner and internal clients (TB-7, LF-07, LF-08).</li>
+</ul>
+<h2 id="342-foundations">34.2 Foundations</h2>
+<h3 id="3421-where-this-sits">34.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch34-where" aria-labelledby="fig-ch34-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 34.0</div><div class="ifig-title" id="fig-ch34-where-t">Where machine-to-machine OAuth sits in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where machine-to-machine OAuth sits in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: payments-api (workload); SPIRE server (C-22); HSM / KMS (C-26); Private PKI (C-25); Partner system (TB-7); M2M auth server (C-07)."><defs><marker id="ch34-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch34-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch34-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch34-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch34-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch34-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch34-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch34-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch34-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch34-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch34-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch34-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch34-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch34-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch34-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch34-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch34-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch34-where-a)"/></g><g class="gf-e solid hl" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch34-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch34-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext hl" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Internal workloads calling APIs in another domain authenticate to C-07 with their SVIDs; inside the trust domain they need no OAuth at all.</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr><tr><td>Partner system</td><td>PART</td><td>A partner&#x27;s backend calling Enterprise One APIs (AF-13). In this chapter: A partner settlement system: one OAuth client per partner and contract, inventoried as an NHI (LF-08, Section 34.5.3).</td><td>→ C-07 (client credentials)</td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Client credentials with Private Key JWT or mTLS; sender-constrained tokens. In this chapter: Dedicated M2M realm: client credentials with tls_client_auth, private_key_jwt or workload assertions; resource allowlists; 5-minute bound tokens (AF-13).</td><td>← PART</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch34-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Internal workloads calling APIs in another domain authenticate to C-07 with their SVIDs; inside the trust domain they need no OAuth at all."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13). In this chapter: A partner settlement system: one OAuth client per partner and contract, inventoried as an NHI (LF-08, Section 34.5.3)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens. In this chapter: Dedicated M2M realm: client credentials with tls_client_auth, private_key_jwt or workload assertions; resource allowlists; 5-minute bound tokens (AF-13)."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch34-where-a", "markerHl": "ch34-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 34.0 — Where machine-to-machine OAuth sits in the machine identity architecture (CD-6).</em></p>
+<p>Figure 34.0 highlights the M2M authorization server C-07 and the machines that use it. Partner systems across the partner boundary TB-7 authenticate to C-07 with a certificate (<code>tls_client_auth</code>) or a signed JWT (<code>private_key_jwt</code>) and receive short-lived, audience-restricted, sender-constrained access tokens (AF-13; partner onboarding LF-08 and client registration LF-07); internal workloads that must call an API in another administrative domain authenticate with the SVIDs that SPIRE C-22 issues, so that no client secret is registered (Chapter 32). C-07's signing keys stay in its Keycloak key provider, the recorded exception to signing in custody, with compensating controls (Table 4A.6); the certificates it accepts chain to registered partner CAs or to the private PKI C-25 (Chapter 31). The token then crosses to the authorization diagram CD-5: the API gateway C-18 validates signature, issuer, audience, scope and the certificate binding (AZ-01; Chapter 45), and the service asks the policy decision service C-15 whether this client may touch this object (AZ-02; Chapter 27). Each registration is a non-human identity in the inventory of the IGA platform C-11 with an owner and an expiry (Chapter 29), and issuance and gateway decisions go to C-38 and C-29. Two neighbours are deliberately <em>not</em> OAuth: service-to-service calls inside the trust domain use SVID mTLS and transaction tokens (AF-12; Chapter 30), and workloads reach AWS through cloud federation (AF-10, AF-14; Chapter 33). When a machine acts for a person, the token comes from token exchange at C-17 rather than from client credentials (Chapter 15).</p>
+<h3 id="3422-before-you-read">34.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 13</strong> — OAuth roles, grants, tokens, scopes.</li>
+<li><strong>Chapter 14</strong> — client authentication methods and sender-constrained tokens (DPoP, mTLS); Lab 05.</li>
+<li><strong>Chapter 15</strong> — token exchange, actors, audience restriction.</li>
+<li><strong>Chapter 31</strong> — X.509 and mutual TLS; Labs 19 and 20.</li>
+</ul>
+<h3 id="3423-key-terms">34.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client credentials grant</td>
+<td><code>grant_type=client_credentials</code>: a confidential client obtains a token for itself (RFC 6749 §4.4).</td>
+</tr>
+<tr>
+<td>Confidential client</td>
+<td>A client able to hold credentials securely (servers, workloads), as opposed to a public client.</td>
+</tr>
+<tr>
+<td>Client authentication method</td>
+<td>How the client proves its identity to the token endpoint (<code>token_endpoint_auth_method</code>).</td>
+</tr>
+<tr>
+<td>Private Key JWT</td>
+<td><code>private_key_jwt</code>: the client signs a JWT assertion with its private key; the AS verifies with the registered key (RFC 7523, RFC 10070).</td>
+</tr>
+<tr>
+<td><code>tls_client_auth</code> / <code>self_signed_tls_client_auth</code></td>
+<td>mTLS client authentication with a CA-issued certificate matched by subject or SAN, or with a registered self-signed certificate (RFC 8705 §2).</td>
+</tr>
+<tr>
+<td>Certificate-bound access token</td>
+<td>Token carrying <code>cnf.x5t#S256</code> of the client certificate; usable only over mTLS with that certificate (RFC 8705 §3).</td>
+</tr>
+<tr>
+<td>Resource indicator</td>
+<td><code>resource</code> parameter naming the target API; the AS sets the token audience (RFC 8707).</td>
+</tr>
+<tr>
+<td>Workload OAuth</td>
+<td>A workload authenticating to the AS with a platform-issued token (JWT-SVID, Kubernetes token) as its client assertion.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.1 — Machine-to-machine OAuth terms.</em></p>
+<h2 id="343-mental-models">34.3 Mental models</h2>
+<h3 id="3431-the-client-is-the-principal">34.3.1 The client is the principal</h3>
+<p>In the client credentials grant, the access token's subject is the client itself. Every authorization decision is about the client's identity, and every audit record names the client — not a user it may serve. When a machine acts <em>for</em> a user or another principal, client credentials is the wrong grant; token exchange (Chapter 15) carries the subject and names the client as actor.</p>
+<p><strong>Rule:</strong> use client credentials only when the client acts on its own authority; when it acts for someone else, exchange a token that names that someone.</p>
+<h3 id="3432-keys-over-secrets-bound-tokens-over-bearer-tokens">34.3.2 Keys over secrets, bound tokens over bearer tokens</h3>
+<p>A client secret is a password: the AS must store a verifier for it, the client must store it, and anyone who copies it is the client. A private key (Private Key JWT, mTLS) stays with the client; the AS stores only the public key. Binding the issued token to the same key (<code>cnf</code>) means a stolen token is useless elsewhere.</p>
+<p><strong>Rule:</strong> for partner and high-value clients, authenticate with keys and issue sender-constrained tokens (AP-05).</p>
+<h3 id="3433-rotation-is-a-two-credential-state">34.3.3 Rotation is a two-credential state</h3>
+<p>Every credential rotation passes through a period where the old and the new are both valid: publish the new key alongside the old, switch the client, retire the old. Systems that allow only one active credential force outages, and outages end rotation programmes.</p>
+<p><strong>Rule:</strong> support at least two active credentials per client, each with an explicit expiry, and automate the overlap.</p>
+<h3 id="3434-tokens-are-for-one-audience">34.3.4 Tokens are for one audience</h3>
+<p>An M2M client may call several APIs; a token valid for all of them can be replayed from any one of them to the others. Resource indicators let the AS issue one token per API, with that API as audience.</p>
+<p><strong>Rule:</strong> require <code>resource</code> (or an equivalent audience parameter) in M2M token requests, allowlist resources per client, and make every API check <code>aud</code>.</p>
+<h2 id="344-mechanics">34.4 Mechanics</h2>
+<h3 id="3441-the-client-credentials-grant">34.4.1 The client credentials grant</h3>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/token</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">m2m.enterprise-one.test</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
+<span class="na">Authorization</span><span class="o">:</span> <span class="l">Basic YmF0Y2gtcmVwb3J0czppbGx1c3RyYXRpdmUtc2VjcmV0LXYy</span>
+
+<span class="nt">grant_type</span><span class="o">=</span><span class="s">client_credentials</span><span class="p">&amp;</span><span class="nt">scope</span><span class="o">=</span><span class="s">accounts%3Aread</span><span class="p">&amp;</span><span class="nt">resource</span><span class="o">=</span><span class="s">https%3A%2F%2Fapi.enterprise-one.test%2Faccounts</span>
+</code></pre></div>
+<p><em>Illustrative values — not a real credential (the Basic header encodes an illustrative client ID and secret).</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grant_type</code></td>
+<td><code>client_credentials</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>Requested scopes, at most those registered for the client</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>Target API (RFC 8707); becomes the token's <code>aud</code></td>
+</tr>
+<tr>
+<td><code>Authorization: Basic</code></td>
+<td><code>client_secret_basic</code> client authentication; alternatives below</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.2 — The client credentials grant.</em></p>
+<p>The response carries <code>access_token</code>, <code>token_type</code>, <code>expires_in</code> and <code>scope</code>; RFC 6749 §4.4.3 says "A refresh token SHOULD NOT be included" — the client can simply authenticate again. Errors follow RFC 6749 §5.2 (<code>invalid_client</code> with HTTP 401 when authentication fails, <code>invalid_scope</code>, <code>unauthorized_client</code>, <code>unsupported_grant_type</code>) and RFC 8707 (<code>invalid_target</code>: "The requested resource is invalid, missing, unknown, or malformed"). Listing 34.1 is Lab 17's grant handler.</p>
+<p><em>Listing 34.1 — Client credentials with resource allowlist, scopes and certificate binding (excerpt of <code>labs/lab-17-client-credentials/src/m2m_as.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">client_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">auth</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">authenticate_client</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant_type"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"client_credentials"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"unsupported_grant_type"</span><span class="p">,</span> <span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"grant_type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">client</span><span class="o">.</span><span class="n">public</span><span class="p">:</span>                                  <span class="c1"># no credential, no client credentials grant</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"unauthorized_client"</span><span class="p">,</span> <span class="s2">"public clients cannot use client_credentials"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"client_credentials"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">grant_types</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"unauthorized_client"</span><span class="p">,</span> <span class="s2">"client_credentials not allowed for this client"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">resource</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"resource"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">resource</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span> <span class="nb">set</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_target"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"resource </span><span class="si">{</span><span class="n">resource</span><span class="si">}</span><span class="s2"> not allowed for this client"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">scope</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="ow">or</span> <span class="n">client</span><span class="o">.</span><span class="n">scopes</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">scope</span> <span class="o">&lt;=</span> <span class="n">client</span><span class="o">.</span><span class="n">scopes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">OAuthError</span><span class="p">(</span><span class="s2">"invalid_scope"</span><span class="p">,</span> <span class="s2">"scope not allowed"</span><span class="p">,</span> <span class="n">redirect</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">claims</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"iss"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">:</span> <span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span> <span class="s2">"client_id"</span><span class="p">:</span> <span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span> <span class="s2">"aud"</span><span class="p">:</span> <span class="n">resource</span><span class="p">,</span>
+              <span class="s2">"scope"</span><span class="p">:</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scope</span><span class="p">)),</span> <span class="s2">"iat"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">),</span> <span class="s2">"exp"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">AT_TTL</span><span class="p">,</span> <span class="s2">"jti"</span><span class="p">:</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">8</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">auth</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"client_cert"</span><span class="p">):</span>                       <span class="c1"># certificate-bound whenever the client used mTLS</span>
+        <span class="n">claims</span><span class="p">[</span><span class="s2">"cnf"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x5t#S256"</span><span class="p">:</span> <span class="n">x5t_s256</span><span class="p">(</span><span class="n">x509</span><span class="o">.</span><span class="n">load_der_x509_certificate</span><span class="p">(</span><span class="n">auth</span><span class="p">[</span><span class="s2">"client_cert"</span><span class="p">]))}</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">jwt</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"ES256"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"kid"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">kid</span><span class="p">,</span> <span class="s2">"typ"</span><span class="p">:</span> <span class="s2">"at+jwt"</span><span class="p">})</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"access_token"</span><span class="p">:</span> <span class="n">token</span><span class="p">,</span> <span class="s2">"token_type"</span><span class="p">:</span> <span class="s2">"Bearer"</span><span class="p">,</span> <span class="s2">"expires_in"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">AT_TTL</span><span class="p">,</span> <span class="s2">"scope"</span><span class="p">:</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">]}</span>
+</code></pre></div>
+<p>Lab 17 issues JWT access tokens (RFC 9068), the form most client credentials deployments use. Enterprise One's partner APIs use opaque tokens instead (Table 45.5), so the walkthrough in Section 34.5.3 shows introspection at the gateway; the grant checks above are the same for both formats.</p>
+<h3 id="3442-client-authentication-methods">34.4.2 Client authentication methods</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Client holds</th>
+<th>AS stores</th>
+<th>Replay of the credential</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_secret_basic</code> / <code>_post</code></td>
+<td>Shared secret</td>
+<td>Secret verifier (hash)</td>
+<td>Unlimited until rotated</td>
+<td>Still the most common; acceptable only for low-risk internal clients</td>
+</tr>
+<tr>
+<td><code>client_secret_jwt</code></td>
+<td>Shared secret (HMAC key)</td>
+<td>The secret itself</td>
+<td>Per assertion (jti)</td>
+<td>AS must hold the secret in recoverable form; avoid</td>
+</tr>
+<tr>
+<td><code>private_key_jwt</code></td>
+<td>Private key</td>
+<td>Public key or <code>jwks_uri</code></td>
+<td>Per assertion; short lifetime; jti</td>
+<td>RFC 7523 + RFC 10070: <code>iss</code> = <code>sub</code> = client ID, <code>aud</code> = issuer identifier only; Enterprise One requires <code>typ</code> <code>client-authentication+jwt</code></td>
+</tr>
+<tr>
+<td><code>tls_client_auth</code></td>
+<td>Private key + CA-issued certificate</td>
+<td>Expected subject DN or SAN (<code>tls_client_auth_subject_dn</code>, <code>_san_dns</code>, <code>_san_uri</code>, <code>_san_ip</code>, <code>_san_email</code>)</td>
+<td>None (TLS handshake)</td>
+<td>Also enables certificate-bound tokens</td>
+</tr>
+<tr>
+<td><code>self_signed_tls_client_auth</code></td>
+<td>Private key + self-signed certificate</td>
+<td>The certificate (in JWKS <code>x5c</code>)</td>
+<td>None</td>
+<td>No CA needed; key rotation by JWKS</td>
+</tr>
+<tr>
+<td>Workload assertion</td>
+<td>Platform-issued token (JWT-SVID, Kubernetes token)</td>
+<td>Trust in the platform issuer</td>
+<td>Per token lifetime</td>
+<td>No stored secret (Chapter 33's federation pattern)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.3 — Client authentication methods for M2M OAuth.</em></p>
+<p>Lab 05 (Chapter 14) implements Private Key JWT verification; Lab 18 adds what production needs: keys fetched from the client's <code>jwks_uri</code> and cached, refresh on an unknown <code>kid</code> at most once per minute (so that forged <code>kid</code> values cannot make the AS hammer a partner's endpoint), rollover with overlap, a lifetime limit of 300 seconds computed from <code>iat</code>, and a replay cache whose entries expire. Lab 17 serves <code>tls_client_auth</code> over a real TLS 1.3 connection: the TLS layer validates the certificate chain against Enterprise One's issuing CA; the AS then checks that the certificate's SAN URI equals the one registered for the client — at Enterprise One, the client's SPIFFE ID, so that internal workloads authenticate with their SVIDs.</p>
+<h3 id="3443-workload-oauth">34.4.3 Workload OAuth</h3>
+<p>For internal workloads, Enterprise One's preferred method avoids registered secrets and keys entirely: the workload authenticates to the M2M AS with a JWT-SVID whose audience is the AS's issuer identifier, as a client assertion, or with mTLS using its X.509-SVID. The AS trusts the SPIFFE trust domain's bundle and maps SPIFFE IDs to client registrations. This is the same model as cloud workload federation (Chapter 33) and Microsoft Entra's federated credentials, applied to the enterprise's own AS.</p>
+<h3 id="3444-certificate-bound-tokens">34.4.4 Certificate-bound tokens</h3>
+<p>When the client authenticated with mTLS, the AS includes <code>cnf</code> with <code>x5t#S256</code> — the base64url SHA-256 thumbprint of the client's DER certificate — and the resource server compares it with the certificate presented on its own mTLS connection (RFC 8705 §3). Lab 17's API rejects a stolen bound token presented with another valid certificate or with none, and a "strict" API rejects unbound tokens entirely. DPoP (RFC 9449, Chapter 14) gives the same property without TLS client certificates and is preferable where mTLS terminates before the API.</p>
+<h3 id="3445-client-registration-and-lifecycle">34.4.5 Client registration and lifecycle</h3>
+<p>Each M2M client at Enterprise One is registered (LF-07, LF-08) with: client ID; owning team and, for partners, contract reference; <code>token_endpoint_auth_method</code>; keys (<code>jwks_uri</code> or <code>jwks</code>) or the expected certificate SAN; allowed <code>resource</code> values; allowed scopes; token lifetime; whether tokens must be bound; and an expiry date for the registration itself. Dynamic Client Registration (RFC 7591) and its management protocol (RFC 7592) can automate this for partners with signed software statements; Enterprise One uses it only through the partner onboarding portal, never open registration. Registrations feed the NHI inventory (Chapter 29).</p>
+<h3 id="3446-credential-rotation">34.4.6 Credential rotation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Rotation mechanism</th>
+<th>Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client secret</td>
+<td>AS supports two secret versions with <code>not_after</code>; client switches; old expires</td>
+<td>Lab 17: old version valid until its <code>not_after</code></td>
+</tr>
+<tr>
+<td>Private Key JWT key</td>
+<td>Client publishes new key in <code>jwks_uri</code>, starts signing with it, removes old key</td>
+<td>Lab 18: refresh on unknown <code>kid</code>; old key valid until cache TTL after removal</td>
+</tr>
+<tr>
+<td>mTLS certificate</td>
+<td>Renew before expiry from the CA (Chapter 31); <code>tls_client_auth</code> matches names, so no re-registration</td>
+<td>Old and new certificates both valid until the old expires</td>
+</tr>
+<tr>
+<td>AS signing key</td>
+<td>Publish new key in AS JWKS before use; RSs refresh</td>
+<td>RSs must cache JWKS no longer than the overlap</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.4 — Rotation of M2M credentials.</em></p>
+<h3 id="3447-token-exchange-and-service-authorization">34.4.7 Token exchange and service authorization</h3>
+<p>If a partner system needs to act for one of its users at Enterprise One, client credentials loses the user; the right pattern is token exchange (RFC 8693) or a user-delegated grant (Chapter 15, Chapter 48). Internal services calling across trust domains on their own authority use client credentials with workload authentication; inside a trust domain they use mTLS identities and transaction tokens (Chapter 30). APIs authorize M2M tokens on <code>client_id</code> and scope at the gateway (AZ-01, C-18) and on the client's relationship to the resource in the service (for example, a partner may read only the accounts covered by its contract — AZ-02, decided by C-15).</p>
+<h2 id="345-end-to-end-flows">34.5 End-to-end flows</h2>
+<h3 id="3451-a-partner-settlement-system-calling-the-accounts-api-af-13">34.5.1 A partner settlement system calling the accounts API (AF-13)</h3>
+<p>Figure 34.1 shows the flow with <code>tls_client_auth</code> and a bound token.</p>
+<figure class="ifig gf-fig" id="fig-ch34-mmd-1" aria-labelledby="fig-ch34-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 34.1</div><div class="ifig-title" id="fig-ch34-mmd-1-t">Partner M2M access (AF-13, TB-7)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 726.5" role="img" aria-label="Sequence diagram: Partner M2M access (AF-13, TB-7). Participants: Partner client, M2M AS C-07, API gateway C-18, Accounts API."><defs><marker id="ch34-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch34-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="43.5" x2="124.5" y2="720.5"/><line class="sq-life" x1="341.5" y1="43.5" x2="341.5" y2="720.5"/><line class="sq-life" x1="558.5" y1="43.5" x2="558.5" y2="720.5"/><line class="sq-life" x1="775.5" y1="43.5" x2="775.5" y2="720.5"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="124.5" y="30.5" text-anchor="middle">Partner client</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">M2M AS C-07</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="558.5" y="30.5" text-anchor="middle">API gateway C-18</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="33.5" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">Accounts API</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="102.5"><text class="sq-l" x="233" y="79.5" text-anchor="middle">TLS 1.3 handshake with partner</text><text class="sq-l" x="233" y="93" text-anchor="middle">certificate (CA trusted for TB-7)</text><line x1="134.5" y1="102.5" x2="340" y2="102.5" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="102.5" r="9"/><text class="sq-nt" x="124.5" y="106.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="124.5" data-x2="341.5" data-y="180.5"><text class="sq-l" x="233" y="130.5" text-anchor="middle">POST /token</text><text class="sq-l" x="233" y="144" text-anchor="middle">grant_type=client_credentials,</text><text class="sq-l" x="233" y="157.5" text-anchor="middle">scope accounts:read, resource</text><text class="sq-l" x="233" y="171" text-anchor="middle">accounts API</text><line x1="134.5" y1="180.5" x2="340" y2="180.5" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="180.5" r="9"/><text class="sq-nt" x="124.5" y="184.1" text-anchor="middle">2</text></g><g class="sq-i sq-n" data-step="2" data-y="220.8"><rect x="191.5" y="196.5" width="300" height="52.5" rx="6"/><text class="sq-l" x="341.5" y="212" text-anchor="middle">Certificate SAN equals registered</text><text class="sq-l" x="341.5" y="225.5" text-anchor="middle">tls_client_auth_san_uri - resource and scope</text><text class="sq-l" x="341.5" y="239" text-anchor="middle">allowlisted</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="341.5" data-x2="124.5" data-y="325"><text class="sq-l" x="233" y="275" text-anchor="middle">opaque access_token (grant stored</text><text class="sq-l" x="233" y="288.5" text-anchor="middle">with aud accounts API, cnf</text><text class="sq-l" x="233" y="302" text-anchor="middle">x5t#S256), expires_in 300, no</text><text class="sq-l" x="233" y="315.5" text-anchor="middle">refresh token</text><line x1="331.5" y1="325" x2="126" y2="325" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="325" r="9"/><text class="sq-nt" x="341.5" y="328.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="4" data-x1="124.5" data-x2="558.5" data-y="376"><text class="sq-l" x="341.5" y="353" text-anchor="middle">GET /accounts over mTLS with the same certificate, Authorization Bearer</text><text class="sq-l" x="341.5" y="366.5" text-anchor="middle">token</text><line x1="134.5" y1="376" x2="557" y2="376" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="376" r="9"/><text class="sq-nt" x="124.5" y="379.6" text-anchor="middle">4</text></g><g class="sq-i sq-m" data-step="5" data-x1="558.5" data-x2="341.5" data-y="413.5"><text class="sq-l" x="450" y="404" text-anchor="middle">Introspect token (RFC 7662)</text><line x1="548.5" y1="413.5" x2="343" y2="413.5" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="413.5" r="9"/><text class="sq-nt" x="558.5" y="417.1" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="6" data-x1="341.5" data-x2="558.5" data-y="464.5"><text class="sq-l" x="450" y="441.5" text-anchor="middle">active, aud, exp, scope, cnf</text><text class="sq-l" x="450" y="455" text-anchor="middle">x5t#S256</text><line x1="351.5" y1="464.5" x2="557" y2="464.5" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="464.5" r="9"/><text class="sq-nt" x="341.5" y="468.1" text-anchor="middle">6</text></g><g class="sq-i sq-n" data-step="7" data-y="498"><rect x="408.5" y="480.5" width="300" height="39" rx="6"/><text class="sq-l" x="558.5" y="496" text-anchor="middle">Active, aud, exp, scope - thumbprint of presented</text><text class="sq-l" x="558.5" y="509.5" text-anchor="middle">certificate equals cnf</text></g><g class="sq-i sq-m" data-step="8" data-x1="558.5" data-x2="775.5" data-y="568.5"><text class="sq-l" x="667" y="545.5" text-anchor="middle">Forward with verified client_id</text><text class="sq-l" x="667" y="559" text-anchor="middle">(mesh mTLS inside)</text><line x1="568.5" y1="568.5" x2="774" y2="568.5" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="568.5" r="9"/><text class="sq-nt" x="558.5" y="572.1" text-anchor="middle">7</text></g><g class="sq-i sq-n" data-step="9" data-y="602"><rect x="625.5" y="584.5" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="600" text-anchor="middle">Object-level check - partner may read only</text><text class="sq-l" x="754.8" y="613.5" text-anchor="middle">its customers&#x27; accounts</text></g><g class="sq-i sq-m dotted" data-step="10" data-x1="775.5" data-x2="124.5" data-y="659"><text class="sq-l" x="450" y="649.5" text-anchor="middle">200 accounts</text><line x1="765.5" y1="659" x2="126" y2="659" marker-end="url(#ch34-mmd-1-a)"/><circle class="sq-num" cx="775.5" cy="659" r="9"/><text class="sq-nt" x="775.5" y="662.6" text-anchor="middle">8</text></g><g class="sq-i sq-n warn" data-step="11" data-y="685.8"><rect x="54.5" y="675" width="574" height="25.5" rx="6"/><text class="sq-l" x="341.5" y="690.5" text-anchor="middle">Error path - stolen token without the certificate gives 401 invalid_token</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch34-mmd-1", {"steps": [{"k": "Step 1", "d": "Partner client → M2M AS C-07: TLS 1.3 handshake with partner certificate (CA trusted for TB-7)", "w": false}, {"k": "Step 2", "d": "Partner client → M2M AS C-07: POST /token grant_type=client_credentials, scope accounts:read, resource accounts API", "w": false}, {"k": "Note", "d": "Over M2M AS C-07: Certificate SAN equals registered tls_client_auth_san_uri - resource and scope allowlisted", "w": false}, {"k": "Step 3", "d": "M2M AS C-07 → Partner client: opaque access_token (grant stored with aud accounts API, cnf x5t#S256), expires_in 300, no refresh token", "w": false}, {"k": "Step 4", "d": "Partner client → API gateway C-18: GET /accounts over mTLS with the same certificate, Authorization Bearer token", "w": false}, {"k": "Step 5", "d": "API gateway C-18 → M2M AS C-07: Introspect token (RFC 7662)", "w": false}, {"k": "Step 6", "d": "M2M AS C-07 → API gateway C-18: active, aud, exp, scope, cnf x5t#S256", "w": false}, {"k": "Note", "d": "Over API gateway C-18: Active, aud, exp, scope - thumbprint of presented certificate equals cnf", "w": false}, {"k": "Step 7", "d": "API gateway C-18 → Accounts API: Forward with verified client_id (mesh mTLS inside)", "w": false}, {"k": "Note", "d": "Over Accounts API: Object-level check - partner may read only its customers' accounts", "w": false}, {"k": "Step 8", "d": "Accounts API → Partner client: 200 accounts", "w": false}, {"k": "Note", "d": "Over Partner client and API gateway C-18: Error path - stolen token without the certificate gives 401 invalid_token", "w": true}], "intro": "8 steps between 4 participants, with 4 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 34.1 — Partner M2M access (AF-13, TB-7): mTLS client authentication at the AS, an opaque certificate-bound token, and introspection with binding enforcement at the gateway.</em></p>
+<h3 id="3452-comparing-authentication-methods">34.5.2 Comparing authentication methods</h3>
+<p>Figure 34.2 is interactive in the HTML edition: choose a client authentication method and see how it fares against six M2M threats.</p>
+<figure class="ifig" id="fig-ch34-client-auth" aria-labelledby="fig-ch34-client-auth-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 34.2</div><div class="ifig-title" id="fig-ch34-client-auth-t">Client authentication for machine-to-machine OAuth — choose a method</div></div>
+    <div class="controls"><span role="group" aria-label="Client authentication method" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six M2M threats evaluated for four client authentication designs: a client secret, Private Key JWT with bearer tokens, mutual TLS with certificate-bound tokens, and a platform workload assertion with bound tokens. Keys and binding close most threats; a breached integration can still mint tokens within its own scopes under every design, which is why scopes and audiences matter."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch34-client-auth .controls, #fig-ch34-client-auth .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch34-client-auth .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch34-client-auth .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch34-client-auth .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch34-client-auth .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch34-client-auth .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch34-client-auth .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch34-client-auth .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch34-client-auth .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Credential committed to a repository", "Access token stolen from logs", "AS credential store breached", "Rotating the credential", "Replay of the authentication credential", "Third-party integration breached"], "opts": [["Client secret (bearer token)", [["bad", "Usable by anyone until rotated."], ["bad", "Replayable for its whole lifetime, against every API that accepts its audience."], ["part", "Hashed verifiers exposed; weak secrets can be guessed offline."], ["part", "Needs two active versions and coordination with the client (Lab 17)."], ["bad", "The secret itself is the credential and can be replayed indefinitely."], ["bad", "The integration mints any token its scopes allow."]]], ["Private Key JWT (bearer token)", [["part", "Only if the private key file itself is committed; the AS holds only public keys."], ["bad", "Bearer token replayable for its lifetime."], ["good", "Only public keys are stored at the AS."], ["good", "Publish the new key in jwks_uri, switch, retire (Lab 18)."], ["good", "Assertions are single use (jti), audience-bound to the issuer, valid at most 5 minutes."], ["bad", "The integration mints any token its scopes allow."]]], ["mTLS with certificate-bound token", [["part", "Only if the private key file is committed; keys in an HSM or TPM cannot be."], ["good", "Useless without the client's private key: cnf x5t#S256 must match the presented certificate."], ["good", "Only expected names or certificates stored."], ["good", "Renew the certificate; tls_client_auth matches names, so no re-registration."], ["good", "Proof of possession inside every TLS handshake."], ["part", "Mints tokens within its scopes, but only from hosts holding its key."]]], ["Workload assertion + bound token", [["good", "Nothing long-lived exists to commit."], ["good", "Useless without the workload's key."], ["good", "The AS stores only trust in the platform issuer."], ["good", "Automatic: SVIDs rotate hourly."], ["good", "Short-lived platform tokens, audience-bound."], ["part", "A compromised workload can mint tokens for its own registration only."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch34-client-auth"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 34.2 — Client authentication methods against six machine-to-machine threats. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Client secret</th>
+<th>Private Key JWT, bearer token</th>
+<th>mTLS with bound token</th>
+<th>Workload assertion + bound token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential committed to a repository</td>
+<td>Usable until rotated</td>
+<td>Key file usable if committed</td>
+<td>Key file usable if committed</td>
+<td>No stored credential</td>
+</tr>
+<tr>
+<td>Access token stolen from logs</td>
+<td>Replayable for its lifetime</td>
+<td>Replayable for its lifetime</td>
+<td>Useless without the key</td>
+<td>Useless without the key</td>
+</tr>
+<tr>
+<td>AS credential store breached</td>
+<td>Verifiers exposed (offline guessing of weak secrets)</td>
+<td>Only public keys</td>
+<td>Only names or certificates</td>
+<td>Only issuer trust</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>Coordinated change</td>
+<td>Publish and switch keys</td>
+<td>Renew certificate</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Assertion or credential replay</td>
+<td>Secret replayable</td>
+<td>Single-use assertions, 5 min</td>
+<td>TLS handshake</td>
+<td>Short-lived platform token</td>
+</tr>
+<tr>
+<td>Third-party integration breached</td>
+<td>Every token it can mint</td>
+<td>Every token it can mint</td>
+<td>Every token it can mint, only from its hosts</td>
+<td>Every token for its workloads</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3453-a-partners-settlement-system-from-onboarding-to-offboarding-a-complete-walkthrough">34.5.3 A partner's settlement system from onboarding to offboarding: a complete walkthrough</h3>
+<p>The walkthrough follows AF-13 for partner <code>northwind-pay</code>, whose settlement system reads the balances of the Enterprise One accounts it settles for. It crosses the onboarding portal, the M2M authorization server C-07, the API gateway C-18, the accounts service with the PDP C-15, the IGA inventory C-11 and the logging pipeline C-38.</p>
+<ol>
+<li><strong>Onboarding (LF-08 → C-07, C-11).</strong> The partner contract is signed; the onboarding portal registers client <code>northwind-settlement</code> with: owner (Enterprise One's partner-integration team and the partner's named contact), contract reference, <code>token_endpoint_auth_method</code> <code>tls_client_auth</code> with <code>tls_client_auth_san_uri</code> set to the URI the partner's certificate will carry, the single allowed resource <code>https://api.enterprise-one.example/accounts</code>, scope <code>accounts:read</code>, a 5-minute token lifetime, binding required, allowed source networks and an expiry date for the registration. The partner's issuing CA is added to the partner trust store (TB-7) — never to the internal services trust store. The registration becomes an NHI record in C-11 (Chapter 29).</li>
+<li><strong>Token request (partner → C-07).</strong> The settlement system opens TLS 1.3 to the token endpoint and presents its certificate; it posts <code>grant_type=client_credentials</code>, <code>scope=accounts:read</code>, <code>resource=https://api.enterprise-one.example/accounts</code>.</li>
+<li><strong>Client authentication and policy (C-07).</strong> The TLS layer validates the chain against the partner trust store; the AS finds the client whose registered SAN URI equals the certificate's, checks that the grant is allowed for the client, that the resource is on its allowlist (<code>invalid_target</code> otherwise; RFC 8707) and that the scope is within its registration, and that the request comes from a registered network.</li>
+<li><strong>Issuance (C-07).</strong> Partner APIs use opaque tokens (Table 45.5, ADR-005): the AS issues a random reference and stores its grant — <code>sub</code> and <code>client_id</code> <code>northwind-settlement</code>, the accounts API as audience, <code>scope</code> <code>accounts:read</code>, a 5-minute expiry and <code>cnf.x5t#S256</code>, the thumbprint of the certificate just presented (RFC 8705). The partner learns nothing from the token, and C-07 can revoke it at once when the contract changes. No refresh token is issued (RFC 6749 §4.4.3: "A refresh token SHOULD NOT be included"). The issuance record names client, resource, scope and certificate thumbprint.</li>
+<li><strong>API call and admission (partner → C-18, AZ-01).</strong> The settlement system calls <code>GET /accounts/a-200/balance</code> over mTLS <em>with the same certificate</em> and the token as <code>Authorization: Bearer</code>. The gateway introspects the token at C-07 (RFC 7662; the result cached for at most 30 seconds, Table 47.3), checks <code>active</code>, audience, expiry and scope, and compares the thumbprint of the certificate on this connection with the <code>cnf</code> member of the introspection response (RFC 8705 §3.2) — then rate-limits per <code>client_id</code> and forwards the verified client identity over the mesh.</li>
+<li><strong>Object-level authorization (accounts service, C-15, AZ-02).</strong> The service asks the PDP whether client <code>northwind-settlement</code> may read account <code>a-200</code>; the PDP checks the relationship recorded for the contract — the partner settles for this account's merchant — and permits. A request for an account outside the contract is denied here even though the token is valid.</li>
+<li><strong>Records (C-38 → C-29, C-11).</strong> The AS issuance log, the gateway decision and the PDP decision share the token's reference identifier and the client ID. C-11 records last use and scopes exercised; C-29 alerts on use from unregistered networks, on bound-token failures and on volumes far above the partner's baseline.</li>
+<li><strong>Rotation.</strong> Before the certificate expires, the partner renews it from its CA with the same SAN URI; <code>tls_client_auth</code> matches names, so no re-registration is needed and old and new certificates work side by side until the old expires (Table 34.4).</li>
+<li><strong>Offboarding (LF-08).</strong> When the contract ends, the portal disables the registration, removes the partner CA from the trust store if no other client uses it, and marks the NHI record retired; C-07 revokes the client's active tokens, so they fail at the next introspection rather than living out their five minutes.</li>
+</ol>
+<p><strong>Failure branch — stolen token, then a compromised partner host.</strong> (a) A token is copied from a partner log file and replayed from elsewhere: the gateway rejects it with <code>invalid_token</code> because the presenting connection has no certificate, or a different one, whose thumbprint does not match <code>cnf</code>. A bearer token would have been usable for its lifetime. (b) The attacker instead compromises the settlement host itself and with it the private key: now every token the client can mint is available to the attacker — exactly the Salesloft Drift lesson (Section 34.10.3). What limits the damage is what the registration allows: one resource, one read scope, five-minute tokens, object-level checks for the partner's own accounts only, registered networks. Detection is behavioural — bulk reads, new networks, odd hours. Recovery: disable the client at C-07 (new tokens stop at once), let outstanding tokens expire within minutes or block the client ID at the gateway immediately, ask the partner to revoke the certificate and re-enrol, and use the shared <code>jti</code>s to scope what was read (Chapter 56).</p>
+<h2 id="346-failure-modes">34.6 Failure modes</h2>
+<h3 id="3461-operational-failure-modes">34.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JWKS endpoint unavailable</td>
+<td>Partner outage</td>
+<td>New assertions with unknown <code>kid</code> fail</td>
+<td>Cache with TTL; partners rotate with overlap</td>
+</tr>
+<tr>
+<td>Secret rotation outage</td>
+<td>One active secret only</td>
+<td>Partner integration down</td>
+<td>Two versions with <code>not_after</code> (Lab 17)</td>
+</tr>
+<tr>
+<td>Certificate expiry</td>
+<td>Partner forgot to renew</td>
+<td><code>invalid_client</code></td>
+<td>Expiry monitoring; ACME/EST automation; notifications 30 days ahead</td>
+</tr>
+<tr>
+<td>Token cache stampede</td>
+<td>All clients refresh at once</td>
+<td>AS overload</td>
+<td>Jittered refresh; tokens cached until ~80% of lifetime</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Client clock wrong</td>
+<td>Assertions "not yet valid" or expired</td>
+<td>Small leeway; NTP requirement in partner onboarding</td>
+</tr>
+<tr>
+<td>mTLS terminated at a load balancer</td>
+<td>Infrastructure change</td>
+<td>Bound tokens fail at RS</td>
+<td>End-to-end mTLS to the gateway, or DPoP</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.5 — Operational failure modes of M2M OAuth.</em></p>
+<h3 id="3462-common-mistakes">34.6.2 Common mistakes</h3>
+<ul>
+<li>Using client credentials for a service acting on a user's behalf (the user disappears from the audit trail).</li>
+<li>Issuing refresh tokens to M2M clients.</li>
+<li>Tokens without audience restriction, accepted by every API.</li>
+<li>Accepting the token endpoint URL as Private Key JWT audience (RFC 10070 requires the issuer identifier).</li>
+<li>Refetching the JWKS on every unknown <code>kid</code>.</li>
+<li>Long-lived tokens "to reduce AS load".</li>
+<li>Granting third-party integrations broad scopes because the vendor's documentation asks for them.</li>
+</ul>
+<h2 id="347-trade-offs">34.7 Trade-offs</h2>
+<h3 id="3471-decisions">34.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client authentication</td>
+<td>Secret · Private Key JWT · mTLS · workload assertion</td>
+<td>Workload assertion or mTLS (SVID) internally; Private Key JWT or mTLS for partners; secrets only for legacy low-risk clients with expiry</td>
+<td>Partner capability; PKI</td>
+</tr>
+<tr>
+<td>Sender constraint</td>
+<td>Bearer · mTLS-bound · DPoP</td>
+<td>mTLS-bound where mTLS reaches the gateway; DPoP otherwise; bearer only for internal low-risk</td>
+<td>Client support</td>
+</tr>
+<tr>
+<td>Token lifetime</td>
+<td>5 · 15 · 60 minutes</td>
+<td>5 minutes for partners and payment APIs</td>
+<td>AS load</td>
+</tr>
+<tr>
+<td>Token format</td>
+<td>JWT (RFC 9068) · opaque + introspection</td>
+<td>Opaque for partner APIs (Table 45.5: no claims leak, immediate revocation per contract); JWT for internal high-volume reads validated at the gateway</td>
+<td>Introspection load vs revocation latency</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>Manual · portal with RFC 7591 · open DCR</td>
+<td>Portal with software statements</td>
+<td>Portal build</td>
+</tr>
+<tr>
+<td>Third-party scopes</td>
+<td>Vendor-requested · least privilege negotiated</td>
+<td>Least privilege with documented exceptions</td>
+<td>Integration effort</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.6 — M2M OAuth decisions.</em></p>
+<h3 id="3472-comparison-with-alternatives">34.7.2 Comparison with alternatives</h3>
+<p>API keys are simpler than OAuth for both sides and offer no separation between the long-term credential and the request credential. Mutual TLS alone, without OAuth, authenticates clients but provides no scopes, audiences or central policy. SPIFFE identities with mesh authorization (Chapters 32, 36) replace OAuth for east-west calls inside a trust domain; OAuth remains the interoperable choice across organisations and wherever an AS-issued, scoped token is needed. GNAP (RFC 9635) offers key-bound access natively but has little deployment.</p>
+<h3 id="3473-when-not-to-use-it">34.7.3 When not to use it</h3>
+<p>OAuth is not universal for machines. Client credentials is the right tool when a machine crosses into another administrative domain, or when an API needs centrally issued scopes and audiences; in several common situations it is the wrong one.</p>
+<ul>
+<li><strong>East-west calls inside one trust domain.</strong> Every service already holds an X.509-SVID; adding a client registration and an authorization-server round trip per call adds a credential, a dependency and latency without adding identity. Use SVID mTLS with peer authorization, and transaction tokens for user context (Chapters 30 and 32).</li>
+<li><strong>Workloads calling their cloud provider.</strong> AWS, Azure and Google Cloud evaluate their own role sessions; an OAuth token from your AS means nothing to S3. Use the provider's workload federation (Chapter 33).</li>
+<li><strong>Messages that pass through intermediaries or queues.</strong> An access token authorizes a connection to an API, not a message that is stored and processed later by someone else. Sign the message (HTTP message signatures, RFC 9421, or a signed payload) and authorize the consumer with its own identity.</li>
+<li><strong>Machines acting for a person.</strong> Client credentials erases the person from the token and the audit trail. Use token exchange naming the subject and the actor, or a user-delegated grant (Chapters 15 and 28).</li>
+<li><strong>Devices joining a network.</strong> Network admission needs EAP-TLS with a device certificate (Chapter 31A); there is no authorization server in that path.</li>
+<li><strong>Client secrets for anything new.</strong> <code>client_secret_basic</code> survives for legacy, low-risk clients with an expiry date; new partners use <code>private_key_jwt</code> or mTLS, and new internal clients use workload identity. <code>client_secret_jwt</code> should not be used at all: the AS must keep the secret in recoverable form.</li>
+<li><strong>Bearer tokens for partners and payment APIs.</strong> Where a token crosses an organisation boundary, a stolen bearer token is a usable credential; require sender-constrained tokens (mTLS-bound or DPoP; AP-05).</li>
+</ul>
+<h2 id="348-production-reality">34.8 Production reality</h2>
+<h3 id="3481-architecture-at-enterprise-one">34.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>AS:</strong> a dedicated M2M realm (C-07), separate from the customer and workforce IdPs (AP-02); its signing keys stay in the Keycloak key provider under the compensating controls of Table 4A.6.</li>
+<li><strong>Partners (TB-7):</strong> <code>tls_client_auth</code> with certificates from the partner's own issuing CA, registered in a partner trust store that is separate from the internal services trust store (Chapter 31) and matched by the registered SAN, or <code>private_key_jwt</code> with <code>jwks_uri</code>; tokens bound (mTLS or DPoP); 5-minute lifetimes; resources allowlisted per contract.</li>
+<li><strong>Internal:</strong> workloads authenticate with SVIDs (mTLS) or JWT-SVID assertions; no client secrets for new internal clients.</li>
+<li><strong>Gateway (C-18):</strong> validates signature, issuer, audience, scope and binding; rate limits per <code>client_id</code>; object-level checks in services.</li>
+<li><strong>Governance:</strong> registrations in the NHI inventory with owner and expiry; quarterly scope reviews for partners.</li>
+</ul>
+<h3 id="3482-operations-monitoring-and-performance">34.8.2 Operations, monitoring and performance</h3>
+<p>Clients cache tokens until shortly before expiry, so AS load is roughly one token request per client per audience per lifetime. Monitor issuance by client and resource, <code>invalid_client</code> spikes (credential stuffing or broken rotation), assertions with unknown <code>kid</code>, bound-token failures at gateways (stolen tokens or proxy changes), and scope usage versus grants (unused scopes are candidates for removal). Alert on tokens used from networks outside a partner's registered ranges.</p>
+<h2 id="349-security">34.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Client secrets and keys; AS signing keys; registrations (scopes, resources); issued tokens</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers with stolen client credentials; compromised partner or SaaS integrations; insiders with AS admin rights</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Token endpoint; JWKS endpoints; registration portal; partner networks; logs containing tokens</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-7 (partners), TB-3 (identity to runtime), TB-9 (AS keys)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Leaked secret mints tokens (Spoofing); token replay from logs (Spoofing); audience-confused assertion (Spoofing); unknown-kid amplification (Denial of service); over-scoped third-party integration exfiltrates data (Information disclosure); rogue registration (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Keys over secrets; bound tokens; resource indicators and <code>aud</code> checks; RFC 10070 audience rules; bounded JWKS refresh; least-privilege scopes</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Anomalous client usage; failed binding checks; unknown kid rates; scope drift (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke client registration and tokens; rotate keys; contact partner; review data accessed (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 34.7 — M2M OAuth threat model.</em></p>
+<h2 id="3410-practice">34.10 Practice</h2>
+<h3 id="34101-practical-implementation-labs-17-and-18">34.10.1 Practical implementation: Labs 17 and 18</h3>
+<p>Lab 18 (<code>labs/lab-18-private-key-jwt/</code>) extends Lab 05's Private Key JWT with <code>jwks_uri</code> caching, bounded refresh, rollover, lifetime limits and an expiring replay cache (7 tests). Lab 17 (<code>labs/lab-17-client-credentials/</code>) builds the M2M AS on Lab 18 and serves it over real HTTPS with optional client certificates: secret basic with two versions, Private Key JWT, <code>tls_client_auth</code>, resource allowlists, scopes, certificate-bound tokens, and two resource servers (binding checked; binding required) — 11 tests. The authorization server is a Python teaching implementation rather than a Keycloak realm. Run <code>make test</code> in each.</p>
+<h3 id="34102-exercises">34.10.2 Exercises</h3>
+<ol>
+<li>Add <code>self_signed_tls_client_auth</code> to Lab 17: register a client's self-signed certificate in its JWKS <code>x5c</code> and accept only that certificate.</li>
+<li>Accept a JWT-SVID from Lab 21 as a client assertion for internal workloads, with the AS issuer as audience.</li>
+<li>Add DPoP binding to Lab 17 for clients whose mTLS terminates before the API, reusing Lab 05's DPoP code.</li>
+<li>Implement RFC 7662 introspection for Lab 17's tokens and measure the latency cost against local JWT validation.</li>
+<li>Write the partner onboarding checklist: certificate or JWKS, resources, scopes, lifetimes, contacts, expiry, monitoring.</li>
+</ol>
+<h3 id="34103-investigation">34.10.3 Investigation</h3>
+<p>Google Threat Intelligence Group reported that from as early as 8 August 2025 through at least 18 August 2025 the actor UNC6395 used compromised OAuth access and refresh tokens of the Salesloft Drift third-party application to access customer Salesforce instances and systematically export large volumes of data (accounts, opportunities, users, cases); the actor then searched the data for further credentials such as AWS access keys, passwords and Snowflake-related tokens, and deleted query jobs to reduce evidence. Salesloft and Salesforce revoked all active Drift access and refresh tokens on 20 August 2025; GTIG later reported that Drift Email integration tokens were also compromised and advised treating all Drift-connected tokens as compromised, revoking and rotating credentials, reviewing logs and restricting connected-app scopes and IP ranges. Analyse: which NHI on Enterprise One's side (Chapter 29) a SaaS integration's OAuth grant represents; why refresh tokens held by a third party extended the exposure; which controls in this chapter — narrow scopes, audience restriction, sender-constrained tokens, IP restrictions, short lifetimes, an inventory of third-party grants — would have limited the export; why attackers mine exfiltrated data for more NHI secrets; and what Enterprise One's detection rules for its own SaaS tenants should look for (unusual user agents, bulk queries, access from Tor exit nodes).</p>
+<h3 id="34104-architecture-challenge">34.10.4 Architecture challenge</h3>
+<p>Enterprise One will offer an open-banking-style API to 300 fintech partners, each with its own security maturity. Design the M2M layer: onboarding with software statements, client authentication options and their minimum requirements, sender-constraining, token lifetimes and audiences, per-partner rate limits and anomaly detection, how a partner's customer consent (Chapter 28) combines with the partner's M2M identity, and the incident playbook when one partner's credentials are stolen.</p>
+<h3 id="34105-review-questions">34.10.5 Review questions</h3>
+<ol>
+<li>Why should a client credentials response not include a refresh token?</li>
+<li>Compare <code>client_secret_basic</code>, <code>private_key_jwt</code> and <code>tls_client_auth</code> in what the AS stores and what a thief gains.</li>
+<li>What does RFC 10070 change about Private Key JWT audiences?</li>
+<li>How does a resource server verify a certificate-bound access token?</li>
+<li>Why must a JWKS cache bound its refreshes on unknown <code>kid</code>?</li>
+<li>When must an M2M client use token exchange instead of client credentials?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Client credentials is for machines acting on their own authority; token exchange when they act for others.</li>
+<li>Prefer keys (Private Key JWT, mTLS, workload assertions) to secrets, and bind tokens to keys.</li>
+<li>Restrict every token to one resource and the minimum scopes; enforce <code>aud</code> everywhere.</li>
+<li>Rotation needs overlapping credentials and automation.</li>
+<li>Third-party integrations' OAuth grants are NHIs: inventory them, scope them, and be ready to revoke them.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 8705 — mutual-TLS client authentication methods and certificate-bound tokens.</li>
+<li>RFC 10070 — the audience requirements for JWT client authentication and the attacks behind them.</li>
+<li>OpenID FAPI 2.0 Security Profile — client authentication and sender-constraining requirements.</li>
+<li>Google Threat Intelligence Group, <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em> (August 2025).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF RFC 6749, <em>The OAuth 2.0 Authorization Framework</em>, §4.4 and §5.2, Proposed Standard, October 2012 [RFC6749].</li>
+<li>IETF RFC 7523, <em>JWT Profile for OAuth 2.0 Client Authentication and Authorization Grants</em>, Proposed Standard, May 2015 [RFC7523].</li>
+<li>IETF RFC 10070, <em>Updates to OAuth 2.0 JWT Client Authentication and Assertion-Based Authorization Grants</em>, Proposed Standard, November 2026 [RFC10070].</li>
+<li>IETF RFC 8705, <em>OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</em>, Proposed Standard, February 2020 [RFC8705].</li>
+<li>IETF RFC 8707, <em>Resource Indicators for OAuth 2.0</em>, Proposed Standard, February 2020 [RFC8707].</li>
+<li>IETF RFC 9068, <em>JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens</em>, Proposed Standard, October 2021 [RFC9068].</li>
+<li>IETF RFC 9449, <em>OAuth 2.0 Demonstrating Proof of Possession (DPoP)</em>, Proposed Standard, September 2023 [RFC9449].</li>
+<li>IETF RFC 7591, <em>OAuth 2.0 Dynamic Client Registration Protocol</em>, Proposed Standard, July 2015 [RFC7591].</li>
+<li>IETF RFC 8693, <em>OAuth 2.0 Token Exchange</em>, Proposed Standard, January 2020 [RFC8693].</li>
+<li>Google Threat Intelligence Group, <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em>, August 2025 [INC-2025-SALESLOFT-DRIFT].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch33.html">← Chapter 33</a><a href="ch35.html">Chapter 35 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#341-why">34.1 Why</a><a href="#342-foundations">34.2 Foundations</a><a href="#343-mental-models">34.3 Mental models</a><a href="#344-mechanics">34.4 Mechanics</a><a href="#345-end-to-end-flows">34.5 End-to-end flows</a><a href="#346-failure-modes">34.6 Failure modes</a><a href="#347-trade-offs">34.7 Trade-offs</a><a href="#348-production-reality">34.8 Production reality</a><a href="#349-security">34.9 Security</a><a href="#3410-practice">34.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

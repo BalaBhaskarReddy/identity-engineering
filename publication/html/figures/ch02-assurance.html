@@ -1,0 +1,69 @@
+<figure class="ifig" id="fig-ch02-assure" aria-labelledby="fig-ch02-assure-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 2.3</div><div class="ifig-title" id="fig-ch02-assure-t">Assurance levels for Enterprise One transactions — IAL, AAL and FAL</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="controls scen" role="group" aria-label="Choose a transaction"></div>
+    <div class="gauges"></div>
+    <div class="panel" aria-live="polite"></div>
+    <div class="note">Levels are Enterprise One design targets under NIST SP 800-63-4, refined in Chapters 5, 11, 17 and 43. Reauthentication limits are the SP 800-63B-4 maxima for the AAL shown.</div>
+  </div>
+  <style>
+    #fig-ch02-assure .scen { margin-bottom: 14px; }
+    #fig-ch02-assure .gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { #fig-ch02-assure .gauges { grid-template-columns: 1fr; } }
+    #fig-ch02-assure .g { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); }
+    #fig-ch02-assure .g .t { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    #fig-ch02-assure .g .v { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
+    #fig-ch02-assure .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    #fig-ch02-assure .bars span { height: 8px; border-radius: 4px; background: var(--rule); transition: background 0.35s ease; }
+    #fig-ch02-assure .bars span.f { background: var(--accent); }
+    #fig-ch02-assure .g .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; min-height: 2.6em; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch02-assure"), B = window.Book;
+    var reauth = { 1: "overall ≤ 30 days; inactivity timeout optional", 2: "overall ≤ 24 hours; inactivity ≤ 1 hour", 3: "overall ≤ 12 hours (SHALL); inactivity ≤ 15 minutes" };
+    var S = [
+      { n: "Customer views balance", ial: 2, aal: 1, fal: 2, ials: "Proofed when the account was opened (regulated onboarding).", fals: "Bank's own OP to its own app; single audience.",
+        auth: "Synced passkey, or password + OTP. Risk engine may step up.", why: "Read-only access to the customer's own data. The impact of compromise is moderate, so AAL1 is acceptable with risk-based step-up." },
+      { n: "Customer adds a payee or pays", ial: 2, aal: 2, fal: 2, ials: "Same proofed account.", fals: "Assertion bound to one RP, injection-protected.",
+        auth: "Synced passkey, where the sync provider meets SP 800-63B-4 Appendix B (AAL2 is the maximum for syncable keys). Transaction details bound to the approval.", why: "Money movement. Regulatory strong customer authentication and binding the approval to amount and payee are covered in Chapters 7, 15 and 20." },
+      { n: "Employee opens the HR portal", ial: 2, aal: 2, fal: 2, ials: "Identity documents checked at hiring.", fals: "Workforce IdP to SaaS, pre-established trust.",
+        auth: "Device-bound passkey on a managed laptop.", why: "Personal data of colleagues; a phishing-resistant option must be offered at AAL2 and is the Enterprise One default." },
+      { n: "Operator approves 25,000 payment", ial: 2, aal: 3, fal: 2, ials: "Proofed employee in a governed role.", fals: "Internal federation; FAL3 considered in Chapter 20.",
+        auth: "Password plus hardware security key (non-exportable private key, phishing-resistant): two distinct factors.", why: "High-value, irreversible action. AAL3 prevents a synced or phished credential from approving it; separation of duties also applies." },
+      { n: "Cloud admin elevates in production", ial: 2, aal: 3, fal: 2, ials: "Proofed employee, privileged role assigned via IGA.", fals: "Workforce IdP to the cloud console (Chapters 33, 43).",
+        auth: "Hardware security key with a second factor, plus just-in-time elevation (Chapter 43).", why: "Control-plane access can change every system. Short sessions and JIT elevation keep standing privilege near zero." },
+      { n: "Partner user opens partner portal", ial: 2, aal: 2, fal: 2, ials: "Proofed by the partner under contract.", fals: "Partner IdP → broker → portal; pre-established, single audience.",
+        auth: "Partner's own MFA, with a contractual AAL2 minimum asserted in the assertion.", why: "Enterprise One cannot see the partner's authentication, so it relies on contract plus the authentication context the assertion carries (Chapter 17)." }
+    ];
+    var scen = root.querySelector(".scen"), gauges = root.querySelector(".gauges"), panel = root.querySelector(".panel");
+    var G = ["IAL — identity proofing", "AAL — authentication", "FAL — federation"].map(function (t) {
+      var d = document.createElement("div"); d.className = "g";
+      d.innerHTML = "<div class='t'>" + t + "</div><div class='v'>–</div><div class='bars'><span></span><span></span><span></span></div><div class='s'></div>";
+      gauges.appendChild(d); return d;
+    });
+    var bs = S.map(function (s, i) {
+      var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = s.n; b.setAttribute("aria-pressed", "false");
+      b.onclick = function () { show(i); }; scen.appendChild(b); return b;
+    });
+    function setG(g, prefix, lvl, sub, delay) {
+      g.querySelector(".v").textContent = prefix + lvl;
+      g.querySelector(".s").textContent = sub;
+      var spans = g.querySelectorAll(".bars span");
+      for (var k = 0; k < 3; k++) (function (k) {
+        spans[k].classList.remove("f");
+        setTimeout(function () { if (k < lvl) spans[k].classList.add("f"); }, B.reducedMotion() ? 0 : delay + k * 120);
+      })(k);
+    }
+    function show(i) {
+      var s = S[i];
+      bs.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      setG(G[0], "IAL", s.ial, s.ials, 0); setG(G[1], "AAL", s.aal, s.auth, 120); setG(G[2], "FAL", s.fal, s.fals, 240);
+      panel.innerHTML = "<span class='k'>" + s.n + "</span>" + s.why + "<br><strong>Reauthentication at AAL" + s.aal + ":</strong> " + reauth[s.aal] + ".";
+    }
+    show(3);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch51-correlation" aria-labelledby="fig-ch51-correlation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 51.1</div><div class="ifig-title" id="fig-ch51-correlation-t">Three identity designs against six privacy risks — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Identity design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six privacy risks evaluated for three designs: a global identifier with full profiles and online verification; pairwise identifiers, minimal claims, batch-issued credentials, status lists, retention limits and purpose binding; and the same with predicates and zero-knowledge credentials. The middle design removes most correlation; predicates remove attribute over-disclosure; no design removes the harm of images that were kept."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch51-correlation .controls, #fig-ch51-correlation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch51-correlation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch51-correlation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch51-correlation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch51-correlation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch51-correlation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch51-correlation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch51-correlation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch51-correlation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Two partner merchants join customer records", "Verifiers link presentations by the credential's signature", "A merchant learns a birth date for an age check", "The issuer learns where credentials are used", "Stored proofing images are breached", "Fraud signals are reused for marketing"], "opts": [["Global identifier + full profile", [["bad", "Same sub and e-mail at every merchant: a join key for free."], ["part", "Not applicable: no wallet credentials in this design."], ["bad", "The full profile includes the birth date."], ["bad", "Online verification APIs see every check."], ["bad", "Images kept indefinitely in the proofing store."], ["bad", "One data lake, no purpose limits."]]], ["Pairwise + minimal + batch", [["good", "Each merchant gets a different sub; no e-mail unless the customer chooses."], ["good", "Single-use copies from batch issuance: different signatures every time (Lab 32)."], ["part", "If no predicate exists, the attribute is still disclosed - minimised, but disclosed."], ["good", "Status lists: the issuer never sees individual checks."], ["part", "Deleted after the retention period; exposure limited to the window."], ["good", "Risk signals purpose-bound in C-05; raw signals short-lived."]]], ["+ predicates / ZKP credentials", [["good", "Same as pairwise; nothing joinable from Enterprise One's side."], ["good", "Each proof is fresh and unlinkable by construction."], ["good", "Only 'over 18: true' is proven."], ["good", "Offline verification and status lists."], ["part", "Fewer images collected when wallets or attestations replace uploads - but anything kept can still leak."], ["good", "Same purpose binding."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "prevented"}, "sum": ["prevented", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch51-correlation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

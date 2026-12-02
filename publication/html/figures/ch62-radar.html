@@ -1,0 +1,59 @@
+<figure class="ifig" id="fig-ch62-radar" aria-labelledby="fig-ch62-radar-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 62.1</div><div class="ifig-title" id="fig-ch62-radar-t">Enterprise One against the book&#x27;s identity architecture maturity model: November 2026 and target end-2028</div></div>
+    <div class="controls"><span role="group" aria-label="Series" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 470" role="img" aria-label="A radar chart of ten maturity dimensions from the book&#x27;s own model, levels 1 to 5. Enterprise One&#x27;s November 2026 self-assessment is level 3 in eight dimensions and level 2 in agent identity and architecture governance; the end-2028 target is level 4 in nine dimensions and level 3 for agent identity."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch62-radar .controls, #fig-ch62-radar .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch62-radar .panel { font-size: 13.5px; }
+    #fig-ch62-radar .panel table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+    #fig-ch62-radar .panel td, #fig-ch62-radar .panel th { border-bottom: 1px solid var(--rule); padding: 3px 6px; text-align: left; }
+    #fig-ch62-radar polygon { transition: opacity 0.3s ease; }
+  </style>
+  <script>
+  (function () {
+    var D = {"dims": ["D1 Authentication", "D2 Federation", "D3 Authorization", "D4 Lifecycle", "D5 Privileged", "D6 Machine", "D7 Agents", "D8 Detection", "D9 Operations", "D10 Governance"], "series": [["November 2026", [3, 3, 3, 3, 3, 3, 2, 3, 3, 2], "var(--warn)"], ["Target end-2028", [4, 4, 4, 4, 4, 4, 3, 4, 4, 4], "var(--accent)"]], "levels": ["Ad hoc", "Managed", "Defined", "Measured", "Optimising"]};
+    var root = document.getElementById("fig-ch62-radar"), B = window.Book, svg = root.querySelector("svg"), bar = root.querySelector(".opts"),
+        panel = root.querySelector(".panel"), btns = [], polys = [];
+    var cx = 330, cy = 235, R = 185, n = D.dims.length;
+    function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * v / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    for (var l = 1; l <= 5; l++) {
+      var ring = []; for (var i = 0; i < n; i++) ring.push(pt(i, l).join(","));
+      svg.appendChild(B.svg("polygon", { points: ring.join(" "), fill: "none", stroke: "var(--rule)" }));
+      svg.appendChild(B.svg("text", { x: cx + 4, y: cy - R * l / 5 + 12, "font-size": 10, fill: "var(--muted)" }, String(l)));
+    }
+    D.dims.forEach(function (d, i) {
+      var e = pt(i, 5), t = pt(i, 5.75);
+      svg.appendChild(B.svg("line", { x1: cx, y1: cy, x2: e[0], y2: e[1], stroke: "var(--rule)" }));
+      svg.appendChild(B.svg("text", { x: t[0], y: t[1] + 4, "text-anchor": t[0] < cx - 5 ? "end" : (t[0] > cx + 5 ? "start" : "middle"), "font-size": 12, fill: "var(--ink)" }, d));
+    });
+    D.series.forEach(function (s, k) {
+      var p = s[1].map(function (v, i) { return pt(i, v).join(","); }).join(" ");
+      var poly = B.svg("polygon", { points: p, fill: s[2], "fill-opacity": 0.18, stroke: s[2], "stroke-width": 2.2 });
+      svg.appendChild(poly); polys.push(poly);
+      svg.appendChild(B.svg("rect", { x: 690, y: 60 + 26 * k, width: 16, height: 16, rx: 3, fill: s[2], opacity: 0.8 }));
+      svg.appendChild(B.svg("text", { x: 714, y: 73 + 26 * k, "font-size": 13, fill: "var(--ink)" }, s[0]));
+    });
+    svg.appendChild(B.svg("text", { x: 690, y: 40, "font-size": 12, fill: "var(--muted)" }, "Levels: 1 " + D.levels[0] + " … 5 " + D.levels[4]));
+    function show(k) {
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === k ? "true" : "false"); });
+      polys.forEach(function (p, j) { p.style.opacity = (k === D.series.length || j === k) ? 1 : 0.08; });
+      var cols = k === D.series.length ? D.series : [D.series[k]];
+      var h = "<table><tr><th>Dimension</th>" + cols.map(function (s) { return "<th>" + s[0] + "</th>"; }).join("") + "</tr>";
+      D.dims.forEach(function (d, i) {
+        h += "<tr><td>" + d + "</td>" + cols.map(function (s) { return "<td>" + s[1][i] + " " + D.levels[s[1][i] - 1] + "</td>"; }).join("") + "</tr>";
+      });
+      panel.innerHTML = h + "</table>";
+    }
+    D.series.concat([["Compare"]]).forEach(function (s, k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = s[0];
+      b.onclick = function () { show(k); }; bar.appendChild(b); btns.push(b);
+    });
+    show(D.series.length);
+  })();
+  </script>
+</figure>

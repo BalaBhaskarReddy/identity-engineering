@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch37-ztmm" aria-labelledby="fig-ch37-ztmm-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 37.2</div><div class="ifig-title" id="fig-ch37-ztmm-t">Enterprise One against the CISA Zero Trust Maturity Model 2.0 — choose a stage</div></div>
+    <div class="controls"><span role="group" aria-label="Maturity stage" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Eight rows: the five pillars of CISA&#x27;s Zero Trust Maturity Model 2.0 (identity, devices, networks, applications and workloads, data) and its three cross-cutting capabilities (visibility and analytics, automation and orchestration, governance). For each of the four stages - Traditional, Initial, Advanced, Optimal - the card describes what that stage looks like at Enterprise One. The descriptions are the book&#x27;s illustration of the stages, not CISA&#x27;s text."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch37-ztmm .controls, #fig-ch37-ztmm .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch37-ztmm .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch37-ztmm .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch37-ztmm .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch37-ztmm .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch37-ztmm .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch37-ztmm .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch37-ztmm .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch37-ztmm .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Identity", "Devices", "Networks", "Applications and workloads", "Data", "Visibility and analytics (cross-cutting)", "Automation and orchestration (cross-cutting)", "Governance (cross-cutting)"], "opts": [["Traditional", [["bad", "Passwords plus SMS codes; separate directories per system; access granted once and reviewed annually by spreadsheet."], ["bad", "An asset list in a spreadsheet; corporate and personal laptops reach the same applications over VPN."], ["bad", "One flat internal network behind a VPN concentrator; anything on the network is trusted."], ["bad", "Applications reachable from the internal network; each does its own login, or none."], ["bad", "Data classified on paper; access by file-share group with no expiry."], ["bad", "Logs kept per system, searched after an incident."], ["bad", "Accounts created and removed by tickets."], ["bad", "Policies are documents, enforced by hand."]]], ["Initial", [["part", "Single sign-on for most applications through C-01; MFA for everyone, phishing-resistant for administrators."], ["part", "Devices enrolled in management (C-31); compliance reported but not yet used in access decisions."], ["part", "VPN still in place; first segments separate payments from the office network."], ["part", "New applications federate to the IdP; legacy ones still rely on the network."], ["part", "Classification labels on the most sensitive stores; DLP in monitoring mode."], ["part", "Identity and network logs reach the SIEM (C-29) in a common schema."], ["part", "HR-driven joiner and leaver provisioning for the main applications (Chapter 41)."], ["part", "Access policy written down per application, reviewed twice a year."]]], ["Advanced", [["part", "Passkeys for the workforce; risk-based step-up (Chapter 7); sessions revocable by event (Chapter 40A)."], ["part", "Device compliance is an input to every workforce decision; device certificates are TPM-backed (Chapter 31A)."], ["part", "Workforce web access through the identity-aware proxy C-19; VPN only for a shrinking legacy list; mesh mTLS inside clusters."], ["part", "Services authenticate each other with SPIFFE IDs and are authorized per call (AZ-06)."], ["part", "Attribute-based rules on classified data (AZ-05) enforced at the data layer."], ["part", "Detections correlate identity, device and network signals (ITDR)."], ["part", "Policies as code with tests (Chapter 25); provisioning and deprovisioning automated end to end."], ["part", "Exceptions have owners and expiry dates; certification campaigns are risk-based (Chapter 42)."]]], ["Optimal", [["good", "Continuous evaluation of user risk and authentication strength; standing privilege eliminated (Chapter 43)."], ["good", "Posture re-evaluated during sessions; a non-compliant device loses access within minutes (Chapter 40)."], ["good", "No implicit network trust anywhere; every flow, east-west and north-south, authorized by identity."], ["good", "Every application behind a PEP with central policy and decision logs; no application trusts the network."], ["good", "Access decided per request from data attributes and purpose; data flows monitored and limited."], ["good", "Signals drive automated response: SSF events revoke sessions across the estate (Chapter 40A)."], ["good", "Policy changes, revocation and recovery are automated, tested and audited."], ["good", "Policy is measured: coverage, exceptions and drift are reported to the risk committee."]]]], "tags": {"bad": "traditional", "part": "in progress", "good": "optimal"}, "sum": ["optimal", "in progress", "traditional"]};
+    var root = document.getElementById("fig-ch37-ztmm"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

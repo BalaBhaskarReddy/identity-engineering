@@ -1,0 +1,39 @@
+# Lab 42 — SPIFFE IDs from Kubernetes identity (SPIRE controller manager) and mesh policy on them (Istio).
+# Illustrative; not production-ready.
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: prod-workloads
+spec:
+  spiffeIDTemplate: "spiffe://{{ .TrustDomain }}/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
+  namespaceSelector:
+    matchLabels:
+      enterprise-one.example/tier: prod
+  ttl: 1h
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-allow-payments
+  namespace: ledger
+spec:
+  selector:
+    matchLabels: {app: ledger}
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["prod.enterprise-one.example/ns/payments/sa/payments-api"]
+    to:
+    - operation:
+        methods: ["POST"]
+        paths: ["/v1/postings"]

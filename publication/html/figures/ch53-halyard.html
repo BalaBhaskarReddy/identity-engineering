@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch53-halyard" aria-labelledby="fig-ch53-halyard-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 53.1</div><div class="ifig-title" id="fig-ch53-halyard-t">The Halyard incident through the detections: found, per-IP thresholds, no partner context</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the detections</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Detected and correlated</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Per-IP thresholds</button><button class="btn" type="button" data-mode="2" aria-pressed="false">No partner context</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Six columns: the partner identity provider with its MFA adapter, the partner&#x27;s domain controllers, the federation broker, the MCP gateway, the SIEM and the Shared Signals hub. The first flow shows eight detections in time order on 7 November 2026 (synthetic) and the response. The second shows per-IP thresholds missing the spray. The third shows the incident split into three tickets without partner-tenant context."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch53-halyard .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch53-halyard .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch53-halyard .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch53-halyard .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch53-halyard .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["pidp", "Halden AD FS + MFA", "partner IdP"], ["dc", "Halden DCs", "Kerberos"], ["brk", "Broker C-06", "partner realm"], ["gw", "MCP gateway C-34", "AZ-09"], ["siem", "SIEM / ITDR C-29", "rules + cases"], ["ssf", "Shared Signals C-30", "CAEP / RISC"]], "modes": [[{"f": "pidp", "t": "siem", "l": "01:00-01:50 1203 failures: 279 failures: 140 accounts, 184 addresses, 1-2 tries each", "k": "1 ITDR-01 spray", "d": "Grouped by the relying party, not by source address: residential proxies make per-IP thresholds useless."}, {"f": "pidp", "t": "siem", "l": "01:47 1202 success for user042 from 203.0.113.77", "k": "2 ITDR-01b spray hit"}, {"f": "pidp", "t": "siem", "l": "02:10-02:18 six push denials, then approval", "k": "3 ITDR-02 MFA fatigue"}, {"f": "pidp", "t": "siem", "l": "02:25 new authenticator for user042", "k": "4 ITDR-03 persistence", "d": "Factor registration within an hour of a risky sign-in."}, {"f": "dc", "t": "siem", "l": "02:40 RC4 (0x17) tickets for 6 SPNs from user042", "k": "5 ITDR-04 Kerberoasting"}, {"f": "brk", "t": "siem", "l": "03:04 rotated refresh token replayed from 203.0.113.9", "k": "6 ITDR-06 token replay", "d": "The broker already revoked the family (FS-09): the alert records a prevented replay and a stolen token."}, {"f": "brk", "t": "siem", "l": "03:52 login for user101, no 1202/1200 at AD FS", "k": "7 ITDR-05 forged assertion", "warn": true, "d": "Attack point: a validly signed assertion that the partner IdP never issued. Only cross-source correlation sees it."}, {"f": "gw", "t": "siem", "l": "04:10 update_payout_account denied: no human approval", "k": "8 ITDR-07 agent misuse"}, {"f": "siem", "t": "ssf", "l": "one case (tenant halden): session-revoked x2, credential-change-required x2", "k": "9 Respond", "d": "CAEP and RISC events to every receiver: the broker, the portal, the workforce IdP (Chapter 40A)."}], [{"f": "pidp", "t": "siem", "l": "per-IP rule: max 5 failures per address", "k": "1 Spray invisible", "warn": true, "d": "Attack point: thresholds keyed on source IP never fire against rotating residential proxies (Midnight Blizzard, 2024)."}, {"f": "pidp", "t": "siem", "l": "01:47 success from a new address: low-fidelity 'new ASN' alert", "k": "2 Buried in noise"}, {"f": "pidp", "t": "siem", "l": "push denials: per-user rule fires", "k": "3 Caught late"}, {"f": "siem", "t": "siem", "l": "analyst starts at the MFA alert, not at the spray", "k": "4 Scope underestimated"}], [{"f": "pidp", "t": "siem", "l": "spray alert (target only)", "k": "1 Ticket A"}, {"f": "pidp", "t": "siem", "l": "user042: fatigue, factor, roasting, replay", "k": "2 Ticket B"}, {"f": "brk", "t": "siem", "l": "user101: assertion without issuance", "k": "3 Ticket C", "warn": true, "d": "Attack point: without the partner-tenant link the forged session looks unrelated to user042, and the AD FS compromise between them is missed."}, {"f": "siem", "t": "siem", "l": "three partial stories", "k": "4 Missed issuer compromise"}]], "play": "Play the detections"};
+    var root = document.getElementById("fig-ch53-halyard"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

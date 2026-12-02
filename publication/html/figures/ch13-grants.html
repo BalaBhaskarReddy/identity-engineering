@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch13-grants" aria-labelledby="fig-ch13-grants-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 13.2</div><div class="ifig-title" id="fig-ch13-grants-t">OAuth grants step by step — choose a grant</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the grant</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Authorization code + PKCE</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Device grant</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Client credentials</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 350" role="img" aria-label="Four columns: browser, client, authorization server and resource server. The authorization code flow sends an authorization request through the browser, returns a single-use code to the registered redirect URI, and exchanges the code and PKCE verifier for tokens on a back channel. The device grant and client credentials grant are shown as alternatives."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch13-grants .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch13-grants .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch13-grants .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch13-grants .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch13-grants .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["u", "Browser / user", "front channel"], ["c", "Client", "mobile app"], ["as", "Authorization server", "C-03"], ["rs", "Resource server", "C-18 + API"]], "modes": [[{"f": "c", "t": "c", "l": "state, code_verifier, challenge", "k": "1 Prepare", "d": "The client creates a random state and a random code verifier, and computes code_challenge = BASE64URL(SHA-256(verifier)). It keeps both for this transaction."}, {"f": "c", "t": "u", "l": "302 to /authorize", "k": "2 Authorization request", "d": "The client sends the browser to the authorization endpoint with client_id, redirect_uri, scope, resource, state and the code challenge (S256). Everything here is visible to the browser.", "m": "GET /authorize?response_type=code&client_id=mobile-app&redirect_uri=https://app.enterprise-one.test/callback\n  &scope=accounts:read&state=Jb4X…&code_challenge=E9Mel…&code_challenge_method=S256"}, {"f": "u", "t": "as", "l": "GET /authorize", "k": "3 Check request", "warn": true, "d": "The AS must refuse an unknown client or a redirect_uri that is not an exact registered match — without redirecting. A loose match would let an attacker receive the code."}, {"f": "as", "t": "as", "l": "authenticate, consent", "k": "4 Authenticate", "d": "The AS authenticates the user (passkey, Part II) and asks for consent if the client is not pre-approved. OAuth does not say how; that is the AS's business."}, {"f": "as", "t": "u", "l": "302 redirect_uri?code&state&iss", "k": "5 Authorization response", "warn": true, "d": "A single-use code valid for about a minute (illustrative), the state, and iss (RFC 9207). The code can leak through logs, Referer headers or a malicious app on the device; PKCE makes it useless without the verifier.", "m": "Location: https://app.enterprise-one.test/callback?code=SplxlO…&state=Jb4X…&iss=https://login.enterprise-one.test"}, {"f": "u", "t": "c", "l": "callback", "k": "6 Client checks", "d": "The client checks that state matches the transaction it started (CSRF) and that iss is the AS it sent the user to (mix-up). Only then does it redeem the code."}, {"f": "c", "t": "as", "l": "POST /token code + verifier", "k": "7 Token request", "d": "Back channel, direct TLS. grant_type=authorization_code, code, redirect_uri, code_verifier. A confidential client also authenticates (Chapter 14).", "m": "POST /token\ngrant_type=authorization_code&code=SplxlO…&redirect_uri=…&code_verifier=dBjftJeZ…"}, {"f": "as", "t": "as", "l": "one-time, client, redirect, PKCE", "k": "8 Verify grant", "d": "Code exists, unexpired, unused (mark used first), issued to this client and redirect URI, SHA-256(verifier) equals the stored challenge. A replayed code revokes the tokens it produced."}, {"f": "as", "t": "c", "l": "access + refresh token", "k": "9 Tokens", "d": "An access token (JWT, typ at+jwt, aud = the accounts API, five minutes) and a rotating refresh token for this client only.", "m": "{\"access_token\":\"eyJ…\",\"token_type\":\"Bearer\",\"expires_in\":300,\"refresh_token\":\"8xLOx…\",\"scope\":\"accounts:read\"}"}, {"f": "c", "t": "rs", "l": "GET /accounts Bearer …", "k": "10 Use", "d": "The resource server validates the token (Chapter 12A): signature, iss, aud, typ, exp, then scope. Bearer: whoever holds it can use it — Chapter 14 binds it to a key."}], [{"f": "c", "t": "as", "l": "POST /device_authorization", "k": "1 Start", "d": "An input-constrained device (TV, CLI) asks for a device code. No browser on this device.", "m": "{\"device_code\":\"GmRhm…\",\"user_code\":\"WDJB-MJHT\",\"verification_uri\":\"https://login.enterprise-one.test/device\",\"interval\":5}"}, {"f": "c", "t": "u", "l": "show user_code + URL", "k": "2 Display", "warn": true, "d": "The device shows the short user code and the verification URL. Attack point: an attacker can start a flow and trick a victim into entering the attacker's code (device code phishing)."}, {"f": "u", "t": "as", "l": "enter code, authenticate, approve", "k": "3 Second device", "d": "On a phone or laptop, the user signs in and approves. The verification page must show which client is asking."}, {"f": "c", "t": "as", "l": "POST /token (device_code)", "k": "4 Poll", "d": "The device polls no faster than interval seconds. Too early: authorization_pending. Too fast: slow_down (add five seconds)."}, {"f": "as", "t": "c", "l": "tokens", "k": "5 Tokens", "d": "After approval, the next poll returns tokens."}], [{"f": "c", "t": "as", "l": "POST /token client_credentials", "k": "1 Authenticate", "d": "A confidential client authenticates (Private Key JWT or mTLS, Chapter 14) and asks for a token for itself. There is no user and no front channel."}, {"f": "as", "t": "c", "l": "access token (sub = client)", "k": "2 Token", "d": "Scope limited to what the client is registered for; no refresh token is needed — the client simply asks again."}, {"f": "c", "t": "rs", "l": "call API", "k": "3 Use", "d": "Machine-to-machine call (AF-13). Chapter 34 covers workload identity alternatives to static client keys."}]], "play": "Play the grant"};
+    var root = document.getElementById("fig-ch13-grants"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 342, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

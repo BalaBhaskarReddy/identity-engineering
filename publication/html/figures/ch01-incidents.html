@@ -1,0 +1,82 @@
+<figure class="ifig" id="fig-ch01-incidents" aria-labelledby="fig-ch01-incidents-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 1.1</div><div class="ifig-title" id="fig-ch01-incidents-t">Where in the identity lifecycle did each attack succeed?</div></div>
+    <div class="controls"><button class="btn primary" type="button" data-act="tour">Walk through all eight</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="controls inc-list" role="group" aria-label="Choose an incident"></div>
+    <ol class="lc-grid" aria-label="Fourteen steps of the identity lifecycle"></ol>
+    <div class="panel" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:var(--warn)"></i>step exploited</span><span><i style="background:var(--accent)"></i>authentication (the login itself)</span><span>Heat view shows how many of the eight incidents exploited each step</span></div>
+  </div>
+  <style>
+    #fig-ch01-incidents .inc-list { margin-bottom: 12px; }
+    #fig-ch01-incidents .lc-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 700px) { #fig-ch01-incidents .lc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    #fig-ch01-incidents .lc-grid li { margin: 0; position: relative; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 8px 22px; font-size: 12.5px; line-height: 1.3; background: var(--paper);
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease; }
+    #fig-ch01-incidents .lc-grid li b { display: block; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+    #fig-ch01-incidents .lc-grid li.auth { border-color: var(--accent); }
+    #fig-ch01-incidents .lc-grid li.hit { background: var(--warn-soft); border-color: var(--warn); transform: translateY(-2px); }
+    #fig-ch01-incidents .lc-grid li .cnt { position: absolute; left: 8px; right: 8px; bottom: 6px; height: 6px; border-radius: 3px; background: var(--warn); transform-origin: left; transition: transform 0.4s ease; }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch01-incidents"), B = window.Book;
+    var steps = ["Creation", "Proofing or registration", "Enrollment", "Credential issuance", "Authentication", "Authorization", "Delegation",
+                 "Access evaluation", "Monitoring", "Rotation", "Revocation", "Suspension", "Termination", "Audit"];
+    var I = [
+      { n: "SolarWinds / Golden SAML (2020)", s: [4, 7], got: "Control of on-premises federation servers.", w: "Forged SAML tokens were accepted by cloud services, and application and service-principal credentials were abused.", l: "Whoever holds the token-signing key can issue any identity. Protect issuance keys as the most valuable asset.", ch: "12, 54, 56" },
+      { n: "Uber (2022)", s: [5], got: "A contractor's password.", w: "Push MFA was approved after repeated prompts (MFA fatigue).", l: "Push approvals and one-time codes can be socially engineered; phishing-resistant authenticators and number matching reduce this.", ch: "7, 54" },
+      { n: "Storm-0558 (2023)", s: [4, 8], got: "A 2016 consumer-account signing key; how it was obtained remains undetermined (CSRB).", w: "The key was accepted for enterprise tokens because of a validation flaw, so forged tokens opened cloud mailboxes.", l: "A valid signature proves possession of a key, not legitimacy. Key scope and validation logic are part of the trust boundary.", ch: "4A, 12A, 56" },
+      { n: "Okta support system (2023)", s: [5, 8, 11], got: "Service-account credentials saved in a personal browser profile (Okta's most likely avenue).", w: "Session tokens inside uploaded diagnostic files were replayed: files of 134 customers were accessed and sessions of 5 hijacked.", l: "Sessions outlive logins. Bind sessions where possible, shorten them, and revoke them when exposure is suspected.", ch: "10, 29, 56" },
+      { n: "Scattered Spider (2023)", s: [3, 4], got: "Help-desk cooperation by phone.", w: "Passwords and MFA factors were reset on social engineering.", l: "Recovery is re-enrollment. It must meet the same assurance as the credentials it replaces.", ch: "11, 54" },
+      { n: "Midnight Blizzard vs Microsoft (detected 2024)", s: [5, 7, 13], got: "A legacy test-tenant account without MFA, via password spray.", w: "A forgotten legacy OAuth application held elevated permissions; malicious OAuth apps were created.", l: "Non-human identities need owners and termination. Delegated permissions are standing access.", ch: "15, 29, 54" },
+      { n: "Snowflake tenants, UNC5537 (2024)", s: [5, 10], got: "Passwords harvested by infostealer malware, some years old.", w: "Customer accounts had no MFA, no rotation and no network restrictions.", l: "Credentials that are never rotated and never checked for exposure eventually leak.", ch: "6, 7, 53" },
+      { n: "Salesloft Drift, UNC6395 (2025)", s: [7, 11], got: "OAuth access and refresh tokens of a third-party SaaS integration.", w: "Integration tokens were used to export data from many customers' tenants, which was then searched for further secrets such as cloud access keys.", l: "Integrations are principals with delegated authority; scope them, monitor them and be able to revoke them fast.", ch: "15, 28, 29, 48" }
+    ];
+    var list = root.querySelector(".inc-list"), grid = root.querySelector(".lc-grid"), panel = root.querySelector(".panel");
+    var heatBtn = document.createElement("button");
+    heatBtn.className = "btn"; heatBtn.type = "button"; heatBtn.textContent = "Heat view: all eight";
+    var counts = steps.map(function () { return 0; });
+    I.forEach(function (inc) { inc.s.forEach(function (s) { counts[s - 1]++; }); });
+    var chips = steps.map(function (name, k) {
+      var li = document.createElement("li"); if (k === 4) li.className = "auth";
+      li.innerHTML = "<b>" + (k + 1) + "</b>" + name + "<span class='cnt' style='transform:scaleX(0)'></span>";
+      grid.appendChild(li); return li;
+    });
+    var btns = I.map(function (inc, i) {
+      var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = inc.n;
+      b.setAttribute("aria-pressed", "false"); b.onclick = function () { stopTour(); show(i); }; list.appendChild(b); return b;
+    });
+    list.appendChild(heatBtn);
+    function clear() {
+      chips.forEach(function (c) { c.classList.remove("hit"); c.querySelector(".cnt").style.transform = "scaleX(0)"; });
+      btns.concat([heatBtn]).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    }
+    function show(i) {
+      clear(); btns[i].setAttribute("aria-pressed", "true");
+      var inc = I[i], delay = B.reducedMotion() ? 0 : 160;
+      inc.s.forEach(function (s, k) { setTimeout(function () { chips[s - 1].classList.add("hit"); }, k * delay); });
+      panel.innerHTML = "<span class='k'>" + inc.n + " · steps " + inc.s.join(", ") + "</span><strong>Obtained:</strong> " + inc.got +
+        "<br><strong>Weakness:</strong> " + inc.w + "<br><strong>Lesson:</strong> " + inc.l + " <span style='color:var(--muted)'>— Chapters " + inc.ch + "</span>";
+    }
+    function heat() {
+      clear(); heatBtn.setAttribute("aria-pressed", "true");
+      var max = Math.max.apply(null, counts);
+      chips.forEach(function (c, k) { c.querySelector(".cnt").style.transform = "scaleX(" + (counts[k] / max) + ")"; });
+      panel.innerHTML = "<span class='k'>Heat view · eight incidents</span>Authentication (step 5, marked where attackers logged in with stolen or weakly protected credentials) was exploited in four of the eight incidents, and only at Uber was it the sole weak point. " +
+        "Credential issuance and delegation were each exploited three times; access evaluation and revocation twice. Four incidents involved no login weakness at all. The login is one step in fourteen.";
+    }
+    heatBtn.onclick = function () { stopTour(); heat(); };
+    var tour = null, tourBtn = root.querySelector("[data-act=tour]");
+    function stopTour() { if (tour) { clearInterval(tour); tour = null; tourBtn.textContent = "Walk through all eight"; } }
+    tourBtn.onclick = function () {
+      if (tour) { stopTour(); return; }
+      var i = 0; show(0); tourBtn.textContent = "Pause";
+      tour = setInterval(function () { i++; if (i < I.length) show(i); else { stopTour(); heat(); } }, B.reducedMotion() ? 4000 : 3200);
+    };
+    heat();
+  })();
+  </script>
+</figure>

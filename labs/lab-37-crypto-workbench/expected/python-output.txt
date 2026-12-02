@@ -1,0 +1,68 @@
+Lab 37 Python workbench -- cryptography 50.0.1
+E01 PASS  [shows correct practice] Hash avalanche: one changed character flips about half the 256 output bits
+      bits_changed: 138
+      of: 256
+E02 PASS  [demonstrates failure] Length extension: SHA-256(secret || msg) is forgeable; the same attack fails against HMAC
+      naive_mac_accepts_forgery: True
+      hmac_accepts_forgery: False
+E03 PASS  [shows correct practice] HMAC verification using a constant-time comparison API
+      tag_bytes: 32
+      comparison: hmac.compare_digest
+E04 PASS  [demonstrates failure] Tokens from `random` are predictable after 624 outputs; use `secrets`
+      outputs_observed: 624
+      next_token_predicted: True
+      safe_alternative: secrets.token_urlsafe(32)
+E05 PASS  [shows correct practice] AES-256-GCM: tampering and a different associated-data context are both detected
+      tag_bytes: 16
+      nonce_bytes: 12
+E06 PASS  [demonstrates failure] GCM nonce reuse: two ciphertexts under one nonce reveal each other's plaintext
+      second_plaintext_recovered: True
+      note: nonce reuse also exposes GCM's authentication key (not demonstrated)
+E07 PASS  [shows correct practice] HKDF: one secret, separate keys per purpose through the info label
+      keys_differ_by_purpose: True
+      deterministic: True
+E08 PASS  [demonstrates failure] A signature proves who signed which bytes -- not freshness: a replayed assertion still verifies
+      replayed_signature_still_verifies: True
+      checks_left_to_the_relying_party: exp/iat, aud, nonce or jti, sender binding
+E09 PASS  [demonstrates failure] ECDSA nonce reuse: two signatures with the same k reveal the private key
+      private_key_recovered: True
+      forgery_accepted_by_real_verifier: True
+      defence: library-generated or deterministic nonces (RFC 6979; FIPS 186-5), or EdDSA
+E10 PASS  [demonstrates failure] Signature edge cases: r = s = 0 must be rejected; ECDSA signatures are malleable
+      zero_signature_accepted: False
+      high_s_twin_accepted: True
+      note: the zero-signature half is a regression check; the twin half demonstrates malleability
+      lesson: never use a signature value as a unique identifier or replay key
+E11 PASS  [shows correct practice] Key establishment: X25519 agreement, ML-KEM-768 encapsulation, illustrative hybrid
+      x25519_shared_bytes: 32
+      mlkem768_ciphertext_bytes: 1088
+      hybrid_keys_match: True
+E12 PASS  [shows correct practice] ML-DSA-65 signs and verifies like any signature -- with much larger keys and signatures
+      signature_bytes: 3309
+      public_key_bytes: 1952
+E13 PASS  [demonstrates failure] Algorithm from the message: a naive verifier accepts 'none' and HS256-with-public-key forgeries; a pinned one refuses
+      naive_accepts_alg_none: True
+      naive_accepts_hs256_confusion: True
+      pinned_accepts_either: False
+      pinned_verifies_es256_jws: True
+E14 PASS  [demonstrates failure] Unauthenticated encryption (AES-CTR): ciphertext edited without the key decrypts silently to attacker's text
+      tampered_plaintext: {"sub":"asha","role":"admin "}
+      integrity_check: none in CTR mode
+      fix: AEAD (E05)
+E15 PASS  [demonstrates failure] Key exchange without peer authentication: a man in the middle shares a key with each side
+      mallory_has_alice_key: True
+      mallory_has_bob_key: True
+      fix: authenticate the handshake (certificates, signatures, pinned keys)
+
+Measured sizes (bytes): algorithm | public key | signature or ciphertext/peer value
+  Ed25519              32     64   RFC 8032; FIPS 186-5
+  ECDSA P-256          65     64   FIPS 186-5 (JWS form: r and s concatenated, RFC 7518)
+  RSA-3072 (PSS)      384    384   RFC 8017 (public key shown as modulus bytes)
+  ML-DSA-44          1312   2420   FIPS 204
+  ML-DSA-65          1952   3309   FIPS 204
+  ML-DSA-87          2592   4627   FIPS 204
+  X25519               32     32   RFC 7748 (second value: the peer's public value)
+  ML-KEM-768         1184   1088   FIPS 203 (second value: ciphertext)
+  ML-KEM-1024        1568   1568   FIPS 203 (second value: ciphertext)
+
+15/15 experiments behaved as described

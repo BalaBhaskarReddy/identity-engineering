@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch22-sod" aria-labelledby="fig-ch22-sod-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 22.2</div><div class="ifig-title" id="fig-ch22-sod-t">Separation-of-duty controls against six audit questions — choose a control</div></div>
+    <div class="controls"><span role="group" aria-label="Separation-of-duty control" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Four separation-of-duty designs: none, static SoD, dynamic SoD, and dynamic SoD plus object-level checks at the policy decision point. Only the last stops an initiator approving their own payment in a later session; none stops collusion."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch22-sod .controls, #fig-ch22-sod .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch22-sod .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch22-sod .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch22-sod .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch22-sod .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch22-sod .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch22-sod .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch22-sod .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch22-sod .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Auditor is also an approver", "Initiate and approve in one session", "Initiate Monday, approve own payment Tuesday", "Hierarchy edit makes an auditor a supervisor", "Two colleagues collude", "Only one approver on duty (emergency)"], "opts": [["No SoD", [["bad", "Nothing stops one person holding both roles."], ["bad", "Same person, same session, both steps."], ["bad", "Same person, two days, both steps."], ["bad", "Edits to the hierarchy are not checked."], ["bad", "Two people can always agree to defraud."], ["part", "Anyone available can approve; no evidence that it was an emergency."]]], ["Static SoD (assignment)", [["good", "Assignment refused, including through inherited roles."], ["good", "If initiator and approver are an SSD pair, no one holds both."], ["part", "Blocked only if no one may ever hold both roles, which small teams cannot afford."], ["good", "Blocked if SSD is re-checked when the hierarchy changes (Lab 10 does)."], ["bad", "SoD separates duties between people; it cannot stop two of them colluding."], ["bad", "Strict SSD leaves no approver; teams invent shared accounts. Needs a break-glass role."]]], ["Dynamic SoD (activation)", [["bad", "DSD constrains sessions, so an auditor-approver can exist and switch hats."], ["good", "Activating approver while initiator is active is refused."], ["bad", "Two sessions, each legal: RBAC sees roles, not the payment."], ["bad", "Assignments are not re-checked; only activation is."], ["bad", "Not addressed."], ["good", "A cover analyst holds both roles and uses one at a time."]]], ["DSD + object-level check at the PDP", [["good", "Keep SSD for this pair: approvers are never auditors."], ["good", "Refused by DSD, and again by the object check."], ["good", "C-15 reads the payment record: initiator == subject, so deny (AZ-13)."], ["good", "SSD re-check on hierarchy edits, plus PDP-side role checks per request."], ["part", "Not prevented, but limited: four-eyes above a threshold, and decision logs feed collusion analytics."], ["part", "A break-glass role with time limit, alert and post-use review; the object check still applies."]]]], "tags": {"bad": "not prevented", "part": "partial", "good": "control holds"}, "sum": ["control holds", "partial", "not prevented"]};
+    var root = document.getElementById("fig-ch22-sod"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 — Authentication Fundamentals — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html" aria-current="page"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part II · Modern Authentication Engineering</div><h1>Chapter 5 — Authentication Fundamentals</h1><div class="meta"><span class="chip">Standards checked 2026-11-13</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Authentication answers one question: <em>is the party presenting this credential the subscriber it claims to be?</em> Part I placed authentication in the access chain (Chapter 2) and the architecture (Chapter 4). Part II takes it apart. This chapter supplies the vocabulary and the decision rules that the next six chapters apply to passwords, multi-factor methods, passkeys, biometrics, sessions and recovery.</p>
+<p>The chapter's organizing claim is that <strong>authentication strength is a property of the whole ceremony, not of a factor</strong>. Two factors that can both be relayed by a phishing proxy are weaker, against the most common modern attack, than one key-based credential bound to the site's origin. NIST SP 800-63B-4 recognises this. Its authenticator assurance levels (AALs) count factors and also require <em>phishing resistance</em>: at AAL2 a phishing-resistant option must be offered, and at AAL3 the authenticator must be phishing-resistant.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify authenticators by factor (something you know, have or are) and by NIST SP 800-63B-4 authenticator type.</li>
+<li>Explain the three authenticator assurance levels, what each requires, and how reauthentication limits differ between them.</li>
+<li>Define phishing resistance precisely, and say which authenticator types provide it and why.</li>
+<li>Describe the life of an authenticator from binding to revocation, and where each stage fails.</li>
+<li>Design authentication error handling that does not disclose account state or help an attacker.</li>
+<li>Weigh usability, accessibility and inclusion as security requirements, not concessions.</li>
+</ol>
+<h2 id="51-why">5.1 Why</h2>
+<h3 id="511-historical-background">5.1.1 Historical background</h3>
+<p>The password arrived with time-sharing: MIT's Compatible Time-Sharing System used one in the 1960s, and it remained the default authenticator for half a century. Two lines of work then ran in parallel.</p>
+<p>The first added factors. Hardware one-time-password tokens appeared in the 1980s. The IETF standardised HMAC-based (RFC 4226, 2005) and time-based (RFC 6238, 2011) one-time passwords, which made software authenticators on phones possible (Chapter 7). Public-key smart cards came into wide government use, for example the US Personal Identity Verification (PIV) card under FIPS 201. These were "something you have", combined with a PIN.</p>
+<p>The second line questioned the password itself. Bonneau and colleagues' 2012 survey <em>The Quest to Replace Passwords</em> compared 35 proposals and found none that beat passwords on every usability, deployability and security criterion at once. That framing — benefits traded against each other, rather than a single "strength" score — still underlies how this book evaluates authenticators. The FIDO Alliance (launched in 2013) and the W3C Web Authentication API (WebAuthn Level 1, 2019) then made origin-bound public-key credentials available in every major browser. Synced passkeys (2022 onwards) made them usable as a password replacement for consumers (Chapter 8).</p>
+<p>Standards followed the attacks. NIST SP 800-63-3 (2017) dropped mandatory composition rules and periodic password changes. SP 800-63-4 (final, July 2025) went further: it requires a phishing-resistant option at AAL2, recognises syncable authenticators at AAL2, and sets a 15-character minimum for passwords used alone [NIST-SP-800-63-4].</p>
+<h3 id="512-problems-being-solved">5.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Counting factors is not measuring strength.</strong> "MFA" made of a password and an SMS code is two factors, but a reverse-proxy phishing kit relays both in real time.</li>
+<li><strong>Authentication is a lifecycle, not an event.</strong> Most account takeovers attack enrolment, recovery or session handling, not the sign-in step.</li>
+<li><strong>Error handling leaks.</strong> "Unknown user" and "wrong password" as separate messages turn a sign-in page into a username oracle.</li>
+<li><strong>Strong methods excluded people.</strong> An authenticator that some users cannot operate pushes them to weaker fallbacks, which become the real attack surface.</li>
+</ul>
+<h2 id="52-foundations">5.2 Foundations</h2>
+<h3 id="521-where-this-sits">5.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch05-where" aria-labelledby="fig-ch05-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 5.0</div><div class="ifig-title" id="fig-ch05-where-t">Where authentication sits in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where authentication sits in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Person (P-EMP · P-CUST); Authenticator (FIDO2 · OTP); Device platform (TPM · enclave); Browser or app (client); Workforce IdP (C-01); Customer IdP (C-03); Credential store (C-04); MFA, passkeys (C-08); Risk engine (C-05); Session service (sessions); Proofing, recovery (IAL); Relying parties (apps · SaaS)."><defs><marker id="ch05-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch05-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid hl" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch05-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted hl" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid hl" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch05-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch05-where-a)"/></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch05-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid hl" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch05-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch05-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch05-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch05-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch05-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch05-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch05-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch05-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch05-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal hl" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal hl" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine hl" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce hl" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp hl" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov hl" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce hl" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Person</td><td>P-USER</td><td>An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator.</td><td>→ AUTHN (gesture, PIN, biometric)</td></tr><tr><td>Authenticator</td><td>AUTHN</td><td>Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows.</td><td>← P-USER; → PLAT (keys held in); → CLIENT (CTAP, platform API)</td></tr><tr><td>Device platform</td><td>PLAT</td><td>TPM, secure enclave or platform authenticator that holds keys and performs user verification.</td><td>← AUTHN</td></tr><tr><td>Browser or app</td><td>CLIENT</td><td>The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens.</td><td>← AUTHN; → C-01; → C-03 (authentication request)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Verifier and OpenID Provider for employees (AF-01, AF-02).</td><td>← CLIENT; → C-08 (verify); → RP (ID token, SAML assertion)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Verifier and IdP for customers: offers the strongest enrolled authenticator first (Section 5.5.2).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>Credential store</td><td>C-04</td><td>Stores public keys, password hashes and authenticator metadata; never secrets in clear. In this chapter: Credential store: password hashes, passkey public keys, OTP seeds.</td><td>← C-03</td></tr><tr><td>MFA, passkeys</td><td>C-08</td><td>Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance.</td><td>← C-01; ← C-03</td></tr><tr><td>Risk engine</td><td>C-05</td><td>Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up.</td><td>← C-03</td></tr><tr><td>Session service</td><td>SESS</td><td>Creates and tracks the IdP session; ends it on logout, revocation or risk. In this chapter: The assertion&#x27;s acr/amr become the session&#x27;s assurance (Chapter 10).</td><td>← C-03; ← C-30; → C-29 (events)</td></tr><tr><td>Proofing, recovery</td><td>REC</td><td>Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Recovery: the weakest stage in most systems (Section 5.5.1; Chapter 11).</td><td></td></tr><tr><td>Relying parties</td><td>RP</td><td>Applications and SaaS that accept the ID token or SAML assertion and create their own session.</td><td>← C-01</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch05-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05). In this chapter: Verifier and IdP for customers: offers the strongest enrolled authenticator first (Section 5.5.2)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear. In this chapter: Credential store: password hashes, passkey public keys, OTP seeds."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk. In this chapter: The assertion's acr/amr become the session's assurance (Chapter 10)."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11). In this chapter: Recovery: the weakest stage in most systems (Section 5.5.1; Chapter 11)."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch05-where-a", "markerHl": "ch05-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 5.0 — Where authentication sits in the authentication architecture (CD-3).</em></p>
+<p>Figure 5.0 is the whole authentication architecture, and this chapter is its overview: Part II takes each highlighted box apart. A person (the claimant) operates an authenticator — a passkey, a security key, a password with an OTP device — on a device platform (Chapters 6, 8, 9), through a browser or app, to a verifier: the workforce IdP C-01 for employees behind TB-2W, or the customer IdP C-03 behind TB-2C (Chapter 16). The verifier checks the authenticator output against the credential store C-04 (customers) or C-01's directory, with MFA and passkey services C-08 (Chapters 7, 8) and the risk engine C-05 scoring the context (Chapter 7). What leaves the verifier is not a password but an <em>assertion</em> — an ID token or SAML assertion carrying <code>acr</code> and <code>amr</code> — that becomes a session at a relying party (Chapters 10, 12, 16) and, through access tokens, reaches APIs across TB-3 (Chapters 13, 14). Two side doors bypass the front one: enrolment and recovery (Chapter 11), and the signals that end sessions early (C-30, Chapter 40A).</p>
+<h3 id="522-before-you-read">5.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 2</strong> — the difference between identification, authentication and authorization, and the three assurance dimensions (IAL, AAL, FAL).</li>
+<li><strong>Chapter 4A</strong> — hashes, MACs and signatures, which every authenticator in this part relies on.</li>
+<li><strong>The <a href="primer.html">Protocol primer</a></strong> in the front matter — OAuth 2.0, OpenID Connect, JWTs, <code>acr</code> and RFC 9470 step-up, which the walkthrough in Section 5.5.2 uses before Part III teaches them.</li>
+</ul>
+<h3 id="523-key-terms">5.2.3 Key terms</h3>
+<p class="caption"><em>Table 5.1 — Core terms (NIST SP 800-63-4 usage)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subscriber / claimant</td>
+<td>The subscriber holds the account; a claimant is whoever is currently trying to prove they are the subscriber</td>
+</tr>
+<tr>
+<td>Authenticator</td>
+<td>Something the claimant possesses or controls that is used to authenticate: a password, an OTP generator, a passkey, a smart card</td>
+</tr>
+<tr>
+<td>Authentication factor</td>
+<td>The category of the authenticator: something you know, something you have, something you are</td>
+</tr>
+<tr>
+<td>Verifier</td>
+<td>The party that checks the authenticator output (Chapter 4, Table 4.1)</td>
+</tr>
+<tr>
+<td>Authenticator assurance level (AAL)</td>
+<td>One of three levels of confidence that the claimant controls authenticators bound to the subscriber's account</td>
+</tr>
+<tr>
+<td>Phishing resistance</td>
+<td>The property that an authenticator's output cannot be used by an impostor site to authenticate to the genuine verifier</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td>Associating an authenticator with a subscriber account, at enrolment or later</td>
+</tr>
+<tr>
+<td>Reauthentication</td>
+<td>Repeating authentication during a session, after a time limit or before a sensitive action</td>
+</tr>
+<tr>
+<td>Step-up</td>
+<td>Raising the assurance of a session for a specific action (Chapter 7, RFC 9470)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="53-mental-models">5.3 Mental models</h2>
+<h3 id="531-authentication-is-evidence-not-identity">5.3.1 Authentication is evidence, not identity</h3>
+<p>Authentication produces evidence that the claimant controls an authenticator bound to an account. It does not establish who the person is (that was proofing, Chapter 11) or what they may do (authorization, Part IV).</p>
+<p><strong>Rule:</strong> every authentication decision should be traceable to <em>which authenticator</em> produced <em>which evidence</em> at <em>what assurance</em>.</p>
+<h3 id="532-factors-are-about-independence">5.3.2 Factors are about independence</h3>
+<p>Two factors count only when compromising one does not compromise the other. A password and an SMS code typed into the same phishing page fall together.</p>
+<p><strong>Rule:</strong> count factors by how an attacker would have to steal them, not by how many prompts the user sees.</p>
+<h3 id="533-phishing-resistance-is-a-property-of-the-protocol">5.3.3 Phishing resistance is a property of the protocol</h3>
+<p>A method is phishing-resistant when the verifier, not the user, binds the response to the genuine site — through origin binding (WebAuthn) or channel binding (client certificates).</p>
+<p><strong>Rule:</strong> if the user can be tricked into handing over the response, the method is not phishing-resistant, whatever its number of factors.</p>
+<h3 id="534-assurance-is-a-ceiling-not-a-guarantee">5.3.4 Assurance is a ceiling, not a guarantee</h3>
+<p>An AAL says the strongest assurance an authenticator combination <em>can</em> support. A sloppy session, recovery or fallback path drags the effective level down.</p>
+<p><strong>Rule:</strong> the effective assurance of an account equals its weakest path to an authenticated session.</p>
+<h2 id="54-mechanics">5.4 Mechanics</h2>
+<h3 id="541-factors-and-authenticator-types">5.4.1 Factors and authenticator types</h3>
+<p>The classic three factors — <strong>knowledge</strong>, <strong>possession</strong> and <strong>inherence</strong> — describe what the claimant must have to succeed. A biometric is not an authenticator on its own in NIST's model: it can only unlock a physical authenticator, never stand alone (Chapter 9). Location, device posture and behaviour are <strong>signals</strong> that inform risk decisions (Chapter 7), not factors.</p>
+<p>NIST SP 800-63B-4 describes authenticator <em>types</em> rather than products: passwords, look-up secrets, out-of-band devices, single-factor and multi-factor one-time-password devices, and single-factor and multi-factor cryptographic authenticators. A multi-factor authenticator combines two factors in one device. A passkey whose use requires a PIN or biometric unlock on the device is a multi-factor cryptographic authenticator.</p>
+<h3 id="542-authenticator-assurance-levels">5.4.2 Authenticator assurance levels</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it requires (summary)</th>
+<th>Reauthentication (NIST SP 800-63B-4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAL1</td>
+<td>One authenticator of any permitted type</td>
+<td>Overall limit should be no more than 30 days</td>
+</tr>
+<tr>
+<td>AAL2</td>
+<td>Two factors — one multi-factor authenticator or two single-factor authenticators; a phishing-resistant option must be offered</td>
+<td>Overall limit should be no more than 24 hours; inactivity limit should be no more than 1 hour</td>
+</tr>
+<tr>
+<td>AAL3</td>
+<td>Two factors, including a phishing-resistant cryptographic authenticator whose key cannot be exported; syncable authenticators are not permitted</td>
+<td>Overall limit at most 12 hours; inactivity limit should be no more than 15 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 5.2 — Authenticator assurance levels.</em></p>
+<p>The values are the publication's limits. An organisation chooses its own within them, per application (Chapter 2, Figure 2.3, sets Enterprise One's targets). Interactive Figure 5.1 shows the highest level common combinations can reach, and whether they are phishing-resistant.</p>
+<figure class="ifig" id="fig-ch05-aal" aria-labelledby="fig-ch05-aal-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 5.1</div><div class="ifig-title" id="fig-ch05-aal-t">What an authenticator combination can reach — select a combination</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="combos" role="group" aria-label="Authenticator combinations"></div>
+    <div class="meter" aria-hidden="true"><span>AAL1</span><span>AAL2</span><span>AAL3</span></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch05-aal .combos { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch05-aal .meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 6px; }
+    #fig-ch05-aal .meter span { text-align: center; padding: 8px 0; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper);
+      font-weight: 600; font-size: 13px; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease; }
+    #fig-ch05-aal .meter span.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #fig-ch05-aal .pr { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 12px; border: 1px solid var(--rule); }
+    #fig-ch05-aal .pr.yes { background: var(--accent-soft); border-color: var(--accent); }
+    #fig-ch05-aal .pr.no { background: var(--warn-soft); border-color: var(--warn); }
+    #fig-ch05-aal dl { display: grid; grid-template-columns: 10em 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; }
+    #fig-ch05-aal dt { color: var(--muted); } #fig-ch05-aal dd { margin: 0; }
+    @media (max-width: 640px) { #fig-ch05-aal dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch05-aal"), B = window.Book, D = [["pw", "Password only", "Know", "Password", "AAL1", false, "Single factor. NIST requires at least 15 characters when a password is the only factor, screening against a blocklist and no composition rules."], ["pw-sms", "Password + SMS code", "Know + have", "Password; out-of-band device (PSTN)", "AAL2", false, "Two factors, but the code can be phished in real time and SIM swap or number porting can redirect it. NIST treats the telephone network as a weaker out-of-band channel."], ["pw-totp", "Password + authenticator-app code", "Know + have", "Password; single-factor OTP", "AAL2", false, "Two factors. A real-time phishing proxy can relay the code."], ["pw-push", "Password + push approval with number matching", "Know + have", "Password; out-of-band device", "AAL2", false, "Number matching defeats blind push-fatigue approval, but a phishing proxy can still relay the number."], ["synced", "Synced passkey with user verification", "Have + know or are", "Multi-factor cryptographic (syncable)", "AAL2", true, "Phishing-resistant through origin binding. Syncable authenticators are limited to AAL2, and the sync service must meet NIST's requirements."], ["bound", "Device-bound passkey on a platform authenticator with user verification", "Have + know or are", "Multi-factor cryptographic (non-exportable key)", "AAL3", true, "Phishing-resistant; the private key cannot leave the device's secure hardware. Reaches AAL3 when the hardware and verifier meet the AAL3 requirements."], ["key-pin", "Hardware security key with PIN (FIDO2)", "Have + know", "Multi-factor cryptographic (non-exportable key)", "AAL3", true, "The reference AAL3 authenticator in Enterprise One for privileged access and high-value approvals (Chapter 2, AZ-13)."], ["pw-key", "Password + hardware security key without PIN", "Know + have", "Password; single-factor cryptographic (non-exportable key)", "AAL3", true, "The phishing resistance comes from the key; the password supplies the second factor."], ["piv", "Smart card with PIN, authenticating by mutual TLS", "Have + know", "Multi-factor cryptographic (non-exportable key)", "AAL3", true, "Phishing-resistant by channel binding: the client certificate authenticates the TLS connection to the genuine server."], ["codes", "Recovery code (look-up secret)", "Have (a printed or stored list)", "Look-up secret", "AAL1", false, "A single factor intended for recovery, not everyday sign-in (Chapter 11)."]];
+    var box = root.querySelector(".combos"), panel = root.querySelector(".panel"), cells = root.querySelectorAll(".meter span");
+    var btns = D.map(function (c) { var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = c[1];
+      b.onclick = function () { show(c); }; box.appendChild(b); return [c, b]; });
+    function show(c) {
+      btns.forEach(function (p) { p[1].setAttribute("aria-pressed", p[0] === c ? "true" : "false"); });
+      var lvl = parseInt(c[4].slice(3), 10);
+      [].forEach.call(cells, function (s, i) { var f = function () { s.className = i < lvl ? "on" : ""; };
+        if (B.reducedMotion()) f(); else setTimeout(f, i * 120); });
+      panel.innerHTML = "<span class='k'>Highest level</span><strong>" + c[4] + "</strong>" +
+        "<span class='pr " + (c[5] ? "yes" : "no") + "'>" + (c[5] ? "phishing-resistant" : "not phishing-resistant") + "</span>" +
+        "<dl><dt>Combination</dt><dd>" + c[1] + "</dd><dt>Factors</dt><dd>" + c[2] + "</dd><dt>NIST authenticator types</dt><dd>" + c[3] +
+        "</dd><dt>Why</dt><dd>" + c[6] + "</dd></dl>";
+    }
+    show(D[4]);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 5.1 — Authenticator combinations, the highest AAL each can reach, and phishing resistance. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Combination</th>
+<th>Factors</th>
+<th>NIST authenticator types</th>
+<th>Highest AAL</th>
+<th>Phishing-resistant</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password only</td>
+<td>Know</td>
+<td>Password</td>
+<td>AAL1</td>
+<td>No</td>
+<td>Single factor. NIST requires at least 15 characters when a password is the only factor, screening against a blocklist and no composition rules.</td>
+</tr>
+<tr>
+<td>Password + SMS code</td>
+<td>Know + have</td>
+<td>Password; out-of-band device (PSTN)</td>
+<td>AAL2</td>
+<td>No</td>
+<td>Two factors, but the code can be phished in real time and SIM swap or number porting can redirect it. NIST treats the telephone network as a weaker out-of-band channel.</td>
+</tr>
+<tr>
+<td>Password + authenticator-app code</td>
+<td>Know + have</td>
+<td>Password; single-factor OTP</td>
+<td>AAL2</td>
+<td>No</td>
+<td>Two factors. A real-time phishing proxy can relay the code.</td>
+</tr>
+<tr>
+<td>Password + push approval with number matching</td>
+<td>Know + have</td>
+<td>Password; out-of-band device</td>
+<td>AAL2</td>
+<td>No</td>
+<td>Number matching defeats blind push-fatigue approval, but a phishing proxy can still relay the number.</td>
+</tr>
+<tr>
+<td>Synced passkey with user verification</td>
+<td>Have + know or are</td>
+<td>Multi-factor cryptographic (syncable)</td>
+<td>AAL2</td>
+<td>Yes</td>
+<td>Phishing-resistant through origin binding. Syncable authenticators are limited to AAL2, and the sync service must meet NIST's requirements.</td>
+</tr>
+<tr>
+<td>Device-bound passkey on a platform authenticator with user verification</td>
+<td>Have + know or are</td>
+<td>Multi-factor cryptographic (non-exportable key)</td>
+<td>AAL3</td>
+<td>Yes</td>
+<td>Phishing-resistant; the private key cannot leave the device's secure hardware. Reaches AAL3 when the hardware and verifier meet the AAL3 requirements.</td>
+</tr>
+<tr>
+<td>Hardware security key with PIN (FIDO2)</td>
+<td>Have + know</td>
+<td>Multi-factor cryptographic (non-exportable key)</td>
+<td>AAL3</td>
+<td>Yes</td>
+<td>The reference AAL3 authenticator in Enterprise One for privileged access and high-value approvals (Chapter 2, AZ-13).</td>
+</tr>
+<tr>
+<td>Password + hardware security key without PIN</td>
+<td>Know + have</td>
+<td>Password; single-factor cryptographic (non-exportable key)</td>
+<td>AAL3</td>
+<td>Yes</td>
+<td>The phishing resistance comes from the key; the password supplies the second factor.</td>
+</tr>
+<tr>
+<td>Smart card with PIN, authenticating by mutual TLS</td>
+<td>Have + know</td>
+<td>Multi-factor cryptographic (non-exportable key)</td>
+<td>AAL3</td>
+<td>Yes</td>
+<td>Phishing-resistant by channel binding: the client certificate authenticates the TLS connection to the genuine server.</td>
+</tr>
+<tr>
+<td>Recovery code (look-up secret)</td>
+<td>Have (a printed or stored list)</td>
+<td>Look-up secret</td>
+<td>AAL1</td>
+<td>No</td>
+<td>A single factor intended for recovery, not everyday sign-in (Chapter 11).</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="543-phishing-resistance">5.4.3 Phishing resistance</h3>
+<p>An authenticator is phishing-resistant when an impostor that relays the conversation cannot reuse its output with the genuine verifier. NIST recognises two mechanisms:</p>
+<ul>
+<li><strong>Verifier name binding.</strong> The authenticator signs over the identity of the site it is talking to. In WebAuthn, the browser supplies the origin and the authenticator scopes the credential to the relying party ID, so a signature made for <code>login.enterprise-one.example.evil.test</code> is useless at <code>login.enterprise-one.example</code> (Chapter 8).</li>
+<li><strong>Channel binding.</strong> The authentication is tied to the secure channel itself, as in mutual TLS with a client certificate on a smart card: a relaying proxy terminates a different TLS session and cannot complete the handshake (Chapter 31).</li>
+</ul>
+<p>Codes the user types or approves — SMS, app-generated OTPs, push approvals — are not phishing-resistant, however many factors they add, because the user can be induced to deliver them to the wrong site. Number matching in push approvals stops <em>blind</em> approval ("MFA fatigue"), but not a real-time relay (Chapter 7).</p>
+<h3 id="544-authentication-protocols-and-boundaries">5.4.4 Authentication protocols and boundaries</h3>
+<p>An authentication <em>protocol</em> moves authenticator output from claimant to verifier and returns a result. Two boundaries matter architecturally:</p>
+<ul>
+<li><strong>Where verification happens.</strong> In federated sign-in the IdP verifies; relying parties only consume assertions (Chapter 4, Section 4.4.2). Applications should not verify passwords themselves.</li>
+<li><strong>What the result asserts.</strong> An assertion should carry <em>how</em> the subscriber authenticated — the <code>acr</code> and <code>amr</code> claims in OpenID Connect, <code>AuthnContextClassRef</code> in SAML — so a relying party can require a level and request step-up when it is missing (Chapters 7 and 16).</li>
+</ul>
+<h2 id="55-end-to-end-flows">5.5 End-to-end flows</h2>
+<h3 id="551-the-credential-lifecycle">5.5.1 The credential lifecycle</h3>
+<p>Authenticators follow the lifecycle of Chapter 2 (Figure 2.4): <strong>binding</strong> at enrolment, <strong>use</strong>, <strong>renewal or replacement</strong>, <strong>suspension</strong>, <strong>revocation</strong> and <strong>recovery</strong> after loss. Each stage needs its own assurance. Binding a new authenticator to an existing account should require authentication at the level the new authenticator will be used for; otherwise an attacker with a weaker credential adds a stronger one and takes the account. Recovery is the weakest stage in most systems. NIST SP 800-63B-4 recognises recovery codes (saved or issued), recovery contacts and repeated identity proofing as recovery methods; Chapter 11 covers them.</p>
+<h3 id="552-a-sign-in-end-to-end">5.5.2 A sign-in, end to end</h3>
+<p>A customer opens Enterprise One's app and signs in: the relying party redirects to the customer IdP (C-03); the IdP looks up the account, offers the strongest enrolled authenticator first (a passkey), falls back to password plus OTP only if needed, records the method and resulting AAL, and issues an assertion carrying <code>acr</code> and <code>amr</code> (Chapter 16). The relying party creates its session (Chapter 10) and later demands step-up, because every payment needs an AAL2 authentication no older than five minutes (Chapter 7). Each later chapter of Part II zooms into one box of this flow.</p>
+<p>The same sign-in in numbered steps (flow AF-04, with AF-05 for the step-up), naming the component that acts and what it checks:</p>
+<ol>
+<li><strong>Start.</strong> The customer taps <em>Sign in</em> in the mobile app (the client). The app sends an OpenID Connect authorization request to the customer IdP C-03 — pushed over the back channel with PAR and protected with PKCE (Chapters 13, 14) — and opens C-03's sign-in page in the system browser.</li>
+<li><strong>Identification.</strong> She enters her username. C-03 looks it up in the customer identity store C-04. Whether or not the account exists, the page proceeds identically, so the response does not reveal which usernames are valid (Section 5.6.1).</li>
+<li><strong>Risk.</strong> C-03 asks the risk engine C-05 to score the context: device, network, velocity of attempts against this account and across accounts. A high score can require a stronger method or block the attempt; it never substitutes for an authenticator (Section 5.4.1; Chapter 7).</li>
+<li><strong>Strongest method first.</strong> C-04 shows that she has a synced passkey. C-03, through MFA and passkey services C-08, sends a WebAuthn challenge for its relying party ID. Her phone's platform authenticator asks for her fingerprint (user verification, Chapter 9) and signs the challenge; the browser has bound the signature to the genuine origin (Section 5.4.3).</li>
+<li><strong>Verification.</strong> C-08 verifies the signature with the public key stored in C-04 at enrolment, checks the origin, RP ID and the user-verification flag, and returns success. C-03 records the outcome — method, authenticator type, time, risk score — under her subject identifier (Chapter 2, Section 2.4.8).</li>
+<li><strong>Assurance.</strong> A synced passkey with user verification is a multi-factor cryptographic authenticator at AAL2 (Figure 5.1). C-03 sets <code>acr</code> to Enterprise One's AAL2 value and <code>amr</code> to the methods used.</li>
+<li><strong>Assertion and session.</strong> C-03 creates its own session (single sign-on for her other Enterprise One apps; Chapter 10) and returns an authorization code; the app redeems it for an ID token carrying <code>acr</code> and <code>amr</code> and for a short-lived access token (Chapter 16). The app's session now has an assurance level and an authentication time — both of which age.</li>
+<li><strong>Step-up.</strong> Later she pays a new payee. The payments API requires an AAL2 authentication no older than five minutes for payments and payee changes (AF-05, Section 7.8.1); her token's authentication is two hours old, so the API returns an RFC 9470 step-up challenge naming the required <code>acr</code> and <code>max_age</code> (Chapter 7). Steps 4–7 repeat with a new challenge; the new token satisfies the API.</li>
+</ol>
+<p><strong>Failure branch — the fallback is phished.</strong> Another customer never enrolled a passkey and signs in with password plus OTP. She follows a link in a text message to <code>login.enterprise-one.example.evil.test</code>, a reverse-proxy phishing kit that relays everything to the genuine C-03 (Section 5.4.3). At step 2 the kit forwards her username; at step 4 it forwards her password and, a moment later, the OTP from her app — both valid, both accepted. At step 7 C-03 issues a session cookie <em>to the proxy</em>, which keeps it. Two factors were counted and neither resisted the relay. What limits the damage is downstream, and it is weaker than prevention: C-05 may score the proxy's network and device as anomalous at step 3; adding a payee forces the step-up of step 8, so the kit must keep her engaged and relay a second OTP within five minutes — a hurdle, not a barrier; and the payee change triggers a notification to her registered channels (Chapter 11). Each of these depends on detection or on the victim noticing in time. That is why Enterprise One records the <code>amr</code> of every sign-in, monitors the share of phishable sign-ins (Section 5.8.2), and keeps offering passkey enrolment to customers on the fallback (Section 5.8.1). Had the customer used her passkey at step 4, the authenticator would have signed for the attacker's origin and C-08 would have rejected the signature — the attack ends at the verifier rather than at the payment.</p>
+<h2 id="56-failure-modes">5.6 Failure modes</h2>
+<h3 id="561-errors-and-failure-handling">5.6.1 Errors and failure handling</h3>
+<ul>
+<li><strong>Uniform responses.</strong> The same message, status code and comparable timing for unknown account and wrong authenticator.</li>
+<li><strong>Throttling, not lockout alone.</strong> NIST requires limits on failed attempts. Hard lockout lets an attacker lock users out at will; throttling, risk-based challenges and notification are better defaults.</li>
+<li><strong>Fail closed.</strong> If a factor's verifier is unavailable, the step fails; it does not silently skip the factor (Chapter 2, Section 2.4.3).</li>
+<li><strong>Record every outcome</strong>, with the reason kept server-side for detection (Chapter 53), not shown to the claimant.</li>
+</ul>
+<h3 id="562-operational-failure-modes">5.6.2 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lockout storms</td>
+<td>Fixed lockout after N failures, attacked at scale</td>
+<td>Legitimate users locked out (denial of service)</td>
+<td>Throttling with backoff instead of hard lockout (Chapter 6)</td>
+</tr>
+<tr>
+<td>Authenticator outage</td>
+<td>SMS gateway, push service or IdP unavailable</td>
+<td>Nobody can complete MFA</td>
+<td>Second authenticator type; documented break-glass for staff</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Devices or servers drift</td>
+<td>OTP and assertion validation fails</td>
+<td>NTP everywhere; small validation windows</td>
+</tr>
+<tr>
+<td>Silent downgrade</td>
+<td>Fallback offered whenever the strong method fails</td>
+<td>Users routinely sign in at a lower AAL</td>
+<td>Record the method used; alert on downgrade rates; step-up for sensitive actions</td>
+</tr>
+<tr>
+<td>Inaccessible methods</td>
+<td>Users without smartphones, with disabilities</td>
+<td>Exclusion, help-desk load, unsafe workarounds</td>
+<td>Offer at least two accessible methods per assurance level</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 5.3 — Operational failure modes — Authentication Fundamentals.</em></p>
+<h3 id="563-common-mistakes">5.6.3 Common mistakes</h3>
+<ul>
+<li>Treating any two factors as equivalent "MFA".</li>
+<li>Allowing a new authenticator to be added after authenticating with a weaker one.</li>
+<li>Distinct error messages for unknown users and wrong passwords.</li>
+<li>Hard lockout as the only defence against guessing.</li>
+<li>One phishing-resistant authenticator per user, so that losing it forces a weak recovery path.</li>
+<li>Ignoring the session: strong sign-in followed by a long-lived bearer cookie.</li>
+</ul>
+<h2 id="57-trade-offs">5.7 Trade-offs</h2>
+<h3 id="571-decisions">5.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary method</td>
+<td>Passkeys · password + MFA · federated sign-in</td>
+<td>Passkeys for new deployments; federation when another IdP owns the user</td>
+<td>Migration effort; dependency on the federating IdP</td>
+</tr>
+<tr>
+<td>Target AAL per application</td>
+<td>AAL1 · AAL2 · AAL3</td>
+<td>From the risk assessment (Chapter 2): AAL2 for most fintech user access, AAL3 for administration and high-value approval</td>
+<td>Friction and hardware cost rise with level</td>
+</tr>
+<tr>
+<td>Phishing resistance</td>
+<td>Required · preferred</td>
+<td>Required for staff and administrators now; for customers as passkey coverage allows</td>
+<td>Users without capable devices need a path</td>
+</tr>
+<tr>
+<td>Fallback methods</td>
+<td>Few, strong · many, convenient</td>
+<td>Few, and step-up-protected</td>
+<td>Support load</td>
+</tr>
+<tr>
+<td>Build vs buy the authentication service</td>
+<td>IdP product · in-house</td>
+<td>Product, with configuration as code (Chapter 4)</td>
+<td>Vendor lock-in</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 5.4 — Design decisions — Authentication Fundamentals.</em></p>
+<h3 id="572-usability-accessibility-and-inclusion">5.7.2 Usability, accessibility and inclusion</h3>
+<p>Inclusion is a security requirement because people who cannot use the strong method end up on the weak one. Design choices that keep the strong path open:</p>
+<ul>
+<li>support more than one phishing-resistant authenticator, so loss of one is not a downgrade;</li>
+<li>support platform authenticators with screen readers and do not rely on a single biometric modality (Chapter 9);</li>
+<li>avoid CAPTCHAs that block assistive technology; use rate limiting and risk signals instead;</li>
+<li>keep proofing and recovery alternatives — trusted referees, in-person options — for people without documents or smartphones (Chapter 11).</li>
+</ul>
+<h3 id="573-when-not-to-use-it">5.7.3 When not to use it</h3>
+<p>Strong authentication is necessary, but it is applied in the wrong places as often as it is missing:</p>
+<ul>
+<li><strong>High assurance on low-risk paths.</strong> Demanding AAL2 or AAL3 to browse product pages or read public rates adds friction that pushes users to the convenient fallback, and the fallback becomes the real attack surface. Choose the AAL per path from the risk assessment (Chapter 2, Section 2.4.11.3) and raise it with step-up where the action needs it (Chapter 7), rather than at the front door for everything.</li>
+<li><strong>Each application authenticating users itself.</strong> An application that verifies passwords holds a credential store it must protect, cannot offer passkeys without its own WebAuthn stack, and cannot be part of a single revocation. Use federated sign-in to the population's IdP (Section 5.4.4; Chapters 16, 17); the application then validates assertions, which is a smaller and better-understood problem.</li>
+<li><strong>Hard lockout as the defence against guessing.</strong> It turns credential stuffing into a denial-of-service tool against your own users. Use throttling with backoff, breached-password screening and risk challenges (Section 5.6.1, Chapter 6).</li>
+<li><strong>Counting factors as the measure of strength.</strong> Password plus SMS is two factors and is phishable in real time; a single passkey with user verification is one device and is not. Specify <em>phishing resistance</em> and <em>AAL</em>, not "MFA" (Section 5.4.3).</li>
+<li><strong>Human authentication models for machines.</strong> AAL, factors and user verification describe people. Workloads and devices authenticate by attestation and keys under platform custody (Part V); forcing an "MFA" requirement on a service account produces a shared OTP seed in a configuration file.</li>
+<li><strong>Knowledge questions as an authenticator or recovery method.</strong> "Mother's maiden name" is public knowledge for many people, and SP 800-63B-4 does not recognise knowledge-based questions as an authenticator. Use recovery codes, a second bound authenticator or re-proofing (Chapter 11).</li>
+</ul>
+<h2 id="58-production-reality">5.8 Production reality</h2>
+<h3 id="581-architecture-at-enterprise-one">5.8.1 Architecture at Enterprise One</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Population</th>
+<th>Default</th>
+<th>Higher assurance</th>
+<th>Fallback and recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workforce (C-01, TB-2W)</td>
+<td>Device-bound passkey on a managed laptop: AAL2 by policy, phishing-resistant</td>
+<td>Hardware security key with PIN for privileged access (TB-8) and payment approvals (AZ-13): AAL3</td>
+<td>Second registered passkey; help-desk recovery with identity proofing (Chapter 11)</td>
+</tr>
+<tr>
+<td>Customers (C-03, TB-2C)</td>
+<td>Synced passkey (AAL2) offered at registration; password plus OTP accepted</td>
+<td>Step-up to a passkey for payments (Chapter 7)</td>
+<td>Recovery codes; re-proofing for high-risk changes</td>
+</tr>
+<tr>
+<td>Partners (TB-7)</td>
+<td>Partner's own MFA, asserted at a contractual AAL2 minimum</td>
+<td>—</td>
+<td>Partner's process</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 5.5 — Architecture at Enterprise One.</em></p>
+<p>The design follows AP-03: phishing-resistant by default for the workforce and mandatory for privileged access, and offered to customers with risk-based step-up.</p>
+<h3 id="582-operations-and-monitoring">5.8.2 Operations and monitoring</h3>
+<p>Track the authentication mix (share of sign-ins by authenticator type), failures by reason, throttling events, new authenticator bindings, recovery volume and step-up rates. A falling share of phishing-resistant sign-ins, or a rise in recovery, often shows a usability problem before it shows an attack (Chapters 53 and 55).</p>
+<h2 id="59-security">5.9 Security</h2>
+<p class="caption"><em>Table 5.6 — Threats to authentication</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat (STRIDE)</th>
+<th>Example</th>
+<th>Control</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential guessing and stuffing (Spoofing)</td>
+<td>Password spraying across many accounts</td>
+<td>Length and blocklists, throttling, breached-password screening, MFA</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Real-time phishing relay (Spoofing)</td>
+<td>Adversary-in-the-middle kit relays password and OTP</td>
+<td>Phishing-resistant authenticators</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td>MFA fatigue (Spoofing)</td>
+<td>Repeated push prompts until the user approves</td>
+<td>Number matching, rate limits, phishing-resistant methods</td>
+<td>7</td>
+</tr>
+<tr>
+<td>SIM swap (Spoofing)</td>
+<td>Attacker ports the victim's number and receives SMS codes</td>
+<td>Avoid PSTN codes; carrier protections; phishing-resistant methods</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Downgrade through enrolment or recovery (Elevation of privilege)</td>
+<td>Weak recovery adds an attacker's authenticator</td>
+<td>Bind new authenticators at the level they will be used</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Session theft after authentication (Spoofing)</td>
+<td>Stolen session cookie bypasses all factors</td>
+<td>Device-bound sessions, short lifetimes, revocation</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Account enumeration (Information disclosure)</td>
+<td>Different error messages reveal valid usernames</td>
+<td>Uniform responses</td>
+<td>5.6.1</td>
+</tr>
+<tr>
+<td>Lockout abuse (Denial of service)</td>
+<td>Attacker triggers lockouts at scale</td>
+<td>Throttling and risk challenges instead of hard lockout</td>
+<td>5.6.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="510-practice">5.10 Practice</h2>
+<h3 id="5101-exercises">5.10.1 Exercises</h3>
+<ol>
+<li><strong>Classify.</strong> For each sign-in method used at your organisation, record its NIST authenticator type, the factors involved, whether it is phishing-resistant, and the highest AAL it can reach (use Figure 5.1).</li>
+<li><strong>Lab link.</strong> In Lab 01's workforce realm, inspect what Keycloak puts in <code>acr</code> and <code>amr</code> (if anything) for a password sign-in, and decide what a relying party could infer from it.</li>
+<li><strong>Recovery audit.</strong> Write down every way a user at your organisation can regain access after losing all authenticators. Which is the weakest, and what AAL does it effectively grant?</li>
+</ol>
+<h3 id="5102-investigation">5.10.2 Investigation</h3>
+<p>Pick one public account-takeover incident in which MFA was in place (for example the 2022 Uber breach after MFA push fatigue). Identify the authenticator types involved, which factor fell first, and the earliest point at which a phishing-resistant method or a different fallback policy would have stopped the attack.</p>
+<h3 id="5103-architecture-challenge">5.10.3 Architecture challenge</h3>
+<p>Enterprise One must offer sign-in to three populations — retail customers (many on older Android phones), corporate treasury users approving payments, and contractors without company devices. Define for each the authenticator combinations offered, the AAL reached, the fallback and its protection, and the evidence you would show an auditor that the effective assurance matches the target.</p>
+<h3 id="5104-review-questions">5.10.4 Review questions</h3>
+<ol>
+<li>Why is a password plus an SMS code AAL2 yet not phishing-resistant?</li>
+<li>Name the two mechanisms NIST recognises for phishing resistance and give one authenticator that uses each.</li>
+<li>Why may syncable authenticators be used at AAL2 but not at AAL3?</li>
+<li>What reauthentication limits does SP 800-63B-4 set at AAL2 and AAL3?</li>
+<li>Why should binding a new authenticator require authentication at that authenticator's level?</li>
+<li>What should a sign-in page return for an unknown username, and why?</li>
+<li>Why is accessibility a security property?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Strength is a property of the ceremony: count factors, and also ask whether the output can be relayed.</li>
+<li>SP 800-63B-4 requires a phishing-resistant option at AAL2 and a phishing-resistant, non-exportable key at AAL3; syncable authenticators stop at AAL2.</li>
+<li>Enrolment, recovery and sessions are where most takeovers happen; give each the assurance of the credential it protects.</li>
+<li>Uniform errors, throttling and fail-closed verification are part of authentication, not extras.</li>
+<li>Inclusive design keeps people on the strong path.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-63B-4, <em>Authentication and Authenticator Management</em> — the AAL requirements, reauthentication limits, phishing-resistance definitions and recovery methods summarized here; read the normative text before setting policy.</li>
+<li>Bonneau, Herley, van Oorschot and Stajano, <em>The Quest to Replace Passwords</em> (IEEE S&amp;P 2012) — the benefit-by-benefit evaluation framework this part of the book uses.</li>
+<li>W3C, <em>Web Authentication Level 3</em> — the origin-binding mechanism behind verifier name binding (Chapter 8).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<p>Status checked on 2026-11-13. Full entries are in the bibliography.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[NIST-SP-800-63-4]</td>
+<td>NIST SP 800-63-4, <em>Digital Identity Guidelines</em> (with 63A-4, 63B-4, 63C-4), July 2025</td>
+<td>NIST Final</td>
+</tr>
+<tr>
+<td>[RFC4226] / [RFC6238]</td>
+<td>HOTP, December 2005; TOTP, May 2011</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td>[W3C-WEBAUTHN-3]</td>
+<td>Web Authentication Level 3, W3C Recommendation, 25 August 2026</td>
+<td>W3C Recommendation</td>
+</tr>
+<tr>
+<td>[RFC9470]</td>
+<td>OAuth 2.0 Step Up Authentication Challenge Protocol, September 2023</td>
+<td>Proposed Standard</td>
+</tr>
+<tr>
+<td>[Bonneau2012Quest]</td>
+<td>Bonneau, J., Herley, C., van Oorschot, P. C., Stajano, F. "The Quest to Replace Passwords", IEEE S&amp;P 2012</td>
+<td>Peer-reviewed paper</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 5.7 — Official references — Authentication Fundamentals.</em></p><nav class="chapnav" aria-label="Chapter navigation"><a href="ch04a.html">← Chapter 4A</a><a href="ch06.html">Chapter 6 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#51-why">5.1 Why</a><a href="#52-foundations">5.2 Foundations</a><a href="#53-mental-models">5.3 Mental models</a><a href="#54-mechanics">5.4 Mechanics</a><a href="#55-end-to-end-flows">5.5 End-to-end flows</a><a href="#56-failure-modes">5.6 Failure modes</a><a href="#57-trade-offs">5.7 Trade-offs</a><a href="#58-production-reality">5.8 Production reality</a><a href="#59-security">5.9 Security</a><a href="#510-practice">5.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

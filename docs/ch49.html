@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 49 — Decentralized Identity and DID — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html" aria-current="page"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part IX · Decentralized and Emerging Identity</div><h1>Chapter 49 — Decentralized Identity and DID</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Every identifier in the book so far belongs to someone else: an e-mail address to a mail provider, a <code>sub</code> to an identity provider, a certificate's subject to a certificate authority, a SPIFFE ID to a trust domain. If the provider closes the account, changes its policy or is compromised, the identifier and everything attached to it go with it. Decentralized identifiers (DIDs) are an attempt to give a subject an identifier it controls cryptographically — resolvable to public keys and service endpoints without asking a central registry for permission.</p>
+<p>This chapter explains DIDs as the W3C standardised them: the syntax, DID documents, verification methods and relationships, DID methods and resolution, and key management. It then corrects the most persistent belief in the field: <strong>decentralized identity does not eliminate trust</strong>. A DID says that whoever holds a key controls an identifier; it does not say who that is, whether they are entitled to issue a credential, or whether the method's infrastructure — DNS, a web server, a blockchain, a governance body — can be trusted. Trust moves; it does not disappear. Lab 32 (part A) resolves <code>did:key</code> and <code>did:web</code> identifiers. The investigation analyses the 2022 Ronin bridge theft, in which a "decentralized" system was compromised because five of nine validator keys were, in practice, under one organisation's influence.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain what a DID is, how it differs from other identifiers, and what problem it solves.</li>
+<li>Read a DID document: verification methods, verification relationships, services.</li>
+<li>Compare DID methods by where their trust comes from: key-only, web, ledger.</li>
+<li>Resolve <code>did:key</code> and <code>did:web</code> identifiers and validate the result.</li>
+<li>Design key management for DIDs: rotation, recovery and compromise.</li>
+<li>Explain why decentralized identity relocates trust rather than removing it, and where Enterprise One should and should not use DIDs.</li>
+</ol>
+<h2 id="491-why">49.1 Why</h2>
+<h3 id="4911-historical-background">49.1.1 Historical background</h3>
+<p>Digital identifiers have always been <strong>issued by someone</strong>. Directory distinguished names belonged to an organisation's directory; e-mail addresses to a domain; OpenID Connect subjects to an OP (<code>iss</code> + <code>sub</code>, Chapter 16); X.509 subjects to a CA (Chapter 31). Each model works, and each gives the issuer power: it can revoke, reassign, observe use and go out of business.</p>
+<p>Attempts to give individuals portable identifiers came in waves. <strong>PGP's web of trust</strong> (1990s) let people publish keys and vouch for each other, with no central authority — and showed that most people cannot manage keys or evaluate trust paths. <strong>User-centric identity</strong> (OpenID 1.0, information cards, mid-2000s) let users choose their provider, but the identifier still belonged to the provider. <strong>Blockchain-anchored identifiers</strong> (from the mid-2010s) used public ledgers as registries that no single party controlled. The W3C standardised the common core as <strong>Decentralized Identifiers (DIDs) v1.0</strong>, a Recommendation of 19 July 2022; <strong>DID v1.1</strong> reached Candidate Recommendation Snapshot on 5 March 2026, with exit dependent on the DID Resolution specification; and <strong>Controlled Identifiers v1.0</strong>, a Recommendation of 15 May 2025, generalised the document model, of which a DID document is now described as an extension.</p>
+<p>Each wave fixed part of the previous problem — independence from a single provider — and inherited the hard part: someone still has to decide which keys, issuers and methods to believe.</p>
+<h3 id="4912-problems-being-solved">49.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Provider lock-in of identifiers</strong>: losing the account loses the identity.</li>
+<li><strong>Global correlation by default</strong>: the same identifier presented everywhere.</li>
+<li><strong>Key discovery without a central registry</strong>: finding a subject's current public keys from its identifier alone.</li>
+<li><strong>Portable issuer identity</strong>: an issuer that can be identified and verified without being enrolled in every verifier's federation.</li>
+</ul>
+<h2 id="492-foundations">49.2 Foundations</h2>
+<h3 id="4921-where-this-sits">49.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch49-where" aria-labelledby="fig-ch49-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 49.0</div><div class="ifig-title" id="fig-ch49-where-t">Where decentralized identifiers sit in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where decentralized identifiers sit in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Customer (P-CUST); Customer IdP / OP (C-03); HSM / KMS (C-26); External issuers (PID · mDL); Customer wallet (holder); VC issuer / verifier (C-36); Trust lists (governance)."><defs><marker id="ch49-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch49-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch49-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch49-where-a)"/></g><g class="gf-e solid" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch49-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch49-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch49-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch49-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch49-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch49-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch49-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch49-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch49-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch49-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch49-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch49-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch49-where-a)"/></g><g class="gf-e dotted hl" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch49-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid hl" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch49-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid hl" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch49-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted hl" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch49-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid hl" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch49-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal hl" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext hl" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext hl" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce hl" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext hl" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Customer</td><td>P-CUST</td><td>Signs in at the customer IdP (AF-04).</td><td>→ C-03 (sign in)</td></tr><tr><td>Customer IdP / OP</td><td>C-03</td><td>OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6).</td><td>← P-CUST; ← C-06; → CAPPS (tokens); ← C-26; ← C-36</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Holds the customer IdP&#x27;s signing keys (TB-9).</td><td>→ C-03 (database encryption keys)</td></tr><tr><td>External issuers</td><td>EXTISS</td><td>Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists. In this chapter: Issuers may identify themselves with DIDs (did:web for organisations); resolution yields keys, not identity.</td><td>→ WALLET (issue)</td></tr><tr><td>Customer wallet</td><td>WALLET</td><td>The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP).</td><td>← EXTISS; → C-36 (present (OpenID4VP))</td></tr><tr><td>VC issuer / verifier</td><td>C-36</td><td>Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI). In this chapter: Resolves allowed DID methods locally (Lab 32 part A), checks id and assertionMethod, then the trust list and pin.</td><td>← WALLET; ← TLIST; → C-03 (verified claims)</td></tr><tr><td>Trust lists</td><td>TLIST</td><td>Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs. In this chapter: Governance: which issuers are accepted for which credential type, with pinned keys. Decentralized identity does not remove this.</td><td>→ C-36 (issuer keys)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch49-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9)."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists. In this chapter: Issuers may identify themselves with DIDs (did:web for organisations); resolution yields keys, not identity."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI). In this chapter: Resolves allowed DID methods locally (Lab 32 part A), checks id and assertionMethod, then the trust list and pin."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs. In this chapter: Governance: which issuers are accepted for which credential type, with pinned keys. Decentralized identity does not remove this."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch49-where-a", "markerHl": "ch49-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 49.0 — Where decentralized identifiers sit in the federation trust architecture (CD-4).</em></p>
+<p>In canonical diagram CD-4, DIDs live in the wallet branch added for Part IX. External issuers — a professional body, a government, a bank — may identify themselves with DIDs and sign credentials with keys listed in their DID documents; a customer's wallet may use a DID (or simply a key) to bind credentials to the holder. Enterprise One's verifier C-36 resolves an issuer's DID to keys, but accepts those keys only if the issuer appears in the <strong>trust lists</strong> that Enterprise One's governance maintains — this is where "decentralized" meets accountability. Verified claims then reach the customer IdP C-03 for onboarding (AF-18, Chapter 50), inside the customer identity plane TB-2C. If Enterprise One itself issues credentials, its issuer keys live in HSM/KMS C-26 (Chapter 35) whatever DID method publishes them. Resolution failures, unknown issuers and signature failures go to C-38 and C-29.</p>
+<h3 id="4922-before-you-read">49.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — public-key signatures and key types.</li>
+<li><strong>Chapter 31</strong> — PKI and trust anchors, for comparison.</li>
+<li><strong>Chapter 20</strong> — OpenID Federation, another way to distribute trust.</li>
+</ul>
+<h3 id="4923-key-terms">49.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DID</td>
+<td>A URI of the form <code>did:&lt;method&gt;:&lt;method-specific-id&gt;</code> that resolves to a DID document (W3C DID).</td>
+</tr>
+<tr>
+<td>DID document</td>
+<td>A document listing verification methods, verification relationships and services for a DID; an extension of a controlled identifier document.</td>
+</tr>
+<tr>
+<td>DID method</td>
+<td>The specification of how a DID of one method is created, resolved, updated and deactivated.</td>
+</tr>
+<tr>
+<td>DID resolution</td>
+<td>Obtaining a DID document (and metadata) from a DID.</td>
+</tr>
+<tr>
+<td>Verification method</td>
+<td>A public key (or similar) with an identifier, type and controller.</td>
+</tr>
+<tr>
+<td>Verification relationship</td>
+<td>The purposes a verification method is authorized for: <code>authentication</code>, <code>assertionMethod</code>, <code>keyAgreement</code>, <code>capabilityInvocation</code>, <code>capabilityDelegation</code>.</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>The entity authorized to change a DID document.</td>
+</tr>
+<tr>
+<td>Trust list</td>
+<td>A governed list of issuers (and their keys or identifiers) that a verifier accepts for a purpose.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 49.1 — Decentralized identifier terms.</em></p>
+<h2 id="493-mental-models">49.3 Mental models</h2>
+<h3 id="4931-a-did-proves-control-not-identity">49.3.1 A DID proves control, not identity</h3>
+<p>Resolving a DID and verifying a signature proves that the signer controls a key listed for that DID. It says nothing about the name of the person or organisation behind it, their authority to issue anything, or their honesty.</p>
+<p><strong>Rule:</strong> treat a DID as an authenticated pseudonym; bind it to a real-world entity only through a trusted credential or registry.</p>
+<h3 id="4932-decentralization-relocates-trust">49.3.2 Decentralization relocates trust</h3>
+<p>Every DID method rests on something: a key alone (<code>did:key</code>), DNS and TLS and a web server (<code>did:web</code>), a ledger's consensus and its operators, a governance framework. The question is never "is it decentralized?" but "whom must I trust, for what, and what happens when they fail?"</p>
+<p><strong>Rule:</strong> for each DID method, write down its trust roots and failure modes before accepting it.</p>
+<h3 id="4933-methods-differ-more-than-dids-do">49.3.3 Methods differ more than DIDs do</h3>
+<p>The DID syntax is uniform; the properties are not. <code>did:key</code> cannot be rotated or deactivated; <code>did:web</code> can be changed by whoever controls the domain, with no history; ledger methods have history but depend on the ledger. Accepting "any DID" means accepting the weakest method.</p>
+<p><strong>Rule:</strong> accept DID methods by allow-list, per use case.</p>
+<h3 id="4934-key-management-is-the-hard-part-again">49.3.4 Key management is the hard part, again</h3>
+<p>Self-control of identifiers is self-control of keys: generation, protection, rotation, backup, recovery, compromise. The problems PKI solved with CAs and revocation, and federation solved with IdP operations, reappear for every holder.</p>
+<p><strong>Rule:</strong> design recovery and compromise handling before issuing a single DID-bound credential.</p>
+<h2 id="494-mechanics">49.4 Mechanics</h2>
+<h3 id="4941-centralized-versus-decentralized-identity">49.4.1 Centralized versus decentralized identity</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Identifier issued by</th>
+<th>Keys resolved via</th>
+<th>Revocation and change</th>
+<th>Trust root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directory / IdP</td>
+<td>The organisation</td>
+<td>The IdP (JWKS, metadata)</td>
+<td>Instant, by the provider</td>
+<td>The provider</td>
+</tr>
+<tr>
+<td>X.509 PKI</td>
+<td>A CA</td>
+<td>The certificate chain</td>
+<td>CRL/OCSP, expiry</td>
+<td>Root CAs in trust stores</td>
+</tr>
+<tr>
+<td>Federation</td>
+<td>Each IdP</td>
+<td>Metadata, OpenID Federation chains</td>
+<td>Metadata updates</td>
+<td>Federation operator, trust anchor</td>
+</tr>
+<tr>
+<td>DID (<code>did:web</code>)</td>
+<td>The domain controller</td>
+<td>HTTPS fetch of <code>did.json</code></td>
+<td>Overwrite the document</td>
+<td>DNS, TLS PKI, web server operator</td>
+</tr>
+<tr>
+<td>DID (<code>did:key</code>)</td>
+<td>The key holder</td>
+<td>Derived from the identifier</td>
+<td>None (new key = new DID)</td>
+<td>The key itself</td>
+</tr>
+<tr>
+<td>DID (ledger methods)</td>
+<td>The key holder via a ledger</td>
+<td>Ledger read</td>
+<td>Ledger update, with history</td>
+<td>Ledger consensus and operators</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 49.2 — Where trust comes from in each identifier model.</em></p>
+<h3 id="4942-decentralized-identifiers-and-w3c-did-core">49.4.2 Decentralized Identifiers and W3C DID Core</h3>
+<p>A DID has three parts: the scheme <code>did</code>, a method name of lower-case letters and digits, and a method-specific identifier. DID URLs add paths, queries and fragments: <code>did:web:issuer.example#key-1</code> names a verification method in the document. DID 1.0 is the Recommendation; DID 1.1 is a Candidate Recommendation Snapshot (5 March 2026) that aligns DID documents with Controlled Identifiers v1.0 and is not expected to advance until its implementation and DID Resolution exit criteria are met. The catalogue records both.</p>
+<h3 id="4943-did-documents">49.4.3 DID documents</h3>
+<p>A DID document must have an <code>id</code> equal to the DID; everything else is optional: <code>controller</code>, <code>alsoKnownAs</code>, <code>verificationMethod</code>, the verification relationships <code>authentication</code>, <code>assertionMethod</code>, <code>keyAgreement</code>, <code>capabilityInvocation</code>, <code>capabilityDelegation</code>, and <code>service</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://www.w3.org/ns/did/v1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://w3id.org/security/multikey/v1"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:web:register.accountants.example"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:web:register.accountants.example#k-2026"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Multikey"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"controller"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:web:register.accountants.example"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"publicKeyMultibase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zDnae...illustrative"</span>
+<span class="w">  </span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"assertionMethod"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"did:web:register.accountants.example#k-2026"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"did:web:register.accountants.example#k-2026"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The second context defines <code>Multikey</code> and <code>publicKeyMultibase</code>; the DID v1.0 context alone does not, so a JSON-LD processor would not recognise the verification method without it.</p>
+<p>(Illustrative values — not a real key. DID 1.0 context shown.)</p>
+<p>Verification relationships are authorization within the document: a key listed only under <code>authentication</code> may prove control of the DID in a login, but must not be accepted as the signer of a credential, which requires <code>assertionMethod</code>. Lab 32 refuses exactly that (<code>test_only_assertion_method_keys_sign_credentials</code>).</p>
+<h3 id="4944-did-methods">49.4.4 DID methods</h3>
+<p>Hundreds of methods are registered; three families matter for Enterprise One:</p>
+<ul>
+<li><strong><code>did:key</code></strong> — the identifier <em>is</em> an encoded public key: a varint-encoded multicodec prefix (code <code>0xed</code>, bytes <code>0xed 0x01</code>, for Ed25519; code <code>0x1200</code>, bytes <code>0x80 0x24</code>, for a compressed P-256 key) plus the key, multibase base58btc-encoded with a <code>z</code> prefix, so Ed25519 DIDs start <code>did:key:z6Mk</code> and P-256 DIDs <code>did:key:zDn</code> (Lab 32 round-trips both). The document is derived, not fetched. There is no rotation, update or deactivation: a new key is a new DID. It is specified in <em>The did:key Method v0.9</em>, a W3C Credentials Community Group draft, not a W3C Recommendation; the specification states that the method supports neither updating nor deactivating the document.</li>
+<li><strong><code>did:web</code></strong> — the identifier names a web location. Resolution replaces <code>:</code> with <code>/</code>, percent-decodes a port, prepends <code>https://</code>, appends <code>/.well-known</code> if there is no path, appends <code>/did.json</code>, fetches it over HTTPS and verifies that the document's <code>id</code> matches; the specification recommends DNS over HTTPS and DNSSEC, defines no key history, and specifies no authentication for writing the document. Trust in a <code>did:web</code> is trust in the domain's DNS, its TLS certificate and its web server.</li>
+<li><strong>Ledger-based methods</strong> — documents anchored on a blockchain or other verifiable data registry, with update history. They add the ledger's consensus, availability and governance to the trust roots.</li>
+</ul>
+<h3 id="4945-did-resolution">49.4.5 DID resolution</h3>
+<p>Resolution takes a DID and options and returns a DID document plus resolution metadata (errors — DID Core 1.0 named them <code>invalidDid</code> and <code>notFound</code>, which Lab 32 follows; the DID Resolution draft expresses them as <code>INVALID_DID</code> and <code>NOT_FOUND</code> error types) and document metadata (created, updated, deactivated). The W3C DID Resolution specification defines the abstract functions; DID 1.1's exit criteria cite it as "v0.3", and it has since been published as <em>DID Resolution v1.0</em>, a W3C Candidate Recommendation Draft of 20 November 2026 — not yet a Recommendation; in practice verifiers use a local resolver per allowed method or a hosted "universal resolver". A hosted resolver is a new trusted third party: it can lie, and it sees every resolution. Lab 32's <code>did:web</code> resolver transforms the identifier, fetches through an injected fetcher, and refuses a document whose <code>id</code> does not equal the DID — the check that stops a compromised path from returning another DID's document.</p>
+<p><em>Listing 49.1 — did:web resolution: the URL transformation and the id check (excerpt of <code>labs/lab-32-verifiable-credentials/src/did.py</code>; Python 3.13; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">did_web_url</span><span class="p">(</span><span class="n">did</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""did:web:example.com -&gt; https://example.com/.well-known/did.json;</span>
+<span class="sd">    did:web:example.com:users:alice -&gt; https://example.com/users/alice/did.json; %3A encodes a port."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">did</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"did:web:"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ResolutionError</span><span class="p">(</span><span class="s2">"invalidDid: not did:web"</span><span class="p">)</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">did</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"did:web:"</span><span class="p">):]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="n">unquote</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"https://</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/did.json"</span> <span class="k">if</span> <span class="n">path</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"https://</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">/.well-known/did.json"</span>
+</code></pre></div>
+<h3 id="4946-key-management">49.4.6 Key management</h3>
+<p>DID key management has four problems, each with a method-specific answer. <strong>Protection</strong>: issuer keys belong in HSMs or KMS (Chapter 35) regardless of method; holder keys in wallet secure elements (Chapter 9). <strong>Rotation</strong>: <code>did:web</code> replaces the document (no history; verifiers holding old signatures must have recorded old keys); ledger methods append updates; <code>did:key</code> cannot rotate. <strong>Recovery</strong>: a lost holder key cannot be recovered cryptographically — recovery is re-issuance of credentials to a new key after re-proofing (Chapter 11), which needs an issuer that knows the person. <strong>Compromise</strong>: the controller updates or deactivates the document if it can; credentials signed with the compromised key must be revoked through their status mechanism (Chapter 50), because verifiers cannot otherwise tell old good signatures from new bad ones.</p>
+<h3 id="4947-trust-models">49.4.7 Trust models</h3>
+<p>A verifier needs three answers, and DIDs provide only the first: (1) <strong>which key</strong> signed this — resolved from the DID; (2) <strong>who</strong> controls that DID — from a credential, a registry entry or out-of-band verification; (3) <strong>whether that entity is authorised</strong> to make this kind of statement — from a trust list or governance framework (the EU trusted lists for qualified trust service providers and wallet ecosystems, a professional register, an OpenID Federation trust mark, Chapter 20). Enterprise One's verifier keeps a trust list per credential type naming accepted issuers by DID <em>and</em> pinned key identifiers, reviewed by the owner of each use case.</p>
+<h3 id="4948-did-security-and-privacy">49.4.8 DID security and privacy</h3>
+<p>Security: method infrastructure (DNS hijack and certificate mis-issuance for <code>did:web</code>; consensus capture for ledgers), resolver integrity, key theft, document tampering without history, and confusion between verification relationships. Privacy: a DID reused across verifiers is a correlation handle; ledger anchoring makes metadata permanent and public; resolution reveals to the domain or resolver who is being verified. For people, the privacy-preserving default is a fresh, pairwise identifier or key per relationship — or no DID at all, only a key bound in the credential (Chapter 51). Public, stable DIDs suit organisations, whose identity is meant to be public.</p>
+<h3 id="4949-practical-use-cases">49.4.9 Practical use cases</h3>
+<p>DIDs earn their place where an issuer must be identifiable to many verifiers who do not share a federation: professional bodies, regulators, universities, supply-chain organisations. They are rarely the right identifier for individuals, for whom a holder key bound into a credential is enough. In the European Digital Identity Wallet architecture, issuers are trusted through trusted lists and certificates rather than through any particular DID method (Chapter 50); Enterprise One therefore treats DID support as one input to its verifier, not as its trust model.</p>
+<h2 id="495-end-to-end-flows">49.5 End-to-end flows</h2>
+<h3 id="4951-resolution-and-trust-in-one-figure">49.5.1 Resolution and trust in one figure</h3>
+<p>Figure 49.1 is interactive in the HTML edition: resolving a <code>did:web</code> issuer, a domain hijack, and the trust-list check.</p>
+<figure class="ifig" id="fig-ch49-trust" aria-labelledby="fig-ch49-trust-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 49.1</div><div class="ifig-title" id="fig-ch49-trust-t">The trust triangle: what a DID resolves, and what governance must still decide</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play verification</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Resolve and govern</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Domain hijack</button><button class="btn" type="button" data-mode="2" aria-pressed="false">No governance</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: wallet, verifier, the did:web infrastructure of DNS, TLS and web server, the verifier&#x27;s trust list, and the decision. The first flow resolves an issuer&#x27;s DID to a key and checks the issuer and pinned key against a governed trust list. The second shows a hijacked domain serving a valid document with the attacker&#x27;s key, caught only by the pin. The third shows a verifier without governance accepting any validly signed credential."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch49-trust .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch49-trust .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch49-trust .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch49-trust .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch49-trust .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["wal", "Wallet", "presents credential"], ["ver", "Verifier", "C-36"], ["dns", "DNS + TLS + web", "did:web infrastructure"], ["tl", "Trust list", "governance"], ["dec", "Decision", "lending, AZ-02"]], "modes": [[{"f": "wal", "t": "ver", "l": "credential, iss = did:web:northbridge.example", "k": "1 Present"}, {"f": "ver", "t": "dns", "l": "GET https://northbridge.example/.well-known/did.json", "k": "2 Which key? (resolve)", "d": "Answered by the method's infrastructure: DNS, the web PKI and whoever runs the web server."}, {"f": "dns", "t": "ver", "l": "document: id matches; #k-2026 in assertionMethod", "k": "3 Key selected"}, {"f": "ver", "t": "tl", "l": "is did:web:northbridge.example trusted for turnover attestations? pin?", "k": "4 Who and may they? (govern)", "d": "Resolution never says who the issuer is or whether it may issue this. A governed list does: membership verified in the professional register, key thumbprint pinned."}, {"f": "tl", "t": "ver", "l": "listed; pinned key matches", "k": "5 Trusted"}, {"f": "ver", "t": "dec", "l": "signature, status, holder binding OK -> accept", "k": "6 Decide"}], [{"f": "dns", "t": "dns", "l": "attacker controls registrar, gets a certificate", "k": "1 Hijack", "warn": true, "d": "Attack point: did:web trusts DNS and TLS. A hijacked domain serves any document it likes."}, {"f": "wal", "t": "ver", "l": "forged credential signed with attacker key", "k": "2 Present"}, {"f": "ver", "t": "dns", "l": "resolve did.json", "k": "3 Resolve"}, {"f": "dns", "t": "ver", "l": "valid document with attacker key under assertionMethod", "k": "4 Resolution succeeds", "d": "Everything the method checks is in order: id matches, key is authorized for assertion."}, {"f": "ver", "t": "tl", "l": "resolved key thumbprint != pinned thumbprint", "k": "5 Pin mismatch"}, {"f": "ver", "t": "dec", "l": "refuse; alert: issuer key changed outside change process", "k": "6 Refuse"}], [{"f": "wal", "t": "ver", "l": "credential from did:web:any-firm.example", "k": "1 Present", "d": "A self-registered domain claiming to be an accountancy."}, {"f": "ver", "t": "dns", "l": "resolve", "k": "2 Resolve"}, {"f": "dns", "t": "ver", "l": "valid document, valid signature", "k": "3 Cryptography passes", "warn": true, "d": "Attack point: without a trust list the verifier learns only that some key signed some claims."}, {"f": "ver", "t": "dec", "l": "accept? (no governance check)", "k": "4 The missing question", "d": "Decentralized identity does not eliminate trust: someone must decide which issuers count."}]], "play": "Play verification"};
+    var root = document.getElementById("fig-ch49-trust"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 49.1 — The trust triangle: what a DID resolves, and what governance must still decide. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answered by</th>
+<th>Who you trust</th>
+<th>When it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which key signed?</td>
+<td>DID resolution</td>
+<td>Method infrastructure (DNS + TLS + web server; ledger; the key)</td>
+<td>Hijacked domain serves the attacker's key</td>
+</tr>
+<tr>
+<td>Who controls the DID?</td>
+<td>Credential, registry or out-of-band check</td>
+<td>The registry or the issuer of that credential</td>
+<td>Self-asserted names accepted</td>
+</tr>
+<tr>
+<td>May they issue this?</td>
+<td>Trust list / governance framework</td>
+<td>The list operator</td>
+<td>List out of date or not checked</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4952-a-business-loan-with-an-accountants-credential-a-complete-walkthrough">49.5.2 A business loan with an accountant's credential: a complete walkthrough</h3>
+<p>Enterprise One's business-lending team accepts a "certified accountant" credential instead of a wet-signed letter: a sole trader applying for a loan presents her accountant's attestation of last year's turnover, issued by Northbridge Accountants (illustrative), whose professional body publishes a register of members (flow AF-18 pattern; decision AZ-02). The accountant's firm identifies itself as <code>did:web:northbridge.example</code>.</p>
+<ol>
+<li><strong>Presentation (wallet → C-36).</strong> The applicant's wallet presents a turnover attestation (an SD-JWT VC, Chapter 50) whose <code>iss</code> is <code>did:web:northbridge.example</code>, with the holder-binding proof for this request.</li>
+<li><strong>Method allow-list (C-36).</strong> C-36 accepts <code>did:web</code> and <code>did:key</code> for issuers of this credential type; the method is allowed.</li>
+<li><strong>Resolution (C-36).</strong> C-36 transforms the DID to <code>https://northbridge.example/.well-known/did.json</code>, fetches it with DNS over HTTPS and strict TLS, and checks that the document's <code>id</code> equals the DID (Listing 49.1).</li>
+<li><strong>Key selection (C-36).</strong> The credential header names <code>#k-2026</code>; C-36 finds it under <code>assertionMethod</code> (not merely <code>authentication</code>).</li>
+<li><strong>Trust list (C-36).</strong> C-36's trust list for "turnover attestation" contains <code>did:web:northbridge.example</code>, added after Enterprise One verified the firm's membership in the professional body's register, with the pinned key identifier <code>#k-2026</code> and its key thumbprint. The resolved key matches the pin.</li>
+<li><strong>Credential checks.</strong> Signature, validity period, status (not revoked), holder binding, requested claims (Chapter 50). All pass.</li>
+<li><strong>Decision (lending service → C-15, AZ-02).</strong> The lending policy accepts the attested turnover as evidence up to its limit; the application proceeds.</li>
+<li><strong>Records (C-38).</strong> C-36 logs the DID, resolved key thumbprint, trust-list entry and version, and the decision — enough to re-verify later even if <code>did.json</code> changes.</li>
+<li><strong>Final state.</strong> One application supported by a verified attestation from an issuer Enterprise One has decided to trust; no account at the issuer was needed, and the firm can be verified by any lender with the same governance check.</li>
+</ol>
+<p><strong>Attack branch — the issuer's domain is hijacked.</strong> An attacker takes over <code>northbridge.example</code>'s DNS through a compromised registrar account, obtains a certificate, and publishes a <code>did.json</code> with its own key under <code>assertionMethod</code>, then issues fake turnover attestations. Steps 2–4 succeed: the attacker's document is a perfectly valid <code>did:web</code> resolution. Step 5 stops it: the resolved key does not match the pinned thumbprint, so C-36 refuses and raises an alert for "issuer key changed outside the change process". Northbridge's legitimate key rotations go through a re-verification step that updates the pin. Without the pin, <code>did:web</code> would have offered no defence at all — the trust root was DNS.</p>
+<p><strong>Failure branch — a holder's <code>did:key</code> is compromised.</strong> If the applicant had bound credentials to a <code>did:key</code> and lost the device, nothing can deactivate the DID; the issuer must revoke the credentials bound to that key through its status list and re-issue to a new key after re-proofing (Chapter 50).</p>
+<h2 id="496-failure-modes">49.6 Failure modes</h2>
+<h3 id="4961-operational-failure-modes">49.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolution outage</td>
+<td>Issuer web server or ledger unavailable</td>
+<td>Verification fails</td>
+<td>Cache resolved documents with bounded TTL; pinned keys for trusted issuers</td>
+</tr>
+<tr>
+<td>Silent key change</td>
+<td><code>did:web</code> document overwritten</td>
+<td>Old signatures unverifiable; new key unvetted</td>
+<td>Record resolved keys; pin keys in trust lists; change process with issuers</td>
+</tr>
+<tr>
+<td>Hosted resolver failure or compromise</td>
+<td>Third-party resolver</td>
+<td>Wrong documents</td>
+<td>Local resolvers for allowed methods</td>
+</tr>
+<tr>
+<td>Unsupported method</td>
+<td>Wallet or issuer uses an unknown method</td>
+<td>Verification fails</td>
+<td>Publish accepted methods; negotiate at onboarding</td>
+</tr>
+<tr>
+<td>Lost holder key</td>
+<td>Device loss</td>
+<td>Credentials unusable</td>
+<td>Re-proofing and re-issuance; batch issuance to multiple keys where allowed</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 49.3 — Operational failure modes of DID-based trust.</em></p>
+<h3 id="4962-common-mistakes">49.6.2 Common mistakes</h3>
+<ul>
+<li>Accepting any DID method a wallet presents.</li>
+<li>Treating a resolved DID as proof of who the issuer is.</li>
+<li>Using <code>authentication</code> keys to verify credentials.</li>
+<li>Using one public DID for an individual across all verifiers.</li>
+<li>Relying on a hosted universal resolver in production without understanding what it is trusted for.</li>
+<li>Anchoring personal data or credential hashes on public ledgers.</li>
+</ul>
+<h2 id="497-trade-offs">49.7 Trade-offs</h2>
+<h3 id="4971-decisions">49.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issuer identifier</td>
+<td>X.509 certificate · <code>did:web</code> · ledger DID · OpenID Federation entity</td>
+<td>X.509 or Federation where an ecosystem mandates them (EUDI: trusted lists and certificates); <code>did:web</code> for organisations outside such ecosystems</td>
+<td>Ecosystem alignment</td>
+</tr>
+<tr>
+<td>Holder binding</td>
+<td>Key in credential (<code>cnf</code>) · <code>did:key</code> · other DID</td>
+<td>Key in credential for people; DIDs only when a protocol requires them</td>
+<td>Wallet support</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>Local resolver per method · hosted resolver</td>
+<td>Local for production</td>
+<td>Implementation effort</td>
+</tr>
+<tr>
+<td>Issuer trust</td>
+<td>Resolve only · resolve + trust list + key pin</td>
+<td>Always trust list + pin for decisions that matter</td>
+<td>Governance effort</td>
+</tr>
+<tr>
+<td>Ledger use</td>
+<td>None · anchoring</td>
+<td>None for Enterprise One today</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 49.4 — Decentralized identifier decisions.</em></p>
+<h3 id="4972-decentralized-identity-does-not-eliminate-trust">49.7.2 Decentralized identity does not eliminate trust</h3>
+<p>This is the belief correction this chapter owns, and Chapter 50 repeats it for wallets. A verifier of a DID-signed credential still trusts: the <strong>issuer</strong> (to have checked the facts it attests); the <strong>governance</strong> that put the issuer on a trust list; the <strong>method infrastructure</strong> (DNS and the web PKI for <code>did:web</code>, the ledger and its operators for ledger methods, nothing but the key for <code>did:key</code> — which is why <code>did:key</code> cannot be revoked); the <strong>resolver</strong>; the <strong>wallet</strong> that holds keys and shows consent (Chapter 50); and the <strong>holder's key management</strong>. What decentralization removes is a single party able to revoke or observe <em>every</em> identifier, and the need for a bilateral federation agreement with every issuer. Those are real benefits — stated with their conditions — but "trustless identity" is a contradiction in terms. The Ronin investigation (Section 49.10.3) shows the same principle in a blockchain system: nominal distribution of keys meant little when one organisation could reach five of nine.</p>
+<h3 id="4973-when-not-to-use-it">49.7.3 When not to use it</h3>
+<ul>
+<li><strong>Workforce and customer sign-in.</strong> Use OIDC with passkeys (Chapters 8, 16); DIDs add resolution and key-management burdens without improving authentication, and DID-based login has little platform support.</li>
+<li><strong>Service and workload identity.</strong> Use SPIFFE or cloud workload identity (Chapters 32, 33); attestation and short-lived certificates do what DIDs would, with mature tooling.</li>
+<li><strong>Issuers inside an ecosystem that defines trust differently.</strong> EUDI Wallet issuers are trusted through trusted lists and certificates; use those rather than adding a DID layer that no relying party in the ecosystem checks.</li>
+<li><strong>Public, stable DIDs for individuals.</strong> Use per-relationship keys bound in credentials; a stable DID is a correlation handle (Chapter 51).</li>
+<li><strong>Anything that writes personal data to a ledger.</strong> Erasure is impossible; use off-ledger storage and status lists.</li>
+<li><strong>As a substitute for governance.</strong> If nobody maintains a trust list, a DID verification proves only that a key signed something.</li>
+</ul>
+<h2 id="498-production-reality">49.8 Production reality</h2>
+<h3 id="4981-architecture-at-enterprise-one">49.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-36 verifier</strong>: local resolvers for <code>did:web</code> and <code>did:key</code>; DNS over HTTPS; strict TLS; document caching for 1 hour (illustrative); per-credential-type trust lists with DIDs and pinned key thumbprints, owned by business owners and reviewed quarterly.</li>
+<li><strong>Enterprise One as issuer</strong> (Chapter 50): issuer keys in KMS C-26; published through the mechanism each ecosystem expects (X.509 with <code>x5c</code> for EUDI-aligned credentials; JWT VC issuer metadata for SD-JWT VC); a <code>did:web</code> only where partners require it.</li>
+<li><strong>Holders</strong>: no DIDs required; holder binding by key in the credential.</li>
+</ul>
+<h3 id="4982-operations-and-monitoring">49.8.2 Operations and monitoring</h3>
+<p>Metrics: resolution latency and failures by method; resolved-key changes against pins (every change is investigated); trust-list size and review dates; presentations from unknown issuers; cached documents older than their TTL.</p>
+<h2 id="499-security">49.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Issuer and holder keys; DID documents; trust lists and pins; resolution infrastructure</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers hijacking DNS or web servers; compromised ledger operators; malicious resolvers; holders with stolen keys; rogue issuers</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td><code>did.json</code> hosting; DNS and registrar accounts; resolvers; trust-list administration</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>Between Enterprise One and external issuers; between verifier and resolver; TB-2C</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Domain hijack serves attacker key (Spoofing); hosted resolver lies (Spoofing); <code>authentication</code> key accepted as issuer key (Elevation of privilege); trust-list tampering (Tampering); correlation through stable DIDs (Information disclosure); validator/key concentration (Spoofing — Section 49.10.3)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Method allow-lists; local resolution with DoH and TLS; <code>id</code> and relationship checks; trust lists with key pins; HSM-held issuer keys</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Key-change alerts; unknown-issuer presentations; resolution anomalies (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Remove issuer from trust list; revoke credentials via status; re-pin after re-verification (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 49.5 — DID threat model.</em></p>
+<h2 id="4910-practice">49.10 Practice</h2>
+<h3 id="49101-practical-implementation-lab-32-part-a">49.10.1 Practical implementation: Lab 32 (part A)</h3>
+<p>Lab 32 (<code>labs/lab-32-verifiable-credentials/</code>) part A implements <code>did:key</code> encoding and resolution for Ed25519 and P-256 (multicodec, base58btc), <code>did:web</code> URL transformation and resolution against an injected fetcher with the <code>id</code> check, and <code>assertionMethod</code> key selection. Four of its 13 tests cover part A. Part B (Chapter 50) issues and verifies credentials. Run <code>make tools &amp;&amp; make test</code>.</p>
+<h3 id="49102-exercises">49.10.2 Exercises</h3>
+<ol>
+<li>Add key pinning to Lab 32: the verifier keeps a trust list of DIDs with key thumbprints and refuses a resolved key that does not match.</li>
+<li>Extend <code>resolve_web</code> to record every resolved document with a timestamp, and verify a credential signed before a key rotation.</li>
+<li>Encode an X25519 key as <code>did:key</code> (multicodec <code>0xec01</code>) and explain why it may appear under <code>keyAgreement</code> only.</li>
+<li>Write the trust model (Table 49.2 style) for a ledger-based DID method you know: consensus, operators, history, privacy.</li>
+<li>List the trusted third parties in a "self-sovereign" wallet product you can inspect.</li>
+</ol>
+<h3 id="49103-investigation">49.10.3 Investigation</h3>
+<p>On 23 March 2022 an attacker withdrew 173,600 ETH and 25.5 million USDC from the Ronin bridge used by the Axie Infinity game, discovered by Sky Mavis on 29 March. Withdrawals required signatures from five of nine validators. According to Ronin's post-mortem, Sky Mavis controlled four validators — "not enough to forge withdrawals" — but after one employee was compromised by spear-phishing the attacker reached Sky Mavis's validator nodes, and obtained the fifth signature through a gas-free RPC node: in November 2021 the Axie DAO had allowlisted Sky Mavis to sign transactions on its behalf, an arrangement discontinued in December 2021 whose access was never revoked. The FBI attributed the attack to the Lazarus Group; Sky Mavis increased the validator set and adopted measures including a zero-trust model. Analyse: how many independent parties the 5-of-9 threshold really required; where an unrevoked delegation sat in Table 49.2's terms; what the lesson means for "decentralized" identity trust lists and key governance (Section 49.7.2); and which identity controls from earlier chapters — phishing-resistant authentication (Chapter 8), delegation with expiry and revocation (Chapter 28), privileged access management (Chapter 43) — would have broken the chain.</p>
+<h3 id="49104-architecture-challenge">49.10.4 Architecture challenge</h3>
+<p>A consortium of 30 European lenders wants a shared way to verify accountants' and auditors' attestations without a central database. Design the trust model: issuer identifiers (DIDs, certificates or OpenID Federation), the governance body and its trust list, key rotation and compromise procedures, revocation, how verifiers stay in sync, privacy for the businesses attested, and what happens when the governance body itself is compromised.</p>
+<h3 id="49105-review-questions">49.10.5 Review questions</h3>
+<ol>
+<li>What does resolving a DID and verifying a signature prove, and what does it not?</li>
+<li>Name the five verification relationships and which one authorizes credential signing.</li>
+<li>What do you trust when you resolve a <code>did:web</code>?</li>
+<li>Why can a <code>did:key</code> not be revoked, and what replaces revocation?</li>
+<li>Why should individuals not use one public DID everywhere?</li>
+<li>Explain "decentralized identity does not eliminate trust" with three concrete trusted parties.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A DID is an identifier its controller proves with keys; it is not a statement of who the controller is.</li>
+<li>DID documents list keys by purpose; only <code>assertionMethod</code> keys sign credentials.</li>
+<li>Methods differ in trust roots: the key alone, DNS and the web, or a ledger and its operators.</li>
+<li>Decentralized identity relocates trust to issuers, governance, method infrastructure, resolvers and wallets; it never removes it.</li>
+<li>Pin issuer keys in governed trust lists; record resolved documents.</li>
+<li>For people, prefer per-relationship keys in credentials over stable public DIDs.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>W3C, <em>Decentralized Identifiers (DIDs) v1.0</em> (Recommendation, 2022) and <em>v1.1</em> (Candidate Recommendation Snapshot, 5 March 2026).</li>
+<li>W3C, <em>Controlled Identifiers v1.0</em> (Recommendation, 15 May 2025).</li>
+<li>W3C CCG, <em>did:web Method Specification</em> — resolution and security considerations.</li>
+<li>Ronin, <em>Back to Building: Ronin Security Breach Postmortem</em>, 2022.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>W3C, <em>Decentralized Identifiers (DIDs) v1.0</em>, Recommendation, 19 July 2022 [W3C-DID-1.0].</li>
+<li>W3C, <em>Decentralized Identifiers (DIDs) v1.1</em>, Candidate Recommendation Snapshot, 5 March 2026 [W3C-DID-1.1].</li>
+<li>W3C, <em>Controlled Identifiers v1.0</em>, Recommendation, 15 May 2025 [W3C-CID-1.0].</li>
+<li>W3C Credentials Community Group, <em>did:web Method Specification</em>, accessed 2026-11-23 [W3C-CCG-DID-WEB].</li>
+<li>W3C Credentials Community Group, <em>The did:key Method v0.9</em>, draft, accessed 2026-11-23 [W3C-CCG-DID-KEY].</li>
+<li>W3C, <em>Decentralized Identifier Resolution (DID Resolution) v1.0</em>, Candidate Recommendation Draft, 20 November 2026 [W3C-DID-RESOLUTION].</li>
+<li>Ronin Network, <em>Back to Building: Ronin Security Breach Postmortem</em>, 2022 [RONIN-2022].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch48.html">← Chapter 48</a><a href="ch50.html">Chapter 50 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#491-why">49.1 Why</a><a href="#492-foundations">49.2 Foundations</a><a href="#493-mental-models">49.3 Mental models</a><a href="#494-mechanics">49.4 Mechanics</a><a href="#495-end-to-end-flows">49.5 End-to-end flows</a><a href="#496-failure-modes">49.6 Failure modes</a><a href="#497-trade-offs">49.7 Trade-offs</a><a href="#498-production-reality">49.8 Production reality</a><a href="#499-security">49.9 Security</a><a href="#4910-practice">49.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

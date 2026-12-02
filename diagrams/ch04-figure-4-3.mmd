@@ -1,0 +1,30 @@
+flowchart LR
+    HSM["Key custody C-26"]
+    PKI["Private PKI C-25"]
+    WIDP["Workforce IdP C-01"]
+    CIAM["Customer IdP C-03"]
+    BRK["Partner broker C-06"]
+    PIDP["Partner IdPs"]
+    PAP["Policy administration C-14"]
+    PDP["Policy decision service C-15"]
+    SPIRE["SPIRE C-22"]
+    PROXY["Identity-aware proxy C-19"]
+    GW["API gateway C-18"]
+    MESH["Service mesh C-21"]
+    APPS["Workforce apps and SaaS"]
+    CAPI["Customer APIs"]
+    PORT["Partner portals"]
+    HSM -- "signs for" --> WIDP
+    HSM -- "signs for" --> CIAM
+    HSM -- "signs for" --> PKI
+    WIDP -- "key trust" --> PROXY
+    WIDP -- "key trust" --> APPS
+    CIAM -- "key trust" --> GW
+    PIDP -- "key trust" --> BRK
+    BRK -- "transitive trust" --> PORT
+    PAP -- "configuration trust" --> PDP
+    PDP -- "runtime dependency" --> GW
+    PDP -- "runtime dependency" --> MESH
+    GW --> CAPI
+    PKI -- "certificate trust" --> SPIRE
+    SPIRE -- "workload identity" --> MESH

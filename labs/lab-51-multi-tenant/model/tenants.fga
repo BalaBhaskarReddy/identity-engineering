@@ -1,0 +1,33 @@
+model
+  schema 1.1
+
+# Lab 51 - Enterprise One partner portal: tenant-scoped authorization (AZ-10). Illustrative.
+# Every object belongs to exactly one tenant; every permission is derived through that tenant.
+
+type user
+
+type tenant
+  relations
+    define parent: [tenant]
+    define admin: [user] or admin from parent
+    define member: [user] or admin
+    define suspended: [user]
+    # Enterprise One support staff: only while a tenant admin's support grant is open.
+    define support: [user with within_window]
+    define can_manage_members: admin
+    define can_use_portal: member but not suspended
+
+type settlement_report
+  relations
+    define tenant: [tenant]
+    define can_view: can_use_portal from tenant or support from tenant
+    define can_download: can_use_portal from tenant
+
+type api_client
+  relations
+    define tenant: [tenant]
+    define can_rotate_secret: admin from tenant
+
+condition within_window(current_time: timestamp, opened: timestamp, window: duration) {
+  current_time < opened + window
+}

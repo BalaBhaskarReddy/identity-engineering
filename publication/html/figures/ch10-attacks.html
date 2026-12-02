@@ -1,0 +1,71 @@
+<figure class="ifig" id="fig-ch10-attacks" aria-labelledby="fig-ch10-attacks-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 10.2</div><div class="ifig-title" id="fig-ch10-attacks-t">Where authentication state lives decides what an attacker gets — choose an architecture</div></div>
+    <div class="controls archs" role="group" aria-label="Browser architecture"></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 150" role="img" aria-label="The browser, the backend-for-frontend server and the API, showing where tokens and the session cookie are held for the selected architecture."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch10-attacks .archs { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch10-attacks .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch10-attacks .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px;
+      transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch10-attacks .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch10-attacks .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch10-attacks .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch10-attacks .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch10-attacks .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch10-attacks .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch10-attacks"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards");
+    var A = [
+      { label: "SPA, tokens in browser storage", hold: { browser: "access + refresh tokens", bff: "—" },
+        o: [["bad", "Script reads the tokens and sends them out; they work from anywhere until they expire or the refresh family is revoked."],
+            ["bad", "Malware copies the tokens from browser storage and replays them elsewhere."],
+            ["bad", "If login is phishable, the proxy gets the tokens. Passkeys (Chapter 8) stop it at login."],
+            ["good", "Not applicable: tokens go in an Authorization header, which browsers do not attach automatically."]] },
+      { label: "BFF + HttpOnly session cookie", hold: { browser: "__Host- cookie only", bff: "access + refresh tokens" },
+        o: [["part", "Script cannot read the cookie or tokens, but can send requests through the BFF while the page is open (RFC 10017 calls this client hijacking)."],
+            ["bad", "Malware copies the cookie and replays it from the attacker's browser until the idle or absolute limit ends it."],
+            ["bad", "If login is phishable, the proxy gets a session cookie. Passkeys stop it at login."],
+            ["good", "SameSite=Lax plus an Origin check on state-changing requests refuse cross-site requests."]] },
+      { label: "BFF + device-bound session (DBSC)", hold: { browser: "short-lived cookie + key in TPM", bff: "tokens + device public key" },
+        o: [["part", "As for the BFF: no secrets to steal, but the script can act through the page while it runs."],
+            ["good", "The copied cookie expires within minutes; renewing it needs a signature from a key the malware cannot export. Malware still on the device can act there."],
+            ["bad", "Binding happens on the device that completes login, which is the attacker's when a proxy is used. Login must be phishing-resistant."],
+            ["good", "Same as the BFF: SameSite and Origin checks."]] }
+    ];
+    var attacks = ["Malicious script in the page (XSS)", "Infostealer copies browser data", "Adversary-in-the-middle phishing at login", "Cross-site request forgery"];
+    var tagText = { bad: "attacker wins", part: "limited", good: "blocked" };
+    var boxes = [[30, "Browser", "browser"], [345, "BFF server", "bff"], [660, "API / resource server", null]], texts = {};
+    boxes.forEach(function (b) {
+      svg.appendChild(B.svg("rect", { x: b[0], y: 30, width: 210, height: 80, rx: 10, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: b[0] + 105, y: 58, "text-anchor": "middle", "font-size": 14, "font-weight": 600, fill: "var(--ink)" }, b[1]));
+      if (b[2]) { texts[b[2]] = B.svg("text", { x: b[0] + 105, y: 84, "text-anchor": "middle", "font-size": 12, fill: "var(--accent)" }, ""); svg.appendChild(texts[b[2]]); }
+      else svg.appendChild(B.svg("text", { x: b[0] + 105, y: 84, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, "accepts access tokens"));
+    });
+    svg.appendChild(B.svg("line", { x1: 240, y1: 70, x2: 345, y2: 70, stroke: "var(--muted)", "stroke-width": 1.6 }));
+    svg.appendChild(B.svg("line", { x1: 555, y1: 70, x2: 660, y2: 70, stroke: "var(--muted)", "stroke-width": 1.6 }));
+    var dot = B.svg("circle", { r: 6, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var bar = root.querySelector(".archs"), btns = [];
+    A.forEach(function (a, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = a.label;
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var a = A[i];
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      texts.browser.textContent = a.hold.browser; texts.bff.textContent = a.hold.bff;
+      cards.innerHTML = attacks.map(function (t, j) {
+        var o = a.o[j]; return "<div class='card " + o[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[o[0]] + "</span></h4>" + o[1] + "</div>";
+      }).join("");
+      B.travel(dot, i === 0 ? [[240, 50], [300, 14], [600, 14], [660, 50]] : [[240, 70], [345, 70], [555, 70], [660, 70]], 1200);
+    }
+    show(0);
+  })();
+  </script>
+</figure>

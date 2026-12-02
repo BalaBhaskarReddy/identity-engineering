@@ -1,0 +1,142 @@
+name: Enterprise One sharing (Lab 12)
+model_file: ./model.fga
+
+# Relationship tuples: object#relation@user, written as user / relation / object.
+tuples:
+  # Asha owns account a-100; its statements hang off the account.
+  - user: user:asha
+    relation: owner
+    object: account:a-100
+  - user: account:a-100
+    relation: account
+    object: statement:s-2026-10
+  # Asha shares with her household (Ravi is a member) ...
+  - user: household:h-7#member
+    relation: delegate
+    object: account:a-100
+  - user: user:ravi
+    relation: member
+    object: household:h-7
+  # ... and, for 30 days from 1 Nov 2026, with her financial adviser Mei.
+  - user: user:mei
+    relation: delegate
+    object: account:a-100
+    condition:
+      name: not_expired
+      context:
+        grant_time: "2026-11-01T00:00:00Z"
+        grant_duration: 720h
+  # Document hierarchy: loans > 2026 > contract.pdf
+  - user: user:li
+    relation: owner
+    object: folder:loans
+  - user: folder:loans
+    relation: parent
+    object: folder:loans-2026
+  - user: folder:loans-2026
+    relation: parent
+    object: document:contract-889
+  - user: user:kim
+    relation: viewer
+    object: folder:loans-2026
+
+tests:
+  - name: owner and delegates can view statements, not transfer
+    check:
+      - user: user:asha
+        object: statement:s-2026-10
+        assertions:
+          can_view: true
+      - user: user:ravi
+        object: account:a-100
+        assertions:
+          can_view_statements: true
+          can_transfer: false
+          can_share: false
+      - user: user:mallory
+        object: statement:s-2026-10
+        assertions:
+          can_view: false
+
+  - name: adviser grant is time-bound
+    check:
+      - user: user:mei
+        object: account:a-100
+        context:
+          current_time: "2026-11-23T10:00:00Z"
+        assertions:
+          can_view_statements: true
+      - user: user:mei
+        object: account:a-100
+        context:
+          current_time: "2026-12-02T00:00:00Z"
+        assertions:
+          can_view_statements: false
+
+  - name: a blocked user loses access even through the household (exclusion)
+    tuples:
+      - user: user:ravi
+        relation: blocked
+        object: account:a-100
+    check:
+      - user: user:ravi
+        object: account:a-100
+        assertions:
+          can_view_statements: false
+      - user: user:asha
+        object: account:a-100
+        assertions:
+          can_view_statements: true
+
+  - name: owner who is blocked cannot transfer (fraud hold)
+    tuples:
+      - user: user:asha
+        relation: blocked
+        object: account:a-100
+    check:
+      - user: user:asha
+        object: account:a-100
+        assertions:
+          can_transfer: false
+
+  - name: permissions inherit down the folder hierarchy
+    check:
+      - user: user:li
+        object: document:contract-889
+        assertions:
+          editor: true
+          viewer: true
+      - user: user:kim
+        object: document:contract-889
+        assertions:
+          viewer: true
+          editor: false
+      - user: user:kim
+        object: folder:loans
+        assertions:
+          viewer: false
+
+  - name: reverse queries - which objects, which users
+    list_objects:
+      - user: user:ravi
+        type: statement
+        assertions:
+          can_view:
+            - statement:s-2026-10
+      - user: user:kim
+        type: document
+        assertions:
+          viewer:
+            - document:contract-889
+    list_users:
+      - object: account:a-100
+        user_filter:
+          - type: user
+        context:
+          current_time: "2026-11-23T10:00:00Z"
+        assertions:
+          can_view_statements:
+            users:
+              - user:asha
+              - user:mei
+              - user:ravi

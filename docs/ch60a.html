@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 60A — Post-Quantum Migration for Identity Infrastructure — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html" aria-current="page"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XI · Enterprise Implementation and Reference Architectures</div><h1>Chapter 60A — Post-Quantum Migration for Identity Infrastructure</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Identity runs on public-key cryptography: TLS handshakes that protect credentials and tokens in transit, certificates that identify services and devices, signatures on JWTs and SAML assertions, passkey attestations, CA hierarchies. A cryptographically relevant quantum computer — one large enough to run Shor's algorithm against the key sizes in use — would break RSA, elliptic-curve Diffie–Hellman and ECDSA. Nobody can say when, or whether, such a machine will exist. What is known is that recorded traffic can be decrypted later, that trust anchors live for decades, that standards and products for the replacements now exist, and that migrating an estate's cryptography takes years.</p>
+<p>This chapter is the migration engineering. It sorts identity assets by what a quantum adversary could do to them and when it would matter; states precisely which post-quantum standards are final, which are published RFCs and which are still drafts; explains hybrid key agreement in TLS 1.3, post-quantum certificates and post-quantum JOSE/COSE at the byte level; measures what they cost in Lab 41 with real ML-KEM and ML-DSA; and sets Enterprise One's roadmap: transport first, then long-lived trust anchors, then token signing (ADR-020).</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Distinguish harvest-now-decrypt-later from forge-later risk, and classify identity assets by each.</li>
+<li>State the status, as of November 2026, of FIPS 203, 204, 205 and 206, SP 800-227, NIST IR 8547, RFC 10024, RFC 9881, RFC 9935, RFC 10073, RFC 9964 and the relevant Internet-Drafts.</li>
+<li>Explain the X25519MLKEM768 hybrid key exchange byte layout and why a hybrid is secure if either component is.</li>
+<li>Quantify the size impact of ML-DSA and ML-KEM on handshakes, certificate chains and tokens.</li>
+<li>Build a cryptographic inventory and sequence the migration, with HSM, KMS, library and partner readiness as gates.</li>
+<li>Make JWT, SAML, X.509 PKI, HSMs and FIDO authenticators crypto-agile, and detect fallback.</li>
+</ol>
+<h2 id="60a1-why">60A.1 Why</h2>
+<h3 id="60a11-the-problem-two-clocks">60A.1.1 The problem: two clocks</h3>
+<p>Quantum risk to identity runs on two clocks. The <strong>confidentiality clock</strong> starts now: an adversary who records today's TLS sessions can decrypt them once it can break their key agreement. Anything in those sessions that is still valuable then — customer records, long-lived refresh tokens, partner contracts, the passwords some users still send — is exposed. This is <em>harvest now, decrypt later</em>. The <strong>authenticity clock</strong> starts when the machine exists: a signature can be forged only after the attacker can compute the private key, and the forgery is useful only if relying parties still trust that key. Short-lived JWTs signed today are worthless to a future forger; a root CA certificate valid until 2045 is not.</p>
+<h3 id="60a12-what-came-before-and-its-limits">60A.1.2 What came before, and its limits</h3>
+<p><strong>Algorithm migrations by deprecation deadline.</strong> Previous transitions — away from MD5 and SHA-1 signatures, from 1024-bit RSA, from TLS 1.0 — took years to a decade, driven by deadlines and broken by long tails of devices and partners. <em>Limit:</em> each was a one-off scramble, because algorithms were hard-coded and nobody had an inventory.</p>
+<p><strong>Crypto-agility as a slogan.</strong> Protocols carried algorithm identifiers, but implementations, key stores, hardware and configuration did not change easily. <em>Limit:</em> agility existed in the specification, not in the estate.</p>
+<p><strong>Waiting for certainty.</strong> <em>Limit:</em> the confidentiality clock does not wait; trust anchors issued now outlive the uncertainty.</p>
+<h3 id="60a13-problems-being-solved">60A.1.3 Problems being solved</h3>
+<ol>
+<li>Protect recorded traffic against future decryption (transport first).</li>
+<li>Prevent long-lived trust anchors from becoming forgeable within their lifetime.</li>
+<li>Migrate token and assertion signing without breaking hundreds of relying parties.</li>
+<li>Make algorithms configuration, with an inventory (AP-10), so this migration and the next are routine.</li>
+<li>Meet policy deadlines (NIST IR 8547; CNSA 2.0 for national-security suppliers) with evidence.</li>
+</ol>
+<h2 id="60a2-foundations">60A.2 Foundations</h2>
+<h3 id="60a21-where-this-sits">60A.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch60a-where" aria-labelledby="fig-ch60a-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60A.0</div><div class="ifig-title" id="fig-ch60a-where-t">Where post-quantum migration touches the enterprise identity platform</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="Where post-quantum migration touches the enterprise identity platform. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: API gateway (C-18); Access proxy (C-19); Service mesh (C-21); Workforce IdP (C-01); Customer IdP / AS (C-03); Federation broker (C-06); M2M auth server (C-07); AWS IAM (C-10); SPIRE (C-22); HSM / KMS (C-26); Private PKI (C-25); cert-manager (C-28); Secrets mgmt (C-27)."><defs><marker id="ch60a-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch60a-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g hl" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g hl" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g hl" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch60a-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch60a-where-a)"/></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch60a-where-a)"/></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch60a-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch60a-where-a)"/></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch60a-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>API gateway</td><td>C-18</td><td>Coarse PEP for APIs. In this chapter: Wave 1: hybrid X25519MLKEM768 at the edge (harvest-now-decrypt-later).</td><td></td></tr><tr><td>Access proxy</td><td>C-19</td><td>PEP for workforce web access.</td><td></td></tr><tr><td>Service mesh</td><td>C-21</td><td>PEP and mTLS between services.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO.</td><td></td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer sign-in, tokens. In this chapter: Wave 3: token signing with ML-DSA (RFC 9964) once relying-party libraries accept it; tokens grow from hundreds of bytes to kilobytes.</td><td></td></tr><tr><td>Federation broker</td><td>C-06</td><td>Partner federation.</td><td></td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Client credentials.</td><td></td></tr><tr><td>AWS IAM</td><td>C-10</td><td>Cloud authorization.</td><td></td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload SVIDs.</td><td></td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody. In this chapter: Inventory and custody: KMS ML-DSA keys exist (AWS KMS, 2025); on-prem HSM support to confirm.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Root and issuing CAs. In this chapter: Wave 2: ML-DSA (or composite) hierarchy for long-lived anchors; HSM firmware is the blocker.</td><td>← C-26</td></tr><tr><td>cert-manager</td><td>C-28</td><td>Certificate automation.</td><td></td></tr><tr><td>Secrets mgmt</td><td>C-27</td><td>Secrets and dynamic credentials.</td><td></td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch60a-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs. In this chapter: Wave 1: hybrid X25519MLKEM768 at the edge (harvest-now-decrypt-later)."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens. In this chapter: Wave 3: token signing with ML-DSA (RFC 9964) once relying-party libraries accept it; tokens grow from hundreds of bytes to kilobytes."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody. In this chapter: Inventory and custody: KMS ML-DSA keys exist (AWS KMS, 2025); on-prem HSM support to confirm."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs. In this chapter: Wave 2: ML-DSA (or composite) hierarchy for long-lived anchors; HSM firmware is the blocker."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch60a-where-a", "markerHl": "ch60a-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 60A.0 — Where post-quantum migration touches the enterprise identity platform (CD-8).</em></p>
+<p>In canonical diagram CD-8, post-quantum migration touches three layers. <strong>Enforcement and transport</strong>: TLS at the API gateway C-18 and the access proxy C-19 at the internet edge (TB-0; Chapter 31) and mutual TLS in the mesh C-21 and to partners (TB-4, TB-7; AF-12, AF-13; Chapters 34, 36) carry key agreement — the harvest-now-decrypt-later exposure. <strong>Custody</strong>: the HSM/KMS C-26 must generate and use ML-DSA and ML-KEM keys; the private PKI C-25, cert-manager C-28 and SPIRE C-22 must issue post-quantum certificates (TB-9; Chapters 31, 32, 35). <strong>Access</strong>: the IdPs C-01, C-03, C-06 and C-07 sign tokens and assertions (AF-02, AF-04; Chapters 12, 12A) that relying parties must be able to verify; passkeys at C-08 depend on authenticators (Chapter 8). AWS IAM C-10 signs session credentials and, with KMS, offers ML-DSA signing to Enterprise One's own applications. What crosses each edge changes size and algorithm identifier: larger key shares in TLS handshakes, larger certificates in chains, larger signatures in JWTs and assertions.</p>
+<h3 id="60a22-before-you-read">60A.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — post-quantum primitives (ML-KEM, ML-DSA, SLH-DSA), KEMs and the transition timeline.</li>
+<li><strong>Chapter 31</strong> — X.509, chains and TLS.</li>
+<li><strong>Chapter 12A</strong> — JWS and algorithm handling.</li>
+<li><strong>Chapter 60</strong> — key inventory and rotation.</li>
+</ul>
+<h3 id="60a23-key-terms">60A.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRQC</td>
+<td>Cryptographically relevant quantum computer: one able to break deployed public-key algorithms.</td>
+</tr>
+<tr>
+<td>Harvest now, decrypt later (HNDL)</td>
+<td>Recording encrypted traffic today to decrypt it once key agreement can be broken.</td>
+</tr>
+<tr>
+<td>Forge later</td>
+<td>Forging signatures once private keys can be computed; matters only while the key is still trusted.</td>
+</tr>
+<tr>
+<td>ML-KEM</td>
+<td>Module-Lattice-Based Key-Encapsulation Mechanism (FIPS 203).</td>
+</tr>
+<tr>
+<td>ML-DSA</td>
+<td>Module-Lattice-Based Digital Signature Algorithm (FIPS 204).</td>
+</tr>
+<tr>
+<td>SLH-DSA</td>
+<td>Stateless Hash-Based Digital Signature Algorithm (FIPS 205).</td>
+</tr>
+<tr>
+<td>FN-DSA</td>
+<td>FFT over NTRU-Lattice-Based Digital Signature Algorithm (planned FIPS 206).</td>
+</tr>
+<tr>
+<td>PQ/T hybrid</td>
+<td>A scheme combining a post-quantum and a traditional algorithm so that it remains secure if either is.</td>
+</tr>
+<tr>
+<td>Composite signature</td>
+<td>A single signature object combining ML-DSA with a traditional algorithm (RFC 10073 for X.509).</td>
+</tr>
+<tr>
+<td>AKP</td>
+<td>Algorithm Key Pair: the JOSE/COSE key type for ML-DSA keys (RFC 9964).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.1 — Post-quantum terms.</em></p>
+<h2 id="60a3-mental-models">60A.3 Mental models</h2>
+<h3 id="60a31-confidentiality-has-a-past-signatures-have-a-present">60A.3.1 Confidentiality has a past; signatures have a present</h3>
+<p>A key exchange recorded today can be attacked tomorrow; a signature can only be forged when the forger exists, and only matters while someone still trusts the key. That asymmetry orders the migration: key agreement first, long-lived signatures next, short-lived signatures last.</p>
+<p><strong>Rule:</strong> migrate what protects secrets with a long life first; migrate what signs short-lived objects last.</p>
+<h3 id="60a32-hybrid-is-insurance-against-two-kinds-of-failure">60A.3.2 Hybrid is insurance against two kinds of failure</h3>
+<p>ML-KEM is young; X25519 is old and well studied. A hybrid key exchange concatenates both shared secrets into the key schedule, so an attacker must break both — the classical part against today's cryptanalysis and implementation bugs, the post-quantum part against tomorrow's quantum computer.</p>
+<p><strong>Rule:</strong> deploy post-quantum key agreement as a hybrid until the post-quantum component has the classical one's track record.</p>
+<h3 id="60a33-bytes-are-the-migration">60A.3.3 Bytes are the migration</h3>
+<p>The algorithms are fast; their outputs are large. An ML-DSA certificate chain is about twelve times the size of an ECDSA chain (Lab 41: 11,890 versus 962 bytes for leaf and issuing CA); an ML-DSA-65 access token is about thirteen times an ES256 token (4,677 versus 343 bytes). Everything that assumed small handshakes, headers and cookies breaks first.</p>
+<p><strong>Rule:</strong> plan the migration around sizes — handshakes, headers, cookies, certificate stores — not around CPU.</p>
+<h3 id="60a34-agility-is-configuration-plus-inventory">60A.3.4 Agility is configuration plus inventory</h3>
+<p>An estate is agile when algorithms are chosen by configuration (allow-lists per relying party, key types per CA profile, TLS groups per listener) and when someone knows where every key and algorithm is.</p>
+<p><strong>Rule:</strong> if changing an algorithm needs a code release, the system is not agile; if nobody can list the keys, the estate is not.</p>
+<h3 id="60a35-dates-are-policy-not-physics">60A.3.5 Dates are policy, not physics</h3>
+<p>Nobody knows when a CRQC will exist. NIST's transition timeline and the NSA's CNSA 2.0 dates are policy decisions that organisations must meet regardless.</p>
+<p><strong>Rule:</strong> plan to policy deadlines and asset lifetimes, not to predictions of quantum hardware.</p>
+<h2 id="60a4-mechanics">60A.4 Mechanics</h2>
+<h3 id="60a41-the-standards-and-their-status">60A.4.1 The standards, and their status</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status (as of 2026-11-24)</th>
+<th>Use at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIPS 203 ML-KEM</td>
+<td>NIST Final, 13 Aug 2024</td>
+<td>Key agreement (hybrid in TLS)</td>
+</tr>
+<tr>
+<td>FIPS 204 ML-DSA</td>
+<td>NIST Final, 13 Aug 2024</td>
+<td>Signatures: certificates, tokens, code</td>
+</tr>
+<tr>
+<td>FIPS 205 SLH-DSA</td>
+<td>NIST Final, 13 Aug 2024</td>
+<td>Conservative option for roots and firmware</td>
+</tr>
+<tr>
+<td>FIPS 206 FN-DSA</td>
+<td>No draft published: NIST stated on 13 April 2026 that it had no concrete release date for the draft, and as of 24 November 2026 no initial public draft was found</td>
+<td>Not used until final</td>
+</tr>
+<tr>
+<td>SP 800-227</td>
+<td>NIST Final, 18 Sep 2025 — recommendations for KEMs, including hybrid combiners</td>
+<td>Combiner and KEM usage guidance</td>
+</tr>
+<tr>
+<td>HQC</td>
+<td>Selected 11 Mar 2025 as an additional KEM; draft standard not yet public</td>
+<td>Watch</td>
+</tr>
+<tr>
+<td>NIST IR 8547</td>
+<td>Final, October 2026; quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035 (earlier federal deadlines in Section 60A.4.11)</td>
+<td>Programme deadline</td>
+</tr>
+<tr>
+<td>RFC 9954</td>
+<td>Hybrid key exchange in TLS 1.3 (framework), July 2026</td>
+<td>Background</td>
+</tr>
+<tr>
+<td>RFC 10024</td>
+<td>Proposed Standard, Aug 2026: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 for TLS 1.3</td>
+<td>Wave 1</td>
+</tr>
+<tr>
+<td>RFC 9881</td>
+<td>Proposed Standard, Oct 2025: ML-DSA algorithm identifiers in X.509</td>
+<td>Wave 2</td>
+</tr>
+<tr>
+<td>RFC 9935</td>
+<td>Proposed Standard, Mar 2026: ML-KEM algorithm identifiers in X.509</td>
+<td>KEM certificates (rare in identity)</td>
+</tr>
+<tr>
+<td>RFC 10073</td>
+<td>Proposed Standard, Nov 2026: composite ML-DSA for X.509</td>
+<td>Wave 2 option</td>
+</tr>
+<tr>
+<td>RFC 9964</td>
+<td>Proposed Standard, May 2026: ML-DSA for JOSE and COSE (AKP key type)</td>
+<td>Wave 3</td>
+</tr>
+<tr>
+<td>draft-ietf-tls-mldsa-06</td>
+<td>Internet-Draft (WG), Sep 2026, intended Informational: ML-DSA signature schemes 0x0904–0x0906 for TLS 1.3</td>
+<td>Wave 2 (TLS authentication)</td>
+</tr>
+<tr>
+<td>draft-ietf-jose-pq-composite-sigs-06</td>
+<td>Internet-Draft (WG), Oct 2026: composite ML-DSA with ECDSA or EdDSA for JOSE/COSE</td>
+<td>Watch</td>
+</tr>
+<tr>
+<td>draft-ietf-cose-pqc-kem-01 (replaces draft-ietf-jose-pqc-kem, last revision -06)</td>
+<td>Internet-Draft (COSE WG), 23 Nov 2026: ML-KEM for COSE only; JOSE coverage dropped</td>
+<td>Watch (encrypted tokens)</td>
+</tr>
+<tr>
+<td>draft-ietf-lamps-fn-dsa-certificates</td>
+<td>Internet-Draft (WG), May 2026</td>
+<td>Watch, after FIPS 206</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.2 — Post-quantum standards relevant to identity, with status. RFC numbers and dates as verified in the research register (§2.19 and earlier rows); Internet-Drafts are work in progress.</em></p>
+<h3 id="60a42-hybrid-key-agreement-in-tls-13">60A.4.2 Hybrid key agreement in TLS 1.3</h3>
+<p>RFC 10024 defines three hybrid groups for TLS 1.3. For <strong>X25519MLKEM768</strong> (NamedGroup 4588, <code>0x11EC</code>) the client's <code>key_share</code> is the ML-KEM-768 encapsulation key (1,184 bytes) followed by its X25519 share (32 bytes) — 1,216 bytes; the server's share is the ML-KEM ciphertext (1,088 bytes) followed by its X25519 share — 1,120 bytes; and the shared secret is the ML-KEM shared secret followed by the X25519 shared secret, 64 bytes, which enters the TLS 1.3 key schedule exactly where an (EC)DHE secret would. RFC 10024 notes that this order is reversed from RFC 9954's naming convention for historical reasons, and that in <strong>SecP256r1MLKEM768</strong> (4587, <code>0x11EB</code>) the ECDHE share and secret come first, for FIPS reasons.</p>
+<p><em>Listing 60A.1 — The server side of X25519MLKEM768: encapsulate to the client's ML-KEM key, compute X25519, and concatenate in RFC 10024 order (excerpt of <code>labs/lab-41-pqc/src/pqc.py</code>; Python 3.13, cryptography 50.0.1 with OpenSSL 4.0.2; teaching code — not a TLS stack).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">server_respond</span><span class="p">(</span><span class="n">client_wire</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Server key_share: ML-KEM ciphertext (1088) || X25519 share (32); shared secret: ML-KEM ss || X25519 ss."""</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">client_wire</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1216</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad X25519MLKEM768 client share length"</span><span class="p">)</span>
+    <span class="n">ek</span><span class="p">,</span> <span class="n">xpub</span> <span class="o">=</span> <span class="n">client_wire</span><span class="p">[:</span><span class="mi">1184</span><span class="p">],</span> <span class="n">client_wire</span><span class="p">[</span><span class="mi">1184</span><span class="p">:]</span>
+    <span class="n">ss_kem</span><span class="p">,</span> <span class="n">ct</span> <span class="o">=</span> <span class="n">mlkem</span><span class="o">.</span><span class="n">MLKEM768PublicKey</span><span class="o">.</span><span class="n">from_public_bytes</span><span class="p">(</span><span class="n">ek</span><span class="p">)</span><span class="o">.</span><span class="n">encapsulate</span><span class="p">()</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="n">x25519</span><span class="o">.</span><span class="n">X25519PrivateKey</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+    <span class="n">ss_x</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">exchange</span><span class="p">(</span><span class="n">x25519</span><span class="o">.</span><span class="n">X25519PublicKey</span><span class="o">.</span><span class="n">from_public_bytes</span><span class="p">(</span><span class="n">xpub</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ct</span> <span class="o">+</span> <span class="n">xs</span><span class="o">.</span><span class="n">public_key</span><span class="p">()</span><span class="o">.</span><span class="n">public_bytes_raw</span><span class="p">(),</span> <span class="n">ss_kem</span> <span class="o">+</span> <span class="n">ss_x</span>
+</code></pre></div>
+<p>Lab 41 checks the sizes (1,216; 1,120; 64), that the ML-KEM secret comes first, and that a tampered ciphertext gives a different secret (ML-KEM's implicit rejection) rather than an error an attacker could probe.</p>
+<p>Deployment state matters as much as the RFC. OpenSSL 3.5 (April 2025) added ML-KEM, ML-DSA and SLH-DSA; pyca/cryptography 50.0.1 wheels bundle OpenSSL 4.0.2 with ML-KEM and ML-DSA, while the system OpenSSL 3.0.13 of Ubuntu 24.04, used by Python's <code>ssl</code> module, has neither — a realistic picture of an estate where libraries are ahead of operating systems. Lab 41 therefore models the handshake in Python, and its <code>make tls-hybrid</code> target runs a real X25519MLKEM768 handshake with OpenSSL 3.5 in a container.</p>
+<h3 id="60a43-post-quantum-x509-and-tls-authentication">60A.4.3 Post-quantum X.509 and TLS authentication</h3>
+<p>RFC 9881 defines the algorithm identifiers for ML-DSA in X.509 certificates and CRLs; Lab 41's chain shows them (<code>2.16.840.1.101.3.4.3.18</code> for ML-DSA-65 signatures, <code>…3.19</code> for ML-DSA-87). RFC 9935 does the same for ML-KEM public keys — certificates for KEM keys, which identity rarely needs. RFC 10073 defines composite ML-DSA, in which one certificate carries an ML-DSA and a traditional key and one signature combines both — a hybrid for signatures. For TLS authentication with ML-DSA certificates, draft-ietf-tls-mldsa defines signature schemes <code>mldsa44</code> (0x0904), <code>mldsa65</code> (0x0905) and <code>mldsa87</code> (0x0906); it is an Internet-Draft, so TLS server authentication with ML-DSA is not yet standardised.</p>
+<p>Lab 41 issues a three-level chain — ML-DSA-87 root, ML-DSA-65 issuing CA, ML-DSA-44 workload leaf with a SPIFFE URI SAN — validates it, refuses the wrong anchor and a substituted intermediate, and measures it: 11,890 bytes for leaf plus issuing CA, against 962 bytes for the same chain in ECDSA P-256. Every full TLS handshake with mutual authentication carries two such chains.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Classical (ECDSA P-256 / X25519)</th>
+<th>Post-quantum</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signature</td>
+<td>64 bytes (raw r‖s)</td>
+<td>ML-DSA-44 2,420; ML-DSA-65 3,309; ML-DSA-87 4,627</td>
+<td>FIPS 204; Lab 41</td>
+</tr>
+<tr>
+<td>Public key</td>
+<td>65 bytes (uncompressed point)</td>
+<td>ML-DSA-44 1,312; -65 1,952; -87 2,592</td>
+<td>FIPS 204; Lab 41</td>
+</tr>
+<tr>
+<td>Key share (client / server)</td>
+<td>32 / 32</td>
+<td>X25519MLKEM768: 1,216 / 1,120</td>
+<td>RFC 10024; Lab 41</td>
+</tr>
+<tr>
+<td>Chain sent in TLS (leaf + issuing)</td>
+<td>962 bytes</td>
+<td>11,890 bytes</td>
+<td>Lab 41</td>
+</tr>
+<tr>
+<td>Access token (same claims)</td>
+<td>343 bytes (ES256)</td>
+<td>4,677 bytes (ML-DSA-65)</td>
+<td>Lab 41</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.3 — Size impact on identity artefacts.</em></p>
+<h3 id="60a44-post-quantum-jose-and-cose">60A.4.4 Post-quantum JOSE and COSE</h3>
+<p>RFC 9964 registers ML-DSA for JOSE and COSE: JOSE <code>alg</code> values <code>ML-DSA-44</code>, <code>ML-DSA-65</code> and <code>ML-DSA-87</code>; COSE algorithm values -48, -49 and -50; a new key type, AKP (Algorithm Key Pair; COSE key type 7), for which <code>alg</code> is required and the public key is <code>pub</code>; and the rule that the private key is the 32-byte seed. Lab 41 signs JWS access tokens with ML-DSA-65 and an AKP JWK, and its validator takes the algorithm from the key — which, in AKP, must declare it — and from a per-relying-party allow-list, never from the header (the lesson of Chapter 12A applied to new algorithms). Composite JOSE signatures (ML-DSA with ES256, ES384, Ed25519 or Ed448) are a working-group draft; ML-KEM for COSE encryption is a working-group draft. Enterprise One does not deploy either yet.</p>
+<p>What a 4.7 kB access token means: HTTP header limits at proxies and servers (commonly configured in kilobytes), cookie limits (RFC 6265 asks browsers to support at least 4,096 bytes per cookie, so a JWT in a cookie no longer fits), token-in-URL patterns, and log volume. Enterprise One's BFF pattern (Chapter 46) keeps tokens out of browsers, and its opaque-token API classes (Table 45.5) keep them small on the wire; JWT access tokens to the mobile app are the class most affected.</p>
+<h3 id="60a45-saml-and-xml-signature">60A.4.5 SAML and XML Signature</h3>
+<p>SAML assertions are signed with XML Signature algorithm URIs. As of 24 November 2026, no published OASIS or W3C specification or RFC assigning ML-DSA identifiers for XML Signature was found. The nearest is an individual Internet-Draft, draft-eastlake-rfc9231bis-xmlsec-uris-11 (19 November 2026), which proposes URIs such as <code>http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65</code>; as an individual draft it has no formal standing and its identifiers may change. SAML's post-quantum path is therefore uncertain, which is one more reason for ADR-002's preference for OIDC and for Enterprise One's plan to move SAML relying parties to OIDC where they support it before Wave 3. For SaaS providers that remain SAML-only, the migration depends on the provider.</p>
+<h3 id="60a46-hsm-kms-and-library-readiness">60A.4.6 HSM, KMS and library readiness</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Readiness (November 2026)</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS KMS</td>
+<td>ML-DSA signing keys supported (announced June 2025)</td>
+<td>Wave 2/3 signing keys in KMS available</td>
+</tr>
+<tr>
+<td>On-premises HSMs (offline root, C-25)</td>
+<td>Vendor firmware dependent; not yet confirmed for Enterprise One's models (open procurement item)</td>
+<td>Wave 2 blocker until firmware certified</td>
+</tr>
+<tr>
+<td>OpenSSL</td>
+<td>3.5 (April 2025) adds ML-KEM, ML-DSA, SLH-DSA</td>
+<td>Edge and mesh TLS libraries upgraded</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>JDK 24: ML-KEM (JEP 496) and ML-DSA (JEP 497)</td>
+<td>Spring-based services</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>pyca/cryptography with OpenSSL ≥ 3.5 / 4.x (Lab 41)</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>SPIRE, cert-manager, Keycloak</td>
+<td>Algorithm support per release; not yet tested by Enterprise One</td>
+<td>Wave 2/3 integration tests</td>
+</tr>
+<tr>
+<td>Browsers</td>
+<td>Hybrid key agreement depends on browser versions; Enterprise One measures negotiated groups at C-18</td>
+<td>Wave 1 telemetry</td>
+</tr>
+<tr>
+<td>FIDO authenticators</td>
+<td>See Section 60A.4.7</td>
+<td>Not in scope before Wave 3</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.4 — Readiness of Enterprise One's cryptographic dependencies.</em></p>
+<h3 id="60a47-fido-and-passkeys">60A.4.7 FIDO and passkeys</h3>
+<p>WebAuthn negotiates algorithms by COSE algorithm identifier in <code>pubKeyCredParams</code>, and RFC 9964's COSE values give ML-DSA identifiers that a relying party could list. An individual Internet-Draft (draft-vitap-ml-dsa-webauthn) describes ML-DSA for WebAuthn. Authenticators must implement it in hardware. As of 24 November 2026, no generally available ML-DSA passkey authenticator was found; one security-key vendor opened a public beta of a post-quantum key with ML-DSA passkeys on 3 November 2026, stated to be for testing and evaluation, not production use. A passkey signature is verified once, at sign-in, so a recorded assertion is worth nothing later. The key pair is the risk: it lives for years, and anyone who holds its public key when a CRQC exists can derive the private key and sign in from then on. Public keys are not secret material — they travel in the registration response and sit in the relying party's credential store — so recorded registration traffic over classical TLS, or a breached credential database, would yield them. The controls that matter now are post-quantum key exchange on registration paths (Section 60A.4.2), protecting the credential store, and re-registering passkeys with ML-DSA once authenticators support it. Enterprise One's relying parties are configured to accept ML-DSA identifiers when authenticators appear (agility), and passkeys stay in the last wave.</p>
+<h3 id="60a48-cryptographic-inventory">60A.4.8 Cryptographic inventory</h3>
+<p>The inventory records, for every key and protocol endpoint: asset, use (key exchange or signature), algorithms, secrecy lifetime of protected data, trust lifetime of signed objects, dependencies (libraries, hardware, partners, vendors) and which dependencies do not yet support post-quantum algorithms. Lab 41 classifies the illustrative inventory of Enterprise One: key exchange protecting data with five or more years of secrecy is harvest-now-decrypt-later (Wave 1); signatures trusted for five or more years are long-lived trust anchors (Wave 2); short-lived signatures are forge-later with a short window (Wave 3); blockers are named — on-premises HSM firmware for the root, partners' TLS stacks for AF-13, vendors for C-01 and SaaS SAML.</p>
+<h3 id="60a49-migration-sequencing">60A.4.9 Migration sequencing</h3>
+<p><strong>Wave 1 — transport (now).</strong> Hybrid X25519MLKEM768 at C-18 and C-19 for clients that offer it (hybrid-preferred), on the mesh and internal mTLS (hybrid-required once all workloads' libraries support it), and to partners as they upgrade. No certificate changes are needed: key agreement and authentication are independent in TLS 1.3.</p>
+<p><strong>Wave 2 — long-lived trust anchors.</strong> A new ML-DSA (or composite, RFC 10073) offline root and issuing CAs in a parallel hierarchy; agent code signing (C-35) with ML-DSA keys in AWS KMS; relying parties trust both hierarchies during transition. Gate: HSM firmware for the offline root.</p>
+<p><strong>Wave 3 — short-lived signing.</strong> IdP token signing (C-03, C-07; C-01 vendor-dependent) with ML-DSA under RFC 9964 once relying-party libraries accept AKP keys; SAML relying parties moved to OIDC or waiting on providers; SPIRE SVIDs with ML-DSA after the trust domain's CA moves.</p>
+<h3 id="60a410-interoperability-and-fallback-detection">60A.4.10 Interoperability and fallback detection</h3>
+<p>Hybrid deployment fails in two ways that look alike: a peer that does not support the group (ordinary fallback) and an attacker or middlebox that removes it (downgrade). TLS 1.3's transcript protection prevents an attacker from silently changing the negotiated group between compliant peers, but cannot help when a peer genuinely lacks support or a middlebox terminates TLS. Enterprise One therefore measures and enforces: C-18 logs the negotiated group per connection (Wave 1 telemetry); internal paths use a hybrid-required policy that fails closed (Lab 41 <code>test_downgrade_fails_closed_under_hybrid_policy</code>); partner connections are tracked per partner with a migration date.</p>
+<h3 id="60a411-policy-timelines">60A.4.11 Policy timelines</h3>
+<p>NIST IR 8547 (final, October 2026) sets the US federal transition: quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed after 2035. The final report also notes that these dates do not alter earlier deadlines for the most sensitive federal systems: Executive Order 14412 and OMB memorandum M-26-15 require post-quantum key establishment by 31 December 2030 and post-quantum digital signatures by 31 December 2031 for high-value assets and high-impact systems. The NSA's CNSA 2.0 FAQ (version 2.0, April 2024) states that NSA intends all national security systems to be quantum-resistant by 2035, consistent with NSM-10, with category timelines including: software and firmware signing — support and prefer by 2025, exclusively by 2030; web browsers, servers and cloud services — 2025 and 2033; traditional networking equipment — 2026 and 2030; operating systems — 2027 and 2033; niche equipment — 2030 and 2033; custom applications and legacy equipment updated or replaced by 2033. Enterprise One is not a national-security system, but its suppliers' roadmaps follow these dates, and its regulators reference NIST.</p>
+<h3 id="60a412-enterprise-ones-roadmap">60A.4.12 Enterprise One's roadmap</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026</td>
+<td>Inventory complete (AP-10); Wave 1 at C-18/C-19 for capable clients; Lab 41 test PKI; ADR-020</td>
+</tr>
+<tr>
+<td>2027</td>
+<td>Mesh and internal mTLS hybrid-required; partner hybrid for 50% of AF-13 traffic; HSM firmware procurement</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>Parallel ML-DSA (or composite) hierarchy; agent code signing on ML-DSA; relying parties accept AKP keys</td>
+</tr>
+<tr>
+<td>2029–2030</td>
+<td>Token signing migration for C-03, C-07; SAML relying parties on OIDC or provider-migrated; classical-only key agreement removed internally</td>
+</tr>
+<tr>
+<td>2031–2035</td>
+<td>Classical signatures retired from trust anchors; meet IR 8547 disallowance</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.5 — Enterprise One's post-quantum roadmap (illustrative dates).</em></p>
+<h2 id="60a5-end-to-end-flows">60A.5 End-to-end flows</h2>
+<h3 id="60a51-the-hybrid-handshake-a-downgrade-and-harvest-now-decrypt-later">60A.5.1 The hybrid handshake, a downgrade, and harvest-now-decrypt-later</h3>
+<p>Figure 60A.1 is interactive in the HTML edition.</p>
+<figure class="ifig" id="fig-ch60a-hybrid" aria-labelledby="fig-ch60a-hybrid-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60A.1</div><div class="ifig-title" id="fig-ch60a-hybrid-t">Hybrid key agreement in TLS 1.3: the handshake, a downgrade, and harvest-now-decrypt-later</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the handshake</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Hybrid</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Downgrade</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Harvest now, decrypt later</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 194" role="img" aria-label="Four columns: client, network path, the Enterprise One edge and the TLS key schedule. The first flow shows the X25519MLKEM768 key shares and the concatenated shared secret. The second shows a middlebox forcing classical key agreement and the client&#x27;s policy deciding. The third shows why recorded classical sessions are at risk later."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch60a-hybrid .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch60a-hybrid .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch60a-hybrid .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch60a-hybrid .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch60a-hybrid .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["cli", "Client", "browser / app / service"], ["mid", "Network path", "middlebox, recorder"], ["srv", "C-18 edge", "TLS 1.3"], ["ks", "Key schedule", "HKDF"]], "modes": [[{"f": "cli", "t": "srv", "l": "ClientHello key_share X25519MLKEM768: ek(1184) || x25519(32)", "k": "1 Offer", "m": "NamedGroup 0x11EC (4588), RFC 10024"}, {"f": "srv", "t": "cli", "l": "ServerHello key_share: ct(1088) || x25519(32)", "k": "2 Respond"}, {"f": "cli", "t": "ks", "l": "shared secret = ML-KEM ss(32) || X25519 ss(32)", "k": "3 Combine", "d": "Secure if either component holds: the classical part against today's attacks, ML-KEM against a future quantum computer."}, {"f": "mid", "t": "mid", "l": "records the handshake and traffic", "k": "4 Harvest", "d": "Recorded traffic stays confidential: the ML-KEM part cannot be undone later."}], [{"f": "cli", "t": "mid", "l": "offers X25519MLKEM768, X25519", "k": "1 Offer"}, {"f": "mid", "t": "srv", "l": "old middlebox drops the large ClientHello / strips the group", "k": "2 Interference", "warn": true, "d": "Attack point (or simple breakage): the 1.2 kB key share does not fit old assumptions; fallback to classical."}, {"f": "srv", "t": "cli", "l": "X25519 only", "k": "3 Classical"}, {"f": "cli", "t": "cli", "l": "policy decides", "k": "4 Policy", "d": "Lab 41 negotiate(): internal paths are hybrid-required."}], [{"f": "cli", "t": "srv", "l": "classical handshake (today)", "k": "1 2026"}, {"f": "mid", "t": "mid", "l": "adversary stores ciphertext", "k": "2 Harvest", "warn": true}, {"f": "mid", "t": "mid", "l": "cryptographically relevant quantum computer (hypothetical, date unknown)", "k": "3 Later"}, {"f": "mid", "t": "mid", "l": "recover X25519 secret -> decrypt stored sessions incl. tokens in them", "k": "4 Decrypt", "d": "Tokens inside are long expired; long-lived data (customer records, refresh tokens with long lifetimes) is not."}]], "play": "Play the handshake"};
+    var root = document.getElementById("fig-ch60a-hybrid"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 186, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 60A.1 — Hybrid key agreement in TLS 1.3: the handshake, a downgrade, and harvest-now-decrypt-later. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Hybrid</th>
+<th>Downgrade</th>
+<th>Harvest now, decrypt later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Client share ek(1184) ‖ x25519(32), group 0x11EC</td>
+<td>Client offers hybrid and X25519</td>
+<td>Classical handshake today</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Server share ct(1088) ‖ x25519(32)</td>
+<td>Middlebox drops large ClientHello or strips the group</td>
+<td>Adversary stores ciphertext</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Secret = ML-KEM ss ‖ X25519 ss</td>
+<td>X25519 only</td>
+<td>Hypothetical CRQC later</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recorded traffic stays confidential</td>
+<td>Policy: preferred → log; required → abort</td>
+<td>Stored sessions decrypted</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="60a52-the-inventory-in-waves">60A.5.2 The inventory in waves</h3>
+<p>Figure 60A.2 shows Lab 41's classification of the illustrative inventory.</p>
+<figure class="ifig" id="fig-ch60a-waves" aria-labelledby="fig-ch60a-waves-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60A.2</div><div class="ifig-title" id="fig-ch60a-waves-t">Enterprise One&#x27;s cryptographic inventory, classified and placed in waves (Lab 41)</div></div>
+    <div class="controls"><span role="group" aria-label="Plan" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten inventory items with their quantum risk and migration wave from Lab 41&#x27;s plan: key exchange with long-lived secrecy first, long-lived trust anchors second, short-lived signatures last, with blockers named."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch60a-waves .controls, #fig-ch60a-waves .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch60a-waves .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch60a-waves .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch60a-waves .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch60a-waves .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch60a-waves .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch60a-waves .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch60a-waves .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch60a-waves .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Edge TLS (C-18)", "Mesh mTLS (C-21)", "Partner API mTLS (AF-13)", "Offline root CA (C-25)", "SPIRE CA (C-22)", "Workforce IdP signing (C-01)", "Customer AS signing (C-03)", "SAML to SaaS (AF-02)", "Customer passkeys (C-08)", "Agent code signing"], "opts": [["Risk and wave", [["bad", "HNDL: wave 1"], ["bad", "HNDL: wave 1"], ["bad", "HNDL: wave 1, blocked by partner stacks"], ["part", "Trust anchor: wave 2, blocked by HSM firmware"], ["good", "Short-lived: wave 3"], ["good", "Wave 3, vendor-dependent"], ["good", "Wave 3, RP libraries"], ["good", "Wave 3, SaaS-dependent"], ["good", "Wave 3, authenticator-dependent"], ["part", "Trust anchor: wave 2 (AWS KMS ML-DSA)"]]]], "tags": {"bad": "urgent", "part": "plan now", "good": "later"}, "sum": ["later", "plan now", "urgent"]};
+    var root = document.getElementById("fig-ch60a-waves"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 60A.2 — Enterprise One's cryptographic inventory, classified and placed in waves (Lab 41). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Risk and wave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge TLS (C-18)</td>
+<td>HNDL: wave 1</td>
+</tr>
+<tr>
+<td>Mesh mTLS (C-21)</td>
+<td>HNDL: wave 1</td>
+</tr>
+<tr>
+<td>Partner API mTLS (AF-13)</td>
+<td>HNDL: wave 1, blocked by partner stacks</td>
+</tr>
+<tr>
+<td>Offline root CA (C-25)</td>
+<td>Trust anchor: wave 2, blocked by HSM firmware</td>
+</tr>
+<tr>
+<td>SPIRE CA (C-22)</td>
+<td>Short-lived: wave 3</td>
+</tr>
+<tr>
+<td>Workforce IdP signing (C-01)</td>
+<td>Wave 3, vendor-dependent</td>
+</tr>
+<tr>
+<td>Customer AS signing (C-03)</td>
+<td>Wave 3, RP libraries</td>
+</tr>
+<tr>
+<td>SAML to SaaS (AF-02)</td>
+<td>Wave 3, SaaS-dependent</td>
+</tr>
+<tr>
+<td>Customer passkeys (C-08)</td>
+<td>Wave 3, authenticator-dependent</td>
+</tr>
+<tr>
+<td>Agent code signing</td>
+<td>Trust anchor: wave 2 (AWS KMS ML-DSA)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="60a53-wave-1-at-the-edge-and-a-first-post-quantum-chain-a-complete-walkthrough">60A.5.3 Wave 1 at the edge, and a first post-quantum chain: a complete walkthrough</h3>
+<p>This walkthrough takes the customer mobile app's sign-in and API path (AF-04; FS-04, owner Chapter 14) through Wave 1, and the payments service's workload certificate through Wave 2's test PKI.</p>
+<ol>
+<li><strong>Inventory entry (AP-10).</strong> The inventory lists C-18's public listener: key exchange X25519 (ECDHE), certificate ECDSA P-256, protects access tokens, refresh tokens and customer account data whose secrecy lifetime is longer than five years → harvest-now-decrypt-later, Wave 1.</li>
+<li><strong>Library readiness (C-18).</strong> The Envoy-based gateway is upgraded to a build whose TLS library supports X25519MLKEM768; the listener's group preference becomes <code>X25519MLKEM768, X25519</code>; certificates are unchanged.</li>
+<li><strong>Canary and measurement.</strong> 1% of traffic goes to the canary. C-18 logs the negotiated group per connection: about the share of clients whose platforms offer the hybrid group negotiate it; the rest negotiate X25519. Handshake size grows by about 2.3 kB (client 1,216 versus 32 bytes of key share; server 1,120 versus 32); latency at p99 is unchanged within noise (illustrative).</li>
+<li><strong>Mobile app (AF-04).</strong> The app's networking stack offers the hybrid group on platform versions that support it; its sign-in (code flow with PKCE and PAR at C-03) and DPoP-bound API calls (Chapter 14) now run over hybrid-protected sessions. Nothing in OAuth, OIDC or DPoP changes: they ride above TLS.</li>
+<li><strong>Internal paths (C-21).</strong> Mesh workloads are rebuilt with the upgraded TLS library; once telemetry shows 100% hybrid for a namespace, its policy changes to hybrid-required (fail closed).</li>
+<li><strong>Partner exception (AF-13).</strong> Three partners' TLS stacks cannot negotiate the hybrid group; their connections stay classical, are listed in the partner register with a migration date, and are excluded from the hybrid-required policy by explicit configuration.</li>
+<li><strong>Wave 2 rehearsal: test PKI (Lab 41).</strong> The PKI team builds an ML-DSA-87 test root, an ML-DSA-65 issuing CA and an ML-DSA-44 leaf for <code>spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api</code>, validates the chain and measures it (11,890 bytes for leaf plus issuing CA). The result feeds the decision between pure ML-DSA and composite certificates for the production hierarchy and the HSM procurement requirement.</li>
+<li><strong>Wave 3 rehearsal: tokens.</strong> The CIAM team signs test access tokens with ML-DSA-65 (4,677 bytes) and finds which relying parties fail: two internal services that store the access token in a cookie and one proxy with a header limit. They become pre-requisites for Wave 3.</li>
+<li><strong>Final state.</strong> Customer and internal traffic is protected against harvest-now-decrypt-later where clients support it; every exception is named; the PKI and token waves have measured constraints instead of assumptions.</li>
+</ol>
+<p><strong>Failure branch — the middlebox.</strong> After the gateway change, a corporate customer reports that the app fails behind their network. Their TLS-inspecting proxy cannot handle the larger ClientHello and drops the connection instead of negotiating X25519. Because the public listener is hybrid-<em>preferred</em>, the fix is on the client side: the app retries with classical key agreement after a failure on a fresh connection, and logs the event. Had the app been configured hybrid-required for public paths, those customers would have been locked out; this is why Enterprise One requires hybrid only on paths it controls end to end.</p>
+<p><strong>Failure branch — a premature token migration.</strong> A team enables ML-DSA signing for an internal API's tokens before Wave 3. A legacy single-page application that stored the token in a cookie breaks: the token exceeds 4,096 bytes, the per-cookie minimum RFC 6265 asks browsers to support and, in practice, the limit many enforce. The BFF pattern (Chapter 46) would have avoided it; the change is rolled back, and the application is added to the Wave 3 prerequisites.</p>
+<h2 id="60a6-failure-modes">60A.6 Failure modes</h2>
+<h3 id="60a61-operational-failure-modes">60A.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large ClientHello dropped</td>
+<td>Middleboxes, old load balancers</td>
+<td>Connection failures</td>
+<td>Hybrid-preferred on public paths; telemetry; vendor upgrades</td>
+</tr>
+<tr>
+<td>Header or cookie overflow</td>
+<td>ML-DSA tokens</td>
+<td>Requests rejected</td>
+<td>BFF; opaque tokens; raise limits deliberately</td>
+</tr>
+<tr>
+<td>Chain too large for constrained clients</td>
+<td>ML-DSA chains</td>
+<td>Handshake failures on devices</td>
+<td>Composite or classical chains for constrained segments; shorter chains</td>
+</tr>
+<tr>
+<td>HSM lacks algorithm</td>
+<td>Firmware</td>
+<td>Wave 2 blocked</td>
+<td>Procurement gate; parallel hierarchy in KMS for non-root use</td>
+</tr>
+<tr>
+<td>Library mismatch</td>
+<td>Some services on old TLS libraries</td>
+<td>Hybrid-required breaks calls</td>
+<td>Measure per namespace before enforcing</td>
+</tr>
+<tr>
+<td>Draft change</td>
+<td>Implementations of drafts change</td>
+<td>Interop breaks</td>
+<td>Deploy RFCs; test drafts only in labs</td>
+</tr>
+<tr>
+<td>Side-channel or implementation bug</td>
+<td>New code</td>
+<td>Key leakage</td>
+<td>Hybrid (classical still protects); validated modules</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.6 — Post-quantum migration failure modes.</em></p>
+<h3 id="60a62-common-mistakes">60A.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Starting with token signing.</strong> It is the least urgent and the most disruptive.</li>
+<li><strong>Deploying pure ML-KEM where hybrid is available.</strong> It removes the insurance of the classical component.</li>
+<li><strong>Implementing Internet-Drafts in production.</strong> Codepoints and formats can change.</li>
+<li><strong>Measuring CPU instead of bytes.</strong></li>
+<li><strong>No inventory.</strong> The migration cannot be planned without it.</li>
+</ul>
+<h2 id="60a7-trade-offs">60A.7 Trade-offs</h2>
+<h3 id="60a71-decisions">60A.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Enterprise One's choice</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key agreement</td>
+<td>Classical; hybrid; pure ML-KEM</td>
+<td>Hybrid X25519MLKEM768 (RFC 10024)</td>
+<td>Larger handshakes</td>
+</tr>
+<tr>
+<td>Certificate signatures</td>
+<td>ML-DSA; composite (RFC 10073); SLH-DSA</td>
+<td>Composite or ML-DSA for the new hierarchy (decided at Wave 2 after HSM evaluation); SLH-DSA considered for the offline root</td>
+<td>Size; HSM support</td>
+</tr>
+<tr>
+<td>ML-DSA level</td>
+<td>44, 65, 87</td>
+<td>87 root, 65 issuing, 44 leaves (Lab 41)</td>
+<td>Larger roots, smaller leaves</td>
+</tr>
+<tr>
+<td>Token signing</td>
+<td>Wait; ML-DSA now; composite JOSE</td>
+<td>Wait for Wave 3 with agile configuration</td>
+<td>Forge-later window accepted for short-lived tokens</td>
+</tr>
+<tr>
+<td>FN-DSA</td>
+<td>Adopt early; wait</td>
+<td>Wait for final FIPS 206</td>
+<td>None now</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.7 — Post-quantum decisions (ADR-020).</em></p>
+<h3 id="60a72-comparison-with-alternatives">60A.7.2 Comparison with alternatives</h3>
+<p>Pure post-quantum deployments remove the classical component and its future obsolescence but put all trust in younger algorithms and implementations. Composite signatures keep both and double the verification and size; separate parallel hierarchies keep each simple but require relying parties to trust two. SLH-DSA rests only on hash functions — the most conservative assumption — at the cost of much larger, slower signatures, which suits rarely used roots and firmware, not high-volume tokens.</p>
+<h3 id="60a73-when-not-to-use-it">60A.7.3 When not to use it</h3>
+<ul>
+<li><strong>ML-DSA for short-lived access tokens today.</strong> The forge-later window of a five-minute token is minutes; the size cost is immediate. Use agile configuration and wait for Wave 3.</li>
+<li><strong>Hybrid-required on public internet paths.</strong> Clients and middleboxes you do not control will fail; prefer hybrid, measure, and require it only end to end.</li>
+<li><strong>FN-DSA before FIPS 206 is final.</strong> No final standard, and its signing is harder to implement safely; use ML-DSA.</li>
+<li><strong>SLH-DSA for high-volume signing.</strong> Its signatures are large and slow to produce; keep it for roots and firmware.</li>
+<li><strong>Building your own hybrid combiner or KEM integration.</strong> Use the RFC 10024 groups in a maintained TLS library; Lab 41's combiner is a teaching model.</li>
+</ul>
+<h2 id="60a8-production-reality">60A.8 Production reality</h2>
+<h3 id="60a81-programme">60A.8.1 Programme</h3>
+<p>A cryptography programme owner (in the identity platform's custody team, Chapter 57) maintains the inventory, the roadmap and the exceptions register; each wave has an owner, gates and telemetry. Procurement includes post-quantum requirements: HSMs (ML-DSA and ML-KEM in certified firmware), load balancers and proxies (hybrid groups, larger ClientHello), IdP vendors (ML-DSA token signing roadmap), and partners (contractual migration dates for AF-13).</p>
+<h3 id="60a82-telemetry">60A.8.2 Telemetry</h3>
+<p>C-18, C-19 and mesh proxies report negotiated groups and signature algorithms to C-38; dashboards show the share of hybrid sessions per path, partner and client platform. Certificate inventories report algorithms per CA. Token signing keys report algorithm per issuer.</p>
+<h3 id="60a83-testing">60A.8.3 Testing</h3>
+<p>Lab 41-style tests in CI for every component that parses or produces certificates and tokens: accept ML-DSA where configured, refuse it where not, never take the algorithm from untrusted headers, handle the sizes. Interoperability testing with partners before each wave's enforcement.</p>
+<h2 id="60a9-security">60A.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Recorded traffic; trust anchors; signing keys; the inventory</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Nation-state adversaries recording traffic for future decryption; future forgers; ordinary attackers exploiting new implementation bugs or downgrades</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Network paths (recording); classical-only connections; immature implementations; misconfigured algorithm allow-lists</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-0 (edge); TB-4 (mesh); TB-7 (partners); TB-9 (custody)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Harvest-now-decrypt-later of classical sessions (Information disclosure); downgrade via middlebox or misconfiguration (Tampering); forged signatures under long-lived classical anchors after a CRQC (Spoofing); implementation flaws in new algorithms (any)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Hybrid key agreement; hybrid-required internally; parallel PQ hierarchy; validated libraries; allow-lists from configuration</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Negotiated-group telemetry; inventory drift; certificate and key algorithm reports</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Crypto-agile configuration to switch algorithms; parallel hierarchies to drop one; Chapter 56 for compromised keys</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 60A.8 — Post-quantum threat model.</em></p>
+<h2 id="60a10-practice">60A.10 Practice</h2>
+<h3 id="60a101-practical-implementation-lab-41">60A.10.1 Practical implementation: Lab 41</h3>
+<p>Lab 41 (<code>labs/lab-41-pqc/</code>) uses real ML-KEM-768 and ML-DSA from pyca/cryptography 50.0.1 (OpenSSL 4.0.2). Its 12 tests cover the RFC 10024 key-share layout and combiner, downgrade policy, an ML-DSA X.509 chain with RFC 9881 identifiers and its size, RFC 9964 ML-DSA JWS with an algorithm allow-list, and inventory classification with blockers. <code>make pki</code> writes the test chain's certificates (no private keys) to <code>.generated/</code>. Deviation (recorded): no TLS handshake (system OpenSSL 3.0.13 lacks ML-KEM); no composite certificates (not supported by the library).</p>
+<h3 id="60a102-exercises">60A.10.2 Exercises</h3>
+<ol>
+<li>Add SecP256r1MLKEM768 to Lab 41 with RFC 10024's order (ECDHE first) and a test that would catch the order being swapped.</li>
+<li>Extend <code>classify()</code> with a "secrecy years" estimate for refresh tokens of 30, 90 and 365 days. Does any token class move into Wave 1's urgency?</li>
+<li>Write the relying-party configuration (algorithm allow-lists per issuer) that lets C-03 move to ML-DSA-65 one API class at a time.</li>
+<li>Propose the production root: pure ML-DSA-87, composite ML-DSA with ECDSA (RFC 10073), or SLH-DSA. Argue from Table 60A.3 sizes, HSM readiness and the root's lifetime.</li>
+</ol>
+<h3 id="60a103-investigation-a-hybrid-handshake-trace">60A.10.3 Investigation: a hybrid handshake trace</h3>
+<p>This investigation is a trace you capture yourself, not a reported incident. With an OpenSSL 3.5 or later client (<code>openssl s_client -connect &lt;host&gt;:443 -groups X25519MLKEM768 -trace</code>; <code>-trace</code> needs an OpenSSL build with SSL tracing enabled — otherwise use <code>-msg</code> or a packet capture in Wireshark), capture a TLS 1.3 handshake to a public service that supports the group, or run a local <code>openssl s_server</code> with the same option. In the trace: (a) find the <code>key_share</code> extension and confirm the 1,216-byte client share and 1,120-byte server share of RFC 10024; (b) find the supported groups list and the negotiated group codepoint (<code>0x11EC</code>); (c) repeat with <code>-groups X25519</code> and compare the ClientHello size; (d) explain what a recording adversary gains in each case. Record your own measurements; do not rely on figures from this chapter.</p>
+<h3 id="60a104-architecture-challenge">60A.10.4 Architecture challenge</h3>
+<p>The partner network (AF-13) has 500 partners with heterogeneous TLS stacks; 40 terminate TLS on appliances their vendors will not update before 2029. Design Enterprise One's policy: what is required, what is preferred, which data may flow over classical-only partner connections, how you detect downgrade, and what the contract says. Record it as an amendment to ADR-020.</p>
+<h3 id="60a105-review-questions">60A.10.5 Review questions</h3>
+<ol>
+<li>Why is key agreement migrated before short-lived signatures?</li>
+<li>Give the byte layout and secret order of X25519MLKEM768, and how SecP256r1MLKEM768 differs.</li>
+<li>Which of FIPS 203, 204, 205 and 206 are final, and what is the status of the fourth?</li>
+<li>What does RFC 9964 define, and why must an AKP key declare its algorithm?</li>
+<li>Name three places where ML-DSA's sizes break existing assumptions.</li>
+<li>What are the CNSA 2.0 dates for web browsers, servers and cloud services?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Two clocks: confidentiality is at risk now (harvest-now-decrypt-later); signatures only while trusted.</li>
+<li>Sequence: hybrid key agreement first, long-lived trust anchors next, short-lived token signing last (ADR-020).</li>
+<li>FIPS 203–205 are final; as of 24 November 2026 no public draft of FIPS 206 was found; RFC 10024, 9881, 9935, 10073 and 9964 are published; JOSE composite, TLS ML-DSA and COSE KEM are drafts.</li>
+<li>Bytes are the migration: chains ~12×, tokens ~13× larger.</li>
+<li>Agility is configuration plus inventory; measure negotiated algorithms and fail closed only where you control both ends.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST, FIPS 203, 204, 205 (13 August 2024) and SP 800-227 (18 September 2025).</li>
+<li>RFC 10024 — hybrid key agreement for TLS 1.3; RFC 9964 — ML-DSA for JOSE and COSE.</li>
+<li>NSA, "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ" (version 2.0, April 2024).</li>
+<li>Chapter 4A for the algorithms; Chapter 63 for the longer-term outlook.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>NIST FIPS 203, 204, 205 — https://csrc.nist.gov/pubs/fips/203/final, …/204/final, …/205/final.</li>
+<li>NIST SP 800-227 — https://csrc.nist.gov/pubs/sp/800/227/final.</li>
+<li>NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (final, October 2026) — https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf (accessed 2026-11-24).</li>
+<li>NIST PQC forum, "FIPS 206 Status Update" thread (latest reply 13 April 2026) — https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/1HXzjlMUU6Y (accessed 2026-11-24).</li>
+<li>RFC 10024, RFC 9954, RFC 9881, RFC 9935, RFC 10073, RFC 9964 — https://www.rfc-editor.org/.</li>
+<li>draft-ietf-tls-mldsa-06; draft-ietf-jose-pq-composite-sigs-06; draft-ietf-cose-pqc-kem-01; draft-ietf-lamps-fn-dsa-certificates; draft-eastlake-rfc9231bis-xmlsec-uris-11 (individual); draft-vitap-ml-dsa-webauthn (individual) — https://datatracker.ietf.org/ (Internet-Drafts, work in progress; accessed 2026-11-24).</li>
+<li>NSA, CNSA 2.0 FAQ v2.0 — https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF (accessed 2026-11-24).</li>
+<li>AWS, "AWS KMS adds support for post-quantum ML-DSA digital signatures" (June 2025) — https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures (accessed 2026-11-24).</li>
+<li>OpenSSL 3.5 release notes — https://openssl-library.org/news/openssl-3.5-notes (accessed 2026-11-24).</li>
+<li>RFC 6265 (HTTP State Management Mechanism, Proposed Standard) §6.1 — "At least 4096 bytes per cookie" — https://www.rfc-editor.org/rfc/rfc6265 (accessed 2026-11-24).</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch60.html">← Chapter 60</a><a href="ch61.html">Chapter 61 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#60a1-why">60A.1 Why</a><a href="#60a2-foundations">60A.2 Foundations</a><a href="#60a3-mental-models">60A.3 Mental models</a><a href="#60a4-mechanics">60A.4 Mechanics</a><a href="#60a5-end-to-end-flows">60A.5 End-to-end flows</a><a href="#60a6-failure-modes">60A.6 Failure modes</a><a href="#60a7-trade-offs">60A.7 Trade-offs</a><a href="#60a8-production-reality">60A.8 Production reality</a><a href="#60a9-security">60A.9 Security</a><a href="#60a10-practice">60A.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

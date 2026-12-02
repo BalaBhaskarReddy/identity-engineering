@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch49-trust" aria-labelledby="fig-ch49-trust-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 49.1</div><div class="ifig-title" id="fig-ch49-trust-t">The trust triangle: what a DID resolves, and what governance must still decide</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play verification</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Resolve and govern</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Domain hijack</button><button class="btn" type="button" data-mode="2" aria-pressed="false">No governance</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: wallet, verifier, the did:web infrastructure of DNS, TLS and web server, the verifier&#x27;s trust list, and the decision. The first flow resolves an issuer&#x27;s DID to a key and checks the issuer and pinned key against a governed trust list. The second shows a hijacked domain serving a valid document with the attacker&#x27;s key, caught only by the pin. The third shows a verifier without governance accepting any validly signed credential."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch49-trust .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch49-trust .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch49-trust .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch49-trust .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch49-trust .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["wal", "Wallet", "presents credential"], ["ver", "Verifier", "C-36"], ["dns", "DNS + TLS + web", "did:web infrastructure"], ["tl", "Trust list", "governance"], ["dec", "Decision", "lending, AZ-02"]], "modes": [[{"f": "wal", "t": "ver", "l": "credential, iss = did:web:northbridge.example", "k": "1 Present"}, {"f": "ver", "t": "dns", "l": "GET https://northbridge.example/.well-known/did.json", "k": "2 Which key? (resolve)", "d": "Answered by the method's infrastructure: DNS, the web PKI and whoever runs the web server."}, {"f": "dns", "t": "ver", "l": "document: id matches; #k-2026 in assertionMethod", "k": "3 Key selected"}, {"f": "ver", "t": "tl", "l": "is did:web:northbridge.example trusted for turnover attestations? pin?", "k": "4 Who and may they? (govern)", "d": "Resolution never says who the issuer is or whether it may issue this. A governed list does: membership verified in the professional register, key thumbprint pinned."}, {"f": "tl", "t": "ver", "l": "listed; pinned key matches", "k": "5 Trusted"}, {"f": "ver", "t": "dec", "l": "signature, status, holder binding OK -> accept", "k": "6 Decide"}], [{"f": "dns", "t": "dns", "l": "attacker controls registrar, gets a certificate", "k": "1 Hijack", "warn": true, "d": "Attack point: did:web trusts DNS and TLS. A hijacked domain serves any document it likes."}, {"f": "wal", "t": "ver", "l": "forged credential signed with attacker key", "k": "2 Present"}, {"f": "ver", "t": "dns", "l": "resolve did.json", "k": "3 Resolve"}, {"f": "dns", "t": "ver", "l": "valid document with attacker key under assertionMethod", "k": "4 Resolution succeeds", "d": "Everything the method checks is in order: id matches, key is authorized for assertion."}, {"f": "ver", "t": "tl", "l": "resolved key thumbprint != pinned thumbprint", "k": "5 Pin mismatch"}, {"f": "ver", "t": "dec", "l": "refuse; alert: issuer key changed outside change process", "k": "6 Refuse"}], [{"f": "wal", "t": "ver", "l": "credential from did:web:any-firm.example", "k": "1 Present", "d": "A self-registered domain claiming to be an accountancy."}, {"f": "ver", "t": "dns", "l": "resolve", "k": "2 Resolve"}, {"f": "dns", "t": "ver", "l": "valid document, valid signature", "k": "3 Cryptography passes", "warn": true, "d": "Attack point: without a trust list the verifier learns only that some key signed some claims."}, {"f": "ver", "t": "dec", "l": "accept? (no governance check)", "k": "4 The missing question", "d": "Decentralized identity does not eliminate trust: someone must decide which issuers count."}]], "play": "Play verification"};
+    var root = document.getElementById("fig-ch49-trust"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

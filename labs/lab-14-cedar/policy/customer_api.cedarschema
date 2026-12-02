@@ -1,0 +1,25 @@
+// Lab 14 - Cedar schema for Enterprise One's AZ-02 customer API (illustrative).
+entity Customer;
+entity Employee {
+  roles: Set<String>,
+  branch: String,
+};
+entity Account {
+  owner: Customer,
+  delegates: Set<Customer>,
+  frozen: Bool,
+  branch: String,
+  transfer_limit: Long,
+};
+
+action read appliesTo {
+  principal: [Customer, Employee],
+  resource: Account,
+  context: { purpose?: String },
+};
+
+action transfer appliesTo {
+  principal: [Customer, Employee],
+  resource: Account,
+  context: { amount?: Long, acr?: String, risk?: Long },
+};

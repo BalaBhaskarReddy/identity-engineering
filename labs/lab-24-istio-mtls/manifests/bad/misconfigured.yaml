@@ -1,0 +1,70 @@
+# Deliberately vulnerable — laboratory use only.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: legacy-permissive
+  namespace: payments
+spec:
+  mtls:
+    mode: PERMISSIVE
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-allow-all-but-reporting
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            notPrincipals: ["prod.enterprise-one.example/ns/analytics/sa/reporting"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-deny-profile-path
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  action: DENY
+  rules:
+    - to:
+        - operation:
+            paths: ["/user/profile"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-any-principal
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  rules:
+    - from:
+        - source:
+            principals: ["*"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-wrong-domain
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  rules:
+    - from:
+        - source:
+            principals: ["nonprod.enterprise-one.example/ns/payments/sa/payments-api"]
+      to:
+        - operation:
+            method: ["POST"]

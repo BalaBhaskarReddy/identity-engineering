@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch21-models" aria-labelledby="fig-ch21-models-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 21.2</div><div class="ifig-title" id="fig-ch21-models-t">One set of questions, five authorization designs — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Authorization design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six Enterprise One authorization questions evaluated by access control lists, RBAC, ABAC, ReBAC and the combined design. Each single model gets at least one question wrong or needs a workaround; the combined design answers all six."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch21-models .controls, #fig-ch21-models .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch21-models .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch21-models .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch21-models .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch21-models .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch21-models .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch21-models .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch21-models .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch21-models .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Teller reads any account in own branch", "Customer reads own statement", "Customer's adviser reads statements", "Approver approves a colleague's 25,000 EUR payment", "Analyst reads confidential data only from a managed device", "Leaver loses all access on termination"], "opts": [["Access control lists", [["part", "Possible only by writing an entry for every account into every teller's list, and rewriting them when tellers move."], ["good", "One entry per account for its owner: simple and exact."], ["part", "The customer adds the adviser to each account's list by hand; nothing expires or follows new accounts."], ["bad", "An ACL cannot say 'anyone with the role except the initiator, at AAL3 above a threshold'."], ["bad", "ACLs name principals, not conditions; device and classification are invisible."], ["bad", "Entries are scattered over millions of objects; finding and removing every one is a project."]]], ["RBAC", [["good", "Role teller-branch-12 grants read on branch-12 accounts: what roles are for."], ["bad", "A role per customer account is role explosion; a shared 'customer' role lets every customer read every statement."], ["bad", "No role expresses 'adviser for this customer only'."], ["part", "The approver role is right, but RBAC cannot see the initiator of this payment or the AAL; dynamic SoD on an instance needs extra logic."], ["bad", "Roles do not know which device the request came from."], ["good", "Remove the role assignments and access is gone everywhere the roles are used."]]], ["ABAC", [["good", "subject.branch == resource.branch, with the teller job-function attribute."], ["good", "subject.id == resource.owner."], ["part", "Needs an attribute listing each customer's advisers on every account; relationships squeezed into attributes go stale."], ["good", "Role attribute, subject.id != resource.initiator, and acr == aal3 when amount >= 25,000 (illustrative)."], ["good", "resource.classification == confidential requires device.managed and subject.clearance."], ["good", "employment_status != active denies everything, if the attribute feed is fresh."]]], ["ReBAC", [["part", "Model branch membership as relationships: works, but this is a role in disguise."], ["good", "account#owner@customer, and statement inherits from its account."], ["good", "account#viewer@adviser granted by the owner, removable by the owner: what ReBAC is for."], ["part", "Relationships show who is approver; amount, AAL and the initiator check need conditions (caveats) or another model."], ["bad", "Device posture is not a relationship."], ["part", "Every relationship tuple naming the leaver must be deleted; one missed tuple is residual access."]]], ["Combined PDP (Enterprise One)", [["good", "RBAC from IGA-governed groups (AZ-04)."], ["good", "Ownership checked by the PDP from the account record (AZ-02)."], ["good", "Relationship store C-16 answers the adviser question (AZ-03)."], ["good", "C-15 policy combines role, separation of duties and AAL (AZ-13)."], ["good", "ABAC on classification and device posture (AZ-05)."], ["good", "Leaver event removes group memberships and relationship tuples and revokes sessions (Chapter 19)."]]]], "tags": {"bad": "wrong decision", "part": "workaround", "good": "right decision"}, "sum": ["right", "workaround", "wrong"]};
+    var root = document.getElementById("fig-ch21-models"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

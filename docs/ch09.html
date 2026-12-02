@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 — Biometrics and Hardware-Backed Authentication — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html" aria-current="page"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part II · Modern Authentication Engineering</div><h1>Chapter 9 — Biometrics and Hardware-Backed Authentication</h1><div class="meta"><span class="chip">Standards checked 2026-11-13</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Passkeys made the private key the thing that authenticates. This chapter is about the two things that protect that key on the user's device: <strong>biometrics</strong>, which decide whether the person holding the device may use the key, and <strong>hardware</strong>, which decides whether the key can be copied at all. The two are often confused. A fingerprint is not a secret and is never sent to a server; in a well-designed system it is a local gate in front of a key that never leaves a secure chip. Most of the security comes from the hardware boundary; the biometric adds convenience and a second factor.</p>
+<p>The chapter covers fingerprint, face and iris recognition, how templates are stored and protected, liveness and presentation attack detection, the error rates that describe a biometric system, and the hardware that holds keys: TPMs, the Secure Enclave and other trusted execution environments, secure elements, hardware security keys and HSMs. Three interactive figures show the mechanisms; there is no lab.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain why biometrics are used for local verification, not as remotely verified secrets.</li>
+<li>Interpret FMR, FNMR, FAR, FRR and presentation-attack metrics, and the trade-off a threshold sets.</li>
+<li>Describe match-on-device processing and how templates are protected.</li>
+<li>Compare software keys, TEE-backed keys, secure elements, TPMs, security keys and HSMs by what an attacker on the device can do.</li>
+<li>Use key attestation to prove where a key lives, and set policy for workforce, customer and privileged users.</li>
+</ol>
+<h2 id="91-why">9.1 Why</h2>
+<h3 id="911-historical-background">9.1.1 Historical background</h3>
+<p>Automated fingerprint identification began in law enforcement in the 1970s and 1980s, where the task is <em>identification</em> (one-to-many search). Consumer authentication is a different task, <em>verification</em> (one-to-one comparison against one enrolled template), and only became mainstream when sensors moved into phones: Apple's Touch ID in 2013 and Face ID in 2017, with Android measuring spoof acceptance of device biometrics from Android 9 and grading implementations into what are now Classes 1–3. In parallel, hardware key storage spread from smart cards and HSMs into every device: the Trusted Platform Module (TPM 2.0, now maintained as the TCG TPM 2.0 Library specification, latest Version 185 of March 2026) in PCs, and secure enclaves and secure elements in phones. FIDO2 joined the two: a platform authenticator uses a biometric to unlock a hardware-protected passkey.</p>
+<h3 id="912-problems-being-solved">9.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Usability of strong authentication.</strong> A biometric replaces typing a PIN for each use, which makes hardware-bound keys practical for everyday sign-in and transaction approval.</li>
+<li><strong>Key theft.</strong> A private key in a file can be copied by malware and used anywhere. A key generated inside hardware cannot be exported, so theft requires the device.</li>
+<li><strong>Proof of possession of a specific device.</strong> Attestation lets a relying party verify that a key is hardware-protected, which software alone cannot prove.</li>
+</ul>
+<p>What they do not solve: biometrics cannot be revoked or kept secret (faces are public, fingerprints are left on surfaces), and hardware does not stop malware that already controls an unlocked device from <em>using</em> a key (Figure 9.3).</p>
+<h2 id="92-foundations">9.2 Foundations</h2>
+<h3 id="921-where-this-sits">9.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch09-where" aria-labelledby="fig-ch09-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.0</div><div class="ifig-title" id="fig-ch09-where-t">Where biometrics and hardware-backed keys sit in the authentication architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 520" style="max-width:936px;margin:0 auto" role="img" aria-label="Where biometrics and hardware-backed keys sit in the authentication architecture. Canonical diagram CD-3 (Authentication architecture) with these components highlighted: Person (P-EMP · P-CUST); Authenticator (FIDO2 · OTP); Device platform (TPM · enclave); Browser or app (client); Workforce IdP (C-01); Customer IdP (C-03); MFA, passkeys (C-08); APIs (resource servers)."><defs><marker id="ch09-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch09-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HOLDER"><rect x="8" y="39.8" width="154" height="333.5" rx="12"/><text x="20" y="56.8"><tspan x="20" dy="0">Person and</tspan><tspan x="20" dy="13">authenticator</tspan></text></g><g class="gf-g hl" data-id="IDP"><rect x="374" y="22.8" width="332" height="410.5" rx="12"/><text x="386" y="39.8"><tspan x="386" dy="0">Identity planes TB-2W / TB-2C behind TB-1</tspan></text></g><g class="gf-e solid hl" data-id="P-USER&gt;AUTHN" data-from="P-USER" data-to="AUTHN" style="--d:140ms"><path d="M85,121.2 L85,198.8" marker-end="url(#ch09-where-a)"/><text x="85" y="157.5" text-anchor="middle">gesture, PIN,</text><text x="85" y="170.5" text-anchor="middle">biometric</text></g><g class="gf-e dotted hl" data-id="AUTHN&gt;PLAT" data-from="AUTHN" data-to="PLAT" style="--d:350ms"><path d="M85,241.2 L85,318.8"/><text x="85" y="284" text-anchor="middle">keys held in</text></g><g class="gf-e solid hl" data-id="AUTHN&gt;CLIENT" data-from="AUTHN" data-to="CLIENT" style="--d:175ms"><path d="M150,220 L215,220" marker-end="url(#ch09-where-a)"/><text x="182" y="187" text-anchor="middle">CTAP,</text><text x="182" y="200" text-anchor="middle">platform</text><text x="182" y="213" text-anchor="middle">API</text></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-01" data-from="CLIENT" data-to="C-01" style="--d:175ms"><path d="M345,208 L354,208 Q362,208 362,200 L362,118 Q362,110 370,110 L386,110" marker-end="url(#ch09-where-a)"/></g><g class="gf-e solid hl" data-id="CLIENT&gt;C-03" data-from="CLIENT" data-to="C-03" style="--d:210ms"><path d="M345,230 L386,230" marker-end="url(#ch09-where-a)"/><text x="336" y="266" text-anchor="middle">authentication request</text></g><g class="gf-e solid hl" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:70ms"><path d="M480,89 L480,78 Q480,70 488,70 L566,70" marker-end="url(#ch09-where-a)"/><text x="530" y="66" text-anchor="middle">verify</text></g><g class="gf-e solid hl" data-id="C-03&gt;C-08" data-from="C-03" data-to="C-08" style="--d:210ms"><path d="M514,222 L532,222 Q540,222 540,214 L540,86 Q540,78 548,78 L566,78" marker-end="url(#ch09-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:245ms"><path d="M514,200 L566,200" marker-end="url(#ch09-where-a)"/><text x="540" y="194" text-anchor="middle">risk</text></g><g class="gf-e solid" data-id="C-03&gt;C-04" data-from="C-03" data-to="C-04" style="--d:385ms"><path d="M450,251.2 L450,328.8" marker-end="url(#ch09-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;SESS" data-from="C-03" data-to="SESS" style="--d:315ms"><path d="M514,244 L522,244 Q530,244 530,252 L530,282 Q530,290 538,290 L566,290" marker-end="url(#ch09-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;RP" data-from="C-01" data-to="RP" style="--d:105ms"><path d="M514,120 L751,120" marker-end="url(#ch09-where-a)"/><text x="660" y="107.5" text-anchor="middle">ID token, SAML</text><text x="660" y="120.5" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="C-03&gt;API" data-from="C-03" data-to="API" style="--d:280ms"><path d="M514,236 L751,236" marker-end="url(#ch09-where-a)"/><text x="655" y="223.5" text-anchor="middle">access token (via</text><text x="655" y="236.5" text-anchor="middle">client)</text></g><g class="gf-e solid" data-id="C-30&gt;SESS" data-from="C-30" data-to="SESS" style="--d:420ms"><path d="M751,345 L745.5,345 Q740,345 740,339.5 L740,292 Q740,284 732,284 L694,284" marker-end="url(#ch09-where-a)"/><text x="740" y="322" text-anchor="middle">revoke</text></g><g class="gf-e dotted" data-id="SESS&gt;C-29" data-from="SESS" data-to="C-29" style="--d:490ms"><path d="M660,311 L660,322 Q660,330 668,330 L714,330 Q722,330 722,338 L722,447 Q722,455 730,455 L751,455" marker-end="url(#ch09-where-a)"/><text x="722" y="424" text-anchor="middle">events</text></g><g class="gf-n L-principal hl" data-id="P-USER" tabindex="0" role="button" aria-label="Person (P-EMP · P-CUST): An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator." style="--d:0ms"><rect class="gf-box" x="20" y="78.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="79.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="97.2" text-anchor="middle">Person</text><text class="gf-id" x="85" y="113.2" text-anchor="middle">P-EMP · P-CUST</text></g><g class="gf-n L-principal hl" data-id="AUTHN" tabindex="0" role="button" aria-label="Authenticator (FIDO2 · OTP): Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows." style="--d:140ms"><rect class="gf-box" x="20" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="217.2" text-anchor="middle">Authenticator</text><text class="gf-id" x="85" y="233.2" text-anchor="middle">FIDO2 · OTP</text></g><g class="gf-n L-machine hl" data-id="PLAT" tabindex="0" role="button" aria-label="Device platform (TPM · enclave): TPM, secure enclave or platform authenticator that holds keys and performs user verification." style="--d:350ms"><rect class="gf-box" x="20" y="318.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="319.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="337.2" text-anchor="middle">Device platform</text><text class="gf-id" x="85" y="353.2" text-anchor="middle">TPM · enclave</text></g><g class="gf-n L-enforce hl" data-id="CLIENT" tabindex="0" role="button" aria-label="Browser or app (client): The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens." style="--d:175ms"><rect class="gf-box" x="215" y="198.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="217.2" text-anchor="middle">Browser or app</text><text class="gf-id" x="280" y="233.2" text-anchor="middle">client</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Verifier and OpenID Provider for employees (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="386" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)." style="--d:210ms"><rect class="gf-box" x="386" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="227.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="450" y="243.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-04" tabindex="0" role="button" aria-label="Credential store (C-04): Stores public keys, password hashes and authenticator metadata; never secrets in clear." style="--d:385ms"><rect class="gf-box" x="386" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="387" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="347.2" text-anchor="middle">Credential store</text><text class="gf-id" x="450" y="363.2" text-anchor="middle">C-04</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance." style="--d:70ms"><rect class="gf-box" x="566" y="48.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="49.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="67.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="630" y="83.2" text-anchor="middle">C-08</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up." style="--d:245ms"><rect class="gf-box" x="566" y="168.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="187.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="630" y="203.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="SESS" tabindex="0" role="button" aria-label="Session service (sessions): Creates and tracks the IdP session; ends it on logout, revocation or risk." style="--d:315ms"><rect class="gf-box" x="566" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="287.2" text-anchor="middle">Session service</text><text class="gf-id" x="630" y="303.2" text-anchor="middle">sessions</text></g><g class="gf-n L-gov" data-id="REC" tabindex="0" role="button" aria-label="Proofing, recovery (IAL): Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)." style="--d:455ms"><rect class="gf-box" x="566" y="378.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="567" y="379.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="630" y="397.2" text-anchor="middle">Proofing, recovery</text><text class="gf-id" x="630" y="413.2" text-anchor="middle">IAL</text></g><g class="gf-n L-enforce" data-id="RP" tabindex="0" role="button" aria-label="Relying parties (apps · SaaS): Applications and SaaS that accept the ID token or SAML assertion and create their own session." style="--d:105ms"><rect class="gf-box" x="751" y="88.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="107.2" text-anchor="middle">Relying parties</text><text class="gf-id" x="815" y="123.2" text-anchor="middle">apps · SaaS</text></g><g class="gf-n L-enforce hl" data-id="API" tabindex="0" role="button" aria-label="APIs (resource servers): Resource servers that accept access tokens (C-18 gateway first)." style="--d:280ms"><rect class="gf-box" x="751" y="208.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="209.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="227.2" text-anchor="middle">APIs</text><text class="gf-id" x="815" y="243.2" text-anchor="middle">resource servers</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Receives and sends CAEP session-revoked and credential-change events." style="--d:420ms"><rect class="gf-box" x="751" y="328.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="329.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="347.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="815" y="363.2" text-anchor="middle">C-30</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detects anomalous sign-ins, token replay and recovery abuse." style="--d:490ms"><rect class="gf-box" x="751" y="433.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="752" y="434.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="815" y="452.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="815" y="468.2" text-anchor="middle">C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Person</td><td>P-USER</td><td>An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator.</td><td>→ AUTHN (gesture, PIN, biometric)</td></tr><tr><td>Authenticator</td><td>AUTHN</td><td>Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows. In this chapter: The biometric is a local gate that unlocks a hardware key, never a secret sent to a server.</td><td>← P-USER; → PLAT (keys held in); → CLIENT (CTAP, platform API)</td></tr><tr><td>Device platform</td><td>PLAT</td><td>TPM, secure enclave or platform authenticator that holds keys and performs user verification. In this chapter: Secure Enclave, StrongBox/TEE, TPM: keys created inside, non-exportable; biometric matching on the device (Section 9.4.2).</td><td>← AUTHN</td></tr><tr><td>Browser or app</td><td>CLIENT</td><td>The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens.</td><td>← AUTHN; → C-01; → C-03 (authentication request)</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Verifier and OpenID Provider for employees (AF-01, AF-02).</td><td>← CLIENT; → C-08 (verify); → RP (ID token, SAML assertion)</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05).</td><td>← CLIENT; → C-08; → C-05 (risk); → C-04; → SESS; → API (access token (via client))</td></tr><tr><td>MFA, passkeys</td><td>C-08</td><td>Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance.</td><td>← C-01; ← C-03</td></tr><tr><td>APIs</td><td>API</td><td>Resource servers that accept access tokens (C-18 gateway first). In this chapter: The payments API verifies app-key signatures over payee and amount (Section 9.5.2).</td><td>← C-03</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch09-where", {"nodes": {"P-USER": {"t": "Person", "s": "P-EMP · P-CUST", "d": "An employee (P-EMP) or a customer (P-CUST) proving control of an authenticator."}, "AUTHN": {"t": "Authenticator", "s": "FIDO2 · OTP", "d": "Passkey (device-bound or synced), security key, OTP app or password: what the person holds or knows. In this chapter: The biometric is a local gate that unlocks a hardware key, never a secret sent to a server."}, "PLAT": {"t": "Device platform", "s": "TPM · enclave", "d": "TPM, secure enclave or platform authenticator that holds keys and performs user verification. In this chapter: Secure Enclave, StrongBox/TEE, TPM: keys created inside, non-exportable; biometric matching on the device (Section 9.4.2)."}, "CLIENT": {"t": "Browser or app", "s": "client", "d": "The user agent: runs the WebAuthn ceremony, carries redirects and holds the session cookie or tokens."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Verifier and OpenID Provider for employees (AF-01, AF-02)."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Verifier, OpenID Provider and authorization server for customers (AF-04, AF-05)."}, "C-04": {"t": "Credential store", "s": "C-04", "d": "Stores public keys, password hashes and authenticator metadata; never secrets in clear."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Verifies WebAuthn assertions, OTPs and push approvals; enforces user verification and phishing resistance."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Scores device, network, behaviour and breached-credential signals for adaptive authentication and step-up."}, "SESS": {"t": "Session service", "s": "sessions", "d": "Creates and tracks the IdP session; ends it on logout, revocation or risk."}, "REC": {"t": "Proofing, recovery", "s": "IAL", "d": "Identity proofing at enrolment and account recovery: the path that re-binds credentials (Chapter 11)."}, "RP": {"t": "Relying parties", "s": "apps · SaaS", "d": "Applications and SaaS that accept the ID token or SAML assertion and create their own session."}, "API": {"t": "APIs", "s": "resource servers", "d": "Resource servers that accept access tokens (C-18 gateway first). In this chapter: The payments API verifies app-key signatures over payee and amount (Section 9.5.2)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Receives and sends CAEP session-revoked and credential-change events."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detects anomalous sign-ins, token replay and recovery abuse."}}, "edges": [["P-USER>AUTHN", "P-USER", "AUTHN", "gesture, PIN, biometric"], ["AUTHN>PLAT", "AUTHN", "PLAT", "keys held in"], ["AUTHN>CLIENT", "AUTHN", "CLIENT", "CTAP, platform API"], ["CLIENT>C-01", "CLIENT", "C-01", ""], ["CLIENT>C-03", "CLIENT", "C-03", "authentication request"], ["C-01>C-08", "C-01", "C-08", "verify"], ["C-03>C-08", "C-03", "C-08", ""], ["C-03>C-05", "C-03", "C-05", "risk"], ["C-03>C-04", "C-03", "C-04", ""], ["C-03>SESS", "C-03", "SESS", ""], ["C-01>RP", "C-01", "RP", "ID token, SAML assertion"], ["C-03>API", "C-03", "API", "access token (via client)"], ["C-30>SESS", "C-30", "SESS", "revoke"], ["SESS>C-29", "SESS", "C-29", "events"]], "intro": "<strong>CD-3 · Authentication architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch09-where-a", "markerHl": "ch09-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 9.0 — Where biometrics and hardware-backed keys sit in the authentication architecture (CD-3).</em></p>
+<p>Figure 9.0 highlights the left-hand side of the authentication architecture, inside the user's device. The <strong>authenticator</strong> in this chapter is a key pair generated inside secure hardware on the <strong>device platform</strong> — a TPM on Windows laptops, the Secure Enclave on Apple devices, StrongBox or the TEE on Android — unlocked by a biometric or PIN that is matched on the device and never leaves it (Sections 9.4.2, 9.4.6). What crosses to the rest of Enterprise One is never the biometric: it is a signature, and at enrolment an attestation statement chaining to the manufacturer or to the FIDO Metadata Service (Section 9.5.1). For the workforce, the verifier is the workforce IdP C-01 with Windows Hello for Business or platform passkeys through MFA and passkey services C-08 (Chapter 8); for customers, the customer IdP C-03 verifies passkeys, and the payments API verifies the mobile app's transaction-signing key across TB-3 (Section 9.5.2; AF-05, AZ-11; Chapters 15, 20). Server-side keys live in HSM/KMS C-26 behind TB-9 (Chapters 4A, 35); biometric identity proofing at enrolment is Chapter 11's separate processing activity.</p>
+<h3 id="922-before-you-read">9.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — key pairs, signatures and certificates; attestation is a certificate chain.</li>
+<li><strong>Chapter 5</strong> — what counts as a factor; a biometric is "something you are" but only as part of multi-factor.</li>
+<li><strong>Chapter 8</strong> — passkeys; this chapter explains what protects the passkey's private key on the device.</li>
+</ul>
+<h3 id="923-key-terms">9.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Template</td>
+<td>Features extracted from enrolment samples; compared with a probe at each use</td>
+</tr>
+<tr>
+<td>FMR / FNMR</td>
+<td>False match and false non-match rates of the comparator</td>
+</tr>
+<tr>
+<td>PAD</td>
+<td>Presentation attack detection (liveness)</td>
+</tr>
+<tr>
+<td>TEE / secure element</td>
+<td>Isolated execution mode of the main processor / separate tamper-resistant chip</td>
+</tr>
+<tr>
+<td>Key attestation</td>
+<td>Hardware-signed statement that a key is hardware-resident and non-exportable</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.1 — Key terms — Biometrics and Hardware-Backed Authentication.</em></p>
+<h2 id="93-mental-models">9.3 Mental models</h2>
+<h3 id="931-a-biometric-is-a-local-gate-not-a-secret">9.3.1 A biometric is a local gate, not a secret</h3>
+<p>Faces are public and fingerprints are left on glasses. What makes biometrics safe is where they are checked: on the device, inside a secure environment, unlocking a key that never leaves it.</p>
+<p><strong>Rule:</strong> never send biometric samples or templates to a server for routine authentication.</p>
+<h3 id="932-one-threshold-two-errors-and-attacks-are-a-third-axis">9.3.2 One threshold, two errors — and attacks are a third axis</h3>
+<p>Raising the threshold trades false matches for false non-matches. Spoofs are neither; they are defeated by liveness and a secure sensor path.</p>
+<p><strong>Rule:</strong> judge a biometric system by FMR <em>and</em> spoof acceptance, never by FMR alone.</p>
+<h3 id="933-hardware-changes-theft-into-misuse">9.3.3 Hardware changes theft into misuse</h3>
+<p>A copied key works anywhere for ever; a hardware key can only be misused on the device while the attacker controls it.</p>
+<p><strong>Rule:</strong> make keys non-exportable and bind every use to user verification.</p>
+<h3 id="934-trust-what-you-can-attest">9.3.4 Trust what you can attest</h3>
+<p>Non-exportability is only useful to a server if it can be proven. Attestation records where a key lives; authorisation can then depend on it.</p>
+<p><strong>Rule:</strong> store each key's attested security level and let high-value actions require the stronger levels.</p>
+<h2 id="94-mechanics">9.4 Mechanics</h2>
+<h3 id="941-modalities">9.4.1 Modalities</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modality</th>
+<th>How it is captured</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fingerprint</td>
+<td>Capacitive, optical or ultrasonic sensor</td>
+<td>Mature, small sensors, works offline</td>
+<td>Latent prints can be lifted to make spoofs; wet, worn or injured fingers fail</td>
+</tr>
+<tr>
+<td>Face</td>
+<td>RGB camera, or infrared camera with depth (structured light or time-of-flight)</td>
+<td>No contact, fast</td>
+<td>2D RGB-only systems are easily spoofed by photos; twins and siblings; lighting</td>
+</tr>
+<tr>
+<td>Iris</td>
+<td>Near-infrared camera</td>
+<td>High distinctiveness, stable over life</td>
+<td>Specialised camera, user co-operation, contact lenses and printed-iris attacks</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.2 — Modalities.</em></p>
+<p>Vendor figures show the scale of differences. Apple publishes the probability that a random person could unlock a device as 1 in 50,000 for Touch ID and 1 in 1,000,000 for Face ID with a single enrolment, with a passcode required after five unsuccessful match attempts (current <em>Apple Platform Security</em> guide, "less than 1 in 50, 000" and "less than 1 in 1 million", the latter also for Optic ID). These are zero-effort impostor rates; they say nothing about deliberate spoofs.</p>
+<h3 id="942-templates-and-match-on-device">9.4.2 Templates and match-on-device</h3>
+<p>Enrolment captures several samples and stores a <strong>template</strong>: features extracted from the samples, not the image. Templates are still personal data, because they can be linked across systems and, for some algorithms, partly inverted. Three rules follow:</p>
+<ol>
+<li><strong>Store templates on the device, inside the secure environment, encrypted under a key the main operating system cannot read.</strong> This is what Apple, Android Class 3 and Windows Hello do.</li>
+<li><strong>Compare on the device</strong> and release only a decision. The relying party receives a signature and the UV flag, never biometric data (Chapter 8).</li>
+<li><strong>Avoid central biometric databases for authentication.</strong> A central store of templates is a high-value breach target, and a biometric cannot be reissued after a breach. Template protection schemes (ISO/IEC 24745:2022) make stored templates renewable and unlinkable where central storage is unavoidable, such as identity proofing (Chapter 11).</li>
+</ol>
+<p>Figure 9.1 follows one passkey sign-in through a match-on-device pipeline.</p>
+<figure class="ifig" id="fig-ch09-pipeline" aria-labelledby="fig-ch09-pipeline-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.1</div><div class="ifig-title" id="fig-ch09-pipeline-t">Match-on-device: how a fingerprint or face unlocks a passkey without leaving the secure environment</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button>
+      <button class="btn primary" type="button" data-act="play">Play the sign-in</button>
+      <button class="btn" type="button" data-act="next" aria-label="Next step">▶</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 340" role="img" aria-label="A user presents a finger or face to a sensor. Inside a secure environment, features are extracted, compared with an encrypted enrolled template, and if the score passes the threshold the secure environment allows a non-exportable private key to sign the relying party's challenge. The operating system and the relying party receive only a match result flag and a signature, never biometric data."></svg>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch09-pipeline .panel { margin-top: 10px; font-size: 14px; min-height: 3.2em; }
+    #fig-ch09-pipeline .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-pipeline"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var boxes = {
+      user: [20, 140, 100, 56, "User", "finger or face"],
+      sensor: [150, 140, 110, 56, "Sensor", "capture + liveness"],
+      extract: [310, 140, 110, 56, "Extract", "features → probe"],
+      tmpl: [450, 52, 120, 50, "Enrolled template", "encrypted, local"],
+      compare: [450, 140, 120, 56, "Compare", "score ≥ threshold?"],
+      key: [600, 140, 110, 56, "Private key", "non-exportable"],
+      os: [760, 140, 120, 56, "OS / browser", "gets flag + sig"],
+      rp: [760, 258, 120, 50, "Relying party", "verifies signature"]
+    };
+    var c = function (k) { var b = boxes[k]; return [b[0] + b[2] / 2, b[1] + b[3] / 2]; };
+    var defs = B.svg("defs", {}), mk = B.svg("marker", { id: "ch09p-arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+    mk.appendChild(B.svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--muted)" })); defs.appendChild(mk); svg.appendChild(defs);
+    svg.appendChild(B.svg("rect", { x: 290, y: 30, width: 440, height: 210, rx: 14, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-dasharray": "6 5" }));
+    svg.appendChild(B.svg("text", { x: 300, y: 50, "font-size": 12.5, "font-weight": 600, fill: "var(--accent)" }, "Secure environment (TEE, Secure Enclave or match-on-sensor)"));
+    svg.appendChild(B.svg("text", { x: 300, y: 230, "font-size": 12, fill: "var(--muted)" }, "Raw images and templates never leave this boundary"));
+    var edges = { a: ["user", "sensor"], b: ["sensor", "extract"], c: ["tmpl", "compare"], d: ["extract", "compare"], e: ["compare", "key"], f: ["key", "os"], g: ["os", "rp"] };
+    var pathEls = {}, boxEls = {};
+    Object.keys(edges).forEach(function (k) {
+      var p = c(edges[k][0]), q = c(edges[k][1]), b1 = boxes[edges[k][0]], b2 = boxes[edges[k][1]], x1, y1, x2, y2;
+      if (Math.abs(p[1] - q[1]) < 5) { x1 = b1[0] + b1[2]; y1 = p[1]; x2 = b2[0]; y2 = q[1]; }
+      else { x1 = p[0]; y1 = p[1] < q[1] ? b1[1] + b1[3] : b1[1]; x2 = q[0]; y2 = p[1] < q[1] ? b2[1] : b2[1] + b2[3]; }
+      pathEls[k] = B.svg("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: "var(--muted)", "stroke-width": 1.8, "marker-end": "url(#ch09p-arr)" });
+      pathEls[k].pts = [[x1, y1], [x2, y2]];
+      svg.appendChild(pathEls[k]);
+    });
+    Object.keys(boxes).forEach(function (k) {
+      var b = boxes[k], g = B.svg("g", {});
+      g.appendChild(B.svg("rect", { x: b[0], y: b[1], width: b[2], height: b[3], rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      g.appendChild(B.svg("text", { x: b[0] + b[2] / 2, y: b[1] + 22, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, b[4]));
+      g.appendChild(B.svg("text", { x: b[0] + b[2] / 2, y: b[1] + 40, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, b[5]));
+      boxEls[k] = g.firstChild; svg.appendChild(g);
+    });
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = [
+      { t: "1 Present", on: ["user", "sensor"], e: "a", d: "The relying party has asked for a WebAuthn assertion with user verification. The authenticator prompts; the user touches the sensor or looks at the camera." },
+      { t: "2 Capture and liveness", on: ["sensor", "extract"], e: "b", d: "The sensor captures a sample and runs presentation attack detection (PAD) to reject photos, masks or artificial fingers. On well-designed devices the sensor path is wired straight into the secure environment, so the main OS cannot read or inject samples." },
+      { t: "3 Feature extraction", on: ["extract"], e: null, d: "The sample is reduced to a feature vector (the probe). The raw image is discarded. Features are not a picture, but they are still sensitive personal data and must stay inside the boundary." },
+      { t: "4 Compare", on: ["tmpl", "compare", "extract"], e: "c", d: "The probe is compared with the enrolled template, which is stored encrypted under a key held by the secure environment. The comparator outputs a similarity score; the decision is score ≥ threshold. Figure 9.2 shows how the threshold trades false matches against false non-matches." },
+      { t: "5 Decide and count", on: ["compare", "key"], e: "e", d: "On a match, the secure environment authorises one use of the private key and resets the failure counter. On repeated failures it locks biometrics and requires the PIN or passcode, which bounds an attacker's guesses." },
+      { t: "6 Sign", on: ["key", "os"], e: "f", d: "The non-exportable key signs authenticatorData ‖ hash(clientDataJSON) with the UV flag set. Only the signature and flags leave the secure environment." },
+      { t: "7 Verify", on: ["os", "rp"], e: "g", d: "The relying party verifies the signature with the stored public key and sees UV=1. It never receives a fingerprint, face or template; it learns only that the authenticator verified its user locally." }
+    ];
+    function render(i) {
+      var s = S[i];
+      Object.keys(boxEls).forEach(function (k) { var on = s.on.indexOf(k) >= 0; boxEls[k].setAttribute("stroke", on ? "var(--accent)" : "var(--rule)"); boxEls[k].setAttribute("stroke-width", on ? 2.6 : 1.5); });
+      Object.keys(pathEls).forEach(function (k) { var on = k === s.e || (i === 3 && k === "d"); pathEls[k].setAttribute("stroke", on ? "var(--accent)" : "var(--muted)"); pathEls[k].setAttribute("stroke-opacity", on ? 1 : 0.35); });
+      panel.innerHTML = "<span class='k'>" + s.t + "</span>" + s.d;
+      if (s.e) B.travel(dot, pathEls[s.e].pts, 1000); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper = new B.Stepper(S.length, render, 3400), playBtn = root.querySelector("[data-act=play]");
+    function stopUi() { stepper.stop(); playBtn.textContent = "Play the sign-in"; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    panel.innerHTML = "<span class='k'>At rest</span>Biometric matching happens on the device, inside a secure environment; the biometric only <em>unlocks</em> a key. Press <strong>Play the sign-in</strong> to follow one passkey sign-in.";
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 9.1 — Match-on-device biometric verification unlocking a passkey. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Present</td>
+<td>User, sensor</td>
+<td>The authenticator prompts for user verification; the user touches the sensor or looks at the camera</td>
+</tr>
+<tr>
+<td>2 Capture and liveness</td>
+<td>Sensor → secure environment</td>
+<td>Sample captured; presentation attack detection rejects artefacts; the sensor path bypasses the main OS</td>
+</tr>
+<tr>
+<td>3 Feature extraction</td>
+<td>Secure environment</td>
+<td>The sample becomes a probe feature vector; the raw image is discarded</td>
+</tr>
+<tr>
+<td>4 Compare</td>
+<td>Secure environment</td>
+<td>Probe compared with the encrypted enrolled template; similarity score against a threshold</td>
+</tr>
+<tr>
+<td>5 Decide and count</td>
+<td>Secure environment</td>
+<td>A match authorises one key use; repeated failures lock biometrics and require the PIN</td>
+</tr>
+<tr>
+<td>6 Sign</td>
+<td>Secure environment → OS</td>
+<td>The non-exportable key signs the WebAuthn data with UV=1</td>
+</tr>
+<tr>
+<td>7 Verify</td>
+<td>Relying party</td>
+<td>Signature verified with the stored public key; no biometric data is received</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="943-errors-and-the-threshold">9.4.3 Errors and the threshold</h3>
+<p>A comparison yields a score; the system accepts if the score is at or above a threshold. ISO/IEC 19795-1 defines the core metrics (cited by FIDO):</p>
+<ul>
+<li><strong>FMR (false match rate):</strong> the proportion of zero-effort impostor comparisons wrongly declared a match. <strong>FNMR (false non-match rate):</strong> the proportion of genuine comparisons wrongly rejected.</li>
+<li><strong>FAR and FRR</strong> are the same ideas measured over whole transactions, including retries and capture failures; <strong>FTE</strong> is the failure-to-enrol rate.</li>
+<li><strong>EER (equal error rate)</strong> is the point where FMR equals FNMR; useful for comparing algorithms, not for setting policy.</li>
+</ul>
+<p>Raising the threshold lowers FMR and raises FNMR. No threshold removes both errors, and FMR does not measure attacks at all: a spoof is not a zero-effort impostor. Figure 9.2 makes the trade-off visible with an illustrative model.</p>
+<figure class="ifig" id="fig-ch09-threshold" aria-labelledby="fig-ch09-threshold-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.2</div><div class="ifig-title" id="fig-ch09-threshold-t">Moving the decision threshold — false matches, false non-matches and spoofs</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="attack" aria-pressed="false">Show presentation attacks</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Two score distributions: impostor comparisons cluster at low scores and genuine comparisons at high scores. A vertical threshold line separates accept from reject. Raising the threshold lowers the false match rate and raises the false non-match rate. An optional third distribution shows presentation attacks scoring between the two, which the false match rate does not measure."></svg>
+    <label class="slider">Threshold <input type="range" min="35" max="80" step="1" value="60" aria-label="Decision threshold"> <output></output></label>
+    <div class="stats" aria-live="polite"></div>
+    <p class="note">Illustrative model: impostor scores N(30, 8), genuine N(75, 8), presentation attacks N(58, 10) on a 0–100 scale. Real systems are measured, not modelled (ISO/IEC 19795-1, ISO/IEC 30107-3).</p>
+  </div>
+  <style>
+    #fig-ch09-threshold .slider { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 8px 0; }
+    #fig-ch09-threshold .slider input { flex: 1; accent-color: var(--accent); }
+    #fig-ch09-threshold .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; }
+    #fig-ch09-threshold .stats div { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; background: var(--paper); }
+    #fig-ch09-threshold .stats b { display: block; font-size: 16px; }
+    #fig-ch09-threshold .stats .ok { border-color: var(--ok); background: var(--ok-soft); }
+    #fig-ch09-threshold .stats .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch09-threshold .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+    @media (max-width: 640px) { #fig-ch09-threshold .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-threshold"), B = window.Book, svg = root.querySelector("svg");
+    var input = root.querySelector("input"), out = root.querySelector("output"), stats = root.querySelector(".stats"), atkBtn = root.querySelector("[data-act=attack]");
+    var X0 = 40, X1 = 870, Y0 = 250, H = 200, showAtk = false;
+    function sx(s) { return X0 + (X1 - X0) * s / 100; }
+    function pdf(x, m, sd) { return Math.exp(-0.5 * Math.pow((x - m) / sd, 2)) / (sd * Math.sqrt(2 * Math.PI)); }
+    function erf(x) { var t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+    function cdf(x, m, sd) { return 0.5 * (1 + erf((x - m) / (sd * Math.SQRT2))); }
+    var peak = pdf(30, 30, 8);
+    function curve(m, sd, color, dash) {
+      var d = "";
+      for (var s = 0; s <= 100; s += 0.5) d += (s ? "L" : "M") + sx(s).toFixed(1) + "," + (Y0 - H * pdf(s, m, sd) / peak).toFixed(1);
+      return B.svg("path", { d: d, fill: "none", stroke: color, "stroke-width": 2.4, "stroke-dasharray": dash || "" });
+    }
+    function area(m, sd, from, to, color) {
+      var d = "M" + sx(from).toFixed(1) + "," + Y0;
+      for (var s = from; s <= to + 1e-9; s += 0.5) d += "L" + sx(s).toFixed(1) + "," + (Y0 - H * pdf(s, m, sd) / peak).toFixed(1);
+      return B.svg("path", { d: d + "L" + sx(to).toFixed(1) + "," + Y0 + "Z", fill: color, "fill-opacity": 0.35, stroke: "none" });
+    }
+    var layer = B.svg("g", {});
+    svg.appendChild(B.svg("line", { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: "var(--rule)" }));
+    for (var s = 0; s <= 100; s += 20) svg.appendChild(B.svg("text", { x: sx(s), y: Y0 + 18, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, String(s)));
+    svg.appendChild(B.svg("text", { x: X1, y: Y0 + 36, "text-anchor": "end", "font-size": 11.5, fill: "var(--muted)" }, "comparison score →"));
+    svg.appendChild(layer);
+    function fmt(p) { if (p < 1e-7) return "< 1 in 10,000,000"; if (p >= 0.01) return (100 * p).toFixed(1) + "%"; return "1 in " + Math.round(1 / p).toLocaleString("en-US"); }
+    function render() {
+      var t = +input.value; out.textContent = t;
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      layer.appendChild(area(30, 8, t, 100, "var(--warn)"));
+      layer.appendChild(area(75, 8, 0, t, "var(--accent)"));
+      if (showAtk) layer.appendChild(area(58, 10, t, 100, "var(--warn)"));
+      layer.appendChild(curve(30, 8, "var(--warn)"));
+      layer.appendChild(curve(75, 8, "var(--accent)"));
+      if (showAtk) layer.appendChild(curve(58, 10, "var(--ink)", "5 4"));
+      layer.appendChild(B.svg("text", { x: sx(30), y: 38, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--warn)" }, "impostors"));
+      layer.appendChild(B.svg("text", { x: sx(75), y: 38, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--accent)" }, "genuine user"));
+      if (showAtk) layer.appendChild(B.svg("text", { x: sx(58), y: 120, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "var(--ink)" }, "spoofs"));
+      layer.appendChild(B.svg("line", { x1: sx(t), y1: 24, x2: sx(t), y2: Y0, stroke: "var(--ink)", "stroke-width": 2 }));
+      layer.appendChild(B.svg("text", { x: sx(t) + 6, y: 60, "font-size": 12, fill: "var(--ink)" }, "accept →"));
+      var fmr = 1 - cdf(t, 30, 8), fnmr = cdf(t, 75, 8), iap = 1 - cdf(t, 58, 10);
+      stats.innerHTML =
+        "<div class='" + (fmr <= 1e-4 ? "ok" : "bad") + "'>False match rate<b>" + fmt(fmr) + "</b>" + (fmr <= 1e-4 ? "meets 1 in 10,000" : "worse than 1 in 10,000") + "</div>" +
+        "<div class='" + (fnmr <= 0.05 ? "ok" : "bad") + "'>False non-match rate<b>" + fmt(fnmr) + "</b>genuine users rejected</div>" +
+        "<div class='" + (!showAtk ? "" : iap <= 0.07 ? "ok" : "bad") + "'>Spoofs accepted<b>" + (showAtk ? fmt(iap) : "—") + "</b>" + (showAtk ? "not measured by FMR" : "toggle attacks") + "</div>" +
+        "<div>Trade-off<b>" + (t >= 66 ? "secure, annoying" : t <= 52 ? "easy, unsafe" : "balanced") + "</b>one threshold, two errors</div>";
+    }
+    input.addEventListener("input", render);
+    atkBtn.onclick = function () { showAtk = !showAtk; atkBtn.setAttribute("aria-pressed", showAtk ? "true" : "false"); render(); };
+    render();
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 9.2 — Threshold trade-off with an illustrative model (impostor scores N(30, 8), genuine N(75, 8), presentation attacks N(58, 10)). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>False match rate</th>
+<th>False non-match rate</th>
+<th>Spoofs accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>1 in 160</td>
+<td>0.09%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>60</td>
+<td>1 in 11,300</td>
+<td>3.0%</td>
+<td>42%</td>
+</tr>
+<tr>
+<td>65</td>
+<td>1 in 165,000</td>
+<td>10.6%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>70</td>
+<td>1 in 3,500,000</td>
+<td>26.6%</td>
+<td>12%</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>The spoof rate is the point of the figure: a threshold strict enough for a false match rate better than 1 in a million still accepts many good spoofs in this model. Spoof resistance comes from presentation attack detection, not from the matcher.</p>
+<h3 id="944-liveness-and-presentation-attack-detection">9.4.4 Liveness and presentation attack detection</h3>
+<p>A <strong>presentation attack</strong> puts an artefact in front of the sensor: a printed photo, a screen replay, a silicone mask, a moulded fingerprint. <strong>Presentation attack detection (PAD)</strong>, also called liveness detection, looks for signs of a live person: depth and infrared response for faces, attention (eyes open and looking), skin texture and blood flow, sub-surface sensing for fingerprints. ISO/IEC 30107-3 defines how PAD is tested, with <strong>APCER</strong> (attack presentations wrongly classified as bona fide) and <strong>BPCER</strong> (bona fide presentations wrongly classified as attacks) for the PAD subsystem, and <strong>IAPAR</strong> (impostor attack presentation accept rate) for the whole system (ISO/IEC 30107-3:2023).</p>
+<p>An <strong>injection attack</strong> bypasses the sensor and feeds synthetic data, such as a deepfake video stream, into the pipeline through a virtual camera or a compromised driver. It matters most for remote identity verification on general-purpose devices (Chapter 11). For device unlock, the defence is architectural: a secure sensor path into the secure environment. FIDO's biometric requirements added deepfake video to presentation attack testing in 2023 and injection attack testing for remote face verification in the Version 5.0 review draft of September 2026.</p>
+<h3 id="945-certification-and-policy-thresholds">9.4.5 Certification and policy thresholds</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>What it sets</th>
+<th>Values (as published)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIST SP 800-63B-4 (July 2025), §3.2.3</td>
+<td>Biometrics only as part of MFA with a physical authenticator; matcher accuracy; PAD; attempt limits</td>
+<td>FMR 1 in 10,000 or better for all demographic groups (SHALL); PAD SHALL for face and SHOULD for fingerprint and iris, with IAPAR below 0.07 (SHOULD); no more than 5 consecutive failed attempts, or 10 with conforming PAD, and an overall limit of 50, or 100 with PAD (SHALL); performance tested to ISO/IEC 19795-1, with sex and skin tone among the demographic categories</td>
+</tr>
+<tr>
+<td>Android CDD biometric classes</td>
+<td>Strength classes for device biometrics</td>
+<td>Class 3: spoof acceptance (SAR) ≤ 7% across Level A species, FAR 1 in 50,000, FRR 10%, may release Keystore auth-bound keys, fallback to PIN within 72 h. Class 2: SAR up to 20%, cannot release Keystore keys. Class 1: no app API</td>
+</tr>
+<tr>
+<td>FIDO Biometric Component Certification</td>
+<td>Lab-tested FAR, FRR and IAPAR at four BioLevels</td>
+<td>Requirements v4.1 (final, Jan 2025), upper bound of an 80% confidence interval: FAR below 1 in 100 at BioLevels 1 and 1+, below 1 in 10,000 at 2 and 2+; FRR below 7% at 1 and 2, below 5% at 1+ and 2+; IAPAR at most 15% at 1 and 1+, at most 7% at 2 and 2+. The results feed FIDO authenticator certification. v5.0 (review draft, Sep 2026) aligns with SP 800-63-4</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.3 — Certification and policy thresholds.</em></p>
+<p>For architects the practical rule is: on Android, require <strong>Class 3 (BIOMETRIC_STRONG)</strong> before a biometric may unlock a key; on any platform, bind the key's use to user verification in hardware, not to an app-level "biometric succeeded" callback, which malware can fake.</p>
+<h3 id="946-hardware-that-holds-keys">9.4.6 Hardware that holds keys</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>What it is</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TEE</strong> (trusted execution environment)</td>
+<td>An isolated execution mode of the main processor (for example Arm TrustZone) running a small trusted OS</td>
+<td>Android Keystore default, biometric matching, DRM</td>
+</tr>
+<tr>
+<td><strong>Secure element</strong></td>
+<td>A separate tamper-resistant chip with its own processor and storage</td>
+<td>Android StrongBox, payment cards, eSIM, security keys</td>
+</tr>
+<tr>
+<td><strong>Secure Enclave</strong></td>
+<td>Apple's isolated security subsystem with its own boot and memory protection</td>
+<td>Face ID and Touch ID templates, passkey and keychain keys</td>
+</tr>
+<tr>
+<td><strong>TPM</strong></td>
+<td>A standardised security chip or firmware function (TCG TPM 2.0) with key hierarchies, platform measurement (PCRs) and attestation</td>
+<td>Windows Hello for Business keys, BitLocker, device health and identity</td>
+</tr>
+<tr>
+<td><strong>Hardware security key / smart card</strong></td>
+<td>A separate, portable authenticator (FIDO2, PIV)</td>
+<td>Phishing-resistant AAL3 sign-in, administrators</td>
+</tr>
+<tr>
+<td><strong>HSM</strong></td>
+<td>A server-side, network-attached or cloud hardware module, typically FIPS 140-3 validated</td>
+<td>CA keys, token-signing keys, payment keys (Chapter 4A)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.4 — Hardware that holds keys.</em></p>
+<p>What they share is <strong>non-exportability</strong>: the private key is generated inside the boundary and the API offers <em>use</em> (sign, decrypt, unwrap) but not <em>read</em>. What differs is the strength of the boundary (a TEE shares the main processor; a secure element resists physical attack better) and who the attacker is (device malware, a thief with the device, an insider with server access). Figure 9.3 compares them from the point of view of malware on the device.</p>
+<figure class="ifig" id="fig-ch09-keys" aria-labelledby="fig-ch09-keys-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.3</div><div class="ifig-title" id="fig-ch09-keys-t">Where the private key lives — and what malware on the device can do about it</div></div>
+    <div class="controls modes" role="group" aria-label="Key storage location"></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="A device stack of application, operating system, trusted execution environment and secure element or TPM, with a separate roaming security key. Malware in the operating system tries to reach the private key. A software key can be copied to the attacker's server; keys in a TEE, secure element, TPM or security key cannot be exported, so malware can at most ask for signatures while it controls the device, and a security key additionally needs a physical touch."></svg>
+    <dl class="panel" aria-live="polite"></dl>
+  </div>
+  <style>
+    #fig-ch09-keys .modes { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch09-keys dl { display: grid; grid-template-columns: 12em 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 13.5px; }
+    #fig-ch09-keys dt { color: var(--muted); } #fig-ch09-keys dd { margin: 0; }
+    @media (max-width: 640px) { #fig-ch09-keys dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-keys"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var L = { app: [40, 30, "Application"], os: [40, 95, "Operating system"], tee: [40, 160, "Trusted execution environment (TEE)"], se: [40, 225, "Secure element / TPM / Secure Enclave"] };
+    var rects = {};
+    Object.keys(L).forEach(function (k) {
+      var l = L[k];
+      rects[k] = B.svg("rect", { x: l[0], y: l[1], width: 470, height: 55, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 });
+      svg.appendChild(rects[k]);
+      svg.appendChild(B.svg("text", { x: l[0] + 14, y: l[1] + 33, "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, l[2]));
+    });
+    svg.appendChild(B.svg("text", { x: 275, y: 22, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, "One device (phone or laptop)"));
+    rects.usb = B.svg("rect", { x: 560, y: 195, width: 150, height: 85, rx: 12, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }); svg.appendChild(rects.usb);
+    svg.appendChild(B.svg("text", { x: 635, y: 228, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, "Security key"));
+    svg.appendChild(B.svg("text", { x: 635, y: 246, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, "USB / NFC, needs touch"));
+    svg.appendChild(B.svg("line", { x1: 510, y1: 122, x2: 560, y2: 225, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    svg.appendChild(B.svg("rect", { x: 745, y: 30, width: 130, height: 60, rx: 10, fill: "var(--warn-soft)", stroke: "var(--warn)" }));
+    svg.appendChild(B.svg("text", { x: 810, y: 57, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, "Attacker server"));
+    svg.appendChild(B.svg("text", { x: 810, y: 75, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, "wants a copy"));
+    svg.appendChild(B.svg("text", { x: 400, y: 128, "font-size": 12, "font-weight": 600, fill: "var(--warn)" }, "☠ malware"));
+    var keyG = B.svg("g", {}), keyT = B.svg("text", { "font-size": 22 }, "🔑"); keyG.appendChild(keyT); svg.appendChild(keyG);
+    var mark = B.svg("text", { "font-size": 26, "font-weight": 700, fill: "var(--warn)", visibility: "hidden" }, "✕"); svg.appendChild(mark);
+    var dot = B.svg("circle", { r: 7, fill: "var(--warn)", visibility: "hidden" }); svg.appendChild(dot);
+    var M = [
+      { id: "sw", label: "Software file", layer: "app", kx: 440, ky: 66, copy: true,
+        rows: ["A file or app storage, protected only by OS permissions", "<strong>Yes</strong> — read the file once and use the key anywhere, for ever", "Yes", "None: nothing proves where the key is", "Exported SSH keys, PKCS#12 files, a JWK in local storage"] },
+      { id: "tee", label: "OS keystore (TEE)", layer: "tee", kx: 440, ky: 196, copy: false,
+        rows: ["Wrapped by a key that exists only in the TEE (for example Android Keystore without StrongBox)", "No — the OS sees only an opaque handle", "Yes, while it controls the device, unless use is bound to user verification", "Platform key attestation can prove TEE residency", "Android Keystore (TEE), most platform passkey implementations"] },
+      { id: "se", label: "Secure element / TPM", layer: "se", kx: 440, ky: 261, copy: false,
+        rows: ["Generated and used inside a separate tamper-resistant chip", "No — also resists many physical and side-channel attacks", "Yes while it controls the device, within policy (PIN, biometric, usage limits)", "TPM attestation key, Android StrongBox / key attestation, Apple Secure Enclave", "Windows Hello for Business keys in a TPM, StrongBox, Secure Enclave"] },
+      { id: "usb", label: "Roaming security key", layer: "usb", kx: 690, ky: 270, copy: false,
+        rows: ["Inside a separate FIDO security key or smart card", "No", "Only with a physical touch (and PIN if UV is required) for each operation", "FIDO attestation with AAGUID, checked against the Metadata Service", "FIDO2 security keys, PIV smart cards"] }
+    ];
+    var heads = ["Where the key lives", "Can malware copy it?", "Can malware use it?", "Proof of location", "Examples"];
+    var btns = root.querySelector(".modes"), bEls = [];
+    M.forEach(function (m, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = m.label;
+      b.onclick = function () { show(i); }; btns.appendChild(b); bEls.push(b);
+    });
+    function show(i) {
+      var m = M[i];
+      bEls.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      Object.keys(rects).forEach(function (k) { rects[k].setAttribute("stroke", k === m.layer ? "var(--accent)" : "var(--rule)"); rects[k].setAttribute("stroke-width", k === m.layer ? 2.6 : 1.5); });
+      keyT.setAttribute("x", m.kx); keyT.setAttribute("y", m.ky);
+      mark.setAttribute("visibility", "hidden");
+      panel.innerHTML = heads.map(function (h, j) { return "<dt>" + h + "</dt><dd>" + m.rows[j] + "</dd>"; }).join("");
+      var start = [430, 124], target = [m.kx + 10, m.ky - 8];
+      var bx = m.copy ? target : m.layer === "usb" ? [545, 200] : [430, L[m.layer][1] - 2];
+      B.travel(dot, [start, bx], 900, function () {
+        if (m.copy) { B.travel(dot, [target, [745, 60]], 900); return; }
+        dot.setAttribute("visibility", "hidden");
+        mark.setAttribute("x", bx[0] - 8); mark.setAttribute("y", bx[1] + 9); mark.setAttribute("visibility", "visible");
+      });
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 9.3 — Key storage locations and what device malware can do. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Can malware copy the key?</th>
+<th>Can malware use the key?</th>
+<th>Proof of location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software file</td>
+<td>Yes, once, for ever</td>
+<td>Yes</td>
+<td>None</td>
+</tr>
+<tr>
+<td>OS keystore (TEE)</td>
+<td>No</td>
+<td>Yes, while it controls the device, unless use is bound to user verification</td>
+<td>Platform key attestation</td>
+</tr>
+<tr>
+<td>Secure element / TPM / Secure Enclave</td>
+<td>No; also resists many physical attacks</td>
+<td>Yes, within policy (PIN, biometric, usage limits)</td>
+<td>TPM attestation, Android key attestation</td>
+</tr>
+<tr>
+<td>Roaming security key</td>
+<td>No</td>
+<td>Only with a touch (and PIN) per operation</td>
+<td>FIDO attestation (AAGUID, MDS)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>The central lesson of Figure 9.3: hardware turns a <strong>remote, permanent</strong> compromise (a stolen key) into a <strong>local, temporary</strong> one (misuse while the attacker controls the device). Binding each key use to user verification, and to a physical touch for security keys, narrows the window further.</p>
+<h2 id="95-end-to-end-flows">9.5 End-to-end flows</h2>
+<h3 id="951-key-attestation">9.5.1 Key attestation</h3>
+<p>Non-exportability is only useful to a relying party if it can be proven. <strong>Key attestation</strong> does this: the hardware signs a statement about a newly generated key (its public key, that it is hardware-resident and non-exportable, and its usage policy) with an attestation key whose certificate chains to the manufacturer. Figure 9.4 shows the generic flow; Android key attestation, TPM attestation for Windows Hello for Business and FIDO attestation all follow this shape; each platform's formats and roots differ.</p>
+<figure class="ifig gf-fig" id="fig-ch09-mmd-1" aria-labelledby="fig-ch09-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.4</div><div class="ifig-title" id="fig-ch09-mmd-1-t">Hardware key enrolment with attestation</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 480" role="img" aria-label="Sequence diagram: Hardware key enrolment with attestation. Participants: App or OS, Secure hardware (TPM / StrongBox / SE), Enterprise One server, Manufacturer roots (or FIDO MDS)."><defs><marker id="ch09-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch09-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="474"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="474"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="474"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="474"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="37.2" text-anchor="middle">App or OS</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="30.5" text-anchor="middle">Secure hardware</text><text class="sq-hs" x="341.5" y="46" text-anchor="middle">TPM / StrongBox / SE</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">Enterprise One server</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="30.5" text-anchor="middle">Manufacturer roots</text><text class="sq-hs" x="775.5" y="46" text-anchor="middle">or FIDO MDS</text></g><g class="sq-i sq-m" data-step="0" data-x1="558.5" data-x2="124.5" data-y="102.5"><text class="sq-l" x="341.5" y="93" text-anchor="middle">enrolment challenge (nonce)</text><line x1="548.5" y1="102.5" x2="126" y2="102.5" marker-end="url(#ch09-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="102.5" r="9"/><text class="sq-nt" x="558.5" y="106.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="124.5" data-x2="341.5" data-y="153.5"><text class="sq-l" x="233" y="130.5" text-anchor="middle">generate key pair, non-exportable,</text><text class="sq-l" x="233" y="144" text-anchor="middle">use requires user verification</text><line x1="134.5" y1="153.5" x2="340" y2="153.5" marker-end="url(#ch09-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="153.5" r="9"/><text class="sq-nt" x="124.5" y="157.1" text-anchor="middle">2</text></g><g class="sq-i sq-s" data-step="2" data-x1="341.5" data-x2="341.5" data-y="182.2"><rect x="240.2" y="169.5" width="202.7" height="25.5" rx="7"/><text class="sq-l" x="348.5" y="185" text-anchor="middle">create key inside the boundary</text><circle class="sq-num" cx="240.2" cy="182.2" r="9"/><text class="sq-nt" x="240.2" y="185.8" text-anchor="middle">3</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="341.5" data-x2="124.5" data-y="257.5"><text class="sq-l" x="233" y="221" text-anchor="middle">public key + attestation signed by</text><text class="sq-l" x="233" y="234.5" text-anchor="middle">attestation key (includes nonce,</text><text class="sq-l" x="233" y="248" text-anchor="middle">key properties)</text><line x1="331.5" y1="257.5" x2="126" y2="257.5" marker-end="url(#ch09-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="257.5" r="9"/><text class="sq-nt" x="341.5" y="261.1" text-anchor="middle">4</text></g><g class="sq-i sq-m dotted" data-step="4" data-x1="124.5" data-x2="558.5" data-y="295"><text class="sq-l" x="341.5" y="285.5" text-anchor="middle">public key + attestation + certificate chain</text><line x1="134.5" y1="295" x2="557" y2="295" marker-end="url(#ch09-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="295" r="9"/><text class="sq-nt" x="124.5" y="298.6" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="5" data-x1="558.5" data-x2="775.5" data-y="346"><text class="sq-l" x="667" y="323" text-anchor="middle">validate chain to a trusted root,</text><text class="sq-l" x="667" y="336.5" text-anchor="middle">check revocation and status</text><line x1="568.5" y1="346" x2="774" y2="346" marker-end="url(#ch09-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="346" r="9"/><text class="sq-nt" x="558.5" y="349.6" text-anchor="middle">6</text></g><g class="sq-i sq-s" data-step="6" data-x1="558.5" data-x2="558.5" data-y="381.5"><rect x="414.8" y="362" width="287.4" height="39" rx="7"/><text class="sq-l" x="565.5" y="377.5" text-anchor="middle">check nonce, non-exportable, user-verification</text><text class="sq-l" x="565.5" y="391" text-anchor="middle">policy, security level</text><circle class="sq-num" cx="414.8" cy="381.5" r="9"/><text class="sq-nt" x="414.8" y="385.1" text-anchor="middle">7</text></g><g class="sq-i sq-s" data-step="7" data-x1="558.5" data-x2="558.5" data-y="434.5"><rect x="417.6" y="415" width="281.8" height="39" rx="7"/><text class="sq-l" x="565.5" y="430.5" text-anchor="middle">bind public key to the user and device, record</text><text class="sq-l" x="565.5" y="444" text-anchor="middle">security level</text><circle class="sq-num" cx="417.6" cy="434.5" r="9"/><text class="sq-nt" x="417.6" y="438.1" text-anchor="middle">8</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch09-mmd-1", {"steps": [{"k": "Step 1", "d": "Enterprise One server → App or OS: enrolment challenge (nonce)", "w": false}, {"k": "Step 2", "d": "App or OS → Secure hardware: generate key pair, non-exportable, use requires user verification", "w": false}, {"k": "Step 3", "d": "Secure hardware: create key inside the boundary", "w": false}, {"k": "Step 4", "d": "Secure hardware → App or OS: public key + attestation signed by attestation key (includes nonce, key properties)", "w": false}, {"k": "Step 5", "d": "App or OS → Enterprise One server: public key + attestation + certificate chain", "w": false}, {"k": "Step 6", "d": "Enterprise One server → Manufacturer roots: validate chain to a trusted root, check revocation and status", "w": false}, {"k": "Step 7", "d": "Enterprise One server: check nonce, non-exportable, user-verification policy, security level", "w": false}, {"k": "Step 8", "d": "Enterprise One server: bind public key to the user and device, record security level", "w": false}], "intro": "8 steps between 4 participants. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 9.4 — Hardware key enrolment with attestation. The server stores the public key only after it has checked the attested properties.</em></p>
+<p>Attestation has limits. It proves properties of the key at creation, not the current health of the device; certificate chains and roots must be maintained; and leaked or vulnerable attestation keys happen, which is why status lists (FIDO MDS, vendor revocation lists) must be checked. It also has a privacy cost: attestation can identify the device model, so consumer services usually do not require it (Chapter 8).</p>
+<h3 id="952-approving-a-payment-with-a-hardware-bound-app-key-a-complete-walkthrough">9.5.2 Approving a payment with a hardware-bound app key: a complete walkthrough</h3>
+<p>The customer mobile app's transaction-signing key (Section 9.8.1) from enrolment to a payment approval, with the component that acts at each step (flows AF-04, AF-05; decision AZ-11).</p>
+<ol>
+<li><strong>Enrolment challenge.</strong> After an AAL2 sign-in with her passkey (Chapter 8, Section 8.5.3), the app asks Enterprise One's enrolment endpoint behind the customer IdP C-03 for an enrolment challenge (a nonce).</li>
+<li><strong>Key generation in hardware.</strong> The app asks the Android Keystore to generate a P-256 key pair in StrongBox, with key use bound to user verification and Class 3 biometrics, and with the nonce as the attestation challenge (Figure 9.4). The private key is created inside the secure element and cannot be read out.</li>
+<li><strong>Attestation.</strong> The Keystore returns the public key and an attestation certificate chain whose leaf states the key's properties — hardware-backed at StrongBox level, user-authentication required, the challenge — signed by an attestation key chaining to Google's root.</li>
+<li><strong>Server verification.</strong> Enterprise One's server validates the chain to the root, checks the revocation status list, confirms the nonce, the security level and the user-verification requirement, then binds the public key to her account and this device and records the security level (Section 9.8.2). A device offering only a TEE would be accepted with the lower level recorded; software-only keys are refused.</li>
+<li><strong>The payment.</strong> Weeks later she pays 2,400 EUR to a new payee. The app shows payee and amount and asks for her fingerprint. The sensor's match-on-device pipeline compares the sample with her enrolled template inside the secure environment (Section 9.4.2); a match unlocks one use of the key.</li>
+<li><strong>Signing over the transaction.</strong> The secure element signs a structure containing the payee, the amount and a server-issued transaction challenge. This binding of the approval to the transaction is the dynamic linking required for EU strong customer authentication (Section 9.8.1).</li>
+<li><strong>Verification and decision.</strong> The payments API receives the payment request with her access token and the signature. It verifies the signature with the enrolled public key, and checks that payee, amount and challenge in the signed structure match the payment it is about to execute. Its authorization decision (AZ-11, Chapter 27) uses the result as evidence of transaction-bound customer authentication; because every payment needs an AAL2 authentication no older than five minutes (Section 7.8.1), it also requires a fresh passkey assertion through RFC 9470 step-up at C-03 (Chapter 7).</li>
+<li><strong>Records.</strong> The API logs the payment with the key identifier, its recorded security level and the step-up result; the logging pipeline C-38 delivers it to SIEM/ITDR C-29. No biometric data appears anywhere outside the phone.</li>
+</ol>
+<p><strong>Failure branch 1 — malware on an unlocked phone.</strong> A banking trojan with accessibility permissions runs on her phone. It cannot extract the key (step 2 made that impossible), but it can do what she can do while the phone is unlocked: it overlays the payment screen, shows her the payee she intended, and submits a different payee for signing at step 6. Her fingerprint unlocks a signature over the attacker's payee. The server's check at step 7 passes, because the signed data matches the submitted payment. Hardware turned theft into misuse but did not prevent misuse (Section 9.3.3). The remaining defences are outside the device: the step-up passkey assertion (which the trojan can also request, but which C-05 can score), payee-risk scoring at the API, a notification to her other channels, and, for the highest values, approval on a second device the malware does not control (CIBA, Chapter 20).</p>
+<p><strong>Failure branch 2 — weak hardware or a weak gate.</strong> On a low-end device with only Class 2 biometrics, step 2 fails: the app requires Class 3 for keys that release payment approvals (Section 9.7.1), so it does not create the key, and the customer is directed to the approval route Enterprise One offers for devices without it — the exclusion cost that Section 9.7.1 records. If a vendor later reports a flaw in that device's TEE, Enterprise One finds the affected keys from the stored attestation data and requires re-enrolment (Section 9.8.2).</p>
+<h2 id="96-failure-modes">9.6 Failure modes</h2>
+<h3 id="961-operational-failure-modes">9.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biometric lockout</td>
+<td>Wet fingers, masks, injuries, ageing</td>
+<td>Users fall back to PIN; frustration</td>
+<td>Fallback PIN of adequate strength; re-enrolment</td>
+</tr>
+<tr>
+<td>Demographic performance gaps</td>
+<td>Training data imbalance</td>
+<td>Some groups rejected more often</td>
+<td>Require vendor demographic testing; monitor rejection rates</td>
+</tr>
+<tr>
+<td>TPM or firmware vulnerability</td>
+<td>Vendor flaw in key generation or isolation</td>
+<td>Keys on affected models weak or extractable</td>
+<td>Track advisories; identify models from stored attestation; force re-enrolment</td>
+</tr>
+<tr>
+<td>Attestation root rotation or revocation</td>
+<td>Vendor changes roots, revokes a batch</td>
+<td>Enrolments fail or bad keys accepted</td>
+<td>Scheduled root and status-list refresh</td>
+</tr>
+<tr>
+<td>Device replacement</td>
+<td>New phone, new laptop</td>
+<td>Device-bound keys lost</td>
+<td>Second credential; smooth re-enrolment path</td>
+</tr>
+<tr>
+<td>StrongBox unavailable</td>
+<td>Many devices only have a TEE</td>
+<td>App fails if StrongBox is mandatory</td>
+<td>Fallback to TEE with a recorded lower security level</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.5 — Operational failure modes — Biometrics and Hardware-Backed Authentication.</em></p>
+<h3 id="962-common-mistakes">9.6.2 Common mistakes</h3>
+<ul>
+<li>Treating "biometric succeeded" in app code as authentication, without binding a hardware key to it.</li>
+<li>Sending biometric samples or templates to a server for routine authentication.</li>
+<li>Accepting Android Class 2 or Class 1 biometrics for keys that authorise payments.</li>
+<li>Quoting FMR as if it measured spoof resistance.</li>
+<li>Storing app keys in files or shared preferences instead of the platform keystore.</li>
+<li>Requiring attestation but never checking revocation or status lists.</li>
+<li>Forgetting the fallback: if a PIN or passcode unlocks the same key, its strength bounds the system.</li>
+</ul>
+<h2 id="97-trade-offs">9.7 Trade-offs</h2>
+<h3 id="971-decisions">9.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local gesture</td>
+<td>Biometric · PIN · both</td>
+<td>Biometric for convenience with PIN fallback; PIN-only security keys for administrators</td>
+<td>Biometric hardware cost; inclusion</td>
+</tr>
+<tr>
+<td>Key storage</td>
+<td>TEE · secure element/StrongBox · TPM · security key</td>
+<td>SE/TPM for payment approval; security keys for AAL3</td>
+<td>Device coverage; hardware cost</td>
+</tr>
+<tr>
+<td>Require attestation</td>
+<td>Yes · no</td>
+<td>Yes for workforce and customer app keys that authorise payments; no for consumer passkeys</td>
+<td>Root maintenance; privacy (model identification)</td>
+</tr>
+<tr>
+<td>Android biometric class</td>
+<td>Class 3 only · Class 2 allowed</td>
+<td>Class 3 for anything that releases keys</td>
+<td>Excludes some low-end devices</td>
+</tr>
+<tr>
+<td>Central biometric storage</td>
+<td>Never · only for proofing with template protection</td>
+<td>Never for authentication</td>
+<td>Central templates are a permanent breach liability</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.6 — Design decisions — Biometrics and Hardware-Backed Authentication.</em></p>
+<h3 id="972-when-not-to-use-it">9.7.2 When not to use it</h3>
+<p>Biometrics and secure hardware make strong keys usable; they are the wrong choice, or not enough, in these situations:</p>
+<ul>
+<li><strong>A biometric as a secret, or matched on a server, for routine authentication.</strong> Faces are public and fingerprints are left on every surface; a template database cannot be rotated after a breach. Use the biometric only as a local gate to a hardware key (match-on-device), and keep templates off Enterprise One's servers (Section 9.8.1). Server-side biometric matching belongs only to identity proofing, with template protection and its own legal basis (Chapter 11).</li>
+<li><strong>"Biometric succeeded" as an authentication result in app code.</strong> A boolean from a local API can be hooked on a rooted device. Bind the biometric to a key whose use requires user verification and verify the key's signature server-side (Section 9.6.2).</li>
+<li><strong>Hardware keys as the defence against malware on an unlocked device.</strong> Non-exportability turns theft into misuse; it does not stop malware that drives the app or the browser while the user is present (Figure 9.3). Where that threat matters — high-value payments — confirm on a second channel the malware does not control (CIBA on a separate device, Chapter 20) and limit what one approval can authorize.</li>
+<li><strong>Attestation for consumer passkeys, or as proof of device health.</strong> It excludes synced passkeys and reveals device models; and it proves properties at key creation, not now. Require it only for keys that authorize payments or for managed workforce keys, and use device posture for current health (Chapter 31A).</li>
+<li><strong>A biometric gate where coercion is the threat.</strong> A biometric can be applied without the holder's cooperation; for administrators' security keys Enterprise One uses PIN-only (Section 9.7.1).</li>
+<li><strong>Biometrics as the only path.</strong> Injuries, disabilities, masks and demographic performance gaps exclude people; always offer a PIN of adequate strength — and remember that the PIN's strength then bounds the system (Section 9.6.2).</li>
+</ul>
+<h2 id="98-production-reality">9.8 Production reality</h2>
+<h3 id="981-architecture-at-enterprise-one">9.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Workforce (C-01, TB-2W).</strong> Windows devices use Windows Hello for Business with keys in the TPM and face or fingerprint as the local gesture; macOS devices use platform passkeys in the Secure Enclave. Biometric matching stays on the device; Enterprise One never stores employee biometric templates.</li>
+<li><strong>Privileged and AZ-13 approvals (TB-8).</strong> Device-bound FIDO2 security keys with PIN (Chapter 8). Biometric security keys are allowed only with a FIDO-certified biometric component; the PIN remains the fallback.</li>
+<li><strong>Customer mobile app (C-03, TB-2C).</strong> At enrolment the app creates a device-bound key pair in the Secure Enclave (iOS) or Android Keystore, preferring StrongBox, with use bound to user verification; on Android it requires Class 3 biometrics. The key's attestation is verified server-side and its security level recorded. The key signs payment approvals over the payee and amount, so the approval is bound to the transaction (the "dynamic linking" required for EU payment strong customer authentication under Delegated Regulation (EU) 2018/389). Every payment and payee change (flow AF-05) requires the app-key signature over the transaction <em>and</em> a passkey assertion no older than five minutes (Section 7.8.1).</li>
+<li><strong>Server keys (C-26, TB-9).</strong> Payment keys stay in HSMs, and token-signing keys sign in custody wherever the product allows it; the Keycloak issuers' key store is the recorded exception, with its compensating controls (Table 4A.6).</li>
+<li><strong>Privacy.</strong> Biometric data is special-category personal data under GDPR Article 9; keeping it on the device keeps it out of Enterprise One's processing. Biometric identity proofing (Chapter 11) is a separate processing activity with its own legal basis.</li>
+</ul>
+<h3 id="982-operations-and-monitoring">9.8.2 Operations and monitoring</h3>
+<p>Track the security level of enrolled keys by population (software, TEE, StrongBox/SE, TPM, security key), attestation failures, Class 3 availability on customer Android devices, biometric lockouts that fall back to PIN, and vendor advisories for sensors, TEEs, TPM firmware and attestation keys. Plan the response to an attestation-key compromise: identify affected models through stored attestation data and require re-enrolment.</p>
+<h2 id="99-security">9.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Control</th>
+<th>Residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoof (photo, mask, artificial finger)</td>
+<td>PAD tested to ISO/IEC 30107-3 or FIDO; Android Class 3; attempt limits then PIN</td>
+<td>Good spoofs against weaker sensors</td>
+</tr>
+<tr>
+<td>Injection of synthetic samples</td>
+<td>Secure sensor path into the TEE/SE; on-device matching</td>
+<td>Higher on general-purpose cameras (Chapter 11)</td>
+</tr>
+<tr>
+<td>Zero-effort impostor (family member)</td>
+<td>FMR requirement; device PIN</td>
+<td>Twins, siblings, children (vendors warn)</td>
+</tr>
+<tr>
+<td>Coerced or unconscious user</td>
+<td>Attention detection for face; lockdown modes; transaction limits</td>
+<td>Real; biometrics are easier to compel than PINs in some jurisdictions</td>
+</tr>
+<tr>
+<td>Template theft from a server</td>
+<td>No central templates; template protection where unavoidable</td>
+<td>Biometrics cannot be reissued</td>
+</tr>
+<tr>
+<td>Malware copies the key</td>
+<td>Non-exportable hardware keys, attested</td>
+<td>None for copying</td>
+</tr>
+<tr>
+<td>Malware uses the key on the device</td>
+<td>UV-bound key use; per-transaction signing showing payee and amount; security keys need a touch</td>
+<td>Session-level misuse remains (Chapter 10)</td>
+</tr>
+<tr>
+<td>App-level biometric bypass (hooked callback)</td>
+<td>Bind cryptographic key use to biometric success in hardware, not to an app flag</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vulnerable or leaked attestation keys</td>
+<td>Check MDS and vendor status; revoke affected models</td>
+<td>Window before disclosure</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 9.7 — Threats and controls — Biometrics and Hardware-Backed Authentication.</em></p>
+<h2 id="910-practice">9.10 Practice</h2>
+<h3 id="9101-practical-implementation">9.10.1 Practical implementation</h3>
+<p>There is no lab for this chapter. Implementation guidance for the patterns above:</p>
+<ul>
+<li><strong>Android:</strong> generate keys with <code>setUserAuthenticationRequired(true)</code>, prefer <code>setIsStrongBoxBacked(true)</code> with a fallback to the TEE, request an attestation challenge, and use <code>BiometricPrompt</code> with <code>BIOMETRIC_STRONG</code> and a <code>CryptoObject</code> so that the biometric unlocks the specific key; <code>setAttestationChallenge</code> requests key attestation, and <code>setUserAuthenticationParameters</code> replaces the deprecated validity-duration setter from API level 30.</li>
+<li><strong>iOS:</strong> create keys in the Secure Enclave with an access control requiring biometry or the device passcode, and use App Attest or DeviceCheck where app integrity matters (check current Apple documentation).</li>
+<li><strong>Windows:</strong> enrol Windows Hello for Business with TPM-backed keys, and require hardware (TPM) protection of the keys through device-management policy (check current Microsoft documentation).</li>
+<li><strong>Server side:</strong> store each key with its attested security level, and make authorisation decisions (Chapter 7 step-up, AZ-13) depend on that level.</li>
+</ul>
+<h3 id="9102-exercises">9.10.2 Exercises</h3>
+<ol>
+<li>Using Figure 9.2, choose a threshold that meets an FMR of 1 in 10,000. What FNMR results, and how many genuine customers per million sign-ins are rejected at the first attempt?</li>
+<li>For the Enterprise One customer app, write the server-side policy that maps attested key security level (software, TEE, StrongBox/Secure Enclave) to the payment amounts each may approve.</li>
+<li>A vendor announces that an attestation key for one phone model has leaked. List the steps from detection to completed re-enrolment, using only data Enterprise One stores at enrolment (Figure 9.4).</li>
+<li>Compare a FIDO2 security key with a fingerprint sensor and one with PIN only, against the threats in Section 9.9. Which would you issue to administrators, and why?</li>
+<li>Draft the privacy notice paragraph explaining why Enterprise One never receives customers' biometric data during sign-in.</li>
+</ol>
+<h3 id="9103-investigation">9.10.3 Investigation</h3>
+<p>Find a published attack on a consumer biometric system (for example a research demonstration of fingerprint spoofing from a photograph, or a 2D face-unlock bypass). Classify it as a presentation or injection attack, identify which certification metric (FMR, SAR/IAPAR) would have predicted it, and state which architectural control in Section 9.4.2 would have contained it.</p>
+<h3 id="9104-architecture-challenge">9.10.4 Architecture challenge</h3>
+<p>Enterprise One's customer app must approve payments up to 100,000 EUR (illustrative) on phones ranging from flagships to five-year-old budget Android devices. Design the key-storage and biometric policy per device capability (StrongBox, TEE-only, no Class 3 biometrics), the attestation checks, the per-level payment limits, and the experience for customers whose devices qualify only for the lowest level.</p>
+<h3 id="9105-review-questions">9.10.5 Review questions</h3>
+<ol>
+<li>What is the difference between verification and identification, and which does device unlock use?</li>
+<li>Why does a low FMR not imply resistance to presentation attacks?</li>
+<li>What does a TEE protect against that a software key store does not, and what does a secure element add?</li>
+<li>What does key attestation prove, and what does it not prove?</li>
+<li>Why does hardware turn key theft from a remote, permanent compromise into a local, temporary one?</li>
+<li>What do Android Class 3 biometrics allow that Class 2 biometrics do not?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A biometric is a local gate in front of a key, not a secret; match on the device and never send it to a server.</li>
+<li>The threshold trades false matches against false non-matches; spoof resistance comes from PAD and a secure sensor path.</li>
+<li>Hardware non-exportability stops key copying; user verification and touch requirements limit key misuse.</li>
+<li>Attestation proves where a key lives; record the security level and use it in authorisation.</li>
+<li>The weakest fallback (PIN, passcode, recovery) sets the real strength of the system.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-63B-4, §3.2.3 <em>Use of Biometrics</em> — the normative accuracy, PAD and attempt-limit requirements summarized in Section 9.4.5.</li>
+<li>Android Open Source Project, <em>Measure biometric unlock security</em> — how spoof and impostor acceptance are measured and what each class may unlock.</li>
+<li>FIDO Alliance, <em>Biometrics Requirements</em> v4.1 — the test protocol behind certified biometric components.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>NIST SP 800-63B-4, <em>Digital Identity Guidelines: Authentication and Authenticator Management</em>, July 2025 [NIST-SP-800-63B-4].</li>
+<li>ISO/IEC 19795-1:2021, <em>Biometric performance testing and reporting — Part 1: Principles and framework</em> [ISO-19795-1].</li>
+<li>ISO/IEC 30107-3:2023, <em>Biometric presentation attack detection — Part 3: Testing and reporting</em> [ISO-30107-3].</li>
+<li>ISO/IEC 24745:2022, <em>Biometric information protection</em> [ISO-24745].</li>
+<li>FIDO Alliance, <em>Biometrics Requirements</em> v4.1 (Jan 2025) and v5.0 review draft (Sep 2026) [FIDO-BIOREQ].</li>
+<li>Android Open Source Project, <em>Measure biometric unlock security</em> and the Android Compatibility Definition Document [AOSP-BIOMETRIC].</li>
+<li>Apple, <em>Apple Platform Security</em> (Face ID and Touch ID security) [APPLE-PLATSEC].</li>
+<li>Trusted Computing Group, <em>TPM 2.0 Library Specification</em>, Version 185, March 2026 [TCG-TPM2-LIB].</li>
+<li>Commission Delegated Regulation (EU) 2018/389 (RTS on strong customer authentication) [EU-2018-389].</li>
+<li>GDPR, Regulation (EU) 2016/679, Article 9 [GDPR].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch08.html">← Chapter 8</a><a href="ch10.html">Chapter 10 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#91-why">9.1 Why</a><a href="#92-foundations">9.2 Foundations</a><a href="#93-mental-models">9.3 Mental models</a><a href="#94-mechanics">9.4 Mechanics</a><a href="#95-end-to-end-flows">9.5 End-to-end flows</a><a href="#96-failure-modes">9.6 Failure modes</a><a href="#97-trade-offs">9.7 Trade-offs</a><a href="#98-production-reality">9.8 Production reality</a><a href="#99-security">9.9 Security</a><a href="#910-practice">9.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

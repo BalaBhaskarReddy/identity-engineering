@@ -1,0 +1,73 @@
+<figure class="ifig" id="fig-ch09-keys" aria-labelledby="fig-ch09-keys-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 9.3</div><div class="ifig-title" id="fig-ch09-keys-t">Where the private key lives — and what malware on the device can do about it</div></div>
+    <div class="controls modes" role="group" aria-label="Key storage location"></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="A device stack of application, operating system, trusted execution environment and secure element or TPM, with a separate roaming security key. Malware in the operating system tries to reach the private key. A software key can be copied to the attacker's server; keys in a TEE, secure element, TPM or security key cannot be exported, so malware can at most ask for signatures while it controls the device, and a security key additionally needs a physical touch."></svg>
+    <dl class="panel" aria-live="polite"></dl>
+  </div>
+  <style>
+    #fig-ch09-keys .modes { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch09-keys dl { display: grid; grid-template-columns: 12em 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 13.5px; }
+    #fig-ch09-keys dt { color: var(--muted); } #fig-ch09-keys dd { margin: 0; }
+    @media (max-width: 640px) { #fig-ch09-keys dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch09-keys"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var L = { app: [40, 30, "Application"], os: [40, 95, "Operating system"], tee: [40, 160, "Trusted execution environment (TEE)"], se: [40, 225, "Secure element / TPM / Secure Enclave"] };
+    var rects = {};
+    Object.keys(L).forEach(function (k) {
+      var l = L[k];
+      rects[k] = B.svg("rect", { x: l[0], y: l[1], width: 470, height: 55, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 });
+      svg.appendChild(rects[k]);
+      svg.appendChild(B.svg("text", { x: l[0] + 14, y: l[1] + 33, "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, l[2]));
+    });
+    svg.appendChild(B.svg("text", { x: 275, y: 22, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, "One device (phone or laptop)"));
+    rects.usb = B.svg("rect", { x: 560, y: 195, width: 150, height: 85, rx: 12, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }); svg.appendChild(rects.usb);
+    svg.appendChild(B.svg("text", { x: 635, y: 228, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, "Security key"));
+    svg.appendChild(B.svg("text", { x: 635, y: 246, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, "USB / NFC, needs touch"));
+    svg.appendChild(B.svg("line", { x1: 510, y1: 122, x2: 560, y2: 225, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    svg.appendChild(B.svg("rect", { x: 745, y: 30, width: 130, height: 60, rx: 10, fill: "var(--warn-soft)", stroke: "var(--warn)" }));
+    svg.appendChild(B.svg("text", { x: 810, y: 57, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, "Attacker server"));
+    svg.appendChild(B.svg("text", { x: 810, y: 75, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, "wants a copy"));
+    svg.appendChild(B.svg("text", { x: 400, y: 128, "font-size": 12, "font-weight": 600, fill: "var(--warn)" }, "☠ malware"));
+    var keyG = B.svg("g", {}), keyT = B.svg("text", { "font-size": 22 }, "🔑"); keyG.appendChild(keyT); svg.appendChild(keyG);
+    var mark = B.svg("text", { "font-size": 26, "font-weight": 700, fill: "var(--warn)", visibility: "hidden" }, "✕"); svg.appendChild(mark);
+    var dot = B.svg("circle", { r: 7, fill: "var(--warn)", visibility: "hidden" }); svg.appendChild(dot);
+    var M = [
+      { id: "sw", label: "Software file", layer: "app", kx: 440, ky: 66, copy: true,
+        rows: ["A file or app storage, protected only by OS permissions", "<strong>Yes</strong> — read the file once and use the key anywhere, for ever", "Yes", "None: nothing proves where the key is", "Exported SSH keys, PKCS#12 files, a JWK in local storage"] },
+      { id: "tee", label: "OS keystore (TEE)", layer: "tee", kx: 440, ky: 196, copy: false,
+        rows: ["Wrapped by a key that exists only in the TEE (for example Android Keystore without StrongBox)", "No — the OS sees only an opaque handle", "Yes, while it controls the device, unless use is bound to user verification", "Platform key attestation can prove TEE residency", "Android Keystore (TEE), most platform passkey implementations"] },
+      { id: "se", label: "Secure element / TPM", layer: "se", kx: 440, ky: 261, copy: false,
+        rows: ["Generated and used inside a separate tamper-resistant chip", "No — also resists many physical and side-channel attacks", "Yes while it controls the device, within policy (PIN, biometric, usage limits)", "TPM attestation key, Android StrongBox / key attestation, Apple Secure Enclave", "Windows Hello for Business keys in a TPM, StrongBox, Secure Enclave"] },
+      { id: "usb", label: "Roaming security key", layer: "usb", kx: 690, ky: 270, copy: false,
+        rows: ["Inside a separate FIDO security key or smart card", "No", "Only with a physical touch (and PIN if UV is required) for each operation", "FIDO attestation with AAGUID, checked against the Metadata Service", "FIDO2 security keys, PIV smart cards"] }
+    ];
+    var heads = ["Where the key lives", "Can malware copy it?", "Can malware use it?", "Proof of location", "Examples"];
+    var btns = root.querySelector(".modes"), bEls = [];
+    M.forEach(function (m, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = m.label;
+      b.onclick = function () { show(i); }; btns.appendChild(b); bEls.push(b);
+    });
+    function show(i) {
+      var m = M[i];
+      bEls.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      Object.keys(rects).forEach(function (k) { rects[k].setAttribute("stroke", k === m.layer ? "var(--accent)" : "var(--rule)"); rects[k].setAttribute("stroke-width", k === m.layer ? 2.6 : 1.5); });
+      keyT.setAttribute("x", m.kx); keyT.setAttribute("y", m.ky);
+      mark.setAttribute("visibility", "hidden");
+      panel.innerHTML = heads.map(function (h, j) { return "<dt>" + h + "</dt><dd>" + m.rows[j] + "</dd>"; }).join("");
+      var start = [430, 124], target = [m.kx + 10, m.ky - 8];
+      var bx = m.copy ? target : m.layer === "usb" ? [545, 200] : [430, L[m.layer][1] - 2];
+      B.travel(dot, [start, bx], 900, function () {
+        if (m.copy) { B.travel(dot, [target, [745, 60]], 900); return; }
+        dot.setAttribute("visibility", "hidden");
+        mark.setAttribute("x", bx[0] - 8); mark.setAttribute("y", bx[1] + 9); mark.setAttribute("visibility", "visible");
+      });
+    }
+    show(0);
+  })();
+  </script>
+</figure>

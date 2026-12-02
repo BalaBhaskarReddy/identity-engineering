@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant U as Person (subject)
+    participant P as HR portal (client and relying party)
+    participant I as Workforce IdP (verifier, IdP, authorization server)
+    participant K as Key custody (HSM or KMS)
+    participant A as HR API (resource server, PEP)
+    participant D as Policy decision service (PDP)
+    U->>P: Open the portal
+    P->>I: Authorization request with PKCE
+    I->>U: Authenticate (passkey)
+    I->>K: Sign ID token and access token
+    I-->>P: Authorization code, then tokens
+    Note over P: Relying party role - validates the ID token, creates a session
+    P->>A: Call the API with the access token
+    Note over A: Resource server role - validates signature, issuer, audience, lifetime
+    A->>D: Decision request (subject, action, resource, context)
+    D-->>A: Permit
+    A-->>P: Response

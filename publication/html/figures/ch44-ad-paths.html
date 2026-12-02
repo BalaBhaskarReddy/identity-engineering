@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch44-ad-paths" aria-labelledby="fig-ch44-ad-paths-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 44.2</div><div class="ifig-title" id="fig-ch44-ad-paths-t">Directory designs against six attack paths — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Directory design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six attack paths evaluated for three directory designs: a flat Active Directory with a single administration model, a tiered administration model with privileged access workstations, and tiering combined with cloud-first practices (cloud-only administrators, just-in-time roles, managed service accounts, synchronisation hardened as tier 0). Only the last contains the synchronisation and cloud-administrator paths."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch44-ad-paths .controls, #fig-ch44-ad-paths .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch44-ad-paths .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch44-ad-paths .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch44-ad-paths .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch44-ad-paths .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch44-ad-paths .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch44-ad-paths .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch44-ad-paths .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch44-ad-paths .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Help-desk account phished", "Service account with a human-chosen password (Kerberoasting)", "Domain controller unpatched for CVE-2020-1472 (Zerologon)", "Synchronisation server compromised", "Cloud global administrator synchronised from AD", "Application builds LDAP filters by concatenation"], "opts": [["Flat AD", [["bad", "Help desk can reset any password, including Domain Admins: phishing one help-desk account is domain compromise."], ["bad", "Any user requests a ticket for the SPN and cracks the weak password offline."], ["bad", "An unauthenticated attacker on the network resets the DC's machine password: domain compromise."], ["bad", "The server holds credentials to read and write both directories; compromise reaches the cloud."], ["bad", "A compromise on premises becomes a compromise of the cloud tenant."], ["bad", "Filter injection enumerates or bypasses accounts."]]], ["Tiered model + PAWs", [["good", "Help desk resets tier-2 accounts only; tier-0 resets need tier-0 administrators (Lab 49)."], ["part", "Still crackable if the password is weak; tiering limits what the account can reach."], ["bad", "Tiering does not help against an unauthenticated protocol flaw on the DC itself: patching does."], ["part", "Treated as tier 0 if the model covers it; often forgotten."], ["bad", "Still a cross-boundary path if cloud admins are synchronised accounts."], ["part", "Directory side unchanged; application code still the problem."]]], ["Tiering + cloud-first", [["good", "Same tier restriction, plus phishing-resistant sign-in for help-desk staff."], ["good", "Group managed service accounts with random, rotated passwords; AES-only Kerberos; detections on ticket requests."], ["part", "Patched within days and enforcement mode enabled; unauthenticated network access to DCs restricted — but only patching closes it."], ["good", "Synchronisation server treated and monitored as tier 0; least-privilege sync account; cloud sync agents where possible."], ["good", "Cloud administrators are cloud-only accounts with PIM; AD compromise does not grant tenant control."], ["good", "Applications use maintained libraries with escaping, or federate instead of binding to LDAP."]]]], "tags": {"bad": "compromise", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "compromise"]};
+    var root = document.getElementById("fig-ch44-ad-paths"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

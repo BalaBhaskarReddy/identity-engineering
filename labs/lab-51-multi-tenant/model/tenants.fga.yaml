@@ -1,0 +1,92 @@
+name: Enterprise One partner tenancy (Lab 51)
+model_file: ./tenants.fga
+
+tuples:
+  # Two partner tenants and a holding company above one of them.
+  - {user: "user:ana@acme", relation: admin, object: "tenant:acme"}
+  - {user: "user:bo@acme", relation: member, object: "tenant:acme"}
+  - {user: "user:cy@globex", relation: admin, object: "tenant:globex"}
+  - {user: "tenant:acme-holding", relation: parent, object: "tenant:acme"}
+  - {user: "user:dee@acme-holding", relation: admin, object: "tenant:acme-holding"}
+  # Objects, each in exactly one tenant.
+  - {user: "tenant:acme", relation: tenant, object: "settlement_report:acme-2026-11"}
+  - {user: "tenant:globex", relation: tenant, object: "settlement_report:globex-2026-11"}
+  - {user: "tenant:acme", relation: tenant, object: "api_client:acme-settlement-bot"}
+  # Acme's admin opened a 4-hour support window for an Enterprise One engineer.
+  - user: "user:eve@enterprise-one"
+    relation: support
+    object: "tenant:acme"
+    condition:
+      name: within_window
+      context: {opened: "2026-11-23T09:00:00Z", window: 4h}
+
+tests:
+  - name: members see their own tenant's data and nothing else
+    check:
+      - user: "user:bo@acme"
+        object: "settlement_report:acme-2026-11"
+        assertions: {can_view: true, can_download: true}
+      - user: "user:bo@acme"
+        object: "settlement_report:globex-2026-11"
+        assertions: {can_view: false, can_download: false}
+      - user: "user:cy@globex"
+        object: "settlement_report:acme-2026-11"
+        assertions: {can_view: false}
+    list_objects:
+      - user: "user:bo@acme"
+        type: settlement_report
+        assertions:
+          can_view: ["settlement_report:acme-2026-11"]
+
+  - name: delegated administration stays inside the tenant
+    check:
+      - user: "user:ana@acme"
+        object: "tenant:acme"
+        assertions: {can_manage_members: true}
+      - user: "user:ana@acme"
+        object: "tenant:globex"
+        assertions: {can_manage_members: false}
+      - user: "user:bo@acme"
+        object: "tenant:acme"
+        assertions: {can_manage_members: false}
+      - user: "user:ana@acme"
+        object: "api_client:acme-settlement-bot"
+        assertions: {can_rotate_secret: true}
+      - user: "user:cy@globex"
+        object: "api_client:acme-settlement-bot"
+        assertions: {can_rotate_secret: false}
+
+  - name: holding-company admins administer subsidiaries
+    check:
+      - user: "user:dee@acme-holding"
+        object: "tenant:acme"
+        assertions: {can_manage_members: true}
+      - user: "user:dee@acme-holding"
+        object: "settlement_report:acme-2026-11"
+        assertions: {can_view: true}
+
+  - name: suspended members lose access at once
+    tuples:
+      - {user: "user:bo@acme", relation: suspended, object: "tenant:acme"}
+    check:
+      - user: "user:bo@acme"
+        object: "settlement_report:acme-2026-11"
+        assertions: {can_view: false}
+      - user: "user:ana@acme"
+        object: "settlement_report:acme-2026-11"
+        assertions: {can_view: true}
+
+  - name: support access is time-bound, view-only and tenant-specific
+    check:
+      - user: "user:eve@enterprise-one"
+        object: "settlement_report:acme-2026-11"
+        context: {current_time: "2026-11-23T10:00:00Z"}
+        assertions: {can_view: true, can_download: false}
+      - user: "user:eve@enterprise-one"
+        object: "settlement_report:acme-2026-11"
+        context: {current_time: "2026-11-23T14:00:01Z"}
+        assertions: {can_view: false}
+      - user: "user:eve@enterprise-one"
+        object: "settlement_report:globex-2026-11"
+        context: {current_time: "2026-11-23T10:00:00Z"}
+        assertions: {can_view: false}

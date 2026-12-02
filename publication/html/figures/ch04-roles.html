@@ -1,0 +1,49 @@
+<figure class="ifig" id="fig-ch04-roles" aria-labelledby="fig-ch04-roles-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 4.1</div><div class="ifig-title" id="fig-ch04-roles-t">Logical roles and the Enterprise One identity-plane components that play them — select a component or a role</div></div>
+  </div>
+  <div class="ifig-body">
+    <div class="cols"><div><h5>Components</h5><div class="list comp"></div></div><div><h5>Logical roles</h5><div class="list role"></div></div></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch04-roles .cols { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+    #fig-ch04-roles h5 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    #fig-ch04-roles .list { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch04-roles .list button { font: inherit; font-size: 12.5px; text-align: left; border: 1px solid var(--rule); background: var(--paper); color: inherit;
+      border-radius: 8px; padding: 5px 9px; cursor: pointer; transition: background 0.3s, border-color 0.3s, opacity 0.3s; }
+    #fig-ch04-roles .list button.on { background: var(--accent-soft); border-color: var(--accent); }
+    #fig-ch04-roles .list button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #fig-ch04-roles .list button.dim { opacity: 0.45; }
+    #fig-ch04-roles .list button b { font-variant-numeric: tabular-nums; margin-right: 4px; }
+    @media (max-width: 720px) { #fig-ch04-roles .cols { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch04-roles"), D = {"roles": [["auth-src", "Authoritative source", "Says which identities should exist and with what attributes"], ["directory", "Directory", "Stores identities and attributes and answers lookups"], ["cred-store", "Credential store", "Holds authenticator records: password hashes, passkey public keys, secrets"], ["verifier", "Verifier (authenticator)", "Checks authenticators presented by a claimant (NIST SP 800-63B sense)"], ["idp", "Identity provider / OpenID Provider", "Issues assertions, ID tokens or tickets about authenticated subjects"], ["rp", "Relying party / service provider", "Accepts assertions, ID tokens or credentials from an issuer it trusts"], ["as", "Authorization server / token service", "Issues access tokens, tickets or temporary credentials; exchanges tokens"], ["rs", "Resource server", "Accepts access tokens and serves protected resources"], ["broker", "Federation broker", "Is an RP to upstream IdPs and an IdP to downstream RPs"], ["pep", "Policy enforcement point (PEP)", "Applies decisions in the request path"], ["pdp", "Policy decision point (PDP)", "Evaluates policy and returns decisions"], ["pip", "Policy information point (PIP)", "Supplies attributes to decisions"], ["pap", "Policy administration point (PAP)", "Authors, reviews and publishes policy"], ["trust", "Trust authority", "Issues the certificates, keys or statements others anchor trust on"], ["keys", "Key custody", "Protects and uses private keys on behalf of other components"], ["vc", "Credential issuer / presentation verifier", "Issues verifiable credentials, or verifies credentials a holder presents (OpenID4VCI, OpenID4VP)"], ["signals", "Signal transmitter / receiver", "Sends or receives security events about sessions and accounts"]], "comp": [["C-12", "HR system", ["auth-src"]], ["C-11", "Identity governance (IGA)", ["auth-src", "pip", "pap"]], ["C-37", "SCIM services", ["directory"]], ["C-02", "Active Directory", ["directory", "cred-store", "verifier", "idp", "as", "pip"]], ["C-01", "Workforce IdP (Entra ID)", ["directory", "verifier", "idp", "as", "pdp", "signals"]], ["C-08", "MFA and passkey services", ["verifier"]], ["C-03", "Customer IdP (Keycloak)", ["verifier", "idp", "as", "signals"]], ["C-04", "Customer identity store", ["directory", "cred-store"]], ["C-05", "Risk engine", ["pip", "signals"]], ["C-06", "Partner federation broker", ["broker", "rp", "idp"]], ["C-09", "AWS IAM Identity Center", ["broker", "rp", "idp"]], ["C-10", "AWS IAM / STS", ["as", "pdp"]], ["C-07", "M2M authorization server", ["as", "verifier"]], ["C-17", "Token exchange service", ["as"]], ["C-33", "CI/CD platform (pipeline OIDC tokens)", ["idp"]], ["C-23", "EKS Pod Identity / IRSA", ["rp"]], ["C-24", "IAM Roles Anywhere", ["rp"]], ["C-13", "PAM platform", ["cred-store", "pep", "pdp"]], ["C-14", "Policy administration", ["pap"]], ["C-15", "Policy decision service", ["pdp"]], ["C-16", "Relationship store", ["pdp", "pip"]], ["C-18", "API gateway", ["pep", "rs"]], ["C-19", "Identity-aware proxy", ["pep", "rp"]], ["C-21", "Service mesh", ["pep"]], ["C-34", "MCP gateway", ["pep", "rs"]], ["C-22", "SPIRE", ["verifier", "trust"]], ["C-25", "Private PKI", ["trust"]], ["C-26", "HSM / KMS", ["keys"]], ["C-30", "Shared Signals hub", ["signals"]], ["C-36", "Verifiable credential issuer / verifier", ["vc"]]]};
+    var cBox = root.querySelector(".comp"), rBox = root.querySelector(".role"), panel = root.querySelector(".panel");
+    var rName = {}; D.roles.forEach(function (r) { rName[r[0]] = r; });
+    var cb = D.comp.map(function (c) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = "<b>" + c[0] + "</b>" + c[1];
+      b.onclick = function () { pickC(c); }; cBox.appendChild(b); return [c, b]; });
+    var rb = D.roles.map(function (r) { var b = document.createElement("button"); b.type = "button"; b.textContent = r[1];
+      b.onclick = function () { pickR(r); }; rBox.appendChild(b); return [r, b]; });
+    function reset() { cb.concat(rb).forEach(function (p) { p[1].className = ""; p[1].setAttribute("aria-pressed", "false"); }); }
+    function pickC(c) {
+      reset();
+      cb.forEach(function (p) { p[1].className = p[0] === c ? "sel" : "dim"; if (p[0] === c) p[1].setAttribute("aria-pressed", "true"); });
+      rb.forEach(function (p) { p[1].className = c[2].indexOf(p[0][0]) >= 0 ? "on" : "dim"; });
+      panel.innerHTML = "<span class='k'>" + c[0] + "</span><strong>" + c[1] + "</strong> plays " + c[2].length + " logical role" + (c[2].length > 1 ? "s" : "") + ": " +
+        c[2].map(function (k) { return rName[k][1]; }).join("; ") + "." + (c[2].length > 2 ? " Each role is a separate trust decision even though one product implements them." : "");
+    }
+    function pickR(r) {
+      reset();
+      var who = D.comp.filter(function (c) { return c[2].indexOf(r[0]) >= 0; });
+      rb.forEach(function (p) { p[1].className = p[0] === r ? "sel" : "dim"; if (p[0] === r) p[1].setAttribute("aria-pressed", "true"); });
+      cb.forEach(function (p) { p[1].className = who.indexOf(p[0]) >= 0 ? "on" : "dim"; });
+      panel.innerHTML = "<span class='k'>Logical role</span><strong>" + r[1] + "</strong> — " + r[2] + ". At Enterprise One: " +
+        who.map(function (c) { return c[0] + " " + c[1]; }).join("; ") + ".";
+    }
+    pickC(D.comp[4]);
+  })();
+  </script>
+</figure>

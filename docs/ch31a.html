@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 31A — Device Identity, Attestation and Network Access — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html" aria-current="page"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 31A — Device Identity, Attestation and Network Access</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>A device is hardware: a laptop, a phone, a server, a branch router, a badge reader. It is a principal distinct from the people who use it and the workloads that run on it (Chapter 3), and Zero Trust architectures make it a first-class input to access decisions — "is this request coming from a managed, healthy Enterprise One laptop?" Answering that requires three things: a device identity whose private key cannot be copied, evidence about the device's state that a verifier can appraise, and enforcement points that use both — from the Wi-Fi access point (IEEE 802.1X with EAP-TLS) to the identity-aware proxy.</p>
+<p>This chapter covers device identifiers (IEEE 802.1AR DevIDs, TPM-backed certificates), the IETF RATS attestation architecture (RFC 9334) and the Entity Attestation Token (RFC 9711), enrollment protocols (EST, SCEP), and network access control with 802.1X and EAP-TLS. Lab 36 drives a real software TPM with tpm2-tools: credential activation, a PCR quote over a nonce, certification of a TPM-resident key, an EST-shaped enrollment over HTTPS, and EAP-TLS against a real FreeRADIUS server.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Distinguish device identity from user and workload identity, and IDevID from LDevID.</li>
+<li>Explain the TPM keys used for device identity (EK, AK, device key) and what each proves.</li>
+<li>Describe the RATS roles — attester, verifier, relying party, endorser, reference value provider — and the evidence/attestation result distinction.</li>
+<li>Design certificate enrollment with EST (and know when SCEP appears), binding issuance to attestation.</li>
+<li>Explain IEEE 802.1X and EAP-TLS and how a RADIUS server authorizes network access.</li>
+<li>Use device identity and posture as inputs to Zero Trust access decisions without over-trusting them.</li>
+</ol>
+<h2 id="31a1-why">31A.1 Why</h2>
+<h3 id="31a11-historical-background">31A.1.1 Historical background</h3>
+<p>Network access control began with physical ports: whoever could plug in was trusted. IEEE 802.1X (first published as 802.1X-2001; current revision 802.1X-2020) introduced port-based authentication — a switch or access point (the authenticator) relays an EAP conversation between the device (the supplicant) and an authentication server, usually RADIUS. EAP-TLS (RFC 5216, March 2008; for TLS 1.3, RFC 9190, February 2022) became the strongest common method: mutual certificate authentication, no passwords. But certificates whose keys sat in software could be copied to another machine, and enterprises often issued them per user rather than per device.</p>
+<p>Hardware roots of trust closed the gap. The TPM (Trusted Computing Group; TPM 2.0 Library specification version 185, March 2026) holds keys that cannot be exported and can report the device's boot measurements in signed quotes. IEEE 802.1AR (2018) standardised device identifiers: an IDevID installed by the manufacturer and LDevIDs issued by the operator. The IETF RATS working group produced an architecture for remote attestation (RFC 9334, January 2023, Informational) and the Entity Attestation Token (EAT, RFC 9711, April 2025, Proposed Standard). Enrollment protocols evolved from SCEP — the enrolment protocol sponsored by Cisco Systems, widely implemented long before it was published as Informational RFC 8894 in September 2020 — to EST (RFC 7030, October 2013). Zero Trust made device state an authorization input (NIST SP 800-207; Chapters 38–40), and managed-device certificates issued by unified endpoint management (UEM) became the norm.</p>
+<h3 id="31a12-problems-being-solved">31A.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Uncopyable device identity:</strong> a credential that proves <em>this</em> hardware, not a copy of a file.</li>
+<li><strong>Evidence of state:</strong> boot integrity, OS version, encryption, management status — reported in a way a verifier can trust.</li>
+<li><strong>Automated enrollment and renewal</strong> for tens of thousands of devices.</li>
+<li><strong>Network admission</strong> that keeps unknown or unhealthy devices off internal networks.</li>
+<li><strong>Posture for access decisions</strong> beyond the network: applications and proxies asking about the device.</li>
+</ul>
+<h2 id="31a2-foundations">31A.2 Foundations</h2>
+<h3 id="31a21-where-this-sits">31A.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch31a-where" aria-labelledby="fig-ch31a-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31A.0</div><div class="ifig-title" id="fig-ch31a-where-t">Where device identity, attestation and network access sit in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where device identity, attestation and network access sit in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: Managed device (P-DEV); Device management (C-31); Network access (C-32); HSM / KMS (C-26); Private PKI (C-25)."><defs><marker id="ch31a-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch31a-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid hl" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch31a-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid hl" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch31a-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch31a-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch31a-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch31a-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch31a-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch31a-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch31a-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch31a-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch31a-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch31a-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch31a-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch31a-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch31a-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch31a-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch31a-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch31a-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch31a-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine hl" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce hl" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Managed device</td><td>P-DEV</td><td>Laptop or phone with a TPM- or enclave-backed key (AF-08). In this chapter: TPM-resident, non-exportable device key; evidence by credential activation, quote and certify (Section 31A.4.2).</td><td>← C-31; → C-32</td></tr><tr><td>Device management</td><td>C-31</td><td>UEM: enrols devices, requests TPM-attested device certificates, reports posture. In this chapter: Registers EKs against serials and enrols certificates over EST after appraisal (LF-11).</td><td>→ P-DEV (device certificate); ← C-25</td></tr><tr><td>Network access</td><td>C-32</td><td>802.1X authenticator and RADIUS: EAP-TLS with the device certificate. In this chapter: EAP-TLS: chain to the device CA only, CRL hard-fail into a remediation VLAN (AF-08).</td><td>← P-DEV</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch31a-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08). In this chapter: TPM-resident, non-exportable device key; evidence by credential activation, quote and certify (Section 31A.4.2)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture. In this chapter: Registers EKs against serials and enrols certificates over EST after appraisal (LF-11)."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate. In this chapter: EAP-TLS: chain to the device CA only, CRL hard-fail into a remediation VLAN (AF-08)."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch31a-where-a", "markerHl": "ch31a-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 31A.0 — Where device identity, attestation and network access sit in the machine identity architecture (CD-6).</em></p>
+<p>Figure 31A.0 highlights the device column of the machine identity architecture. A managed laptop or phone holds a key that never leaves its TPM or secure enclave; device management C-31 registers the device's endorsement key against its serial number, has the device's evidence appraised and obtains a certificate for that key from the device issuing CA of the private PKI C-25, whose key is held in C-26 inside key custody TB-9 (LF-11; Chapter 31). The device then presents that certificate in EAP-TLS to network access control C-32 — the RADIUS server behind the access points and switches of the on-premises network TB-6 — which admits it to a segment (AF-08). Three neighbours consume the same device identity without appearing on this diagram: the workforce IdP C-01, which receives compliance from C-31 and puts device claims into sign-in decisions (AF-01; Chapters 16 and 40); the identity-aware access proxy C-19, which can require the device certificate in mutual TLS (Chapter 39); and the Shared Signals hub C-30, which carries compliance changes as CAEP events (AZ-12; Chapter 40A). Privileged access workstations add boot-state attestation for the privileged administration plane TB-8 (AF-07; Chapter 43). CD-7 (Part VI) places the device among the Zero Trust signal sources. The device is never the user: a person still authenticates on it with a passkey (Chapter 8), and the device's identity is evidence about where the request comes from.</p>
+<h3 id="31a22-before-you-read">31A.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 9</strong> — TPMs and secure enclaves as authenticator hardware; key attestation.</li>
+<li><strong>Chapter 31</strong> — CAs, CSRs, path validation, CRLs, TLS client authentication.</li>
+<li><strong>Chapter 3</strong> — device versus workload identity.</li>
+</ul>
+<h3 id="31a23-key-terms">31A.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device identity</td>
+<td>A credential bound to hardware, used to authenticate the device itself.</td>
+</tr>
+<tr>
+<td>IDevID / LDevID</td>
+<td>IEEE 802.1AR initial (manufacturer-installed) and locally significant (operator-issued) device identifiers.</td>
+</tr>
+<tr>
+<td>Endorsement key (EK)</td>
+<td>A TPM key whose public part (often with a manufacturer certificate) identifies the TPM; it decrypts but does not sign.</td>
+</tr>
+<tr>
+<td>Attestation key (AK)</td>
+<td>A restricted TPM signing key that signs only TPM-generated structures (quotes, certifications).</td>
+</tr>
+<tr>
+<td>Platform Configuration Register (PCR)</td>
+<td>A TPM register extended with hashes of measured boot components; its value summarises the boot chain.</td>
+</tr>
+<tr>
+<td>Quote</td>
+<td>An AK signature over selected PCR values and a verifier-supplied nonce.</td>
+</tr>
+<tr>
+<td>Credential activation</td>
+<td>A TPM protocol proving that an AK is in the same TPM as a given EK.</td>
+</tr>
+<tr>
+<td>Attester / verifier / relying party</td>
+<td>RATS roles: produces evidence / appraises it / consumes the attestation result.</td>
+</tr>
+<tr>
+<td>EST</td>
+<td>Enrollment over Secure Transport (RFC 7030): certificate enrollment over HTTPS.</td>
+</tr>
+<tr>
+<td>802.1X supplicant / authenticator / authentication server</td>
+<td>Device / switch or access point / RADIUS server.</td>
+</tr>
+<tr>
+<td>EAP-TLS</td>
+<td>EAP method running a TLS handshake with mutual certificate authentication.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31A.1 — Device identity terms.</em></p>
+<h2 id="31a3-mental-models">31A.3 Mental models</h2>
+<h3 id="31a31-a-device-identity-is-only-as-strong-as-where-its-key-lives">31A.3.1 A device identity is only as strong as where its key lives</h3>
+<p>A device certificate proves possession of a private key. If the key is a file, the certificate identifies "whoever has the file". If the key is generated inside a TPM with attributes that forbid export, the certificate identifies that TPM — and therefore that device — provided the CA verified the key's residency before issuing.</p>
+<p><strong>Rule:</strong> issue device certificates only for keys proven to be hardware-resident and non-exportable, and record how residency was proven.</p>
+<h3 id="31a32-evidence-is-not-a-verdict">31A.3.2 Evidence is not a verdict</h3>
+<p>The device produces evidence (quotes, event logs, claims); a verifier appraises it against endorsements and reference values and produces an attestation result; the relying party (the RADIUS server, the proxy, the CA) acts on the result under its own policy. Mixing these roles — letting a relying party parse raw evidence, or trusting a device's self-reported "compliant: true" — collapses the trust model.</p>
+<p><strong>Rule:</strong> separate attester, verifier and relying party, and let relying parties consume signed attestation results, not raw device claims.</p>
+<h3 id="31a33-freshness-is-part-of-the-claim">31A.3.3 Freshness is part of the claim</h3>
+<p>A quote without a nonce proves the device <em>was</em> in that state at some time. Replayed evidence is the oldest attestation attack. Every appraisal must bind evidence to a fresh challenge (nonce) or a trusted timestamp, and results must carry an expiry.</p>
+<p><strong>Rule:</strong> bind every attestation to a verifier-chosen nonce and give every attestation result a short validity.</p>
+<h3 id="31a34-network-admission-is-a-coarse-gate">31A.3.4 Network admission is a coarse gate</h3>
+<p>802.1X decides whether a device may join a network segment; it cannot decide whether a user may open a payment record. In a Zero Trust architecture the network gate reduces exposure, but every application still authenticates the user and evaluates device posture at request time (Chapter 39).</p>
+<p><strong>Rule:</strong> use 802.1X to keep unknown devices off internal networks, and never treat network admission as authorization to applications.</p>
+<h2 id="31a4-mechanics">31A.4 Mechanics</h2>
+<h3 id="31a41-device-identifiers">31A.4.1 Device identifiers</h3>
+<p>An <strong>IDevID</strong> is installed at manufacture: a key in the device's secure element or TPM and a certificate from the manufacturer's CA, naming model and serial number. It proves "this is a genuine device of this make and serial" for its lifetime. An <strong>LDevID</strong> is issued by the operator, usually during enrollment authenticated by the IDevID, and carries the operator's names and policies; it can be renewed, revoked and replaced. For PCs without a manufacturer-installed TPM-resident IDevID (the TCG defines one in <em>TPM 2.0 Keys for Device Identity and Attestation</em>), the EK certificate is the manufacturer evidence — it identifies the TPM, not the platform's model and serial, which is why Enterprise One registers EKs against serials from procurement data — and the LDevID is the device certificate UEM (C-31) obtains from Enterprise One's device issuing CA (Chapter 31). Device identifiers should be device-specific (serial, asset tag), never a user's name: a user signs in to a device, the device authenticates as itself.</p>
+<h3 id="31a42-tpm-keys-and-what-they-prove">31A.4.2 TPM keys and what they prove</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Created</th>
+<th>Can do</th>
+<th>Proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endorsement key (EK)</td>
+<td>Derived from a manufacturer seed; certificate from the TPM vendor</td>
+<td>Decrypt (credential activation); not sign</td>
+<td>"A genuine TPM from this manufacturer"</td>
+</tr>
+<tr>
+<td>Attestation key (AK)</td>
+<td>By the device, under the endorsement hierarchy</td>
+<td>Sign only TPM-generated structures (restricted)</td>
+<td>"Statements signed by the TPM holding that EK" — after credential activation</td>
+</tr>
+<tr>
+<td>Device (identity) key</td>
+<td>By the device, typically under the storage hierarchy</td>
+<td>Sign TLS handshakes, CSRs</td>
+<td>"Possession of a key that, if certified, is non-exportable"</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31A.2 — TPM keys for device identity.</em></p>
+<p>Credential activation (TPM2_MakeCredential by the verifier, TPM2_ActivateCredential by the TPM) encrypts a secret to the EK, bound to the AK's name; only the TPM holding that EK, with that AK loaded, can recover it. TPM2_Certify then has the AK sign a statement containing the device key's name — a hash of its public area, including attributes such as <code>fixedTPM</code>, <code>fixedParent</code> and <code>sensitiveDataOrigin</code> — proving the key was generated in this TPM and cannot leave it. A quote (TPM2_Quote) has the AK sign selected PCR values and the verifier's nonce. Lab 36 performs all three with tpm2-tools against swtpm and verifies them on the server with offline tools and parsing of the TPM structures. Listing 31A.1 is the verifier's appraisal.</p>
+<p><em>Listing 31A.1 — Appraisal of TPM evidence before enrollment (excerpt of <code>labs/lab-36-device-identity/src/enroll.py</code>; Python 3.13; tpm2-tools 5.6; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">appraise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">activated_hex</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">quote</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">certify</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">device_key_public_hex</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">sid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>                                   <span class="c1"># one attempt per challenge</span>
+    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"unknown or used attestation session"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">activated_hex</span><span class="p">)</span> <span class="o">!=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"secret"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"credential activation failed: AK is not in the TPM holding the registered EK"</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"dir"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"msg"</span><span class="p">,</span> <span class="s2">"sig"</span><span class="p">,</span> <span class="s2">"pcrs"</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/q.</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">quote</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/ak.pem"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"ak_pem"</span><span class="p">])</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"tpm2_checkquote"</span><span class="p">,</span> <span class="s2">"-u"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/ak.pem"</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/q.msg"</span><span class="p">,</span> <span class="s2">"-s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/q.sig"</span><span class="p">,</span> <span class="s2">"-f"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/q.pcrs"</span><span class="p">,</span>
+                 <span class="s2">"-g"</span><span class="p">,</span> <span class="s2">"sha256"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"nonce"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"quote verification failed (signature, nonce or PCR digest)"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\s+7\s*:\s*0x([0-9A-Fa-f]+)"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span> <span class="ow">or</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">golden_pcr7</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"PCR 7 does not match the approved Secure Boot state"</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">parse_public</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">device_key_public_hex</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">],</span> <span class="s2">"fixedTPM"</span><span class="p">,</span> <span class="s2">"fixedParent"</span><span class="p">,</span> <span class="s2">"sensitiveDataOrigin"</span><span class="p">,</span> <span class="s2">"sign"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">has</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="s2">"attributes"</span><span class="p">],</span> <span class="s2">"restricted"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"device key must be a TPM-generated, non-exportable, unrestricted signing key"</span><span class="p">)</span>
+    <span class="n">attest</span> <span class="o">=</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">certify</span><span class="p">[</span><span class="s2">"attest"</span><span class="p">])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"ak"</span><span class="p">][</span><span class="s2">"key"</span><span class="p">]</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">certify</span><span class="p">[</span><span class="s2">"sig"</span><span class="p">]),</span> <span class="n">attest</span><span class="p">,</span> <span class="n">ec</span><span class="o">.</span><span class="n">ECDSA</span><span class="p">(</span><span class="n">hashes</span><span class="o">.</span><span class="n">SHA256</span><span class="p">()))</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"certify signature is not from the attested AK"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">if</span> <span class="n">parse_certify</span><span class="p">(</span><span class="n">attest</span><span class="p">)</span> <span class="o">!=</span> <span class="n">key</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">AppraisalFailed</span><span class="p">(</span><span class="s2">"AK certified a different key"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"serial"</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"serial"</span><span class="p">],</span> <span class="s2">"device_key"</span><span class="p">:</span> <span class="n">key</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]}</span>
+</code></pre></div>
+<h3 id="31a43-the-rats-architecture">31A.4.3 The RATS architecture</h3>
+<p>RFC 9334 names the roles: the <strong>attester</strong> (the device) produces <strong>evidence</strong>; the <strong>verifier</strong> appraises evidence using <strong>endorsements</strong> (from the manufacturer — for example, that an EK belongs to a genuine TPM) and <strong>reference values</strong> (from a reference value provider — for example, expected PCR values for the approved firmware and boot loader) under an appraisal policy, and produces an <strong>attestation result</strong>; the <strong>relying party</strong> uses the result. Two topologies differ in who carries what: in the <strong>passport model</strong> the attester obtains a result from the verifier and presents it to the relying party; in the <strong>background-check model</strong> the attester sends evidence to the relying party, which asks the verifier. EAT (RFC 9711) defines a token format (CWT or JWT) for attestation evidence and results with claims such as a nonce (<code>eat_nonce</code> — the JWT <code>nonce</code> claim must not be used because it cannot carry several nonces), a universal entity identifier (<code>ueid</code>), and software and security-state claims such as <code>swname</code>, <code>oemboot</code> and <code>dbgstat</code> (RFC 9711 §4). In Lab 36 the enrollment service acts as relying party and verifier together, in the background-check model, for the narrow purpose of deciding whether to issue a certificate.</p>
+<h3 id="31a44-enrollment-est-and-scep">31A.4.4 Enrollment: EST and SCEP</h3>
+<p>EST (RFC 7030) runs over HTTPS. A client fetches the CA certificates (<code>GET /.well-known/est/cacerts</code>, a base64 PKCS#7 certs-only response), submits a base64 PKCS#10 CSR to <code>/.well-known/est/simpleenroll</code> and receives a PKCS#7 containing its certificate; <code>/simplereenroll</code> renews with the existing certificate as TLS client credential; <code>/csrattrs</code> tells the client what the CA wants in the CSR. Initial enrollment must be authenticated somehow — by an IDevID TLS client certificate, HTTP authentication with a one-time credential, or out-of-band approval. SCEP (RFC 8894, Informational) predates EST, uses a shared challenge password and PKCS#7 over HTTP, and survives because many MDM and network products support it; its challenge password is a bearer secret, so it is weaker unless each password is single-use and bound to a device.</p>
+<p>Lab 36 binds EST enrollment to attestation: the device first passes appraisal at a teaching endpoint (not part of RFC 7030) and receives a single-use enrollment code; <code>simpleenroll</code> requires that code with the device serial and refuses a CSR whose public key is not the key the AK certified. The CA takes names from the registration (serial number, URI SAN <code>urn:enterprise-one:device:&lt;serial&gt;</code>), never from the CSR.</p>
+<h3 id="31a45-ieee-8021x-and-eap-tls">31A.4.5 IEEE 802.1X and EAP-TLS</h3>
+<p>Figure 31A.1 shows enrollment and network admission together.</p>
+<figure class="ifig gf-fig" id="fig-ch31a-mmd-1" aria-labelledby="fig-ch31a-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31A.1</div><div class="ifig-title" id="fig-ch31a-mmd-1-t">Attested enrollment of a TPM-backed device certificate and 802.1X EAP-TLS admission (AF-08, LF-11)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 905.5" role="img" aria-label="Sequence diagram: Attested enrollment of a TPM-backed device certificate and 802.1X EAP-TLS admission (AF-08, LF-11). Participants: Device (TPM), UEM C-31, Enrollment service (verifier + RA), Device issuing CA C-25, Access point (authenticator), RADIUS C-32."><defs><marker id="ch31a-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch31a-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="88.3" y1="59" x2="88.3" y2="899.5"/><line class="sq-life" x1="233" y1="59" x2="233" y2="899.5"/><line class="sq-life" x1="377.7" y1="59" x2="377.7" y2="899.5"/><line class="sq-life" x1="522.3" y1="59" x2="522.3" y2="899.5"/><line class="sq-life" x1="667" y1="59" x2="667" y2="899.5"/><line class="sq-life" x1="811.7" y1="59" x2="811.7" y2="899.5"/><g class="sq-head"><rect x="22" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="88.3" y="31.5" text-anchor="middle">Device</text><text class="sq-hs" x="88.3" y="47" text-anchor="middle">TPM</text></g><g class="sq-head"><rect x="166.7" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="233" y="38.2" text-anchor="middle">UEM C-31</text></g><g class="sq-head"><rect x="311.3" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="377.7" y="31.5" text-anchor="middle">Enrollment service</text><text class="sq-hs" x="377.7" y="47" text-anchor="middle">verifier + RA</text></g><g class="sq-head"><rect x="456" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="522.3" y="30.5" text-anchor="middle">Device issuing CA</text><text class="sq-hn" x="522.3" y="46" text-anchor="middle">C-25</text></g><g class="sq-head"><rect x="600.7" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="667" y="31.5" text-anchor="middle">Access point</text><text class="sq-hs" x="667" y="47" text-anchor="middle">authenticator</text></g><g class="sq-head"><rect x="745.3" y="10" width="132.7" height="49" rx="9"/><text class="sq-hn" x="811.7" y="38.2" text-anchor="middle">RADIUS C-32</text></g><g class="sq-i sq-m" data-step="0" data-x1="233" data-x2="377.7" data-y="131.5"><text class="sq-l" x="305.3" y="95" text-anchor="middle">Register device serial with EK</text><text class="sq-l" x="305.3" y="108.5" text-anchor="middle">public key (from manufacturer</text><text class="sq-l" x="305.3" y="122" text-anchor="middle">data)</text><line x1="243" y1="131.5" x2="376.2" y2="131.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="233" cy="131.5" r="9"/><text class="sq-nt" x="233" y="135.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="88.3" data-x2="377.7" data-y="182.5"><text class="sq-l" x="233" y="159.5" text-anchor="middle">Attestation challenge request (serial, AK public</text><text class="sq-l" x="233" y="173" text-anchor="middle">area)</text><line x1="98.3" y1="182.5" x2="376.2" y2="182.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="88.3" cy="182.5" r="9"/><text class="sq-nt" x="88.3" y="186.1" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="377.7" data-x2="88.3" data-y="233.5"><text class="sq-l" x="233" y="210.5" text-anchor="middle">Credential blob bound to EK and AK name +</text><text class="sq-l" x="233" y="224" text-anchor="middle">nonce</text><line x1="367.7" y1="233.5" x2="89.8" y2="233.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="377.7" cy="233.5" r="9"/><text class="sq-nt" x="377.7" y="237.1" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="3" data-x1="88.3" data-x2="377.7" data-y="284.5"><text class="sq-l" x="233" y="261.5" text-anchor="middle">Activated secret + quote(PCR 0,7, nonce) +</text><text class="sq-l" x="233" y="275" text-anchor="middle">certify(device key) + key public area</text><line x1="98.3" y1="284.5" x2="376.2" y2="284.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="88.3" cy="284.5" r="9"/><text class="sq-nt" x="88.3" y="288.1" text-anchor="middle">4</text></g><g class="sq-i sq-n" data-step="4" data-y="324.8"><rect x="269.2" y="300.5" width="217" height="52.5" rx="6"/><text class="sq-l" x="377.7" y="316" text-anchor="middle">Appraise - secret matches, quote</text><text class="sq-l" x="377.7" y="329.5" text-anchor="middle">valid for nonce, PCR 7 golden, key</text><text class="sq-l" x="377.7" y="343" text-anchor="middle">TPM-resident</text></g><g class="sq-i sq-m dotted" data-step="5" data-x1="377.7" data-x2="88.3" data-y="388.5"><text class="sq-l" x="233" y="379" text-anchor="middle">Single-use enrollment code</text><line x1="367.7" y1="388.5" x2="89.8" y2="388.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="377.7" cy="388.5" r="9"/><text class="sq-nt" x="377.7" y="392.1" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="6" data-x1="88.3" data-x2="377.7" data-y="439.5"><text class="sq-l" x="233" y="416.5" text-anchor="middle">POST /.well-known/est/simpleenroll (CSR signed</text><text class="sq-l" x="233" y="430" text-anchor="middle">in TPM, Basic serial:code)</text><line x1="98.3" y1="439.5" x2="376.2" y2="439.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="88.3" cy="439.5" r="9"/><text class="sq-nt" x="88.3" y="443.1" text-anchor="middle">6</text></g><g class="sq-i sq-m" data-step="7" data-x1="377.7" data-x2="522.3" data-y="490.5"><text class="sq-l" x="450" y="467.5" text-anchor="middle">Issue for registered serial, key</text><text class="sq-l" x="450" y="481" text-anchor="middle">from CSR, EKU clientAuth</text><line x1="387.7" y1="490.5" x2="520.8" y2="490.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="377.7" cy="490.5" r="9"/><text class="sq-nt" x="377.7" y="494.1" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="8" data-x1="522.3" data-x2="88.3" data-y="528"><text class="sq-l" x="305.3" y="518.5" text-anchor="middle">PKCS#7 certs-only (device certificate)</text><line x1="512.3" y1="528" x2="89.8" y2="528" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="522.3" cy="528" r="9"/><text class="sq-nt" x="522.3" y="531.6" text-anchor="middle">8</text></g><g class="sq-i sq-m" data-step="9" data-x1="88.3" data-x2="667" data-y="565.5"><text class="sq-l" x="377.7" y="556" text-anchor="middle">EAPOL-Start</text><line x1="98.3" y1="565.5" x2="665.5" y2="565.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="88.3" cy="565.5" r="9"/><text class="sq-nt" x="88.3" y="569.1" text-anchor="middle">9</text></g><g class="sq-i sq-m" data-step="10" data-x1="667" data-x2="811.7" data-y="616.5"><text class="sq-l" x="739.3" y="593.5" text-anchor="middle">RADIUS Access-Request carrying</text><text class="sq-l" x="739.3" y="607" text-anchor="middle">EAP-TLS</text><line x1="677" y1="616.5" x2="810.2" y2="616.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="667" cy="616.5" r="9"/><text class="sq-nt" x="667" y="620.1" text-anchor="middle">10</text></g><g class="sq-i sq-n" data-step="11" data-y="643.2"><rect x="24" y="632.5" width="852" height="25.5" rx="6"/><text class="sq-l" x="450" y="648" text-anchor="middle">TLS handshake inside EAP - server cert to device, device cert to server</text></g><g class="sq-i sq-n" data-step="12" data-y="696.2"><rect x="703.2" y="672" width="180.8" height="52.5" rx="6"/><text class="sq-l" x="793.6" y="687.5" text-anchor="middle">Chain to device CA, CRL</text><text class="sq-l" x="793.6" y="701" text-anchor="middle">check, identity equals</text><text class="sq-l" x="793.6" y="714.5" text-anchor="middle">certificate CN</text></g><g class="sq-i sq-m dotted" data-step="13" data-x1="811.7" data-x2="667" data-y="773.5"><text class="sq-l" x="739.3" y="750.5" text-anchor="middle">Access-Accept (optionally VLAN</text><text class="sq-l" x="739.3" y="764" text-anchor="middle">and policy attributes)</text><line x1="801.7" y1="773.5" x2="668.5" y2="773.5" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="811.7" cy="773.5" r="9"/><text class="sq-nt" x="811.7" y="777.1" text-anchor="middle">11</text></g><g class="sq-i sq-m dotted" data-step="14" data-x1="667" data-x2="88.3" data-y="811"><text class="sq-l" x="377.7" y="801.5" text-anchor="middle">EAP-Success, port authorized</text><line x1="657" y1="811" x2="89.8" y2="811" marker-end="url(#ch31a-mmd-1-a)"/><circle class="sq-num" cx="667" cy="811" r="9"/><text class="sq-nt" x="667" y="814.6" text-anchor="middle">12</text></g><g class="sq-i sq-n warn" data-step="15" data-y="851.2"><rect x="703.2" y="827" width="180.8" height="52.5" rx="6"/><text class="sq-l" x="793.6" y="842.5" text-anchor="middle">Error path - revoked, unknown</text><text class="sq-l" x="793.6" y="856" text-anchor="middle">CA or wrong identity gives</text><text class="sq-l" x="793.6" y="869.5" text-anchor="middle">Access-Reject</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch31a-mmd-1", {"steps": [{"k": "Step 1", "d": "UEM C-31 → Enrollment service: Register device serial with EK public key (from manufacturer data)", "w": false}, {"k": "Step 2", "d": "Device → Enrollment service: Attestation challenge request (serial, AK public area)", "w": false}, {"k": "Step 3", "d": "Enrollment service → Device: Credential blob bound to EK and AK name + nonce", "w": false}, {"k": "Step 4", "d": "Device → Enrollment service: Activated secret + quote(PCR 0,7, nonce) + certify(device key) + key public area", "w": false}, {"k": "Note", "d": "Over Enrollment service: Appraise - secret matches, quote valid for nonce, PCR 7 golden, key TPM-resident", "w": false}, {"k": "Step 5", "d": "Enrollment service → Device: Single-use enrollment code", "w": false}, {"k": "Step 6", "d": "Device → Enrollment service: POST /.well-known/est/simpleenroll (CSR signed in TPM, Basic serial:code)", "w": false}, {"k": "Step 7", "d": "Enrollment service → Device issuing CA C-25: Issue for registered serial, key from CSR, EKU clientAuth", "w": false}, {"k": "Step 8", "d": "Device issuing CA C-25 → Device: PKCS#7 certs-only (device certificate)", "w": false}, {"k": "Step 9", "d": "Device → Access point: EAPOL-Start", "w": false}, {"k": "Step 10", "d": "Access point → RADIUS C-32: RADIUS Access-Request carrying EAP-TLS", "w": false}, {"k": "Note", "d": "Over Device and RADIUS C-32: TLS handshake inside EAP - server cert to device, device cert to server", "w": false}, {"k": "Note", "d": "Over RADIUS C-32: Chain to device CA, CRL check, identity equals certificate CN", "w": false}, {"k": "Step 11", "d": "RADIUS C-32 → Access point: Access-Accept (optionally VLAN and policy attributes)", "w": false}, {"k": "Step 12", "d": "Access point → Device: EAP-Success, port authorized", "w": false}, {"k": "Note", "d": "Over RADIUS C-32: Error path - revoked, unknown CA or wrong identity gives Access-Reject", "w": true}], "intro": "12 steps between 6 participants, with 4 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 31A.1 — Attested enrollment of a TPM-backed device certificate and 802.1X EAP-TLS admission (AF-08, LF-11). The verifier, the CA and the RADIUS server are separate relying parties of the device's identity.</em></p>
+<p>In 802.1X the supplicant speaks EAP over LAN (EAPOL) to the authenticator, which encapsulates EAP in RADIUS to the authentication server; the port stays closed except for EAPOL until the server returns Access-Accept. EAP-TLS runs a TLS handshake inside EAP: the server presents its certificate (the supplicant must validate it and its name — a supplicant that accepts any server certificate gives its credentials to a rogue access point's server), and the device presents its certificate. The RADIUS server validates the chain against the device CA only, checks revocation, and applies authorization policy: Lab 36's FreeRADIUS configuration requires that the EAP identity equal the certificate's common name (<code>check_cert_cn</code>) and checks CRLs (<code>check_crl</code>); production adds VLAN assignment and posture attributes from UEM. RFC 9190 specifies EAP-TLS with TLS 1.3, which encrypts the device certificate in transit; Lab 36 runs with the FreeRADIUS default, TLS 1.2.</p>
+<h3 id="31a46-device-posture-in-access-decisions">31A.4.6 Device posture in access decisions</h3>
+<p>Beyond the network, applications and proxies ask about the device at request time. Mechanisms include: the device certificate presented in mTLS to an identity-aware proxy (C-19); device claims in tokens from the workforce IdP, derived from UEM compliance; platform attestation APIs (Chapter 9); and continuous signals over the Shared Signals Framework when compliance changes (Chapter 40A). Posture is evidence with a timestamp; policies should require freshness (for example, compliance evaluated within the last hour) and fail closed for privileged access (AF-07).</p>
+<h2 id="31a5-end-to-end-flows">31A.5 End-to-end flows</h2>
+<h3 id="31a51-enrolling-a-new-laptop-lf-11">31A.5.1 Enrolling a new laptop (LF-11)</h3>
+<p>Figure 31A.2 is interactive in the HTML edition and steps through Lab 36's enrollment, with an attack mode for the seven forgeries the verifier rejects.</p>
+<figure class="ifig" id="fig-ch31a-enrollment" aria-labelledby="fig-ch31a-enrollment-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31A.2</div><div class="ifig-title" id="fig-ch31a-enrollment-t">Attested enrollment of a TPM-backed device certificate, then EAP-TLS — and seven forgeries</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the enrollment</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal enrollment</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Forgeries</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 324" role="img" aria-label="Five columns: UEM, the device with its TPM, the verifier, the EST service with the device CA, and the RADIUS server. The normal flow registers the EK, activates a credential for the AK, appraises a quote and a key certification, enrolls over EST with a single-use code and joins the network with EAP-TLS. The attack flow shows seven forgeries and where each is refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch31a-enrollment .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch31a-enrollment .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch31a-enrollment .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch31a-enrollment .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch31a-enrollment .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["uem", "UEM", "registration"], ["dev", "Device", "software TPM"], ["ver", "Verifier", "appraisal"], ["est", "EST + CA", "device issuing CA"], ["rad", "RADIUS", "EAP-TLS"]], "modes": [[{"f": "uem", "t": "ver", "l": "register LAPTOP-0001 + EK public key", "k": "1 Registration", "d": "UEM records the device serial with its TPM endorsement key from procurement data. In production the EK certificate chain to the TPM manufacturer is validated first."}, {"f": "dev", "t": "ver", "l": "challenge request: serial, AK public area", "k": "2 Present the AK", "d": "The verifier checks the AK's attributes (restricted, fixedTPM, sign) and computes its name from the public area rather than trusting a name sent by the device."}, {"f": "ver", "t": "dev", "l": "credential blob (EK, AK name) + nonce", "k": "3 Challenge", "d": "tpm2_makecredential encrypts a secret to the registered EK, bound to the AK's name. Only the TPM holding that EK, with that AK, can recover it.", "m": "tpm2_makecredential -T none -u ek.pem -G ecc -s secret -n <AK name> -o cred"}, {"f": "dev", "t": "ver", "l": "secret + quote(PCR 0,7, nonce) + certify(device key)", "k": "4 Evidence", "d": "The TPM activates the credential, signs a quote over PCRs and the nonce with the AK, and certifies the TPM-resident device key with the AK."}, {"f": "ver", "t": "ver", "l": "appraise: secret, quote, PCR 7, certified name", "k": "5 Appraisal", "warn": true, "d": "Attack point: every check closes a forgery. Secret proves AK-EK binding; checkquote proves freshness and signature; PCR 7 equals the Secure Boot reference value; the certified name equals the device key's name and its attributes forbid export."}, {"f": "ver", "t": "dev", "l": "single-use enrollment code", "k": "6 Attestation result", "d": "The result is bound to the attested key and the serial. The device creates a CSR whose signature is made inside the TPM."}, {"f": "dev", "t": "est", "l": "POST /.well-known/est/simpleenroll (Basic serial:code)", "k": "7 EST enrollment", "d": "The service verifies the CSR's proof of possession with OpenSSL, checks the CSR key equals the attested key, and issues with names from the registration.", "m": "Content-Type: application/pkcs10\n(base64 DER CSR)"}, {"f": "est", "t": "dev", "l": "PKCS#7 certs-only: device certificate", "k": "8 Certificate", "d": "Subject serialNumber LAPTOP-0001, URI SAN urn:enterprise-one:device:LAPTOP-0001, EKU clientAuth, one year."}, {"f": "dev", "t": "rad", "l": "EAP-TLS with the device certificate", "k": "9 Network admission", "d": "FreeRADIUS validates the chain to the device CA only, checks the CRL, and requires the EAP identity to equal the certificate CN. Access-Accept opens the port."}], [{"f": "dev", "t": "ver", "l": "unregistered serial", "k": "A1 Unknown device", "warn": true, "d": "Refused before any challenge: device is not registered."}, {"f": "dev", "t": "ver", "l": "AK from a TPM the attacker controls", "k": "A2 Foreign AK", "warn": true, "d": "The credential is bound to the registered EK; the attacker's TPM cannot activate it, so no secret can be returned."}, {"f": "dev", "t": "ver", "l": "quote over an old nonce", "k": "A3 Replay", "warn": true, "d": "tpm2_checkquote with the session's nonce fails: quote verification failed."}, {"f": "dev", "t": "ver", "l": "Secure Boot disabled", "k": "A4 Wrong boot state", "warn": true, "d": "PCR 7 differs from the reference value: PCR 7 does not match the approved Secure Boot state."}, {"f": "dev", "t": "ver", "l": "certify one key, present another", "k": "A5 Key swap", "warn": true, "d": "The certified name does not match the presented key's name: AK certified a different key."}, {"f": "dev", "t": "est", "l": "CSR for a software key with a valid code", "k": "A6 Software key", "warn": true, "d": "CSR key is not the attested TPM-resident key: 400, no certificate."}, {"f": "dev", "t": "rad", "l": "revoked or foreign certificate", "k": "A7 Network refusal", "warn": true, "d": "CRL check or unknown CA: Access-Reject. Identity not matching the certificate CN: Access-Reject."}]], "play": "Play the enrollment"};
+    var root = document.getElementById("fig-ch31a-enrollment"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 316, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 31A.2 — Attested enrollment in Lab 36 and the forgeries it rejects. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal enrollment</th>
+<th>Attack and refusal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>UEM registers serial LAPTOP-0001 with its EK public key</td>
+<td>Unregistered device → "device is not registered"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Verifier sends a credential blob for EK + AK name, and a nonce</td>
+<td>AK from another TPM → activation fails in that TPM</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Device returns the activated secret, a quote over PCR 0 and 7 with the nonce, and a certification of its device key</td>
+<td>Quote over an old nonce → "quote verification failed"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Verifier: PCR 7 equals the Secure Boot reference value</td>
+<td>Secure Boot disabled → "PCR 7 does not match"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Certified name equals the device key's name; attributes fixedTPM, fixedParent, sensitiveDataOrigin</td>
+<td>Certification of another key → "AK certified a different key"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>EST simpleenroll with the single-use code; CSR key equals attested key</td>
+<td>Software-key CSR → "CSR key is not the attested TPM-resident key"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Device certificate: serial from registration, EKU clientAuth, one year</td>
+<td>Reused code → "unknown, used or foreign enrollment code"</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="31a52-joining-the-corporate-wi-fi-af-08">31A.5.2 Joining the corporate Wi-Fi (AF-08)</h3>
+<p>The laptop associates with the <code>E1-Corp</code> SSID; the access point starts 802.1X; the supplicant runs EAP-TLS with identity <code>LAPTOP-0001</code> and the TPM-backed certificate; the RADIUS server validates the chain to the device CA, checks the CRL, matches identity and CN, queries UEM for compliance and returns Access-Accept with the corporate VLAN — or a remediation VLAN if compliance is stale. Lab 36 runs the RADIUS part with real FreeRADIUS and <code>eapol_test</code>: a valid device is accepted; a mismatched identity, a revoked certificate and a certificate from an unknown CA are rejected.</p>
+<h3 id="31a53-a-laptop-from-procurement-to-network-admission-and-retirement-a-complete-walkthrough">31A.5.3 A laptop from procurement to network admission and retirement: a complete walkthrough</h3>
+<p>The walkthrough follows laptop <code>LAPTOP-0001</code> through LF-11 and AF-08, naming each component and the record it leaves. Steps 3–7 are what Lab 36 runs; the others are Enterprise One's production design around it.</p>
+<ol>
+<li><strong>Registration (procurement → C-31).</strong> The purchase order's serial number and the TPM's EK public key (from the manufacturer's delivery data) are loaded into UEM C-31, which registers them with the enrollment service. A device that is not registered cannot enroll, whatever evidence it presents.</li>
+<li><strong>First boot and management enrollment (C-31).</strong> The user signs in with a passkey on the provisioning network; UEM installs its profile, including the supplicant configuration that pins the RADIUS server's CA and name (Table 31A.3).</li>
+<li><strong>Key creation (device TPM).</strong> The device creates a restricted attestation key under its EK and a non-exportable signing key with <code>fixedTPM</code>, <code>fixedParent</code> and <code>sensitiveDataOrigin</code>; neither private key ever exists outside the TPM.</li>
+<li><strong>Challenge (enrollment service as verifier).</strong> The device sends its serial and AK public area; the verifier returns a credential blob made with TPM2_MakeCredential to the registered EK and the AK's name, and a fresh nonce. The challenge is single-use.</li>
+<li><strong>Evidence (device TPM).</strong> The TPM recovers the secret with TPM2_ActivateCredential, quotes PCRs 0 and 7 over the nonce with the AK, and certifies the device key with TPM2_Certify. The device sends all three with the key's public area.</li>
+<li><strong>Appraisal (verifier).</strong> Listing 31A.1: the secret proves the AK is in the registered TPM; <code>tpm2_checkquote</code> checks the AK signature, the nonce and the PCR digest; PCR 7 is compared with the Secure Boot reference value; the certified name must equal the device key's name and its attributes must forbid export. The verifier records the result (serial, EK, AK, PCR 7, decision) and issues a single-use enrollment code. Any failure is recorded with its reason and sent to the logging pipeline C-38; a spike of one reason is a SIEM C-29 alert (Section 31A.8.2).</li>
+<li><strong>Certificate issuance (EST → C-25, C-26).</strong> The device posts a CSR signed inside the TPM to <code>/.well-known/est/simpleenroll</code> with the code. The enrollment service refuses any CSR whose key is not the attested key, and the device issuing CA signs with its HSM-held key a one-year certificate whose names come from the registration — serial and <code>urn:enterprise-one:device:LAPTOP-0001</code> — with EKU <code>clientAuth</code>. The CA's issuance log records serial number, device and appraisal reference.</li>
+<li><strong>Network admission (AF-08, C-32).</strong> On <code>E1-Corp</code> the access point opens 802.1X; the supplicant validates the RADIUS server's certificate and name, then presents its device certificate in EAP-TLS, signing the handshake with the TPM key. RADIUS validates the chain to the device CA only, checks the CRL (fetched every 15 minutes), requires the EAP identity to equal the certificate's name, asks UEM for compliance and returns Access-Accept with the corporate VLAN. The accounting record names device, port and time.</li>
+<li><strong>Use beyond the network.</strong> At sign-in, C-01 receives the device's compliance from C-31 and the access proxy C-19 can require the device certificate; neither treats network admission as authorization (Section 31A.3.4).</li>
+<li><strong>Renewal and retirement.</strong> At two-thirds of the lifetime UEM renews through <code>simplereenroll</code> with the current certificate. When the laptop is retired or reported lost, UEM revokes the certificate, removes the EK registration and wipes the device; the next CRL makes RADIUS reject it, and the CAEP device-compliance event revokes sessions that relied on it (Chapter 40A).</li>
+</ol>
+<p><strong>Failure branch — a stolen laptop and a cloned credential.</strong> A laptop is stolen from a car. The thief cannot copy the device key: it is <code>fixedTPM</code>, so a disk image or memory dump yields nothing that authenticates elsewhere. On the laptop itself, the device would still pass EAP-TLS until revocation — device identity proves <em>which</em> device, not <em>who</em> holds it — so step 10's revocation is the control, and the user's passkey is still needed for every application. Suppose instead an insider tries to enroll a software key extracted from a lab machine under a registered serial: step 6 fails at "AK certified a different key" or step 7 at "CSR key is not the attested TPM-resident key", and the appraisal failure is logged against the serial. The case the design cannot catch by itself is a flaw in the TPM: TPM-Fail (Section 31A.10.3) showed that timing leakage could reveal a "non-exportable" key, so the inventory records TPM vendor and firmware, and a vulnerable firmware triggers revocation and re-enrollment even though no export was observed.</p>
+<h2 id="31a6-failure-modes">31A.6 Failure modes</h2>
+<h3 id="31a61-operational-failure-modes">31A.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware update changes PCRs</td>
+<td>New boot components measured</td>
+<td>Healthy devices fail appraisal</td>
+<td>Reference values published before rollout; event-log appraisal instead of single golden PCRs</td>
+</tr>
+<tr>
+<td>TPM cleared or replaced</td>
+<td>Repair, owner clear</td>
+<td>Device key lost; device cannot authenticate</td>
+<td>Re-enrollment workflow; UEM records EK changes</td>
+</tr>
+<tr>
+<td>CRL stale at RADIUS</td>
+<td>CRL fetch failed</td>
+<td>Revoked devices admitted, or all rejected under hard-fail</td>
+<td>CRL monitoring; fail-closed with a remediation network</td>
+</tr>
+<tr>
+<td>Certificate expiry across the fleet</td>
+<td>Renewal not automated</td>
+<td>Mass Wi-Fi outage</td>
+<td>EST re-enrollment at 2/3 lifetime; expiry dashboards</td>
+</tr>
+<tr>
+<td>Supplicant misconfiguration</td>
+<td>Server validation disabled or wrong CA</td>
+<td>Credentials exposed to rogue access points</td>
+<td>UEM-managed supplicant profiles pinning the server CA and name</td>
+</tr>
+<tr>
+<td>Clock skew on new devices</td>
+<td>No time before network access</td>
+<td>Certificates "not yet valid"</td>
+<td>Backdated <code>notBefore</code>; time from a trusted source at first boot</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31A.3 — Operational failure modes of device identity.</em></p>
+<h3 id="31a62-common-mistakes">31A.6.2 Common mistakes</h3>
+<ul>
+<li>Issuing "device" certificates whose keys are software files, or exporting keys during imaging.</li>
+<li>Treating a device's self-reported compliance as attestation.</li>
+<li>Accepting quotes without nonces, or appraising PCRs without reference values.</li>
+<li>Using user certificates for network access, so that a user's laptop and home PC are indistinguishable.</li>
+<li>Supplicants that do not validate the RADIUS server certificate.</li>
+<li>Parsing differences between components: in Lab 36, tpm2-openssl 1.2.0 produced CSRs whose <code>ecdsa-with-SHA256</code> AlgorithmIdentifier carries explicit NULL parameters, which RFC 5758 §3.2 says must be omitted ("the encoding MUST omit the parameters field"); Python's <code>cryptography</code> rejects such CSRs while OpenSSL accepts them (observed 2026-11-23). Enrollment services must test with the CSRs their real clients produce.</li>
+</ul>
+<h2 id="31a7-trade-offs">31A.7 Trade-offs</h2>
+<h3 id="31a71-decisions">31A.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key protection</td>
+<td>Software · TPM / secure enclave · smart card</td>
+<td>TPM for managed PCs; platform keystore (StrongBox, Secure Enclave) for mobiles</td>
+<td>Platform-specific enrollment paths</td>
+</tr>
+<tr>
+<td>Enrollment protocol</td>
+<td>EST · SCEP · vendor API · ACME (device attestation drafts)</td>
+<td>EST where supported; SCEP only with single-use, device-bound challenges</td>
+<td>SCEP weaker; EST support varies</td>
+</tr>
+<tr>
+<td>Attestation depth</td>
+<td>Key residency only · plus boot state · plus runtime posture</td>
+<td>Residency for all devices; boot state for privileged workstations</td>
+<td>Reference value management</td>
+</tr>
+<tr>
+<td>Network access method</td>
+<td>EAP-TLS · PEAP with passwords · MAC authentication bypass</td>
+<td>EAP-TLS for managed devices; MAC bypass only for constrained IoT on isolated segments</td>
+<td>PKI and supplicant management</td>
+</tr>
+<tr>
+<td>Certificate lifetime</td>
+<td>Months · one year · multi-year</td>
+<td>One year with EST renewal and CRL hard-fail</td>
+<td>Renewal reliability</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31A.4 — Device identity decisions.</em></p>
+<h3 id="31a72-comparison-with-alternatives">31A.7.2 Comparison with alternatives</h3>
+<p>Pre-shared Wi-Fi keys are simple and indistinguishable across devices; PEAP-MSCHAPv2 relies on passwords and is open to credential capture when supplicants are misconfigured; MAC authentication bypass identifies nothing but a spoofable address. Agent-based posture checks without hardware keys report state but cannot prove the reporter is the device. TPM-backed certificates with attestation cost PKI and UEM integration and give the only uncopyable device identity in common enterprise use.</p>
+<h3 id="31a73-when-not-to-use-it">31A.7.3 When not to use it</h3>
+<ul>
+<li><strong>802.1X admission as authorization.</strong> Network admission decides which segment a device reaches; it does not decide whether a user may open a payment record, and an admitted device can be carrying an attacker (Section 31A.3.4). Use it to shrink exposure; decide access per request at the identity-aware proxy or application with user authentication and fresh posture (Chapters 39 and 40).</li>
+<li><strong>EAP-TLS with managed certificates for unmanaged and guest devices.</strong> Bring-your-own and visitor devices cannot be enrolled with attested keys without becoming managed. Put them on an isolated guest network and give them access to corporate applications only through the identity-aware proxy with phishing-resistant user authentication.</li>
+<li><strong>Boot-state attestation for the whole fleet.</strong> Golden PCR values break with every firmware and boot-loader update and produce failures that train operators to ignore them. Require key-residency attestation for every device, and boot-state appraisal (preferably event-log based) only where the risk justifies the reference-value work — privileged access workstations.</li>
+<li><strong>TPM-based identity for constrained IoT.</strong> Cameras and badge readers often have no TPM and no supplicant worth trusting. Use a manufacturer IDevID with EST where it exists; otherwise MAC authentication bypass on an isolated segment with tight egress rules, and treat the device as unidentified (Section 31A.10.4).</li>
+<li><strong>SCEP with a shared, reusable challenge password.</strong> A static challenge is a bearer secret for the whole fleet. Use EST; where only SCEP is supported, issue a single-use, device-bound challenge per enrollment.</li>
+<li><strong>A device certificate as user authentication, or posture as the only signal.</strong> The device is not the person: a stolen, unlocked laptop authenticates perfectly as itself. Combine device identity with user authentication on every request; posture qualifies a user's access, it does not replace it.</li>
+</ul>
+<h2 id="31a8-production-reality">31A.8 Production reality</h2>
+<h3 id="31a81-architecture-at-enterprise-one">31A.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Devices:</strong> ~17,000 managed devices; TPM-backed device certificates for Windows and Linux laptops; platform-keystore certificates for mobiles; all from the device issuing CA (C-25), whose key is in the HSM (C-26, TB-9).</li>
+<li><strong>Enrollment:</strong> UEM (C-31) registers devices with EK data from procurement and enrolls certificates over EST with key-residency attestation; boot-state attestation for privileged access workstations (TB-8).</li>
+<li><strong>Network:</strong> RADIUS (C-32) with EAP-TLS for corporate Wi-Fi and wired ports; CRLs fetched every 15 minutes with hard-fail into a remediation VLAN; IoT on isolated segments (TB-6).</li>
+<li><strong>Posture:</strong> compliance signals from UEM to the workforce IdP (C-01) and the identity-aware proxy (C-19); CAEP device-compliance events (Chapter 40A).</li>
+</ul>
+<h3 id="31a82-operations-monitoring-and-performance">31A.8.2 Operations, monitoring and performance</h3>
+<p>Monitor enrollment success and failure reasons (appraisal failures by type are a security signal — a spike in "PCR 7 mismatch" may be a firmware rollout or an attack), certificate expiry across the fleet, CRL freshness at each RADIUS server, EAP-TLS reject reasons, and devices authenticating from unexpected sites. EAP-TLS adds a TLS handshake per association; fast roaming mechanisms — PMK caching and IEEE 802.11r-2008 fast BSS transition — let a device move between access points without repeating the full 802.1X/EAP exchange.</p>
+<h2 id="31a9-security">31A.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Device keys and certificates; EK registrations; reference values; device CA key; RADIUS policy</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers with a stolen or cloned device; insiders enrolling unmanaged devices; rogue access point operators; firmware-level attackers</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Enrollment endpoints; supplicant configuration; network ports; firmware update channels</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-6 (on-premises networks), TB-9 (device CA key), device ↔ verifier</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Key export or software key passed as hardware (Spoofing); replayed or forged evidence (Spoofing); unregistered device enrollment (Elevation); rogue RADIUS server harvesting credentials (Information disclosure); TPM side channels recovering keys (Information disclosure — Section 31A.10.3)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>TPM-resident keys with certification; EK registration; nonces; reference values; single-use enrollment codes; supplicant server pinning; patched TPM firmware</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Appraisal failure monitoring; duplicate device identities; EAP rejects; devices seen at two sites simultaneously (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke device certificate; remove EK registration; re-enroll after repair; firmware patch campaigns (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 31A.5 — Device identity threat model.</em></p>
+<h2 id="31a10-practice">31A.10 Practice</h2>
+<h3 id="31a101-practical-implementation-lab-36">31A.10.1 Practical implementation: Lab 36</h3>
+<p>Lab 36 (<code>labs/lab-36-device-identity/</code>) uses swtpm 0.7.3, tpm2-tools 5.6 and tpm2-openssl 1.2.0 to create an EK, a restricted AK and a non-exportable device key; performs credential activation, a PCR quote over a nonce and TPM2_Certify; creates a CSR inside the TPM; and enrolls it through an EST-shaped HTTPS service that appraises the evidence first. A second test class runs EAP-TLS with real FreeRADIUS 3.2.5 and <code>eapol_test</code>. 12 tests. Simplifications: the EK certificate chain is not validated (the EK is pre-registered); the attestation endpoint is a teaching design outside RFC 7030; and the EAP-TLS supplicant uses a software-held device key. Run <code>sudo make tools</code> once, then <code>make test</code>.</p>
+<h3 id="31a102-exercises">31A.10.2 Exercises</h3>
+<ol>
+<li>Add EK certificate validation: create an EK certificate with swtpm's local CA, and make the verifier validate it against a "manufacturer" root before accepting a registration.</li>
+<li>Replace the single golden PCR 7 value with appraisal of the TPM event log against a list of approved Secure Boot database entries.</li>
+<li>Implement <code>/.well-known/est/simplereenroll</code> authenticated by the existing device certificate over TLS client authentication.</li>
+<li>Add a RADIUS reply attribute assigning a VLAN by device class, and a test that a device with stale compliance gets the remediation VLAN.</li>
+<li>Express Lab 36's attestation result as an EAT (RFC 9711) JWT signed by the verifier, and make the enrollment service consume the result rather than the evidence (passport model).</li>
+</ol>
+<h3 id="31a103-investigation">31A.10.3 Investigation</h3>
+<p>In 2019 researchers disclosed TPM-Fail (CVE-2019-11090 for Intel firmware TPM, CVE-2019-16863 for STMicroelectronics TPMs; USENIX Security 2020): timing variation in ECDSA signature generation leaked enough information about nonces for lattice techniques to recover private keys, including — in a demonstrated attack — a VPN server's authentication key over the network. Analyse: which TPM property the attack violated (non-exportability holds only if signing does not leak the key); why the EK, AK and device key are affected differently; how a fleet operator would find affected devices (TPM vendor and firmware in the inventory, attestation of firmware versions); what re-enrollment is required after a firmware fix and why the old certificates must be revoked even though no key was exported; and why constant-time implementations and certification programmes are part of the hardware root of trust.</p>
+<h3 id="31a104-architecture-challenge">31A.10.4 Architecture challenge</h3>
+<p>Enterprise One will deploy 3,000 branch IoT devices (cameras, badge readers) without TPMs, some with manufacturer IDevIDs and some with none. Design their identity and network access: enrollment for devices with IDevIDs (an 802.1AR-based EST bootstrap), what to do for devices without any hardware identity, network segmentation and MAC authentication bypass limits, certificate lifetimes, monitoring for cloned identities, and the decommissioning process.</p>
+<h3 id="31a105-review-questions">31A.10.5 Review questions</h3>
+<ol>
+<li>What is the difference between an IDevID and an LDevID?</li>
+<li>What does credential activation prove, and why is it needed before trusting an AK?</li>
+<li>Why must a quote include a verifier-chosen nonce?</li>
+<li>Name the RATS roles and the difference between evidence and an attestation result.</li>
+<li>How does EST initial enrollment authenticate the client, and how did Lab 36 bind it to attestation?</li>
+<li>Why must an 802.1X supplicant validate the RADIUS server's certificate?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A device identity is only as strong as its key's residency; prove residency before issuing.</li>
+<li>Separate attester, verifier and relying party; consume attestation results, not raw claims.</li>
+<li>Freshness (nonces, short-lived results) is part of every attestation.</li>
+<li>EST with attestation-bound enrollment issues device certificates whose names come from registration.</li>
+<li>802.1X with EAP-TLS keeps unknown devices off the network; applications still decide access on every request.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>IETF RFC 9334 — the RATS architecture's roles, models and security considerations.</li>
+<li>Trusted Computing Group, <em>TPM 2.0 Library</em> (Part 1: Architecture) — credential protection and attestation.</li>
+<li>IEEE 802.1AR-2018 — device identity concepts for network equipment.</li>
+<li>Moghimi et al., <em>TPM-FAIL: TPM meets Timing and Lattice Attacks</em>, USENIX Security 2020.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF RFC 9334, <em>Remote ATtestation procedureS (RATS) Architecture</em>, Informational, January 2023 [RFC9334].</li>
+<li>IETF RFC 9711, <em>The Entity Attestation Token (EAT)</em>, Proposed Standard, April 2025 [RFC9711].</li>
+<li>IETF RFC 7030, <em>Enrollment over Secure Transport</em>, Proposed Standard, October 2013 [RFC7030].</li>
+<li>IETF RFC 8894, <em>Simple Certificate Enrolment Protocol</em>, Informational, September 2020 [RFC8894].</li>
+<li>IETF RFC 5216, <em>The EAP-TLS Authentication Protocol</em>, Proposed Standard, March 2008 [RFC5216].</li>
+<li>IETF RFC 9190, <em>EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3</em>, Proposed Standard, February 2022 [RFC9190].</li>
+<li>IEEE 802.1X-2020, <em>Port-Based Network Access Control</em> [IEEE-802.1X-2020].</li>
+<li>IEEE 802.1AR-2018, <em>Secure Device Identity</em> [IEEE-802.1AR-2018].</li>
+<li>Trusted Computing Group, <em>TPM 2.0 Library</em>, Version 185, March 2026 [TCG-TPM2-LIB].</li>
+<li>IETF RFC 5758, <em>Internet X.509 PKI: Additional Algorithms and Identifiers for DSA and ECDSA</em>, Proposed Standard, January 2010 [RFC5758].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch31.html">← Chapter 31</a><a href="ch32.html">Chapter 32 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#31a1-why">31A.1 Why</a><a href="#31a2-foundations">31A.2 Foundations</a><a href="#31a3-mental-models">31A.3 Mental models</a><a href="#31a4-mechanics">31A.4 Mechanics</a><a href="#31a5-end-to-end-flows">31A.5 End-to-end flows</a><a href="#31a6-failure-modes">31A.6 Failure modes</a><a href="#31a7-trade-offs">31A.7 Trade-offs</a><a href="#31a8-production-reality">31A.8 Production reality</a><a href="#31a9-security">31A.9 Security</a><a href="#31a10-practice">31A.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

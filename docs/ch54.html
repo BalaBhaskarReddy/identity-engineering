@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 54 — Identity Attacks and Exploitation Techniques — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html" aria-current="page"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part X · Identity Threat Modelling and Security Operations</div><h1>Chapter 54 — Identity Attacks and Exploitation Techniques</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Every defensive chapter of this book describes a control. This chapter describes what the controls are for: the techniques attackers use against identity systems, explained from the defender's side — what the attacker obtains, forges or misuses; which Enterprise One entry point it uses; which control defeats it; and which detection sees it when the control is absent or bypassed. Each technique is demonstrated safely in Lab 43, in-process, against lab-owned objects, and every demonstration is paired with the configuration that blocks it.</p>
+<p>The chapter continues the Halyard incident from Chapter 53 from the attacker's point of view: how a password spray became a forged finance administrator, and which single control at each step would have ended the attack there.</p>
+<blockquote>
+<p><strong>Safety.</strong> This chapter contains no working tooling against real services. Attack code in Lab 43 is labelled <em>deliberately vulnerable — laboratory use only</em>; it runs without network access against objects the lab creates.</p>
+</blockquote>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify identity attacks by what they steal, forge or misuse, and map each to its Enterprise One entry point (CD-9) and ATT&amp;CK technique.</li>
+<li>Explain the mechanism of spraying, stuffing, phishing and AiTM, MFA fatigue, session and token theft, replay, Golden SAML-style forgery, Kerberoasting, pass-the-ticket and pass-the-hash, OAuth redirect abuse, JWT attacks, certificate compromise, confused deputies, privilege escalation and workload supply-chain attacks.</li>
+<li>Name, for each, the preventive control and its owning chapter, and the detection from Chapter 53.</li>
+<li>Reproduce the attacks in Lab 43 and show the defended configuration holding.</li>
+<li>Reason about attack chains: why one weak link grants entry and which link is cheapest to fix.</li>
+</ol>
+<h2 id="541-why">54.1 Why</h2>
+<h3 id="5411-the-attack-moved-to-identity">54.1.1 The attack moved to identity</h3>
+<p>Identity attacks are not new — password guessing is as old as passwords — but their place in intrusions has changed. When applications lived behind a network perimeter, credentials mattered after an attacker got inside. With SaaS, cloud control planes and federation, credentials and tokens <em>are</em> the way inside. The incidents analysed in this part illustrate it: Midnight Blizzard's spray and OAuth grant (Chapter 53), the Okta support-system intrusion through a service account and session tokens in uploaded browser archives (Section 54.10.3), the Snowflake customer-instance thefts through infostealer credentials on accounts without MFA, the CircleCI compromise through a stolen "2FA-backed SSO session", and Storm-0558's forged tokens from a stolen signing key (Chapter 55).</p>
+<h3 id="5412-what-came-before-and-its-limits">54.1.2 What came before, and its limits</h3>
+<p><strong>Vulnerability-centric testing.</strong> Penetration tests looked for unpatched software and injection flaws. Identity weaknesses — a guessable service-account password, a trust policy with a wildcard, a signing key readable by a service account — are configurations, not CVEs, and scanners do not find them. <em>Limit:</em> the most damaging paths were out of scope.</p>
+<p><strong>Perimeter assumptions.</strong> Controls assumed that whoever authenticated was the user. Session cookies and bearer tokens were treated as proof, not as stealable objects. <em>Limit:</em> theft of the artefact bypasses the authentication's strength.</p>
+<p><strong>Attack knowledge as folklore.</strong> Techniques circulated as tool names, not as mechanisms. Defenders learned to block a tool, not the weakness. <em>Limit:</em> the next tool works.</p>
+<p>This chapter treats each technique as a <em>mechanism against an assumption</em>, so that the defence targets the assumption.</p>
+<h3 id="5413-problems-being-solved">54.1.3 Problems being solved</h3>
+<ol>
+<li>A shared vocabulary between identity architects and security operations (ATT&amp;CK identifiers, CD-9 entry points).</li>
+<li>Explicit pairing of every attack with a control and a detection, so gaps are visible.</li>
+<li>Safe, repeatable demonstrations that prove the control, not just describe it.</li>
+<li>Chain thinking: which link, fixed, breaks the most chains.</li>
+</ol>
+<h2 id="542-foundations">54.2 Foundations</h2>
+<h3 id="5421-where-this-sits">54.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch54-where" aria-labelledby="fig-ch54-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 54.0</div><div class="ifig-title" id="fig-ch54-where-t">Where identity attacks enter Enterprise One</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 560" style="max-width:936px;margin:0 auto" role="img" aria-label="Where identity attacks enter Enterprise One. Canonical diagram CD-9 (Identity attack surface) with these components highlighted: Phishing and AiTM (AT-01); MFA fatigue (AT-02); Help-desk social engineering (AT-03); Credential stuffing (AT-04); Kerberoasting, golden ticket (AT-05); Administrator takeover (AT-06); Signing-key theft (AT-07); Workforce IdP (C-01); MFA and passkeys (C-08); Help desk, recovery (Ch 11); Customer IdP (C-03); Directory and KDC (C-02); PAM (C-13); HSM / KMS (C-26); Sessions and tokens (Ch 10); OAuth apps and SaaS (Ch 15); Federation broker (C-06); Secrets and NHI keys (C-27); SPIRE (C-22); MCP gateway (C-34); Session and token theft (AT-08); Consent phishing (AT-09); Rogue partner IdP (AT-10); Leaked NHI secret (AT-11); Workload impersonation (AT-12); Prompt injection (AT-14)."><defs><marker id="ch54-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch54-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="HUM"><rect x="258" y="23.8" width="174" height="501.5" rx="12"/><text x="270" y="40.8"><tspan x="270" dy="0">People, identity</tspan><tspan x="270" dy="13">planes</tspan></text></g><g class="gf-g hl" data-id="MACH"><rect x="468" y="23.8" width="174" height="501.5" rx="12"/><text x="480" y="40.8"><tspan x="480" dy="0">Sessions, machines,</tspan><tspan x="480" dy="13">agents</tspan></text></g><g class="gf-e solid warn hl" data-id="AT-01&gt;C-01" data-from="AT-01" data-to="C-01" style="--d:35ms"><path d="M190,84 L270,84" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-02&gt;C-08" data-from="AT-02" data-to="C-08" style="--d:175ms"><path d="M190,152 L270,152" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-03&gt;REC" data-from="AT-03" data-to="REC" style="--d:315ms"><path d="M190,220 L270,220" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-04&gt;C-03" data-from="AT-04" data-to="C-03" style="--d:455ms"><path d="M190,288 L270,288" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-05&gt;C-02" data-from="AT-05" data-to="C-02" style="--d:595ms"><path d="M190,356 L270,356" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-06&gt;C-13" data-from="AT-06" data-to="C-13" style="--d:735ms"><path d="M190,424 L270,424" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-07&gt;C-26" data-from="AT-07" data-to="C-26" style="--d:875ms"><path d="M190,492 L270,492" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-08&gt;SESS" data-from="AT-08" data-to="SESS" style="--d:105ms"><path d="M710,84 L630,84" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-09&gt;OAUTH" data-from="AT-09" data-to="OAUTH" style="--d:245ms"><path d="M710,152 L630,152" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-10&gt;C-06" data-from="AT-10" data-to="C-06" style="--d:385ms"><path d="M710,220 L630,220" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-11&gt;C-27" data-from="AT-11" data-to="C-27" style="--d:525ms"><path d="M710,288 L630,288" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-12&gt;C-22" data-from="AT-12" data-to="C-22" style="--d:665ms"><path d="M710,356 L630,356" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn" data-id="AT-13&gt;C-14" data-from="AT-13" data-to="C-14" style="--d:805ms"><path d="M710,424 L630,424" marker-end="url(#ch54-where-a)"/></g><g class="gf-e solid warn hl" data-id="AT-14&gt;C-34" data-from="AT-14" data-to="C-34" style="--d:945ms"><path d="M710,492 L630,492" marker-end="url(#ch54-where-a)"/></g><g class="gf-n L-attack hl" data-id="AT-01" tabindex="0" role="button" aria-label="Phishing and AiTM (AT-01): Real-time phishing proxies relay credentials and MFA and steal the session (Ch 7, 8, 10)." style="--d:0ms"><rect class="gf-box" x="20" y="62.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="81.2" text-anchor="middle">Phishing and AiTM</text><text class="gf-id" x="105" y="97.2" text-anchor="middle">AT-01</text></g><g class="gf-n L-attack hl" data-id="AT-02" tabindex="0" role="button" aria-label="MFA fatigue (AT-02): Repeated push prompts until the user approves; mitigated by number matching and phishing-resistant MFA (Ch 7)." style="--d:140ms"><rect class="gf-box" x="20" y="130.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="149.2" text-anchor="middle">MFA fatigue</text><text class="gf-id" x="105" y="165.2" text-anchor="middle">AT-02</text></g><g class="gf-n L-attack hl" data-id="AT-03" tabindex="0" role="button" aria-label="Help-desk social engineering (AT-03): Attackers impersonate employees to reset MFA or passwords (Scattered Spider; Ch 11)." style="--d:280ms"><rect class="gf-box" x="20" y="191" width="170" height="58" rx="8"/><rect class="gf-bar" x="21" y="192" width="4" height="56" rx="2"/><text class="gf-t" x="105" y="209.5" text-anchor="middle">Help-desk social</text><text class="gf-t" x="105" y="225" text-anchor="middle">engineering</text><text class="gf-id" x="105" y="241" text-anchor="middle">AT-03</text></g><g class="gf-n L-attack hl" data-id="AT-04" tabindex="0" role="button" aria-label="Credential stuffing (AT-04): Breached passwords replayed against customer sign-in (Ch 6)." style="--d:420ms"><rect class="gf-box" x="20" y="266.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="285.2" text-anchor="middle">Credential stuffing</text><text class="gf-id" x="105" y="301.2" text-anchor="middle">AT-04</text></g><g class="gf-n L-attack hl" data-id="AT-05" tabindex="0" role="button" aria-label="Kerberoasting, golden ticket (AT-05): Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18)." style="--d:560ms"><rect class="gf-box" x="20" y="327" width="170" height="58" rx="8"/><rect class="gf-bar" x="21" y="328" width="4" height="56" rx="2"/><text class="gf-t" x="105" y="345.5" text-anchor="middle">Kerberoasting, golden</text><text class="gf-t" x="105" y="361" text-anchor="middle">ticket</text><text class="gf-id" x="105" y="377" text-anchor="middle">AT-05</text></g><g class="gf-n L-attack hl" data-id="AT-06" tabindex="0" role="button" aria-label="Administrator takeover (AT-06): Compromise of a privileged account or its workstation (Ch 43)." style="--d:700ms"><rect class="gf-box" x="20" y="402.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="421.2" text-anchor="middle">Administrator takeover</text><text class="gf-id" x="105" y="437.2" text-anchor="middle">AT-06</text></g><g class="gf-n L-attack hl" data-id="AT-07" tabindex="0" role="button" aria-label="Signing-key theft (AT-07): A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35)." style="--d:840ms"><rect class="gf-box" x="20" y="470.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="105" y="489.2" text-anchor="middle">Signing-key theft</text><text class="gf-id" x="105" y="505.2" text-anchor="middle">AT-07</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and token issuance." style="--d:35ms"><rect class="gf-box" x="270" y="62.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="81.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="345" y="97.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification." style="--d:175ms"><rect class="gf-box" x="270" y="130.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="149.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="345" y="165.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov hl" data-id="REC" tabindex="0" role="button" aria-label="Help desk, recovery (Ch 11): Account recovery and authenticator reset." style="--d:315ms"><rect class="gf-box" x="270" y="198.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="217.2" text-anchor="middle">Help desk, recovery</text><text class="gf-id" x="345" y="233.2" text-anchor="middle">Ch 11</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP (C-03): Customer sign-in." style="--d:455ms"><rect class="gf-box" x="270" y="266.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="285.2" text-anchor="middle">Customer IdP</text><text class="gf-id" x="345" y="301.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory and KDC (C-02): Active Directory and Kerberos (C-02)." style="--d:595ms"><rect class="gf-box" x="270" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="353.2" text-anchor="middle">Directory and KDC</text><text class="gf-id" x="345" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:735ms"><rect class="gf-box" x="270" y="402.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="421.2" text-anchor="middle">PAM</text><text class="gf-id" x="345" y="437.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Signing keys and CA keys." style="--d:875ms"><rect class="gf-box" x="270" y="470.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="271" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="345" y="489.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="345" y="505.2" text-anchor="middle">C-26</text></g><g class="gf-n L-idp hl" data-id="SESS" tabindex="0" role="button" aria-label="Sessions and tokens (Ch 10): Cookies, access and refresh tokens held by browsers and apps." style="--d:70ms"><rect class="gf-box" x="480" y="62.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="81.2" text-anchor="middle">Sessions and tokens</text><text class="gf-id" x="555" y="97.2" text-anchor="middle">Ch 10</text></g><g class="gf-n L-enforce hl" data-id="OAUTH" tabindex="0" role="button" aria-label="OAuth apps and SaaS (Ch 15): Third-party integrations holding delegated grants." style="--d:210ms"><rect class="gf-box" x="480" y="130.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="149.2" text-anchor="middle">OAuth apps and SaaS</text><text class="gf-id" x="555" y="165.2" text-anchor="middle">Ch 15</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Accepts partner assertions." style="--d:350ms"><rect class="gf-box" x="480" y="198.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="217.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="555" y="233.2" text-anchor="middle">C-06</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets and NHI keys (C-27): Non-human credentials." style="--d:490ms"><rect class="gf-box" x="480" y="266.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="285.2" text-anchor="middle">Secrets and NHI keys</text><text class="gf-id" x="555" y="301.2" text-anchor="middle">C-27</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuance." style="--d:630ms"><rect class="gf-box" x="480" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="353.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="555" y="369.2" text-anchor="middle">C-22</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy pipeline (C-14): Policy administration and bundles." style="--d:770ms"><rect class="gf-box" x="480" y="402.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="421.2" text-anchor="middle">Policy pipeline</text><text class="gf-id" x="555" y="437.2" text-anchor="middle">C-14</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): Agent tool calls." style="--d:910ms"><rect class="gf-box" x="480" y="470.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="481" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="555" y="489.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="555" y="505.2" text-anchor="middle">C-34</text></g><g class="gf-n L-attack hl" data-id="AT-08" tabindex="0" role="button" aria-label="Session and token theft (AT-08): Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14)." style="--d:105ms"><rect class="gf-box" x="710" y="62.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="63.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="81.2" text-anchor="middle">Session and token theft</text><text class="gf-id" x="795" y="97.2" text-anchor="middle">AT-08</text></g><g class="gf-n L-attack hl" data-id="AT-09" tabindex="0" role="button" aria-label="Consent phishing (AT-09): A malicious OAuth app obtains delegated access through user consent (Ch 15, 28)." style="--d:245ms"><rect class="gf-box" x="710" y="130.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="131.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="149.2" text-anchor="middle">Consent phishing</text><text class="gf-id" x="795" y="165.2" text-anchor="middle">AT-09</text></g><g class="gf-n L-attack hl" data-id="AT-10" tabindex="0" role="button" aria-label="Rogue partner IdP (AT-10): A compromised or malicious federated IdP asserts identities it does not own (Ch 17)." style="--d:385ms"><rect class="gf-box" x="710" y="198.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="199.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="217.2" text-anchor="middle">Rogue partner IdP</text><text class="gf-id" x="795" y="233.2" text-anchor="middle">AT-10</text></g><g class="gf-n L-attack hl" data-id="AT-11" tabindex="0" role="button" aria-label="Leaked NHI secret (AT-11): Keys in repositories, images, logs or CI variables (Ch 29, 35)." style="--d:525ms"><rect class="gf-box" x="710" y="266.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="267.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="285.2" text-anchor="middle">Leaked NHI secret</text><text class="gf-id" x="795" y="301.2" text-anchor="middle">AT-11</text></g><g class="gf-n L-attack hl" data-id="AT-12" tabindex="0" role="button" aria-label="Workload impersonation (AT-12): Abuse of registration entries or node attestation to obtain another workload&#x27;s SVID (Ch 32)." style="--d:665ms"><rect class="gf-box" x="710" y="334.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Workload impersonation</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">AT-12</text></g><g class="gf-n L-attack" data-id="AT-13" tabindex="0" role="button" aria-label="Policy tampering (AT-13): An unreviewed or unsigned policy change widens access (Ch 25, 26)." style="--d:805ms"><rect class="gf-box" x="710" y="402.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="403.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="421.2" text-anchor="middle">Policy tampering</text><text class="gf-id" x="795" y="437.2" text-anchor="middle">AT-13</text></g><g class="gf-n L-attack hl" data-id="AT-14" tabindex="0" role="button" aria-label="Prompt injection (AT-14): Injected instructions make an agent misuse its delegated tools (Ch 52, 52A)." style="--d:945ms"><rect class="gf-box" x="710" y="470.8" width="170" height="42.5" rx="8"/><rect class="gf-bar" x="711" y="471.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="489.2" text-anchor="middle">Prompt injection</text><text class="gf-id" x="795" y="505.2" text-anchor="middle">AT-14</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Phishing and AiTM</td><td>AT-01</td><td>Real-time phishing proxies relay credentials and MFA and steal the session (Ch 7, 8, 10).</td><td>→ C-01</td></tr><tr><td>MFA fatigue</td><td>AT-02</td><td>Repeated push prompts until the user approves; mitigated by number matching and phishing-resistant MFA (Ch 7).</td><td>→ C-08</td></tr><tr><td>Help-desk social engineering</td><td>AT-03</td><td>Attackers impersonate employees to reset MFA or passwords (Scattered Spider; Ch 11).</td><td>→ REC</td></tr><tr><td>Credential stuffing</td><td>AT-04</td><td>Breached passwords replayed against customer sign-in (Ch 6).</td><td>→ C-03</td></tr><tr><td>Kerberoasting, golden ticket</td><td>AT-05</td><td>Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18). In this chapter: Kerberoasting turns any domain account into an offline attack on service-account passwords.</td><td>→ C-02</td></tr><tr><td>Administrator takeover</td><td>AT-06</td><td>Compromise of a privileged account or its workstation (Ch 43).</td><td>→ C-13</td></tr><tr><td>Signing-key theft</td><td>AT-07</td><td>A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35). In this chapter: Signing-key theft: a stolen issuer key forges tokens or assertions that pass every relying-party check (Golden SAML-style; Lab 43).</td><td>→ C-26</td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and token issuance.</td><td>← AT-01</td></tr><tr><td>MFA and passkeys</td><td>C-08</td><td>Authenticator verification.</td><td>← AT-02</td></tr><tr><td>Help desk, recovery</td><td>REC</td><td>Account recovery and authenticator reset.</td><td>← AT-03</td></tr><tr><td>Customer IdP</td><td>C-03</td><td>Customer sign-in.</td><td>← AT-04</td></tr><tr><td>Directory and KDC</td><td>C-02</td><td>Active Directory and Kerberos (C-02).</td><td>← AT-05</td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation.</td><td>← AT-06</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Signing keys and CA keys.</td><td>← AT-07</td></tr><tr><td>Sessions and tokens</td><td>SESS</td><td>Cookies, access and refresh tokens held by browsers and apps. In this chapter: Session and token theft bypasses authentication strength: the attacker never authenticates.</td><td>← AT-08</td></tr><tr><td>OAuth apps and SaaS</td><td>OAUTH</td><td>Third-party integrations holding delegated grants.</td><td>← AT-09</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Accepts partner assertions.</td><td>← AT-10</td></tr><tr><td>Secrets and NHI keys</td><td>C-27</td><td>Non-human credentials.</td><td>← AT-11</td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload identity issuance.</td><td>← AT-12</td></tr><tr><td>MCP gateway</td><td>C-34</td><td>Agent tool calls.</td><td>← AT-14</td></tr><tr><td>Session and token theft</td><td>AT-08</td><td>Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14).</td><td>→ SESS</td></tr><tr><td>Consent phishing</td><td>AT-09</td><td>A malicious OAuth app obtains delegated access through user consent (Ch 15, 28).</td><td>→ OAUTH</td></tr><tr><td>Rogue partner IdP</td><td>AT-10</td><td>A compromised or malicious federated IdP asserts identities it does not own (Ch 17). In this chapter: In the Halyard case the rogue issuer is a real partner IdP whose key was stolen, not a fake one.</td><td>→ C-06</td></tr><tr><td>Leaked NHI secret</td><td>AT-11</td><td>Keys in repositories, images, logs or CI variables (Ch 29, 35).</td><td>→ C-27</td></tr><tr><td>Workload impersonation</td><td>AT-12</td><td>Abuse of registration entries or node attestation to obtain another workload&#x27;s SVID (Ch 32).</td><td>→ C-22</td></tr><tr><td>Prompt injection</td><td>AT-14</td><td>Injected instructions make an agent misuse its delegated tools (Ch 52, 52A).</td><td>→ C-34</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch54-where", {"nodes": {"AT-01": {"t": "Phishing and AiTM", "s": "AT-01", "d": "Real-time phishing proxies relay credentials and MFA and steal the session (Ch 7, 8, 10)."}, "AT-02": {"t": "MFA fatigue", "s": "AT-02", "d": "Repeated push prompts until the user approves; mitigated by number matching and phishing-resistant MFA (Ch 7)."}, "AT-03": {"t": "Help-desk social engineering", "s": "AT-03", "d": "Attackers impersonate employees to reset MFA or passwords (Scattered Spider; Ch 11)."}, "AT-04": {"t": "Credential stuffing", "s": "AT-04", "d": "Breached passwords replayed against customer sign-in (Ch 6)."}, "AT-05": {"t": "Kerberoasting, golden ticket", "s": "AT-05", "d": "Offline cracking of service tickets; forged TGTs with the KRBTGT key (Ch 18). In this chapter: Kerberoasting turns any domain account into an offline attack on service-account passwords."}, "AT-06": {"t": "Administrator takeover", "s": "AT-06", "d": "Compromise of a privileged account or its workstation (Ch 43)."}, "AT-07": {"t": "Signing-key theft", "s": "AT-07", "d": "A stolen token-signing key lets the attacker mint any identity (Golden SAML, Storm-0558; Ch 12, 35). In this chapter: Signing-key theft: a stolen issuer key forges tokens or assertions that pass every relying-party check (Golden SAML-style; Lab 43)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and token issuance."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification."}, "REC": {"t": "Help desk, recovery", "s": "Ch 11", "d": "Account recovery and authenticator reset."}, "C-03": {"t": "Customer IdP", "s": "C-03", "d": "Customer sign-in."}, "C-02": {"t": "Directory and KDC", "s": "C-02", "d": "Active Directory and Kerberos (C-02)."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Signing keys and CA keys."}, "SESS": {"t": "Sessions and tokens", "s": "Ch 10", "d": "Cookies, access and refresh tokens held by browsers and apps. In this chapter: Session and token theft bypasses authentication strength: the attacker never authenticates."}, "OAUTH": {"t": "OAuth apps and SaaS", "s": "Ch 15", "d": "Third-party integrations holding delegated grants."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Accepts partner assertions."}, "C-27": {"t": "Secrets and NHI keys", "s": "C-27", "d": "Non-human credentials."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuance."}, "C-14": {"t": "Policy pipeline", "s": "C-14", "d": "Policy administration and bundles."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "Agent tool calls."}, "AT-08": {"t": "Session and token theft", "s": "AT-08", "d": "Infostealers and AiTM steal cookies and refresh tokens and replay them (Ch 10, 13, 14)."}, "AT-09": {"t": "Consent phishing", "s": "AT-09", "d": "A malicious OAuth app obtains delegated access through user consent (Ch 15, 28)."}, "AT-10": {"t": "Rogue partner IdP", "s": "AT-10", "d": "A compromised or malicious federated IdP asserts identities it does not own (Ch 17). In this chapter: In the Halyard case the rogue issuer is a real partner IdP whose key was stolen, not a fake one."}, "AT-11": {"t": "Leaked NHI secret", "s": "AT-11", "d": "Keys in repositories, images, logs or CI variables (Ch 29, 35)."}, "AT-12": {"t": "Workload impersonation", "s": "AT-12", "d": "Abuse of registration entries or node attestation to obtain another workload's SVID (Ch 32)."}, "AT-13": {"t": "Policy tampering", "s": "AT-13", "d": "An unreviewed or unsigned policy change widens access (Ch 25, 26)."}, "AT-14": {"t": "Prompt injection", "s": "AT-14", "d": "Injected instructions make an agent misuse its delegated tools (Ch 52, 52A)."}}, "edges": [["AT-01>C-01", "AT-01", "C-01", ""], ["AT-02>C-08", "AT-02", "C-08", ""], ["AT-03>REC", "AT-03", "REC", ""], ["AT-04>C-03", "AT-04", "C-03", ""], ["AT-05>C-02", "AT-05", "C-02", ""], ["AT-06>C-13", "AT-06", "C-13", ""], ["AT-07>C-26", "AT-07", "C-26", ""], ["AT-08>SESS", "AT-08", "SESS", ""], ["AT-09>OAUTH", "AT-09", "OAUTH", ""], ["AT-10>C-06", "AT-10", "C-06", ""], ["AT-11>C-27", "AT-11", "C-27", ""], ["AT-12>C-22", "AT-12", "C-22", ""], ["AT-13>C-14", "AT-13", "C-14", ""], ["AT-14>C-34", "AT-14", "C-34", ""]], "intro": "<strong>CD-9 · Identity attack surface.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch54-where-a", "markerHl": "ch54-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 54.0 — Where identity attacks enter Enterprise One (CD-9).</em></p>
+<p>Canonical diagram CD-9 is Enterprise One's identity attack surface. Phishing and adversary-in-the-middle (AT-01) target the workforce IdP C-01 at the edge (TB-0, TB-1); MFA fatigue (AT-02) the MFA service C-08; help-desk social engineering (AT-03) the recovery path; credential stuffing (AT-04) the customer IdP C-03; Kerberos attacks (AT-05) the directory C-02 on premises (TB-6); administrator takeover and privilege escalation (AT-06) the PAM platform C-13 and the privileged roles it guards; signing-key theft (AT-07) key custody C-26 (TB-9); session and token theft (AT-08) whatever holds sessions and tokens; consent phishing (AT-09) OAuth applications; rogue or compromised partner IdPs (AT-10) the broker C-06 (TB-7); leaked non-human secrets (AT-11) C-27; workload impersonation (AT-12) SPIRE C-22; policy tampering (AT-13) the policy pipeline C-14; prompt injection (AT-14) the agent path through C-34 (TB-10). What the attacker gains at each point is a credential, an approval, a token, an assertion, a key or a delegation; what crosses into Enterprise One is then indistinguishable, at the relying party, from the legitimate artefact. Chapter 53 detects these attacks; Chapter 56 recovers from them.</p>
+<h3 id="5422-before-you-read">54.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 53</strong> — the detections named here (ITDR-01…08) and the Halyard incident.</li>
+<li><strong>Chapters 8, 10, 12, 12A, 13, 14, 18, 44</strong> — the mechanisms attacked.</li>
+<li><strong>Lab 43</strong> — runs every demonstration in this chapter.</li>
+</ul>
+<h3 id="5423-key-terms">54.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bearer artefact</td>
+<td>A token, cookie, ticket or assertion that grants access to whoever presents it.</td>
+</tr>
+<tr>
+<td>Sender-constrained</td>
+<td>Bound to a key the presenter must prove (DPoP, mTLS; Chapter 14).</td>
+</tr>
+<tr>
+<td>AiTM</td>
+<td>Adversary-in-the-middle phishing: a proxy relays the victim's sign-in to the real site and keeps the session.</td>
+</tr>
+<tr>
+<td>Issuer compromise</td>
+<td>Theft or subversion of the key or system that signs tokens or assertions.</td>
+</tr>
+<tr>
+<td>Offline attack</td>
+<td>Guessing performed against captured material, invisible to the system that issued it.</td>
+</tr>
+<tr>
+<td>Confused deputy</td>
+<td>A component with authority that an attacker tricks into using it for them.</td>
+</tr>
+<tr>
+<td>Attack range</td>
+<td>An isolated environment of lab-owned targets for demonstrations (Lab 43).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 54.1 — Attack terms.</em></p>
+<h2 id="543-mental-models">54.3 Mental models</h2>
+<h3 id="5431-obtain-forge-or-misuse">54.3.1 Obtain, forge or misuse</h3>
+<p>Every identity attack does one of three things with evidence. It <strong>obtains</strong> genuine evidence (guesses a password, phishes a code, steals a cookie, roasts a ticket). It <strong>forges</strong> evidence with a stolen or weak key (Golden SAML-style assertions, JWTs with confused algorithms, golden tickets). Or it <strong>misuses</strong> genuine authority (a confused deputy, a consented application, a prompt-injected agent, an over-broad trust policy). The defences differ: obtaining is defeated by making evidence unphishable or bound; forging by key custody and strict validation; misuse by narrow authority and context-aware decisions.</p>
+<p><strong>Rule:</strong> before choosing a control, ask whether the attacker obtains, forges or misuses — the answer selects the defence family.</p>
+<h3 id="5432-bearer-artefacts-are-cash">54.3.2 Bearer artefacts are cash</h3>
+<p>A session cookie, a bearer access token, a refresh token, a Kerberos ticket and an unbound SAML assertion are cash: whoever holds them spends them. Strong authentication protects how the cash is withdrawn, not what happens to it afterwards. The defences are to bind the artefact to a key (DPoP, mTLS, device-bound session credentials), shorten its life, and make its replay observable (rotation with reuse detection).</p>
+<p><strong>Rule:</strong> an authentication is only as strong as the weakest artefact it produces.</p>
+<h3 id="5433-whoever-holds-the-issuer-key-is-the-issuer">54.3.3 Whoever holds the issuer key is the issuer</h3>
+<p>Relying parties trust signatures, not intentions. A copy of an issuer's signing key is a copy of the issuer: every assertion it signs passes every check. Key custody (Chapter 35) converts "anyone with the file" into "only through the issuer, which logs".</p>
+<p><strong>Rule:</strong> protect signing keys so that signing requires the issuer's process, not just the key's bytes.</p>
+<h3 id="5434-chains-have-a-cheapest-link">54.3.4 Chains have a cheapest link</h3>
+<p>Real intrusions chain techniques. After reconnaissance, Halyard chained eight techniques (Section 54.5.3); Chapter 53's defender timeline (Section 53.5.2) records the same chain as the events its detections saw, plus correlation and response. Removing an early link ends the chain. Defenders choose links by cost and coverage: number matching ends every push-fatigue chain for the price of a configuration change; an HSM-held key ends every forgery chain for that issuer.</p>
+<p><strong>Rule:</strong> fix the link that breaks the most chains for the least cost, then detect the rest.</p>
+<h3 id="5435-a-demonstration-is-not-a-defence">54.3.5 A demonstration is not a defence</h3>
+<p>Showing that an attack works proves a weakness. Showing that the configured control stops it, and that the detection sees it, proves a defence. Lab 43's tests assert both.</p>
+<p><strong>Rule:</strong> pair every attack demonstration with the control that blocks it and the detection that sees it.</p>
+<h2 id="544-mechanics">54.4 Mechanics</h2>
+<p>Each technique below gives the mechanism, the assumption it breaks, the Enterprise One entry point, the ATT&amp;CK identifier (ATT&amp;CK v20, verified on attack.mitre.org), the control and the detection. Table 54.2 in Section 54.4.13 summarises them.</p>
+<h3 id="5441-password-spraying-and-credential-stuffing">54.4.1 Password spraying and credential stuffing</h3>
+<p><strong>Spraying</strong> (T1110.003) tries one or two common passwords against many accounts, so that no account reaches its lockout threshold. <strong>Stuffing</strong> (T1110.004) replays username–password pairs leaked elsewhere, exploiting reuse. Both break the assumption that <em>a correct password identifies the user</em>; spraying also breaks the assumption that <em>per-account lockout limits guessing</em>.</p>
+<p>Lab 43's toy IdP locks an account after five failures. The spray tries two passwords against 60 accounts and finds the two whose passwords are on its list; no account sees more than two failures. The control that works is at password <em>set</em> time: NIST SP 800-63B's requirement to compare new passwords against lists of commonly used and compromised values, applied in Lab 43 as a denylist, leaves the spray with nothing to find. Phishing-resistant authentication removes the password from the sign-in entirely (AP-03; Chapter 8). Detection: ITDR-01 groups by target (Chapter 53). Enterprise One entry points: AT-04 at C-03 for customers, C-01 and partner IdPs for workforce.</p>
+<h3 id="5442-phishing-and-adversary-in-the-middle">54.4.2 Phishing and adversary-in-the-middle</h3>
+<p>Credential phishing (T1566) collects passwords on a look-alike page. <strong>AiTM phishing</strong> goes further: a reverse proxy between the victim and the real site relays every request, including one-time codes and push approvals, and keeps the resulting session cookie (T1557 for the interception position; T1539 for the cookie). It breaks the assumption that <em>a second factor prevents phishing</em>: any factor the user can relay, the proxy can relay.</p>
+<p>The control is origin binding. In WebAuthn the browser writes the origin it is actually on into the signed client data; the relying party rejects an assertion produced on <code>login.enterprise-one-secure.example</code> because it expects <code>login.enterprise-one.example</code>. Lab 43 shows a relayed one-time code accepted and a passkey assertion from the phishing origin rejected. Token binding of the resulting session (Chapter 10's device-bound session credentials, Chapter 14's DPoP) defends the cookie if a session is stolen another way. Entry point: AT-01 at C-01 (AF-01).</p>
+<h3 id="5443-mfa-fatigue-and-help-desk-social-engineering">54.4.3 MFA fatigue and help-desk social engineering</h3>
+<p><strong>MFA fatigue</strong> (T1621, Multi-Factor Authentication Request Generation) sends push prompts until the user approves one. It breaks the assumption that <em>a user only approves sign-ins they started</em>. <strong>Number matching</strong> requires the user to type a number shown on the signing-in screen, which a victim who did not start the sign-in cannot see; passkeys remove the prompt altogether. Lab 43 models a user who gives in at the seventh prompt; number matching and passkeys never yield. Detection: ITDR-02.</p>
+<p><strong>Help-desk social engineering</strong> calls the service desk as the victim and asks for a factor reset. CISA's Scattered Spider advisory records the group posing as IT or help-desk staff (T1656, T1598) and convincing help-desk staff to reset passwords or transfer MFA (T1566.004 spearphishing voice), then registering its own MFA tokens for persistence (T1556.006). The assumption broken: <em>the person on the phone is who they say</em>. Controls: recovery through identity-proofed flows, not voice (Chapter 11); manager or in-person verification for privileged users; holding periods and notifications after resets. Detection: ITDR-03 (factor registered after risk). Entry point: AT-03.</p>
+<h3 id="5444-session-hijacking-token-theft-and-replay">54.4.4 Session hijacking, token theft and replay</h3>
+<p>Sessions and tokens are stolen from browsers (infostealer malware, T1539), from logs and diagnostic files, from developer laptops and CI systems (T1528, Steal Application Access Token), and from intermediaries. Stolen tokens are then presented as alternate authentication material (T1550.001, Application Access Token). The assumption broken: <em>the presenter of a token is the party it was issued to</em>.</p>
+<p>Replays come in several forms. <strong>Token replay</strong>: the same access or refresh token used from another place. <strong>Assertion replay</strong>: a SAML assertion posted twice (blocked by Lab 07's one-time-use cache). <strong>Code replay</strong>: an authorization code redeemed twice (Lab 05 revokes the token family when it happens). <strong>Refresh-token replay</strong> after rotation: Lab 05 detects reuse of a rotated token and revokes the family; Lab 43 replays a copied token and gets <code>refresh token reuse detected; family revoked</code> — the Halyard step 6 and the FS-09 mechanism. Sender-constraining makes theft pointless: a DPoP-bound access token presented without a proof is refused (Lab 43 <code>test_stolen_dpop_bound_token_useless_without_key</code>). Detection: ITDR-06, plus new-device and new-ASN enrichment.</p>
+<h3 id="5445-golden-saml-and-issuer-key-theft">54.4.5 Golden SAML and issuer-key theft</h3>
+<p>The term <em>Golden SAML</em> was introduced by CyberArk in 2017 for forging SAML responses with a stolen AD FS token-signing key; the technique later featured in the SolarWinds-era intrusions. ATT&amp;CK files it as T1606.002 (Forge Web Credentials: SAML Tokens). The assumption broken: <em>a valid signature means the issuer issued it</em>. With the key, the attacker signs assertions for any user, any attribute, any lifetime, offline. Every relying party check passes, because the signature is genuine.</p>
+<p>Lab 43 does this against Lab 07's service provider: it starts an ordinary SP-initiated sign-in to obtain a request ID, signs an assertion for <code>user101</code> with the role <code>partner-finance-admin</code> using the IdP's key, and the SP accepts it. The same test then feeds the broker's login event to Lab 35's ITDR-05, which fires because the IdP issued nothing.</p>
+<p><em>Listing 54.1 — Golden SAML-style forging against a lab service provider (excerpt of <code>labs/lab-43-attack-range/src/attack_range.py</code>; Python 3.13, signxml 5.3; deliberately vulnerable — laboratory use only).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">golden_saml</span><span class="p">(</span><span class="n">idp_key_pem</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">idp_cert_pem</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">sp</span><span class="p">,</span> <span class="n">victim</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""With the partner IdP's token-signing key, the attacker signs an assertion outside the IdP. The SP's checks</span>
+<span class="sd">    (pinned certificate, audience, recipient, time) all pass: the signature is genuine."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">saml_lab</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentityProvider</span>
+    <span class="n">request_id</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">authn_request_id</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>              <span class="c1"># the attacker starts an ordinary SP-initiated sign-in</span>
+    <span class="n">forged</span> <span class="o">=</span> <span class="n">IdentityProvider</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">idp_entity_id</span><span class="p">,</span> <span class="n">idp_key_pem</span><span class="p">,</span> <span class="n">idp_cert_pem</span><span class="p">)</span><span class="o">.</span><span class="n">response</span><span class="p">(</span>
+        <span class="n">user</span><span class="o">=</span><span class="n">victim</span><span class="p">,</span> <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"partner-finance-admin"</span><span class="p">},</span> <span class="n">sp_entity_id</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">entity_id</span><span class="p">,</span> <span class="n">acs_url</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">acs_url</span><span class="p">,</span>
+        <span class="n">in_response_to</span><span class="o">=</span><span class="n">request_id</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="n">now</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">consume</span><span class="p">(</span><span class="n">forged</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+</code></pre></div>
+<p>Controls: issuer keys generated non-exportable in an HSM (C-26; Chapter 35), so that signing must go through the IdP, which logs; short assertion lifetimes; issuer and audience pinning at relying parties; and, because the relying party cannot see forgery, issuance correlation (Chapter 53). The same reasoning covers OIDC and OAuth issuers: a stolen JWT signing key forges ID and access tokens. Entry points: AT-07 (C-26) and AT-10 (C-06).</p>
+<h3 id="5446-kerberos-and-ntlm-attacks">54.4.6 Kerberos and NTLM attacks</h3>
+<p><strong>Kerberoasting</strong> (T1558.003): any domain user can request a service ticket for any account with a service principal name; part of the ticket is encrypted with a key derived from the service account's password. With RC4-HMAC tickets the key derivation is fast, so the attacker cracks weak service passwords offline, unseen by the domain controller. <strong>AS-REP roasting</strong> (T1558.004) does the same for accounts without Kerberos pre-authentication. <strong>Pass-the-ticket</strong> (T1550.003) replays stolen tickets; <strong>golden tickets</strong> (T1558.001) are forged with the <code>krbtgt</code> key and <strong>silver tickets</strong> (T1558.002) with a service's key. <strong>Pass-the-hash</strong> (T1550.002) uses an NTLM password hash directly, because in NTLM the hash is the secret.</p>
+<p>Lab 43 models two of these shapes with ordinary primitives — explicitly not Kerberos or NTLM. The Kerberoasting model MACs a ticket with a key derived quickly from the service password; a dictionary of 20 candidates recovers <code>Service2019!</code> and fails against a 120-character managed secret. The pass-the-hash model shows a challenge–response in which possession of the stored hash suffices. Controls: managed service accounts with long random passwords (gMSA), AES-only encryption types for service accounts, pre-authentication everywhere, tiered administration and credential isolation, retirement of NTLM where possible (Chapter 44). Detection: ITDR-04 (RC4 ticket bursts), DCSync detection (T1003.006). Entry point: AT-05 at C-02.</p>
+<h3 id="5447-oauth-redirect-attacks-and-consent-phishing">54.4.7 OAuth redirect attacks and consent phishing</h3>
+<p>Authorization servers send codes and tokens to redirect URIs. If the server matches redirect URIs loosely — by prefix, by pattern, or by allowing open redirectors on the client's domain — the attacker crafts an authorization request whose redirect lands on attacker-controlled content, and receives the code. Lab 43's deliberately lenient matcher accepts <code>https://app.enterprise-one.test/callback.evil.example/steal</code> as matching <code>https://app.enterprise-one.test/callback</code>; Lab 05's authorization server requires exact string matching, as the OAuth security BCP does (RFC 9700; Chapter 14), and refuses it. Related: authorization-code injection (defeated by PKCE) and mix-up attacks (defeated by the <code>iss</code> response parameter, RFC 9207).</p>
+<p><strong>Consent phishing</strong> (AT-09) does not steal anything: the victim grants a malicious application access through a genuine consent screen (T1528). Midnight Blizzard showed the privileged variant: attacker-controlled applications granted tenant-wide permissions. Controls: admin consent for unverified publishers and high-privilege scopes; application governance; detections on new grants after risky sign-ins (Chapter 53, exercise 2).</p>
+<h3 id="5448-jwt-attacks">54.4.8 JWT attacks</h3>
+<p>JWT validators fail when the token chooses how it is validated. <code>alg: none</code> asks for no signature; <strong>algorithm confusion</strong> presents an HMAC token signed with the issuer's <em>public</em> key as the secret; <strong><code>kid</code> injection</strong> points key lookup at an attacker-chosen file or value; <strong><code>jku</code>/<code>x5u</code>/embedded <code>jwk</code></strong> headers supply the attacker's own key. Lab 43 runs three forgeries from Lab 38 against Lab 38's deliberately vulnerable validator — all accepted — and against the hardened validator, which binds each key to one algorithm at load time and refuses header-supplied keys — all refused. Controls: Chapter 12A's validation order. Entry point: every relying party and API (C-18).</p>
+<h3 id="5449-certificate-compromise">54.4.9 Certificate compromise</h3>
+<p>Certificates authenticate users, devices and workloads (Chapters 31, 31A, 32). Attackers steal private keys from disks and stores (T1552.004), obtain certificates they should not have through misconfigured enrolment — for example certificate templates that let a requester choose the subject (T1649, Steal or Forge Authentication Certificates) — or compromise a CA. The assumption broken: <em>a certificate chaining to a trusted CA identifies its subject</em>. Controls: hardware-backed keys (TPM, HSM), enrolment that derives subjects from authenticated identity rather than the request, narrow trust stores per purpose (Chapter 34's separate partner trust store), short lifetimes, and CA keys in HSMs with dual control (AP-09). Detection: issuance logs compared with requests; certificates seen in use whose issuance was not recorded.</p>
+<h3 id="54410-confused-deputies">54.4.10 Confused deputies</h3>
+<p>A deputy is a component with authority acting on behalf of callers. It is <em>confused</em> when an attacker makes it use its authority for the attacker. In identity systems the classic forms are: a token minted for API A accepted by API B because B does not check the audience (Lab 43 refuses it through Lab 05's resource server); a gateway forwarding the token it received to an upstream service (token passthrough, forbidden by the MCP authorization specification; Chapter 52A); a cloud role whose trust policy lets any caller of a service assume it; and an AI agent whose tool calls are driven by text it read — prompt injection (AT-14) turning the agent into the attacker's deputy. Controls: audience restriction and resource indicators (RFC 8707), token exchange per hop (Chapter 15), conditions on trust policies, and per-call decisions on agent actions with human approval for high-risk tools (AZ-09; FS-10, Chapters 28, 52).</p>
+<h3 id="54411-privilege-escalation">54.4.11 Privilege escalation</h3>
+<p>Identity privilege escalation chains small permissions into large ones: adding credentials to an existing application (T1098.001), granting an application tenant-wide permissions, adding a federated identity provider with automatic account linking to a tenant (T1484.002, recorded by CISA for Scattered Spider), assigning roles outside governance, reading replication secrets (DCSync, T1003.006), or abusing write permissions on directory objects. Controls: privileged roles only through PAM with just-in-time elevation (C-13, AZ-08; Chapter 43); governance of application credentials and permissions (Chapter 42); tiering; detections on every privileged change (Chapter 53, Section 53.4.6).</p>
+<h3 id="54412-supply-chain-attacks-against-workloads">54.4.12 Supply-chain attacks against workloads</h3>
+<p>Workload identity moves secrets out of code, but the trust relationships that replace them can be too broad. A CI federation trust policy whose <code>sub</code> condition is <code>repo:enterprise-one/*</code> lets <em>any</em> repository in the organisation — including a forgotten experiment or a contributor's pull-request workflow — assume the production deployment role. Lab 43 evaluates that policy with Lab 22's trust-policy evaluator: the experiments repository's token assumes the role; with the exact <code>sub</code> (<code>repo:enterprise-one/payments-api:ref:refs/heads/main</code>) it is denied. Other workload supply-chain routes: secrets stolen from a CI provider — CircleCI's January 2023 incident report advised customers to rotate every secret stored on the platform after malware on an engineer's laptop stole a 2FA-backed SSO session — and malicious dependencies that read the workload's own credentials at runtime. Controls: exact federation conditions, environment protections, short-lived workload credentials (AP-04), attestation of what runs (SPIFFE, Chapter 32), and provenance for builds. Entry points: AT-11, AT-12; AF-14.</p>
+<h3 id="54413-summary">54.4.13 Summary</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Obtains / forges / misuses</th>
+<th>ATT&amp;CK</th>
+<th>CD-9</th>
+<th>Control (chapter)</th>
+<th>Detection</th>
+<th>Lab 43</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password spraying</td>
+<td>obtains</td>
+<td>T1110.003</td>
+<td>AT-04</td>
+<td>Denylist at set; passkeys (6, 8)</td>
+<td>ITDR-01</td>
+<td>spray tests</td>
+</tr>
+<tr>
+<td>Credential stuffing</td>
+<td>obtains</td>
+<td>T1110.004</td>
+<td>AT-04</td>
+<td>Breached-password screening; passkeys (6, 8)</td>
+<td>ITDR-01 pattern</td>
+<td>stuffing test</td>
+</tr>
+<tr>
+<td>AiTM phishing</td>
+<td>obtains</td>
+<td>T1557, T1539</td>
+<td>AT-01</td>
+<td>Origin-bound passkeys; bound sessions (8, 10)</td>
+<td>new-device enrichment</td>
+<td>AiTM test</td>
+</tr>
+<tr>
+<td>MFA fatigue</td>
+<td>obtains</td>
+<td>T1621</td>
+<td>AT-02</td>
+<td>Number matching; passkeys (7, 8)</td>
+<td>ITDR-02</td>
+<td>fatigue test</td>
+</tr>
+<tr>
+<td>Help-desk social engineering</td>
+<td>obtains</td>
+<td>T1656, T1566.004</td>
+<td>AT-03</td>
+<td>Proofed recovery (11)</td>
+<td>ITDR-03</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Session or token theft</td>
+<td>obtains</td>
+<td>T1539, T1528, T1550.001</td>
+<td>AT-08</td>
+<td>DPoP/mTLS; rotation (13, 14)</td>
+<td>ITDR-06</td>
+<td>DPoP, refresh tests</td>
+</tr>
+<tr>
+<td>Golden SAML-style</td>
+<td>forges</td>
+<td>T1606.002</td>
+<td>AT-07, AT-10</td>
+<td>HSM custody (35)</td>
+<td>ITDR-05</td>
+<td>Golden SAML test</td>
+</tr>
+<tr>
+<td>Kerberoasting</td>
+<td>obtains (offline)</td>
+<td>T1558.003</td>
+<td>AT-05</td>
+<td>gMSA, AES-only (44)</td>
+<td>ITDR-04</td>
+<td>model test</td>
+</tr>
+<tr>
+<td>Pass-the-ticket / hash</td>
+<td>misuses</td>
+<td>T1550.003 / .002</td>
+<td>AT-05</td>
+<td>Credential isolation; NTLM retirement (18, 44)</td>
+<td>directory analytics</td>
+<td>model test</td>
+</tr>
+<tr>
+<td>OAuth redirect abuse</td>
+<td>obtains</td>
+<td>— (protocol)</td>
+<td>AT-01</td>
+<td>Exact redirect match; PKCE; <code>iss</code> (13, 14)</td>
+<td>AS error logs</td>
+<td>redirect test</td>
+</tr>
+<tr>
+<td>Consent phishing</td>
+<td>misuses</td>
+<td>T1528</td>
+<td>AT-09</td>
+<td>Admin consent; app governance (42)</td>
+<td>grant after risk</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JWT attacks</td>
+<td>forges</td>
+<td>— (implementation)</td>
+<td>AT-08</td>
+<td>Key-bound algorithms (12A)</td>
+<td>validation failures</td>
+<td>JWT test</td>
+</tr>
+<tr>
+<td>Certificate compromise</td>
+<td>obtains / forges</td>
+<td>T1649, T1552.004</td>
+<td>AT-07, AT-12</td>
+<td>Hardware keys; enrolment controls (31, 35)</td>
+<td>issuance vs use</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Confused deputy</td>
+<td>misuses</td>
+<td>—</td>
+<td>AT-14</td>
+<td>Audience; exchange; AZ-09 (15, 45, 52A)</td>
+<td>ITDR-07</td>
+<td>audience test</td>
+</tr>
+<tr>
+<td>Privilege escalation</td>
+<td>misuses</td>
+<td>T1098.001, T1484.002, T1003.006</td>
+<td>AT-06</td>
+<td>PAM JIT; governance (42, 43)</td>
+<td>privileged-change rules</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Workload supply chain</td>
+<td>misuses</td>
+<td>—</td>
+<td>AT-11, AT-12</td>
+<td>Exact federation conditions (29, 33)</td>
+<td>trust-policy lint</td>
+<td>CI trust test</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 54.2 — Identity attacks at Enterprise One. "—" in the ATT&amp;CK column: no single technique describes the protocol or implementation flaw; the resulting access is covered by the techniques in adjacent rows.</em></p>
+<h2 id="545-end-to-end-flows">54.5 End-to-end flows</h2>
+<h3 id="5451-ten-attacks-three-configurations">54.5.1 Ten attacks, three configurations</h3>
+<p>Figure 54.1 is interactive in the HTML edition: the outcome of ten attacks against three Enterprise One configurations, as demonstrated in Lab 43.</p>
+<figure class="ifig" id="fig-ch54-defences" aria-labelledby="fig-ch54-defences-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 54.1</div><div class="ifig-title" id="fig-ch54-defences-t">Ten identity attacks against three Enterprise One configurations (Lab 43)</div></div>
+    <div class="controls"><span role="group" aria-label="Configuration" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten attacks against a baseline with passwords and push MFA, a configuration with phishing-resistant authentication and sender-constrained tokens, and the full design with hardware key custody, hardened validation and detection. Each card states the outcome demonstrated in Lab 43."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch54-defences .controls, #fig-ch54-defences .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch54-defences .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch54-defences .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch54-defences .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch54-defences .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch54-defences .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch54-defences .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch54-defences .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch54-defences .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Password spraying", "Credential stuffing", "MFA fatigue", "AiTM phishing", "Session or token theft", "Kerberoasting", "Golden SAML-style forgery", "JWT algorithm confusion", "OAuth redirect abuse", "CI trust wildcard"], "opts": [["Passwords + push MFA", [["bad", "Finds weak accounts under lockout"], ["bad", "Reused passwords accepted"], ["bad", "Approved on the 7th prompt"], ["bad", "OTP relayed"], ["bad", "Bearer token replayed"], ["bad", "Weak service password cracked"], ["bad", "Key on the AD FS host"], ["part", "Depends on validator"], ["part", "Depends on AS"], ["bad", "Any repository assumes the role"]]], ["Phishing-resistant + bound tokens", [["good", "No password to spray"], ["good", "No password to stuff"], ["good", "No push to approve"], ["good", "Origin-bound passkey"], ["good", "DPoP proof required"], ["part", "Unchanged: directory issue"], ["bad", "Unchanged: issuer key issue"], ["part", "Depends on validator"], ["good", "Exact match"], ["bad", "Unchanged"]]], ["+ custody, hardened validation, detection", [["good", "Denylist; ITDR-01 for remnants"], ["good", "Screening"], ["good", "ITDR-02 for legacy"], ["good", "Passkeys"], ["good", "Bound; ITDR-06 on replay"], ["good", "Managed secrets, AES; ITDR-04"], ["part", "HSM blocks theft; ITDR-05 sees forgery"], ["good", "Algorithm bound to key"], ["good", "Exact match"], ["good", "Exact sub condition"]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "blocked"}, "sum": ["blocked", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch54-defences"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 54.1 — Ten identity attacks against three Enterprise One configurations (Lab 43). Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Passwords + push MFA</th>
+<th>Phishing-resistant + bound tokens</th>
+<th>+ custody, hardened validation, detection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spraying</td>
+<td>Weak accounts found</td>
+<td>No password to spray</td>
+<td>Denylist; ITDR-01</td>
+</tr>
+<tr>
+<td>Stuffing</td>
+<td>Reuse accepted</td>
+<td>No password</td>
+<td>Screening</td>
+</tr>
+<tr>
+<td>MFA fatigue</td>
+<td>Approved at prompt 7</td>
+<td>No push</td>
+<td>ITDR-02 for legacy</td>
+</tr>
+<tr>
+<td>AiTM</td>
+<td>OTP relayed</td>
+<td>Origin-bound</td>
+<td>Passkeys</td>
+</tr>
+<tr>
+<td>Token theft</td>
+<td>Bearer replayed</td>
+<td>DPoP required</td>
+<td>Bound; ITDR-06</td>
+</tr>
+<tr>
+<td>Kerberoasting</td>
+<td>Cracked</td>
+<td>Unchanged</td>
+<td>gMSA, AES; ITDR-04</td>
+</tr>
+<tr>
+<td>Golden SAML-style</td>
+<td>Key on host</td>
+<td>Unchanged</td>
+<td>HSM; ITDR-05</td>
+</tr>
+<tr>
+<td>JWT confusion</td>
+<td>Validator-dependent</td>
+<td>Validator-dependent</td>
+<td>Key-bound algorithms</td>
+</tr>
+<tr>
+<td>Redirect abuse</td>
+<td>AS-dependent</td>
+<td>Exact match</td>
+<td>Exact match</td>
+</tr>
+<tr>
+<td>CI trust wildcard</td>
+<td>Any repo</td>
+<td>Unchanged</td>
+<td>Exact <code>sub</code></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>The middle column is the lesson: phishing-resistant authentication and sender-constrained tokens end the attacks on <em>people and artefacts</em>, and change nothing about attacks on <em>directories, issuers and trust configurations</em>.</p>
+<h3 id="5452-golden-saml-style-forgery-step-by-step">54.5.2 Golden SAML-style forgery, step by step</h3>
+<p>Figure 54.2 steps through a normal partner sign-in, the forged one, and the same attack against a key held in an HSM.</p>
+<figure class="ifig" id="fig-ch54-golden" aria-labelledby="fig-ch54-golden-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 54.2</div><div class="ifig-title" id="fig-ch54-golden-t">Golden SAML-style forgery: a genuine signature on an assertion the IdP never issued</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the sign-in</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal sign-in</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Forged with stolen key</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Key in HSM</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Five columns: attacker, the partner&#x27;s AD FS, the federation broker, the partner portal and the SIEM. The first flow is a normal SP-initiated SAML sign-in whose broker login matches AD FS events. The second shows an attacker with the stolen token-signing key forging an assertion that passes every SP check and is caught only because AD FS logged nothing. The third shows a non-exportable HSM key forcing the attacker through the IdP, where issuance is logged."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch54-golden .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch54-golden .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch54-golden .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch54-golden .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch54-golden .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["att", "Attacker", "holds stolen key"], ["idp", "Halden AD FS", "partner IdP"], ["brk", "Broker C-06", "SP for Halden"], ["app", "Partner portal", "AZ-10"], ["siem", "SIEM C-29", "ITDR-05"]], "modes": [[{"f": "brk", "t": "idp", "l": "AuthnRequest (SP-initiated)", "k": "1 Request"}, {"f": "idp", "t": "idp", "l": "credential + MFA validated: 1202; token issued: 1200", "k": "2 IdP logs"}, {"f": "idp", "t": "brk", "l": "signed assertion, Audience = broker", "k": "3 Assertion"}, {"f": "brk", "t": "app", "l": "broker token for user101", "k": "4 Session"}, {"f": "siem", "t": "siem", "l": "broker login matches 1202/1200 within 5 min", "k": "5 Correlated: benign"}], [{"f": "att", "t": "idp", "l": "svc-adfs credential (Kerberoasted) -> DKM -> token-signing key", "k": "1 Key theft", "warn": true, "d": "Attack point: the key lived on the AD FS farm, readable by its service account. In an HSM it could not be exported."}, {"f": "att", "t": "brk", "l": "starts SP-initiated sign-in to get an AuthnRequest ID", "k": "2 Request"}, {"f": "att", "t": "att", "l": "signs assertion for user101", "k": "3 Forge", "d": "Lab 43 test_golden_saml_accepted_by_sp_and_caught_by_issuance_correlation."}, {"f": "att", "t": "brk", "l": "assertion: pinned certificate, audience, recipient, time all valid", "k": "4 Accepted", "warn": true, "d": "Every SP-side check passes: the signature is genuine. The SP alone cannot tell."}, {"f": "brk", "t": "app", "l": "session for user101", "k": "5 Session"}, {"f": "siem", "t": "siem", "l": "broker login with no 1202/1200 at AD FS -> ITDR-05 (critical)", "k": "6 Detected by absence"}], [{"f": "att", "t": "idp", "l": "svc-adfs credential -> request key export", "k": "1 Export attempt"}, {"f": "idp", "t": "att", "l": "key non-exportable (HSM): signing only on the IdP", "k": "2 Refused", "d": "Custody (Chapter 35) changes the attack from forgery anywhere to signing through the IdP, which logs."}, {"f": "att", "t": "idp", "l": "abuse the IdP itself to sign?", "k": "3 Must use the IdP"}, {"f": "idp", "t": "siem", "l": "issuance logged (1200) for an unusual user and source", "k": "4 Visible"}]], "play": "Play the sign-in"};
+    var root = document.getElementById("fig-ch54-golden"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 54.2 — Golden SAML-style forgery: a genuine signature on an assertion the IdP never issued. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal sign-in</th>
+<th>Forged with stolen key</th>
+<th>Key in HSM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Broker sends AuthnRequest</td>
+<td>Key stolen via <code>svc-adfs</code> and DKM</td>
+<td>Export refused</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AD FS logs 1202, 1200</td>
+<td>Attacker obtains a request ID</td>
+<td>Attacker must use the IdP</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Signed assertion to broker</td>
+<td>Attacker signs for <code>user101</code></td>
+<td>Issuance logged (1200)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Session</td>
+<td>All SP checks pass</td>
+<td>Visible to ITDR</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Logins correlate: benign</td>
+<td>No 1202/1200: ITDR-05</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5453-halyard-from-the-attackers-side-a-complete-walkthrough">54.5.3 Halyard from the attacker's side: a complete walkthrough</h3>
+<p>This walkthrough re-reads Chapter 53's incident (Section 53.5.2) as an attack chain. For each step it names the assumption exploited and the single control that would have ended the chain there. Components act as in Chapter 53; the setting is the fictional Halden Payments subsidiary federated into the broker C-06 (AF-06, TB-7).</p>
+<ol>
+<li><strong>Reconnaissance.</strong> The attacker harvests Halden employee names from public profiles and derives account names (<code>userNNN@halden.example</code> in the fixtures). Assumption exploited: account names are secret. <em>Not a control point</em> — account names are never secret.</li>
+<li><strong>Spray (AD FS extranet, T1110.003).</strong> Two common passwords, 140 accounts, 184 proxy addresses, 01:00–01:50. One account, <code>user042</code>, uses the second password. Assumption: lockout limits guessing. <em>Chain-ending control:</em> denylist at password set (Lab 43 <code>test_denylist_at_set_time_defeats_the_spray</code>), or passwordless sign-in for Halden's workforce.</li>
+<li><strong>MFA fatigue (push adapter, T1621).</strong> Seven prompts; approval at 02:17. Assumption: users approve only their own sign-ins. <em>Chain-ending control:</em> number matching or passkeys (Lab 43 <code>test_push_fatigue_vs_number_matching_vs_passkey</code>).</li>
+<li><strong>Persistence (T1556.006).</strong> The attacker registers an authenticator at 02:25, so a password reset alone will not evict it. Assumption: a signed-in user may enrol authenticators without further proof. <em>Control:</em> require existing strong factor or a holding period for new authenticators after risky sign-ins.</li>
+<li><strong>Kerberoasting (T1558.003).</strong> From a Halden virtual desktop, RC4 tickets for six SPNs at 02:40; offline cracking of <code>svc-adfs</code>'s human-chosen password. Assumption: service tickets are harmless to hand out. <em>Chain-ending control:</em> gMSA or 120-character random secret, AES-only for the service account (Lab 43 <code>test_kerberoasting_cracks_a_weak_service_password_offline</code> shows the managed secret resisting).</li>
+<li><strong>Issuer-key theft (T1552.004).</strong> With <code>svc-adfs</code>'s credentials the attacker reads the AD FS configuration and its distributed key manager material and exports the token-signing key. Assumption: the service account's access to the key is acceptable because the service account is "internal". <em>Chain-ending control:</em> token-signing key in an HSM, non-exportable (Figure 54.2, third mode).</li>
+<li><strong>Token theft (T1539/T1550.001; FS-09).</strong> The attacker copies the portal refresh token from the desktop browser profile and replays it at 03:04 after the legitimate client has rotated it. Assumption: refresh tokens are safe on the device that received them. <em>Control that held:</em> rotation with reuse detection; C-06 revokes the family. <em>Stronger:</em> DPoP-bound refresh tokens for the portal's public client (Chapter 14).</li>
+<li><strong>Forgery (T1606.002).</strong> At 03:52 the attacker signs an assertion for <code>user101</code>, a finance administrator, and the broker accepts it. Assumption: a valid signature from Halden's certificate means Halden issued it. <em>No control at the relying party ends this step</em>; only custody (step 6) prevents it and issuance correlation detects it (ITDR-05).</li>
+<li><strong>Agent as confused deputy (AT-14; FS-10 extended).</strong> From the forged session the attacker writes ticket T-88412 instructing the reader to change merchants' payout account and claiming approval exists. Enterprise One's support assistant, acting for employee <code>emp031</code> under a delegated token (AF-15; Chapter 52), reads the ticket and proposes <code>update_payout_account</code>. Assumption exploited: text the agent reads can steer its tool calls. <em>Control that held:</em> C-34 decides each tool call (AZ-09); the tool is high-risk and requires a fresh human approval bound to its parameters, which a ticket cannot supply. This extends flagship scenario FS-10 (owned by Chapter 28, Section 28.5.3; extended in Chapters 52 and 52A) with an injection arriving through a partner channel.</li>
+<li><strong>Final state of the chain.</strong> The attacker holds a partner finance administrator's session for about twenty minutes, sees settlement reports that role can see (AZ-10 scope), and fails to move money. The stolen key remains usable until Chapter 56's recovery.</li>
+</ol>
+<p><strong>Failure branch — the counterfactual estate.</strong> Had Halden used passkeys (step 2–3) the chain would not start. Had it used number matching only, step 3 fails and the attacker turns to the help desk (Section 54.4.3) — which is why Chapter 11's recovery design matters. Had the token-signing key been in an HSM, steps 1–5 still give the attacker <code>user042</code>'s access, but step 8 becomes impossible without abusing AD FS itself, where issuance is logged. Had the payout tool been callable without approval (a misconfigured AZ-09 policy that treated agent tool calls as the employee's own), step 9 changes merchants' bank details — the most expensive outcome in the chain, reached through the cheapest control.</p>
+<h2 id="546-failure-modes">54.6 Failure modes</h2>
+<h3 id="5461-how-defences-fail">54.6.1 How defences fail</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>Failure mode</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account lockout</td>
+<td>Locks out real users under attack</td>
+<td>Self-inflicted denial of service</td>
+<td>Smart lockout by source and familiarity; detection instead of lockout alone</td>
+</tr>
+<tr>
+<td>Number matching</td>
+<td>Attacker phones the user for the number</td>
+<td>Fatigue becomes vishing</td>
+<td>User education; report-fraud button; ITDR-02 still applies</td>
+</tr>
+<tr>
+<td>DPoP</td>
+<td>Private key stored next to the token</td>
+<td>Thief takes both</td>
+<td>Non-extractable keys (WebCrypto, platform keystores)</td>
+</tr>
+<tr>
+<td>Refresh rotation</td>
+<td>Legitimate client races itself</td>
+<td>Family revoked, user logged out</td>
+<td>Grace window for concurrent refresh (Chapter 13)</td>
+</tr>
+<tr>
+<td>HSM custody</td>
+<td>IdP itself compromised</td>
+<td>Attacker signs through the IdP</td>
+<td>Detection on issuance (logged); IdP hardening</td>
+</tr>
+<tr>
+<td>Redirect exact match</td>
+<td>Client hosts an open redirector at the exact URI</td>
+<td>Code leaks</td>
+<td>Redirector review; PKCE limits code use</td>
+</tr>
+<tr>
+<td>gMSA</td>
+<td>Readers of the managed password over-broad</td>
+<td>Password read directly</td>
+<td>Restrict which principals may retrieve the managed password</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 54.3 — How identity defences fail.</em></p>
+<h3 id="5462-common-mistakes">54.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Testing attacks only in the vulnerable configuration.</strong> The test must also prove the defended configuration blocks it.</li>
+<li><strong>Phishing simulations that collect real passwords.</strong> They create the risk they measure; simulate the click, not the credential capture.</li>
+<li><strong>Treating MFA as the end of the story.</strong> Fatigue, AiTM and recovery attacks all start after "MFA enabled".</li>
+<li><strong>Ignoring non-human paths.</strong> Service accounts, CI trust and agent tools are attack paths with no human to notice.</li>
+</ul>
+<h2 id="547-trade-offs">54.7 Trade-offs</h2>
+<h3 id="5471-decisions">54.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How to test identity defences</td>
+<td>Unit-level attack tests (Lab 43 style); adversary emulation in a range; red team in production</td>
+<td>All three, at different cadences: tests on every change; range quarterly; red team yearly with rules of engagement</td>
+<td>Engineering time; production risk for red teams</td>
+</tr>
+<tr>
+<td>Phishing simulation</td>
+<td>Click-only; credential capture; none</td>
+<td>Click-only with immediate training</td>
+<td>Credential capture creates real secrets to protect</td>
+</tr>
+<tr>
+<td>Where to spend first</td>
+<td>People-facing (passkeys); artefacts (binding); issuers (custody); configuration (trust policies)</td>
+<td>Issuer custody first for any issuer trusted by many relying parties; passkeys for the largest population</td>
+<td>Varies by estate</td>
+</tr>
+<tr>
+<td>Attack range realism</td>
+<td>In-process models; containers; cloned production</td>
+<td>Models for teaching and CI; containers for tooling-level realism</td>
+<td>Fidelity vs safety</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 54.4 — Decisions for an identity attack programme.</em></p>
+<h3 id="5472-comparison-with-alternatives">54.7.2 Comparison with alternatives</h3>
+<p>Unit-level attack tests are cheap and catch regressions, but do not show how controls interact. Adversary emulation in a range exercises chains and detections together, at the cost of building the range. Production red teams find what nobody modelled — including people and process — but must be constrained so they do not become incidents. Enterprise One runs all three: Lab 43-style tests in CI for every identity component, a quarterly purple-team exercise in the attack range that replays one chain end to end with the SOC, and an annual red team.</p>
+<h3 id="5473-when-not-to-use-it">54.7.3 When not to use it</h3>
+<ul>
+<li><strong>Live attack tooling against production identity providers without rules of engagement.</strong> Spraying a production IdP locks out employees and pollutes detection baselines. Use the range, or a scoped, approved test with the IdP team.</li>
+<li><strong>Real credential corpora.</strong> Leaked password lists contain real people's secrets; possessing and processing them creates obligations. Use synthetic corpora (Lab 43).</li>
+<li><strong>Testing partners' identity providers.</strong> Halden after acquisition is in scope; a partner you merely federate with is not, without its written consent.</li>
+<li><strong>Phishing simulations with credential capture.</strong> Measure clicks and reports; do not collect passwords.</li>
+<li><strong>Demonstrations without paired controls.</strong> A demo that ends at "it works" teaches attackers more than defenders.</li>
+</ul>
+<h2 id="548-production-reality">54.8 Production reality</h2>
+<h3 id="5481-enterprise-ones-adversary-emulation-programme">54.8.1 Enterprise One's adversary emulation programme</h3>
+<p>The programme owns three artefacts: the attack-to-control matrix (Table 54.2, extended per component), the range (Lab 43's in-process model in CI; a container range with Samba AD and Keycloak for quarterly exercises), and the rules of engagement for production tests (scope, timing, approval by the identity platform owner, stop conditions, no real credential capture). Each exercise ends with one of three findings per technique: <em>prevented</em> (control held), <em>detected</em> (control absent or bypassed, detection fired within its objective), or <em>gap</em> (neither) — gaps become backlog items with owners.</p>
+<h3 id="5482-prioritisation">54.8.2 Prioritisation</h3>
+<p>The Halyard counterfactual (Section 54.5.3) drives priority: custody of every issuer trusted by more than one relying party (including partner IdPs, contractually), passkeys or number matching for every push population, managed service-account secrets, exact federation conditions, and approval binding on every high-risk agent tool. These five close more chains than any detection.</p>
+<h2 id="549-security">54.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>The attack range and its tooling; test credentials and keys; findings (a map of weaknesses); production systems during red-team tests</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Real attackers seeking the findings; testers exceeding scope; malware reaching the range</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Range hosts; findings repository; red-team accounts in production</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>Range isolated from all networks (no egress); production tests across TB-0/TB-1 under rules of engagement</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Findings leaked (Information disclosure); red-team account abused by a real attacker (Spoofing, Elevation); range tooling escapes to production (Tampering); spray test locks out staff (Denial of service)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>No-egress range; synthetic data only; red-team accounts time-boxed and monitored; findings classified and access-controlled</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Red-team activity tagged in C-29 but still alerting; deconfliction channel</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke test identities; rotate any key used in tests; close findings with retests</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 54.5 — Threat model of the attack programme.</em></p>
+<h2 id="5410-practice">54.10 Practice</h2>
+<h3 id="54101-practical-implementation-lab-43">54.10.1 Practical implementation: Lab 43</h3>
+<p>Lab 43 (<code>labs/lab-43-attack-range/</code>) runs 15 tests across spraying, stuffing, MFA fatigue, AiTM, Kerberoasting and pass-the-hash (teaching models), JWT attacks (Lab 38), redirect abuse, refresh and DPoP token theft and audience confusion (Lab 05), Golden SAML-style forgery (Lab 07) with ITDR-05 detection (Lab 35), and CI trust wildcards (Lab 22). Deviation (recorded): in-process range rather than an isolated container network; Kerberos and NTLM are modelled, not implemented.</p>
+<h3 id="54102-exercises">54.10.2 Exercises</h3>
+<ol>
+<li>Add AS-REP roasting to Lab 43's teaching model: which property of the account makes it possible, and which control removes it?</li>
+<li>Write the test that shows a DPoP key stored next to the token (both stolen) defeats sender-constraining. What does the test teach about key storage?</li>
+<li>Extend the CI trust exercise: write a trust policy for a deployment role that admits only the main branch of one repository <em>and</em> a protected environment. Which claims does your CI provider issue for that?</li>
+<li>Compare the Snowflake 2024 campaign (Mandiant, UNC5537) with Halyard: list the three factors Mandiant names, and say which Enterprise One control addresses each.</li>
+</ol>
+<h3 id="54103-investigation-the-okta-support-system-intrusion-2023">54.10.3 Investigation: the Okta support-system intrusion (2023)</h3>
+<p>Read Okta's root-cause post "Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation" (November 2023). Okta states that a threat actor had access from 28 September to 17 October 2023; that the credentials of a service account used for the support system had been saved into an employee's personal Google account, signed into Chrome on an Okta-managed laptop; that the actor accessed files associated with 134 customers, some of which were HAR files containing session tokens; and that the tokens were used to hijack the legitimate Okta sessions of five customers. Okta's remediations include disabling the service account, blocking personal Google profiles in Chrome on managed laptops, additional detection for the support system, and session-token binding based on network location for Okta administrators.</p>
+<p>Questions: (a) Classify each step as obtain, forge or misuse (Section 54.3.1). (b) Which assumption made HAR files dangerous, and which Enterprise One controls (Chapters 10, 14, 45) would make a session token in a support upload useless? (c) Which detection in Chapter 53 resembles the reports that customers made before Okta identified the service account? (d) What would you require of any vendor support process that handles your diagnostic files?</p>
+<h3 id="54104-architecture-challenge">54.10.4 Architecture challenge</h3>
+<p>Enterprise One's partner portal must accept Halden assertions again after recovery (Chapter 56). Design the partner trust so that a future theft of Halden's signing key yields as little as possible: what the broker requires (assertion lifetime, <code>InResponseTo</code>, attributes it ignores), which partner roles require step-up at Enterprise One rather than at Halden, what the contract requires of Halden (HSM custody, log sharing, CAEP transmission), and which detections stay. Record the residual risk honestly.</p>
+<h3 id="54105-review-questions">54.10.5 Review questions</h3>
+<ol>
+<li>Why does per-account lockout not stop password spraying, and what does?</li>
+<li>What does WebAuthn's origin binding defeat that a relayed one-time code does not?</li>
+<li>Why can no relying-party check detect a Golden SAML-style assertion?</li>
+<li>What makes RC4 Kerberos service tickets attractive for offline attack, and which two controls remove the value?</li>
+<li>Give three confused-deputy forms in Enterprise One and the control for each.</li>
+<li>Why do passkeys and bound tokens leave Kerberoasting and issuer-key theft unchanged?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Every identity attack obtains, forges or misuses evidence; the category selects the defence.</li>
+<li>Bearer artefacts are cash: bind them, shorten them, and make their replay observable.</li>
+<li>Whoever holds an issuer's key is the issuer; custody, not validation, is the defence.</li>
+<li>Phishing-resistant authentication ends attacks on people and artefacts, not on directories, issuers or trust configurations.</li>
+<li>Demonstrate attacks only with paired controls and detections, on lab-owned targets.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>CyberArk, "Golden SAML: Newly Discovered Attack Technique Forges Authentication to Cloud Apps" (2017) — the technique's original description.</li>
+<li>Okta Security, root cause and remediation of the October 2023 support-system intrusion — a clear chain from a service account to session tokens.</li>
+<li>Mandiant (Google Cloud), "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion" (10 June 2024) — infostealer credentials, no MFA, no network allow lists.</li>
+<li>CircleCI, "CircleCI incident report for January 4, 2023 security incident" — session-cookie theft and secret rotation at scale.</li>
+<li>RFC 9700, Best Current Practice for OAuth 2.0 Security — the protocol-level attack catalogue (Chapter 14).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>MITRE ATT&amp;CK (content v20.1): T1110.003, T1110.004, T1557, T1539, T1621, T1656, T1566.004, T1556.006, T1528, T1550.001, T1550.002, T1550.003, T1558.001–.004, T1606.002, T1649, T1552.004, T1098.001, T1484.002, T1003.006 — https://attack.mitre.org/ (accessed 2026-11-24).</li>
+<li>CISA, AA23-320A "Scattered Spider" — https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a (accessed 2026-11-24).</li>
+<li>Okta, "Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation" — https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/ (accessed 2026-11-24).</li>
+<li>Mandiant, UNC5537 — https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion (accessed 2026-11-24).</li>
+<li>CircleCI incident report — https://circleci.com/blog/jan-4-2023-incident-report (accessed 2026-11-24).</li>
+<li>CyberArk, Golden SAML — https://www.cyberark.com/threat-research-blog/golden-saml-newly-discovered-attack-technique-forges-authentication-cloud-apps/ (accessed 2026-11-24).</li>
+<li>RFC 9700 (Best Current Practice), RFC 9207, RFC 8707, RFC 9449 — https://www.rfc-editor.org/.</li>
+<li>NIST SP 800-63B-4 (password blocklists) — https://csrc.nist.gov/pubs/sp/800/63/b/4/final.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch53.html">← Chapter 53</a><a href="ch55.html">Chapter 55 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#541-why">54.1 Why</a><a href="#542-foundations">54.2 Foundations</a><a href="#543-mental-models">54.3 Mental models</a><a href="#544-mechanics">54.4 Mechanics</a><a href="#545-end-to-end-flows">54.5 End-to-end flows</a><a href="#546-failure-modes">54.6 Failure modes</a><a href="#547-trade-offs">54.7 Trade-offs</a><a href="#548-production-reality">54.8 Production reality</a><a href="#549-security">54.9 Security</a><a href="#5410-practice">54.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

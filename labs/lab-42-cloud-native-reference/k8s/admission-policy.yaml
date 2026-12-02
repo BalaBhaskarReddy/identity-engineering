@@ -1,0 +1,37 @@
+# Lab 42 — identity rules enforced at admission (admissionregistration.k8s.io/v1, GA since Kubernetes 1.30).
+# Illustrative; not production-ready.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: workload-identity-baseline
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["pods", "pods/ephemeralcontainers"]   # debug containers are added through the subresource
+  validations:
+  - expression: "has(object.spec.serviceAccountName) && object.spec.serviceAccountName != 'default'"
+    message: every pod runs as a named service account (SPIFFE ID and IAM role derive from it)
+  - expression: "has(object.spec.automountServiceAccountToken) && object.spec.automountServiceAccountToken == false"
+    message: no automounted API token; request audience-bound projected tokens explicitly
+  - expression: "object.spec.containers.all(c, c.image.contains('@sha256:'))"
+    message: images are pinned by digest (attestation selectors rely on it)
+  - expression: "!has(object.spec.initContainers) || object.spec.initContainers.all(c, c.image.contains('@sha256:'))"
+    message: init container images are pinned by digest
+  - expression: "!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c, c.image.contains('@sha256:'))"
+    message: ephemeral (debug) container images are pinned by digest
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: workload-identity-baseline-prod
+spec:
+  policyName: workload-identity-baseline
+  validationActions: ["Deny", "Audit"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        enterprise-one.example/tier: prod

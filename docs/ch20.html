@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20 — Advanced Federation and Financial-Grade Identity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html" aria-current="page"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 20 — Advanced Federation and Financial-Grade Identity</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Two problems remain at the edge of Part III. The first is <strong>trust at scale</strong>: bilateral metadata exchange and signed aggregates (Chapter 17) do not scale to ecosystems of thousands of banks, fintechs, universities or wallet providers that must discover and trust each other dynamically, with policy set by a federation operator. <strong>OpenID Federation</strong> answers it with signed, hierarchical statements that a relying party resolves into a <strong>trust chain</strong> to an anchor it trusts. The second is <strong>assurance for high-value APIs</strong>: open banking, payments and health data need more than a good OAuth profile — they need a fixed, formally analysed profile with conformance tests. <strong>FAPI 2.0</strong> provides it, and <strong>CIBA</strong> adds decoupled authentication, in which the user approves on a different device from the one that started the transaction.</p>
+<p>This chapter explains OpenID Federation's entity statements, trust chains, metadata policy and trust marks, the difference between versions 1.0 and 1.1, the FAPI 2.0 Security Profile, Attacker Model and Message Signing, CIBA, and how they combine into high-assurance federation. Lab 31 implements trust-chain resolution with metadata policy and trust marks.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain entity configurations, subordinate statements and trust chains, and validate a chain.</li>
+<li>Apply OpenID Federation metadata policy and explain how it lets an operator enforce a profile.</li>
+<li>Explain trust marks and who may issue them.</li>
+<li>Summarise the FAPI 2.0 Security Profile, Attacker Model and Message Signing, and their status.</li>
+<li>Trace a CIBA flow in poll, ping and push modes and identify its risks.</li>
+<li>Design high-assurance federation for a financial ecosystem.</li>
+</ol>
+<h2 id="201-why">20.1 Why</h2>
+<h3 id="2011-historical-background">20.1.1 Historical background</h3>
+<p>Multilateral SAML federations solved trust at scale for research and education with signed metadata aggregates, but aggregates grow large, update slowly and express policy poorly (Chapter 17). OpenID Federation started as a draft in the OpenID Connect working group in 2016 and became <strong>OpenID Federation 1.0</strong>, an OpenID Final Specification, after a vote in February 2026; <strong>OpenID Federation 1.1</strong> followed in 2026, carrying over the protocol-independent functionality of 1.0 without adding features, while OpenID Connect and OAuth-specific material moved to <strong>OpenID Federation for OpenID Connect 1.1</strong>. It is used in research-and-education pilots and national ecosystems, and wallet ecosystems are adopting it for issuer and verifier trust (Chapter 50).</p>
+<p>Open banking produced the first financial-grade profile: <strong>FAPI 1.0</strong> Baseline and Advanced became Final in March 2021. Formal analysis of FAPI found attacks that shaped later work [Fett2019FAPI]. <strong>FAPI 2.0</strong> was redesigned around an explicit attacker model: the <strong>Security Profile</strong> and <strong>Attacker Model</strong> became Final in February 2025, and <strong>FAPI 2.0 Message Signing</strong> was approved as Final in September 2025. <strong>CIBA</strong> (Client-Initiated Backchannel Authentication Core 1.0) became Final in September 2021.</p>
+<h3 id="2012-problems-being-solved">20.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Dynamic trust among thousands of parties</strong> without pairwise configuration or giant aggregates.</li>
+<li><strong>Operator-enforced policy</strong>: the federation, not each member, says which algorithms, grants and authentication methods are allowed.</li>
+<li><strong>Verifiable certifications</strong>: "this provider passed FAPI conformance" or "is a licensed payment institution" as machine-checkable statements.</li>
+<li><strong>A tested security profile</strong> for APIs that move money or sensitive data.</li>
+<li><strong>Decoupled approval</strong>: a call-centre agent, a point-of-sale terminal or an agent starts a transaction; the customer approves on their own phone.</li>
+</ul>
+<h2 id="202-foundations">20.2 Foundations</h2>
+<h3 id="2021-where-this-sits">20.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch20-where" aria-labelledby="fig-ch20-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 20.0</div><div class="ifig-title" id="fig-ch20-where-t">Where OpenID Federation, FAPI 2.0 and CIBA sit in the federation trust architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 650" style="max-width:936px;margin:0 auto" role="img" aria-label="Where OpenID Federation, FAPI 2.0 and CIBA sit in the federation trust architecture. Canonical diagram CD-4 (Federation trust architecture) with these components highlighted: Partner user (P-PART); Customer (P-CUST); Partner IdP (external); Federation trust anchor (OpenID Federation); Federation broker (C-06); Customer IdP / OP (C-03); HSM / KMS (C-26); Partner portals (RP); Customer apps (RP · client)."><defs><marker id="ch20-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch20-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PORG"><rect x="13" y="212.8" width="318" height="80.5" rx="12"/><text x="25" y="229.8"><tspan x="25" dy="0">Partner organization</tspan></text></g><g class="gf-g" data-id="TB-2W"><rect x="370" y="62.8" width="160" height="80.5" rx="12"/><text x="382" y="79.8"><tspan x="382" dy="0">TB-2W</tspan></text></g><g class="gf-g hl" data-id="TB-7"><rect x="370" y="212.8" width="160" height="80.5" rx="12"/><text x="382" y="229.8"><tspan x="382" dy="0">TB-7</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="370" y="377.8" width="160" height="80.5" rx="12"/><text x="382" y="394.8"><tspan x="382" dy="0">TB-2C</tspan></text></g><g class="gf-g hl" data-id="RPS"><rect x="560" y="32.8" width="160" height="425.5" rx="12"/><text x="572" y="49.8"><tspan x="572" dy="0">Relying parties</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="751" y="89.8" width="148" height="203.5" rx="12"/><text x="763" y="106.8"><tspan x="763" dy="0">TB-5 AWS</tspan><tspan x="763" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:70ms"><path d="M145,110 L382,110" marker-end="url(#ch20-where-a)"/><text x="300" y="104" text-anchor="middle">sign in</text></g><g class="gf-e solid hl" data-id="P-PU&gt;PIDP" data-from="P-PU" data-to="PIDP" style="--d:245ms"><path d="M145,260 L191,260" marker-end="url(#ch20-where-a)"/></g><g class="gf-e solid hl" data-id="PIDP&gt;C-06" data-from="PIDP" data-to="C-06" style="--d:280ms"><path d="M319,260 L382,260" marker-end="url(#ch20-where-a)"/><text x="350" y="254" text-anchor="middle">assertion</text></g><g class="gf-e solid hl" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:455ms"><path d="M145,425 L382,425" marker-end="url(#ch20-where-a)"/><text x="320" y="419" text-anchor="middle">sign in</text></g><g class="gf-e solid" data-id="C-06&gt;C-01" data-from="C-06" data-to="C-01" style="--d:280ms"><path d="M450,238.8 L450,131.2" marker-end="url(#ch20-where-a)"/><text x="450" y="189" text-anchor="middle">brokered sign-in</text></g><g class="gf-e solid hl" data-id="C-06&gt;PORTAL" data-from="C-06" data-to="PORTAL" style="--d:315ms"><path d="M518,260 L572,260" marker-end="url(#ch20-where-a)"/><text x="545" y="254" text-anchor="middle">OIDC</text></g><g class="gf-e solid hl" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:455ms"><path d="M477.2,281.2 L477.2,342.5 L477.2,342.5 L477.2,403.8" marker-end="url(#ch20-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;SAAS" data-from="C-01" data-to="SAAS" style="--d:105ms"><path d="M518,98 L532,98 Q540,98 540,90 L540,88 Q540,80 548,80 L572,80" marker-end="url(#ch20-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:140ms"><path d="M518,122 L532,122 Q540,122 540,130 L540,142 Q540,150 548,150 L572,150" marker-end="url(#ch20-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M518,112 L554.5,112 Q556,112 556,113.5 L556,113.5 Q556,115 557.5,115 L722,115 Q730,115 730,123 L730,142 Q730,150 738,150 L763,150" marker-end="url(#ch20-where-a)"/><text x="730" y="108" text-anchor="middle">SAML</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:350ms"><path d="M825,171.2 L825,238.8" marker-end="url(#ch20-where-a)"/><text x="825" y="209" text-anchor="middle">role session</text></g><g class="gf-e solid hl" data-id="C-03&gt;CAPPS" data-from="C-03" data-to="CAPPS" style="--d:490ms"><path d="M518,425 L572,425" marker-end="url(#ch20-where-a)"/><text x="545" y="419" text-anchor="middle">tokens</text></g><g class="gf-e dotted" data-id="VKEY&gt;C-01" data-from="VKEY" data-to="C-01" style="--d:70ms"><path d="M450,47.2 L450,88.8" marker-end="url(#ch20-where-a)"/><text x="490" y="70" text-anchor="middle">signing keys</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;PIDP" data-from="FEDTA" data-to="PIDP" style="--d:385ms"><path d="M255,323 L255,281.2" marker-end="url(#ch20-where-a)"/><text x="300" y="306" text-anchor="middle">trust chain</text></g><g class="gf-e dotted hl" data-id="FEDTA&gt;C-06" data-from="FEDTA" data-to="C-06" style="--d:385ms"><path d="M319,352 L392,352 Q400,352 400,344 L400,281" marker-end="url(#ch20-where-a)"/></g><g class="gf-e dotted hl" data-id="C-26&gt;C-03" data-from="C-26" data-to="C-03" style="--d:525ms"><path d="M450,493.8 L450,446.2" marker-end="url(#ch20-where-a)"/><text x="492" y="469.5" text-anchor="middle">database encryption</text><text x="492" y="482.5" text-anchor="middle">keys</text></g><g class="gf-e solid" data-id="EXTISS&gt;WALLET" data-from="EXTISS" data-to="WALLET" style="--d:595ms"><path d="M149,600 L191,600" marker-end="url(#ch20-where-a)"/><text x="170" y="594" text-anchor="middle">issue</text></g><g class="gf-e solid" data-id="WALLET&gt;C-36" data-from="WALLET" data-to="C-36" style="--d:630ms"><path d="M319,600 L572,600" marker-end="url(#ch20-where-a)"/><text x="450" y="594" text-anchor="middle">present (OpenID4VP)</text></g><g class="gf-e dotted" data-id="TLIST&gt;C-36" data-from="TLIST" data-to="C-36" style="--d:665ms"><path d="M757,600 L708,600" marker-end="url(#ch20-where-a)"/><text x="735" y="582" text-anchor="middle">issuer keys</text></g><g class="gf-e solid" data-id="C-36&gt;C-03" data-from="C-36" data-to="C-03" style="--d:630ms"><path d="M600,582 L600,478 Q600,470 592,470 L508,470 Q500,470 500,462 L500,443" marker-end="url(#ch20-where-a)"/><text x="650" y="529" text-anchor="middle">verified claims</text></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): Signs in once at the workforce IdP (AF-01, AF-02)." style="--d:35ms"><rect class="gf-box" x="25" y="88.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="107.2" text-anchor="middle">Employee</text><text class="gf-id" x="85" y="123.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-PU" tabindex="0" role="button" aria-label="Partner user (P-PART): An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06)." style="--d:210ms"><rect class="gf-box" x="25" y="238.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="257.2" text-anchor="middle">Partner user</text><text class="gf-id" x="85" y="273.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal hl" data-id="P-CUST" tabindex="0" role="button" aria-label="Customer (P-CUST): Signs in at the customer IdP (AF-04)." style="--d:420ms"><rect class="gf-box" x="25" y="403.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="26" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="422.2" text-anchor="middle">Customer</text><text class="gf-id" x="85" y="438.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-idp ext hl" data-id="PIDP" tabindex="0" role="button" aria-label="Partner IdP (external): The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata." style="--d:245ms"><rect class="gf-box" x="191" y="238.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="257.2" text-anchor="middle">Partner IdP</text><text class="gf-id" x="255" y="273.2" text-anchor="middle">external</text></g><g class="gf-n L-custody hl" data-id="FEDTA" tabindex="0" role="button" aria-label="Federation trust anchor (OpenID Federation): OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata." style="--d:385ms"><rect class="gf-box" x="191" y="323" width="128" height="58" rx="8"/><rect class="gf-bar" x="192" y="324" width="4" height="56" rx="2"/><text class="gf-t" x="255" y="341.5" text-anchor="middle">Federation trust</text><text class="gf-t" x="255" y="357" text-anchor="middle">anchor</text><text class="gf-id" x="255" y="373" text-anchor="middle">OpenID Federation</text></g><g class="gf-n L-custody ext" data-id="VKEY" tabindex="0" role="button" aria-label="Vendor key custody (IdP vendor): The workforce IdP&#x27;s token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them." style="--d:0ms"><rect class="gf-box" x="375" y="4.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="5.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="23.2" text-anchor="middle">Vendor key custody</text><text class="gf-id" x="450" y="39.2" text-anchor="middle">IdP vendor</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS." style="--d:70ms"><rect class="gf-box" x="382" y="88.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps." style="--d:280ms"><rect class="gf-box" x="382" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="257.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="450" y="273.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / OP (C-03): OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6)." style="--d:455ms"><rect class="gf-box" x="382" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="422.2" text-anchor="middle">Customer IdP / OP</text><text class="gf-id" x="450" y="438.2" text-anchor="middle">C-03</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Holds the customer IdP&#x27;s signing keys (TB-9)." style="--d:525ms"><rect class="gf-box" x="382" y="493.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="383" y="494.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="512.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="450" y="528.2" text-anchor="middle">C-26</text></g><g class="gf-n L-enforce" data-id="SAAS" tabindex="0" role="button" aria-label="SaaS applications (SP · RP): SAML service providers and OIDC relying parties outside Enterprise One." style="--d:105ms"><rect class="gf-box" x="572" y="58.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="77.2" text-anchor="middle">SaaS applications</text><text class="gf-id" x="640" y="93.2" text-anchor="middle">SP · RP</text></g><g class="gf-n L-enforce" data-id="APPS" tabindex="0" role="button" aria-label="Internal apps (RP): Workforce applications behind the access proxy." style="--d:140ms"><rect class="gf-box" x="572" y="128.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="147.2" text-anchor="middle">Internal apps</text><text class="gf-id" x="640" y="163.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="PORTAL" tabindex="0" role="button" aria-label="Partner portals (RP): B2B portals that accept the broker&#x27;s OIDC tokens." style="--d:315ms"><rect class="gf-box" x="572" y="238.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="257.2" text-anchor="middle">Partner portals</text><text class="gf-id" x="640" y="273.2" text-anchor="middle">RP</text></g><g class="gf-n L-enforce hl" data-id="CAPPS" tabindex="0" role="button" aria-label="Customer apps (RP · client): Customer-facing clients and their APIs." style="--d:490ms"><rect class="gf-box" x="572" y="403.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="404.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="422.2" text-anchor="middle">Customer apps</text><text class="gf-id" x="640" y="438.2" text-anchor="middle">RP · client</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets." style="--d:175ms"><rect class="gf-box" x="763" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="147.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="825" y="163.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues role sessions in each AWS account." style="--d:350ms"><rect class="gf-box" x="763" y="238.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="764" y="239.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="257.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="825" y="273.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp ext" data-id="EXTISS" tabindex="0" role="button" aria-label="External issuers (PID · mDL): Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists." style="--d:560ms"><rect class="gf-box" x="21" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="22" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="85" y="597.2" text-anchor="middle">External issuers</text><text class="gf-id" x="85" y="613.2" text-anchor="middle">PID · mDL</text></g><g class="gf-n L-principal ext" data-id="WALLET" tabindex="0" role="button" aria-label="Customer wallet (holder): The customer&#x27;s digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)." style="--d:595ms"><rect class="gf-box" x="191" y="578.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="192" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="255" y="597.2" text-anchor="middle">Customer wallet</text><text class="gf-id" x="255" y="613.2" text-anchor="middle">holder</text></g><g class="gf-n L-enforce" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Enterprise One&#x27;s credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)." style="--d:630ms"><rect class="gf-box" x="572" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="573" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="597.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="640" y="613.2" text-anchor="middle">C-36</text></g><g class="gf-n L-custody ext" data-id="TLIST" tabindex="0" role="button" aria-label="Trust lists (governance): Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs." style="--d:665ms"><rect class="gf-box" x="757" y="578.8" width="136" height="42.5" rx="8"/><rect class="gf-bar" x="758" y="579.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="825" y="597.2" text-anchor="middle">Trust lists</text><text class="gf-id" x="825" y="613.2" text-anchor="middle">governance</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Partner user</td><td>P-PU</td><td>An employee of one of 500 partners; authenticates at the partner&#x27;s own IdP (AF-06).</td><td>→ PIDP</td></tr><tr><td>Customer</td><td>P-CUST</td><td>Signs in at the customer IdP (AF-04).</td><td>→ C-03 (sign in)</td></tr><tr><td>Partner IdP</td><td>PIDP</td><td>The partner&#x27;s identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata.</td><td>← P-PU; → C-06 (assertion); ← FEDTA</td></tr><tr><td>Federation trust anchor</td><td>FEDTA</td><td>OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata. In this chapter: National financial federation: trust anchor and banking-association intermediate (Section 20.8.1).</td><td>→ PIDP (trust chain); → C-06</td></tr><tr><td>Federation broker</td><td>C-06</td><td>Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: Resolves partner OPs and RPs through trust chains, cached until expiry.</td><td>← PIDP; → C-01 (brokered sign-in); → PORTAL (OIDC); → C-03; ← FEDTA</td></tr><tr><td>Customer IdP / OP</td><td>C-03</td><td>OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6). In this chapter: FAPI 2.0 Security Profile for confidential open-finance clients; CIBA OP for call-centre payments.</td><td>← P-CUST; ← C-06; → CAPPS (tokens); ← C-26; ← C-36</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Holds the customer IdP&#x27;s signing keys (TB-9). In this chapter: Federation entity keys, distinct from token-signing keys, held in HSM custody.</td><td>→ C-03 (database encryption keys)</td></tr><tr><td>Partner portals</td><td>PORTAL</td><td>B2B portals that accept the broker&#x27;s OIDC tokens.</td><td>← C-06</td></tr><tr><td>Customer apps</td><td>CAPPS</td><td>Customer-facing clients and their APIs.</td><td>← C-03</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch20-where", {"nodes": {"P-EMP": {"t": "Employee", "s": "P-EMP", "d": "Signs in once at the workforce IdP (AF-01, AF-02)."}, "P-PU": {"t": "Partner user", "s": "P-PART", "d": "An employee of one of 500 partners; authenticates at the partner's own IdP (AF-06)."}, "P-CUST": {"t": "Customer", "s": "P-CUST", "d": "Signs in at the customer IdP (AF-04)."}, "PIDP": {"t": "Partner IdP", "s": "external", "d": "The partner's identity provider (SAML or OIDC); Enterprise One trusts its signing keys through metadata."}, "FEDTA": {"t": "Federation trust anchor", "s": "OpenID Federation", "d": "OpenID Federation trust anchor (optional for scaled partner trust): vouches for partner entity keys and metadata. In this chapter: National financial federation: trust anchor and banking-association intermediate (Section 20.8.1)."}, "VKEY": {"t": "Vendor key custody", "s": "IdP vendor", "d": "The workforce IdP's token-signing keys are held by the vendor (Microsoft Entra ID); Enterprise One trusts, not holds, them."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Identity provider for employees; SAML IdP and OpenID Provider to SaaS, internal apps and AWS."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to partner IdPs and identity provider to portals and both planes: home-realm discovery, protocol translation, claim mapping, assurance caps. In this chapter: Resolves partner OPs and RPs through trust chains, cached until expiry."}, "C-03": {"t": "Customer IdP / OP", "s": "C-03", "d": "OpenID Provider for customers; its signing keys stay in its Keycloak key provider, the recorded exception to custody in C-26 (Table 4A.6). In this chapter: FAPI 2.0 Security Profile for confidential open-finance clients; CIBA OP for call-centre payments."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Holds the customer IdP's signing keys (TB-9). In this chapter: Federation entity keys, distinct from token-signing keys, held in HSM custody."}, "SAAS": {"t": "SaaS applications", "s": "SP · RP", "d": "SAML service providers and OIDC relying parties outside Enterprise One."}, "APPS": {"t": "Internal apps", "s": "RP", "d": "Workforce applications behind the access proxy."}, "PORTAL": {"t": "Partner portals", "s": "RP", "d": "B2B portals that accept the broker's OIDC tokens."}, "CAPPS": {"t": "Customer apps", "s": "RP · client", "d": "Customer-facing clients and their APIs."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: a SAML service provider to C-01 that maps groups to AWS permission sets."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues role sessions in each AWS account."}, "EXTISS": {"t": "External issuers", "s": "PID · mDL", "d": "Credential issuers outside Enterprise One — governments (PID, mDL) and banks — whose keys a verifier trusts through trust lists."}, "WALLET": {"t": "Customer wallet", "s": "holder", "d": "The customer's digital identity wallet: holds credentials and the holder key; presents selected claims (OpenID4VP)."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Enterprise One's credential verifier for wallet onboarding (AF-18) and issuer of its own account credentials (OpenID4VCI)."}, "TLIST": {"t": "Trust lists", "s": "governance", "d": "Lists of trusted issuers and their keys (for example EU trusted lists, IACA certificates for mDL); the governance that decentralized identity still needs."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", "sign in"], ["P-PU>PIDP", "P-PU", "PIDP", ""], ["PIDP>C-06", "PIDP", "C-06", "assertion"], ["P-CUST>C-03", "P-CUST", "C-03", "sign in"], ["C-06>C-01", "C-06", "C-01", "brokered sign-in"], ["C-06>PORTAL", "C-06", "PORTAL", "OIDC"], ["C-06>C-03", "C-06", "C-03", ""], ["C-01>SAAS", "C-01", "SAAS", ""], ["C-01>APPS", "C-01", "APPS", ""], ["C-01>C-09", "C-01", "C-09", "SAML"], ["C-09>C-10", "C-09", "C-10", "role session"], ["C-03>CAPPS", "C-03", "CAPPS", "tokens"], ["VKEY>C-01", "VKEY", "C-01", "signing keys"], ["FEDTA>PIDP", "FEDTA", "PIDP", "trust chain"], ["FEDTA>C-06", "FEDTA", "C-06", ""], ["C-26>C-03", "C-26", "C-03", "database encryption keys"], ["EXTISS>WALLET", "EXTISS", "WALLET", "issue"], ["WALLET>C-36", "WALLET", "C-36", "present (OpenID4VP)"], ["TLIST>C-36", "TLIST", "C-36", "issuer keys"], ["C-36>C-03", "C-36", "C-03", "verified claims"]], "intro": "<strong>CD-4 · Federation trust architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch20-where-a", "markerHl": "ch20-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 20.0 — Where OpenID Federation, FAPI 2.0 and CIBA sit in the federation trust architecture (CD-4).</em></p>
+<p>Figure 20.0 highlights two extensions of the federation architecture for a regulated ecosystem. At the top, a <strong>federation trust anchor</strong> — the national financial federation, with Enterprise One's banking association as intermediate — replaces pairwise metadata exchange: partner IdPs and OPs, and Enterprise One itself as a leaf, publish signed Entity Configurations, and the federation broker C-06 resolves trust chains to decide whom to trust and with what metadata policy (AF-06; TB-7). Federation entity keys are held in HSM/KMS C-26, separate from token-signing keys (Chapter 4A). On the customer side, the customer authorization server C-03 runs the FAPI 2.0 Security Profile for confidential open-finance clients — a fixed selection of Chapter 14's mechanisms (PAR, PKCE, asymmetric client authentication, sender-constrained tokens, <code>iss</code>) — and acts as the CIBA OpenID Provider when a call-centre agent initiates a payment that the customer approves on her phone (AF-05). Partner systems reach Enterprise One's APIs through the M2M authorization server C-07 under the same profile (AF-13, Chapter 34). Upstream are Chapters 16–17 (OIDC and brokering); the payment decision itself is AZ-11 (Chapters 15, 27).</p>
+<h3 id="2022-before-you-read">20.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 12A</strong> — JWS and explicit typing; every federation statement is a typed JWT.</li>
+<li><strong>Chapter 14</strong> — PAR, PKCE, DPoP, mTLS, <code>private_key_jwt</code>, RFC 9207: FAPI 2.0 is a fixed selection of them.</li>
+<li><strong>Chapter 17</strong> — federation topologies and trust establishment.</li>
+</ul>
+<h3 id="2023-key-terms">20.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity</td>
+<td>A federation participant identified by an HTTPS URL (entity identifier)</td>
+</tr>
+<tr>
+<td>Entity Configuration</td>
+<td>An entity's self-signed statement about itself at <code>/.well-known/openid-federation</code></td>
+</tr>
+<tr>
+<td>Subordinate Statement</td>
+<td>A superior's signed statement about a subordinate: its keys, metadata policy, constraints</td>
+</tr>
+<tr>
+<td>Trust Anchor (TA)</td>
+<td>An entity whose keys a relying party has obtained out of band and trusts</td>
+</tr>
+<tr>
+<td>Intermediate</td>
+<td>An entity between a trust anchor and leaves</td>
+</tr>
+<tr>
+<td>Trust chain</td>
+<td>Sequence of statements from a leaf's configuration to a trust anchor's configuration</td>
+</tr>
+<tr>
+<td>Metadata policy</td>
+<td>Operator rules that constrain or set subordinate metadata</td>
+</tr>
+<tr>
+<td>Trust mark</td>
+<td>A signed statement that an entity meets some criteria, from an authorised issuer</td>
+</tr>
+<tr>
+<td>FAPI 2.0</td>
+<td>OpenID Foundation financial-grade API security profiles</td>
+</tr>
+<tr>
+<td>CIBA</td>
+<td>Client-Initiated Backchannel Authentication: decoupled authentication flow</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 20.1 — Key terms — Advanced Federation and Financial-Grade Identity.</em></p>
+<h2 id="203-mental-models">20.3 Mental models</h2>
+<h3 id="2031-trust-is-a-path-not-a-list">20.3.1 Trust is a path, not a list</h3>
+<p>A relying party does not keep a list of every trusted provider. It keeps a few trust anchors and accepts any entity that can show a valid path of signed statements to one of them.</p>
+<p><strong>Rule:</strong> trust an entity only through a chain you validated yourself, ending at an anchor you configured out of band.</p>
+<h3 id="2032-the-superior-vouches-for-the-subordinates-keys">20.3.2 The superior vouches for the subordinate's keys</h3>
+<p>An entity's own configuration says what keys it has; only its superior's statement makes those keys trusted. A hijacked web server can publish any configuration, but cannot obtain the superior's signature.</p>
+<p><strong>Rule:</strong> verify every entity's statements with the keys its superior vouched for, never with the keys it asserts about itself.</p>
+<h3 id="2033-policy-flows-down-and-can-only-narrow">20.3.3 Policy flows down, and can only narrow</h3>
+<p>Each level of the hierarchy can constrain the metadata of those below; conflicts make the chain invalid.</p>
+<p><strong>Rule:</strong> apply the merged policy of the whole chain to the leaf's metadata before using any of it.</p>
+<h3 id="2034-a-profile-is-only-as-strong-as-its-weakest-optional-feature">20.3.4 A profile is only as strong as its weakest optional feature</h3>
+<p>FAPI's value is that it removes options: every party implements the same secure subset and proves it with conformance tests.</p>
+<p><strong>Rule:</strong> for high-value APIs, adopt a fixed profile and test conformance, rather than assembling options yourself.</p>
+<h2 id="204-mechanics">20.4 Mechanics</h2>
+<h3 id="2041-entity-statements">20.4.1 Entity statements</h3>
+<p>Every OpenID Federation statement is a JWT with <code>typ: entity-statement+jwt</code>; statements with another <code>typ</code> must be rejected. Required claims are <code>iss</code>, <code>sub</code>, <code>iat</code>, <code>exp</code> and, in almost all cases, <code>jwks</code>. An <strong>Entity Configuration</strong> has <code>iss</code> = <code>sub</code> = the entity identifier, is signed with one of its own keys and may carry <code>metadata</code> (per entity type, for example <code>openid_provider</code>, <code>openid_relying_party</code>, <code>oauth_authorization_server</code>, <code>federation_entity</code>), <code>authority_hints</code> (its superiors' identifiers; absent for trust anchors), <code>trust_marks</code> and, from trust anchors, <code>trust_mark_issuers</code> and <code>trust_mark_owners</code>. A <strong>Subordinate Statement</strong> is issued by a superior about a subordinate (<code>iss</code> ≠ <code>sub</code>) and carries the subordinate's <code>jwks</code>, optional <code>metadata_policy</code>, <code>metadata_policy_crit</code>, <code>constraints</code> and <code>source_endpoint</code>. Superiors publish subordinate statements at their <code>federation_fetch_endpoint</code>; other endpoints include <code>federation_list_endpoint</code>, <code>federation_resolve_endpoint</code>, trust-mark status, list and issuance endpoints, and <code>federation_historical_keys_endpoint</code>.</p>
+<h3 id="2042-trust-chains-and-their-validation">20.4.2 Trust chains and their validation</h3>
+<p>To trust an entity, a resolver fetches its Entity Configuration, follows <code>authority_hints</code> upward, fetching each superior's configuration and the superior's subordinate statement about the entity below, until it reaches a configured trust anchor. The chain runs from the leaf's configuration through the subordinate statements to the trust anchor's configuration. Validation checks each adjacent pair — <code>iss</code> of one statement equals <code>sub</code> of the next — and that each statement is signed with a key in the <code>jwks</code> of the next statement; the trust anchor's configuration is self-signed and verified with keys obtained out of band. Per statement: explicit <code>typ</code>, no <code>none</code> algorithm, <code>kid</code> matching a vouched-for key, signature, <code>sub</code>, <code>iat</code>/<code>exp</code>, and <code>crit</code> handling. <strong>Constraints</strong> in subordinate statements limit what lies below: <code>max_path_length</code> (number of intermediates), <code>naming_constraints</code> (<code>permitted</code> and <code>excluded</code> names) and <code>allowed_entity_types</code> (OpenID Federation 1.1 §6.2). Listing 20.1 is Lab 31's resolver.</p>
+<p><em>Listing 20.1 — Trust chain validation and policy application (excerpt of <code>labs/lab-31-openid-federation/src/federation_lab.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">leaf_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a chain leaf -&gt; ... -&gt; trust anchor, validate it bottom-up, apply metadata policy, return resolved metadata."""</span>
+    <span class="n">leaf_token</span><span class="p">,</span> <span class="n">leaf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ec</span><span class="p">(</span><span class="n">leaf_id</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+    <span class="n">chain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_walk</span><span class="p">(</span><span class="n">leaf_id</span><span class="p">,</span> <span class="n">leaf</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="p">[],</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">chain</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="s2">"no valid trust chain to a configured trust anchor"</span><span class="p">)</span>
+    <span class="c1"># Validate from the trust anchor downwards: each subordinate statement is verified with the superior's keys;</span>
+    <span class="c1"># the leaf's own configuration must be signed with a key its immediate superior vouched for.</span>
+    <span class="n">policies</span><span class="p">,</span> <span class="n">path_len</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">len</span><span class="p">(</span><span class="n">chain</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">sub_id</span><span class="p">,</span> <span class="n">stmt_token</span><span class="p">,</span> <span class="n">superior_id</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">chain</span><span class="p">)):</span>
+        <span class="n">sup_keys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchors</span><span class="p">[</span><span class="n">superior_id</span><span class="p">]</span> <span class="k">if</span> <span class="n">superior_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchors</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verified_keys</span><span class="p">[</span><span class="n">superior_id</span><span class="p">]</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="n">verify_statement</span><span class="p">(</span><span class="n">stmt_token</span><span class="p">,</span> <span class="n">sup_keys</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">expect_sub</span><span class="o">=</span><span class="n">sub_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">st</span><span class="p">[</span><span class="s2">"iss"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">superior_id</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="s2">"iss of subordinate statement is not the superior"</span><span class="p">)</span>
+        <span class="n">max_len</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"constraints"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"max_path_length"</span><span class="p">)</span>
+        <span class="n">remaining</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">chain</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span>                 <span class="c1"># intermediates between this subject and the leaf</span>
+        <span class="k">if</span> <span class="n">max_len</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">remaining</span> <span class="o">&gt;</span> <span class="n">max_len</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">FederationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_path_length </span><span class="si">{</span><span class="n">max_len</span><span class="si">}</span><span class="s2"> exceeded"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_verified_keys</span><span class="p">[</span><span class="n">sub_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="s2">"jwks"</span><span class="p">]</span>
+        <span class="n">policies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata_policy"</span><span class="p">,</span> <span class="p">{}))</span>
+    <span class="n">leaf_claims</span> <span class="o">=</span> <span class="n">verify_statement</span><span class="p">(</span><span class="n">leaf_token</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verified_keys</span><span class="p">[</span><span class="n">leaf_id</span><span class="p">],</span> <span class="n">now</span><span class="p">,</span> <span class="n">expect_sub</span><span class="o">=</span><span class="n">leaf_id</span><span class="p">)</span>
+    <span class="n">merged</span> <span class="o">=</span> <span class="n">merge_policies</span><span class="p">(</span><span class="n">policies</span><span class="p">)</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">apply_policy</span><span class="p">(</span><span class="n">leaf_claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">,</span> <span class="p">{}),</span> <span class="n">merged</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"metadata"</span><span class="p">:</span> <span class="n">metadata</span><span class="p">,</span> <span class="s2">"trust_anchor"</span><span class="p">:</span> <span class="n">chain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"intermediates"</span><span class="p">:</span> <span class="n">path_len</span><span class="p">,</span>
+            <span class="s2">"trust_marks"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trust_marks</span><span class="p">(</span><span class="n">leaf_claims</span><span class="p">,</span> <span class="n">chain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="n">now</span><span class="p">)}</span>
+</code></pre></div>
+<p>▲ <strong>Attack points.</strong> Verifying a leaf's configuration with its own <code>jwks</code> lets anyone who controls the leaf's web server (or DNS) inject keys; the leaf must be verified with the keys its superior vouched for. Following <code>authority_hints</code> without depth and loop limits lets a malicious entity exhaust the resolver. Fetching URLs from statements exposes the resolver to server-side request forgery; resolvers restrict schemes and destinations.</p>
+<h3 id="2043-metadata-policy">20.4.3 Metadata policy</h3>
+<p>A subordinate statement's <code>metadata_policy</code> constrains the subordinate's metadata per entity type and parameter with operators <code>value</code>, <code>add</code>, <code>default</code>, <code>one_of</code>, <code>subset_of</code>, <code>superset_of</code> and <code>essential</code>; additional operators may be defined and are then listed in <code>metadata_policy_crit</code>. Policies are <strong>merged</strong> from the trust anchor down — <code>subset_of</code> lists intersect, <code>value</code> must agree, and conflicts invalidate the chain — and the merged policy is <strong>applied</strong> to the leaf's metadata. A financial federation can thereby force every OP to support only <code>private_key_jwt</code> and <code>tls_client_auth</code>, require PAR, and forbid the implicit grant, without trusting each member to configure itself correctly. Figure 20.1 animates resolution and policy.</p>
+<h3 id="2044-trust-marks">20.4.4 Trust marks</h3>
+<p>A <strong>trust mark</strong> is a signed JWT (media type <code>application/trust-mark+jwt</code>) whose <code>trust_mark_type</code> claim names what it certifies — for example "passed FAPI 2.0 conformance" or "licensed payment institution in jurisdiction X" — with the required claims <code>iss</code>, <code>sub</code>, <code>trust_mark_type</code> and <code>iat</code>, and optional <code>exp</code> (a mark without it does not expire), <code>logo_uri</code>, <code>ref</code> and <code>delegation</code> (OpenID Federation 1.1 §7.1). Entities carry trust marks in their configuration; a relying party accepts a mark only if the trust anchor lists its issuer in <code>trust_mark_issuers</code> for that type, the mark is for this subject and unexpired, and, where the status endpoint is used, still active. Trust marks separate the authority that admits an entity from the authorities that certify properties of it.</p>
+<h3 id="2045-openid-federation-10-and-11">20.4.5 OpenID Federation 1.0 and 1.1</h3>
+<p><strong>1.1</strong> restructured the specification: the protocol-independent trust framework (statements, chains, policy, trust marks, endpoints) stays in OpenID Federation 1.1, without new functionality relative to 1.0, while protocol-specific material — entity types such as <code>openid_provider</code> and <code>openid_relying_party</code>, automatic and explicit client registration — moved to <strong>OpenID Federation for OpenID Connect 1.1</strong>. The split lets other protocols — wallets, verifiable credentials — use the trust framework without inheriting OIDC specifics. New deployments should implement 1.1 and the relevant protocol profile.</p>
+<h3 id="2046-fapi-20-security-profile-attacker-model-message-signing">20.4.6 FAPI 2.0: Security Profile, Attacker Model, Message Signing</h3>
+<p>The <strong>FAPI 2.0 Attacker Model</strong> states which attackers the profile defends against — web attackers, network attackers, attackers who can read authorization requests or responses, steal tokens from logs, or operate malicious authorization servers or clients in multi-AS settings — and the security goals: authorization, authentication and session integrity. The <strong>Security Profile</strong> (Final, 22 February 2025) is a fixed selection of Chapter 14's mechanisms that, under that model, meets the goals (summarised from the Final text; consult it for the complete list):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>FAPI 2.0 Security Profile (summary)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization requests</td>
+<td>PAR required (the AS rejects requests without it; <code>request_uri</code> lifetime under 600 seconds); authorization code flow only (<code>response_type=code</code>); PKCE with S256</td>
+</tr>
+<tr>
+<td>Clients</td>
+<td>Confidential clients only — public clients are out of scope — authenticating with <code>private_key_jwt</code> or mTLS</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td>Sender-constrained access tokens: mTLS (RFC 8705) or DPoP (RFC 9449)</td>
+</tr>
+<tr>
+<td>Responses</td>
+<td>Issuer identification (RFC 9207 <code>iss</code>), checked by the client; authorization codes valid for at most 60 seconds</td>
+</tr>
+<tr>
+<td>Refresh tokens</td>
+<td>Refresh-token rotation not used except in extraordinary circumstances (tokens are already sender-constrained)</td>
+</tr>
+<tr>
+<td>Cryptography</td>
+<td>JWT algorithms PS256, ES256 or EdDSA (Ed25519), never <code>none</code>; RSA keys of at least 2048 bits; TLS 1.2 or later with BCP 195 cipher suites, HSTS on browser endpoints</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 20.2 — FAPI 2.0: Security Profile, Attacker Model, Message Signing.</em></p>
+<p><strong>FAPI 2.0 Message Signing</strong> adds non-repudiation where regulation needs it: signed authorization requests (JAR), signed authorization responses (JARM), signed introspection responses and HTTP message signatures for resource requests and responses. Conformance tests and certification exist for both documents. Enterprise One's profile in Chapter 14 is deliberately close to the Security Profile, which makes certification a configuration and testing exercise rather than a redesign.</p>
+<h3 id="2047-ciba-and-decoupled-authentication">20.4.7 CIBA and decoupled authentication</h3>
+<p>In <strong>CIBA</strong>, the client (a <em>consumption device</em>, such as a call-centre application or a payment terminal) asks the OP to authenticate a user who is not at that device. The client POSTs to the <code>backchannel_authentication_endpoint</code>, authenticated, with <code>scope=openid …</code>, a hint identifying the user (<code>login_hint</code>, <code>id_token_hint</code> or <code>login_hint_token</code>), an optional <code>binding_message</code> shown on both devices and optionally a <code>user_code</code>. The OP returns an <code>auth_req_id</code> and contacts the user's <em>authentication device</em> (their banking app) out of band. The request must carry exactly one of the three hints. Tokens are delivered in one of three modes, fixed at client registration: <strong>poll</strong> (the client polls the token endpoint with <code>grant_type=urn:openid:params:grant-type:ciba</code> and the <code>auth_req_id</code>), <strong>ping</strong> (the OP calls the client's notification endpoint, then the client fetches tokens) or <strong>push</strong> (the OP delivers tokens to the client's endpoint) (CIBA Core 1.0). In poll mode the client waits at least <code>interval</code> seconds (default 5) and slows down by at least 5 seconds on <code>slow_down</code>. Figure 20.2 shows poll mode.</p>
+<p>▲ <strong>Attack points.</strong> CIBA starts from a hint, so anyone who knows a customer's identifier can trigger approval requests — a push-fatigue and social-engineering vector (Chapter 7). Defences: authenticate and authorize clients strictly, rate-limit per user, show a <code>binding_message</code> that names the transaction and the requester, require user verification on the authentication device, and bind approval to transaction details with RAR (Chapter 15).</p>
+<h2 id="205-end-to-end-flows">20.5 End-to-end flows</h2>
+<h3 id="2051-resolving-a-partner-banks-op-through-a-federation">20.5.1 Resolving a partner bank's OP through a federation</h3>
+<figure class="ifig" id="fig-ch20-trustchain" aria-labelledby="fig-ch20-trustchain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 20.1</div><div class="ifig-title" id="fig-ch20-trustchain-t">Resolving a trust chain in OpenID Federation</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Resolve the chain</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: the resolver, the partner OP, an intermediate, the trust anchor and a trust mark issuer. The resolver fetches the OP&#x27;s configuration, the intermediate&#x27;s and anchor&#x27;s subordinate statements, verifies them from the anchor down with vouched-for keys, applies merged metadata policy and checks trust marks against the anchor&#x27;s authorised issuers."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch20-trustchain .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch20-trustchain .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch20-trustchain .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch20-trustchain .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch20-trustchain .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["rp", "Resolver", "C-06 broker (RP)"], ["op", "Partner OP", "leaf"], ["int", "Intermediate", "banking association"], ["ta", "Trust anchor", "financial federation"], ["tmi", "Trust mark issuer", "certification body"]], "modes": [[{"f": "rp", "t": "op", "l": "GET /.well-known/openid-federation", "k": "1 Leaf configuration", "d": "The resolver fetches the partner OP's Entity Configuration: self-signed, typ entity-statement+jwt, with metadata, jwks, authority_hints and trust_marks. Nothing in it is trusted yet.", "m": "{\"iss\":\"https://op.partner-bank.example\",\"sub\":\"https://op.partner-bank.example\",\n \"authority_hints\":[\"https://int.banks.finance-federation.example\"],\"jwks\":{…},\"metadata\":{\"openid_provider\":{…}}}"}, {"f": "rp", "t": "int", "l": "configuration + fetch?sub=OP", "k": "2 Superior's statement", "d": "From the intermediate: its own configuration, and from its federation_fetch_endpoint a Subordinate Statement about the OP carrying the OP's keys as the intermediate knows them, plus metadata_policy."}, {"f": "rp", "t": "ta", "l": "configuration + fetch?sub=intermediate", "k": "3 Anchor's statement", "d": "From the trust anchor: its configuration (with trust_mark_issuers) and its statement about the intermediate, with the intermediate's keys, policy and constraints such as max_path_length."}, {"f": "rp", "t": "rp", "l": "verify top-down", "k": "4 Validate the chain", "warn": true, "d": "Attack point: the anchor's configuration is verified with keys configured out of band; each statement with the keys its superior vouched for; finally the OP's own configuration with the key the intermediate vouched for. A hijacked OP web server cannot pass this step."}, {"f": "rp", "t": "rp", "l": "merge policies, apply to OP metadata", "k": "5 Metadata policy", "d": "Anchor and intermediate policies merge (subset_of intersects; conflicting values invalidate the chain) and apply to the OP's metadata: implicit grant and client_secret_basic removed, PAR required."}, {"f": "rp", "t": "tmi", "l": "trust mark: authorised issuer?", "k": "6 Trust marks", "d": "The OP's FAPI 2.0 conformance mark is accepted only because the anchor lists this issuer for that trust_mark_type, the mark names this OP, and it has not expired."}, {"f": "rp", "t": "op", "l": "use resolved metadata", "k": "7 Use", "d": "The broker uses only the resolved metadata, caches the chain until its earliest exp, and re-resolves after that."}]], "play": "Resolve the chain"};
+    var root = document.getElementById("fig-ch20-trustchain"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 20.1 — Trust chain resolution and metadata policy in OpenID Federation. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RP fetches the partner OP's Entity Configuration</td>
+<td>Claims, <code>authority_hints</code> = [intermediate] — not yet trusted</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RP fetches the intermediate's configuration and its subordinate statement about the OP</td>
+<td>OP's keys as vouched for by the intermediate; intermediate's policy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>RP fetches the trust anchor's configuration and its statement about the intermediate</td>
+<td>Intermediate's keys; anchor's policy and <code>max_path_length</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RP verifies the anchor's configuration with out-of-band keys, then each statement top-down</td>
+<td>Valid chain</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RP merges policies and applies them to the OP's metadata</td>
+<td>Implicit grant and shared secrets removed; PAR required</td>
+</tr>
+<tr>
+<td>6</td>
+<td>RP checks trust marks against the anchor's <code>trust_mark_issuers</code></td>
+<td>FAPI 2.0 conformance mark accepted</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="2052-decoupled-payment-approval-with-ciba">20.5.2 Decoupled payment approval with CIBA</h3>
+<p>Enterprise One's call centre can initiate a payment for a customer who calls in; the customer approves it in the banking app (AF-05 variant).</p>
+<figure class="ifig gf-fig" id="fig-ch20-mmd-1" aria-labelledby="fig-ch20-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 20.2</div><div class="ifig-title" id="fig-ch20-mmd-1-t">CIBA in poll mode for a call-centre-initiated payment (C-03; AF-05)</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 694.5" role="img" aria-label="Sequence diagram: CIBA in poll mode for a call-centre-initiated payment (C-03; AF-05). Participants: Call-centre app (CIBA client), C-03 OpenID Provider, Customer banking app, Payments API."><defs><marker id="ch20-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch20-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="688.5"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="688.5"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="688.5"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="688.5"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="30.5" text-anchor="middle">Call-centre app</text><text class="sq-hs" x="124.5" y="46" text-anchor="middle">CIBA client</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="37.2" text-anchor="middle">C-03 OpenID Provider</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">Customer banking app</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="37.2" text-anchor="middle">Payments API</text></g><g class="sq-i sq-m" data-step="0" data-x1="124.5" data-x2="341.5" data-y="143"><text class="sq-l" x="233" y="93" text-anchor="middle">POST /bc-authorize</text><text class="sq-l" x="233" y="106.5" text-anchor="middle">(private_key_jwt, login_hint,</text><text class="sq-l" x="233" y="120" text-anchor="middle">binding_message,</text><text class="sq-l" x="233" y="133.5" text-anchor="middle">authorization_details)</text><line x1="134.5" y1="143" x2="340" y2="143" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="143" r="9"/><text class="sq-nt" x="124.5" y="146.6" text-anchor="middle">1</text></g><g class="sq-i sq-s" data-step="1" data-x1="341.5" data-x2="341.5" data-y="171.8"><rect x="206.4" y="159" width="270.3" height="25.5" rx="7"/><text class="sq-l" x="348.5" y="174.5" text-anchor="middle">authenticate client, rate-limit per customer</text><circle class="sq-num" cx="206.4" cy="171.8" r="9"/><text class="sq-nt" x="206.4" y="175.3" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="341.5" data-x2="124.5" data-y="220"><text class="sq-l" x="233" y="210.5" text-anchor="middle">auth_req_id, expires_in, interval</text><line x1="331.5" y1="220" x2="126" y2="220" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="220" r="9"/><text class="sq-nt" x="341.5" y="223.6" text-anchor="middle">3</text></g><g class="sq-i sq-m" data-step="3" data-x1="341.5" data-x2="558.5" data-y="257.5"><text class="sq-l" x="450" y="248" text-anchor="middle">push notification, approval request</text><line x1="351.5" y1="257.5" x2="557" y2="257.5" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="257.5" r="9"/><text class="sq-nt" x="341.5" y="261.1" text-anchor="middle">4</text></g><g class="sq-i sq-s" data-step="4" data-x1="558.5" data-x2="558.5" data-y="293"><rect x="417" y="273.5" width="283.1" height="39" rx="7"/><text class="sq-l" x="565.5" y="289" text-anchor="middle">show binding message and payment, passkey</text><text class="sq-l" x="565.5" y="302.5" text-anchor="middle">with user verification</text><circle class="sq-num" cx="417" cy="293" r="9"/><text class="sq-nt" x="417" y="296.6" text-anchor="middle">5</text></g><g class="sq-i sq-m" data-step="5" data-x1="124.5" data-x2="341.5" data-y="361.5"><text class="sq-l" x="233" y="338.5" text-anchor="middle">POST /token grant_type ciba,</text><text class="sq-l" x="233" y="352" text-anchor="middle">auth_req_id</text><line x1="134.5" y1="361.5" x2="340" y2="361.5" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="361.5" r="9"/><text class="sq-nt" x="124.5" y="365.1" text-anchor="middle">6</text></g><g class="sq-i sq-m warn dotted" data-step="6" data-x1="341.5" data-x2="124.5" data-y="399"><text class="sq-l" x="233" y="389.5" text-anchor="middle">400 authorization_pending</text><line x1="331.5" y1="399" x2="126" y2="399" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="399" r="9"/><text class="sq-nt" x="341.5" y="402.6" text-anchor="middle">7</text></g><g class="sq-i sq-m" data-step="7" data-x1="558.5" data-x2="341.5" data-y="436.5"><text class="sq-l" x="450" y="427" text-anchor="middle">approve (signed with device key)</text><line x1="548.5" y1="436.5" x2="343" y2="436.5" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="436.5" r="9"/><text class="sq-nt" x="558.5" y="440.1" text-anchor="middle">8</text></g><g class="sq-i sq-m" data-step="8" data-x1="124.5" data-x2="341.5" data-y="487.5"><text class="sq-l" x="233" y="464.5" text-anchor="middle">POST /token grant_type ciba,</text><text class="sq-l" x="233" y="478" text-anchor="middle">auth_req_id</text><line x1="134.5" y1="487.5" x2="340" y2="487.5" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="487.5" r="9"/><text class="sq-nt" x="124.5" y="491.1" text-anchor="middle">9</text></g><g class="sq-i sq-m dotted" data-step="9" data-x1="341.5" data-x2="124.5" data-y="552"><text class="sq-l" x="233" y="515.5" text-anchor="middle">ID token + access token</text><text class="sq-l" x="233" y="529" text-anchor="middle">(DPoP-bound, RAR for this</text><text class="sq-l" x="233" y="542.5" text-anchor="middle">payment)</text><line x1="331.5" y1="552" x2="126" y2="552" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="552" r="9"/><text class="sq-nt" x="341.5" y="555.6" text-anchor="middle">10</text></g><g class="sq-i sq-m" data-step="10" data-x1="124.5" data-x2="775.5" data-y="589.5"><text class="sq-l" x="450" y="580" text-anchor="middle">POST /payments with DPoP</text><line x1="134.5" y1="589.5" x2="774" y2="589.5" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="589.5" r="9"/><text class="sq-nt" x="124.5" y="593.1" text-anchor="middle">11</text></g><g class="sq-i sq-m dotted" data-step="11" data-x1="775.5" data-x2="124.5" data-y="627"><text class="sq-l" x="450" y="617.5" text-anchor="middle">201 Created</text><line x1="765.5" y1="627" x2="126" y2="627" marker-end="url(#ch20-mmd-1-a)"/><circle class="sq-num" cx="775.5" cy="627" r="9"/><text class="sq-nt" x="775.5" y="630.6" text-anchor="middle">12</text></g><g class="sq-i sq-n" data-step="12" data-y="653.8"><rect x="271.5" y="643" width="357" height="25.5" rx="6"/><text class="sq-l" x="450" y="658.5" text-anchor="middle">a denial returns access_denied, expiry returns expired_token</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch20-mmd-1", {"steps": [{"k": "Step 1", "d": "Call-centre app → C-03 OpenID Provider: POST /bc-authorize (private_key_jwt, login_hint, binding_message, authorization_details)", "w": false}, {"k": "Step 2", "d": "C-03 OpenID Provider: authenticate client, rate-limit per customer", "w": false}, {"k": "Step 3", "d": "C-03 OpenID Provider → Call-centre app: auth_req_id, expires_in, interval", "w": false}, {"k": "Step 4", "d": "C-03 OpenID Provider → Customer banking app: push notification, approval request", "w": false}, {"k": "Step 5", "d": "Customer banking app: show binding message and payment, passkey with user verification", "w": false}, {"k": "Step 6", "d": "Call-centre app → C-03 OpenID Provider: POST /token grant_type ciba, auth_req_id", "w": false}, {"k": "Step 7", "d": "C-03 OpenID Provider → Call-centre app: 400 authorization_pending", "w": true}, {"k": "Step 8", "d": "Customer banking app → C-03 OpenID Provider: approve (signed with device key)", "w": false}, {"k": "Step 9", "d": "Call-centre app → C-03 OpenID Provider: POST /token grant_type ciba, auth_req_id", "w": false}, {"k": "Step 10", "d": "C-03 OpenID Provider → Call-centre app: ID token + access token (DPoP-bound, RAR for this payment)", "w": false}, {"k": "Step 11", "d": "Call-centre app → Payments API: POST /payments with DPoP", "w": false}, {"k": "Step 12", "d": "Payments API → Call-centre app: 201 Created", "w": false}, {"k": "Note", "d": "Over Customer banking app and C-03 OpenID Provider: a denial returns access_denied, expiry returns expired_token", "w": false}], "intro": "12 steps between 4 participants, with 1 note. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 20.2 — CIBA in poll mode for a call-centre-initiated payment (C-03; AF-05). The binding message and RAR tie the approval on the customer's device to this transaction.</em></p>
+<h3 id="2053-a-call-centre-payment-approved-on-the-customers-phone-a-complete-walkthrough">20.5.3 A call-centre payment approved on the customer's phone: a complete walkthrough</h3>
+<p>Figure 20.2 in numbered steps, across every component it touches (flow AF-05, decision AZ-11). A customer phones the call centre to pay a supplier invoice of 4,800 EUR; the agent initiates the payment, and the customer approves it in her banking app.</p>
+<ol>
+<li><strong>Agent and client.</strong> The agent works in the call-centre application, a confidential CIBA client of the customer OpenID Provider C-03 registered for poll mode, authenticating with <code>private_key_jwt</code> (Chapter 14). The agent herself is signed in through the workforce IdP C-01; her identity travels in the application's own audit trail, not in the customer's token.</li>
+<li><strong>Backchannel authentication request.</strong> The application POSTs to C-03's <code>backchannel_authentication_endpoint</code> with <code>scope=openid</code>, a <code>login_hint</code> identifying the customer, a <code>binding_message</code> such as "CC-7Q4 pay 4,800 EUR to Nordwerk GmbH", and <code>authorization_details</code> of type <code>payment_initiation</code> with amount, currency and payee (RAR, Chapter 15).</li>
+<li><strong>OP checks.</strong> C-03 authenticates the client, checks that it may request <code>payment_initiation</code>, applies the per-customer rate limit, and returns <code>auth_req_id</code>, <code>expires_in</code> and <code>interval</code>.</li>
+<li><strong>Out-of-band approval request.</strong> C-03 sends a push notification to the customer's banking app — her <em>authentication device</em> — which fetches the pending request and shows the binding message and the payment details from the RAR object. The agent reads the same binding message to her on the phone.</li>
+<li><strong>User verification.</strong> The customer checks that the code and payee match what the agent said, approves, and verifies with her fingerprint; the app signs the approval with its hardware-bound key (Chapter 9, Section 9.5.2) and passkey user verification (AF-05).</li>
+<li><strong>Polling.</strong> Meanwhile the application polls C-03's token endpoint with <code>grant_type=urn:openid:params:grant-type:ciba</code> and the <code>auth_req_id</code>, no more often than <code>interval</code>; until the approval arrives it receives <code>authorization_pending</code>.</li>
+<li><strong>Tokens.</strong> After approval, C-03 returns an ID token and a DPoP-bound access token carrying the <code>authorization_details</code> of exactly this payment.</li>
+<li><strong>Payment.</strong> The application calls the payments API with the token and a DPoP proof. The API gateway C-18 validates token and proof (Chapter 14); the payments service introspects the token (Section 15.8.1), checks that the requested payment equals the RAR object, and asks the policy decision service C-15 for the AZ-11 decision; the payment executes.</li>
+<li><strong>Records.</strong> C-03 logs the CIBA request with client, agent reference, binding message and outcome; the app logs the approval; the payments service logs the execution against the RAR object; SIEM/ITDR C-29 joins them through the logging pipeline C-38, so a later dispute can show who initiated, who approved and what exactly was approved.</li>
+</ol>
+<p><strong>Failure branch — the fraudster on the phone.</strong> A fraudster who has bought the customer's personal details calls the call centre pretending to be her and asks for a payment to his own account. Steps 1–4 run: the request is real and the approval prompt arrives on the genuine customer's phone, unexpected. The design now depends on what the prompt shows. Because it shows the binding message and "pay 4,800 EUR to <em>the fraudster's payee</em>", and because she is not on a call with the bank, she denies; C-03 returns <code>access_denied</code> to the polling client, and the agent's screen shows the denial while the fraudster is still on the line — a strong fraud signal sent to C-29. Had the prompt said only "Approve request from Enterprise One?", a tired customer might have approved, exactly as in MFA fatigue (Chapter 7). A fraudster who instead triggers many requests to wear her down hits the per-customer rate limit at step 3. CIBA's security therefore rests on details outside the protocol's minimum: binding messages that name the transaction, RAR, user verification and rate limits (Section 20.4.7).</p>
+<h2 id="206-failure-modes">20.6 Failure modes</h2>
+<h3 id="2061-operational-failure-modes">20.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust anchor key rollover</td>
+<td>Anchor rotates keys; RPs hold old keys</td>
+<td>Every chain fails</td>
+<td>Publish next keys in advance; out-of-band distribution of anchor keys with overlap</td>
+</tr>
+<tr>
+<td>Statement expiry</td>
+<td>Subordinate statements not refreshed</td>
+<td>Members drop out of the federation</td>
+<td>Monitoring of statement lifetimes; automated re-issuance</td>
+</tr>
+<tr>
+<td>Resolution latency</td>
+<td>Deep chains, slow endpoints</td>
+<td>Slow first contact</td>
+<td>Cache chains until the earliest <code>exp</code>; resolve endpoints</td>
+</tr>
+<tr>
+<td>Policy conflict</td>
+<td>Intermediate policy contradicts anchor</td>
+<td>Chains invalid for a whole branch</td>
+<td>Policy testing in the operator's CI before publication</td>
+</tr>
+<tr>
+<td>Trust-mark status endpoint down</td>
+<td>Issuer outage</td>
+<td>Marks cannot be checked</td>
+<td>Cache with short TTL; decide fail-open or fail-closed per mark type</td>
+</tr>
+<tr>
+<td>CIBA notification failure</td>
+<td>Push service outage or app uninstalled</td>
+<td>Approvals never arrive</td>
+<td>Fallback channels; clear expiry; client-side retry with new request</td>
+</tr>
+<tr>
+<td>FAPI conformance drift</td>
+<td>Product upgrade changes defaults</td>
+<td>Silent loss of a requirement</td>
+<td>Conformance suite in CI; periodic recertification</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 20.3 — Operational failure modes — Advanced Federation and Financial-Grade Identity.</em></p>
+<h3 id="2062-common-mistakes">20.6.2 Common mistakes</h3>
+<ul>
+<li>Verifying an entity with the keys in its own configuration.</li>
+<li>Treating <code>authority_hints</code> as proof of membership.</li>
+<li>Ignoring metadata policy and using the leaf's self-declared metadata.</li>
+<li>Accepting trust marks from any issuer.</li>
+<li>Claiming "FAPI compliance" without running conformance tests.</li>
+<li>CIBA without rate limits or binding messages.</li>
+<li>Mixing FAPI 1.0 Advanced hybrid-flow assumptions into FAPI 2.0 deployments.</li>
+</ul>
+<h2 id="207-trade-offs">20.7 Trade-offs</h2>
+<h3 id="2071-decisions">20.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ecosystem trust</td>
+<td>Bilateral · broker · SAML aggregate · OpenID Federation</td>
+<td>OpenID Federation for dynamic, multi-party ecosystems with an operator</td>
+<td>Resolver implementation; operator governance</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>OpenID Federation 1.0 · 1.1 + protocol profile</td>
+<td>1.1 for new deployments</td>
+<td>Library support may lag</td>
+</tr>
+<tr>
+<td>Certification signal</td>
+<td>Contract only · trust marks</td>
+<td>Trust marks where an authority certifies (regulator, conformance body)</td>
+<td>Issuer operation; status checks</td>
+</tr>
+<tr>
+<td>API profile</td>
+<td>Own OAuth profile · FAPI 2.0 Security Profile · + Message Signing</td>
+<td>FAPI 2.0 for payments and open-finance APIs; Message Signing where non-repudiation is required</td>
+<td>Client onboarding effort; signing infrastructure</td>
+</tr>
+<tr>
+<td>Sender-constraining in FAPI</td>
+<td>mTLS · DPoP</td>
+<td>mTLS for server-to-server partners with PKI; DPoP where TLS termination makes mTLS hard</td>
+<td>See Chapter 14</td>
+</tr>
+<tr>
+<td>Decoupled authentication</td>
+<td>CIBA poll · ping · push</td>
+<td>Poll for simplicity; ping to reduce polling; push only where the profile allows it</td>
+<td>Endpoint exposure for ping and push</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 20.4 — Design decisions — Advanced Federation and Financial-Grade Identity.</em></p>
+<h3 id="2072-comparison-with-alternatives">20.7.2 Comparison with alternatives</h3>
+<p>SAML metadata aggregates (Chapter 17) remain simpler where a community already runs them. Proprietary open-banking directories with software statements (Chapter 15) offer registration and certification in one central service; OpenID Federation distributes the same functions across a hierarchy with cryptographic verification. For decoupled authentication, push-approval features of commercial IdPs exist but are proprietary; CIBA standardises the client side.</p>
+<h3 id="2073-when-not-to-use-it">20.7.3 When not to use it</h3>
+<p>These mechanisms exist for multi-party, regulated ecosystems. Outside those conditions they are usually the wrong choice:</p>
+<ul>
+<li><strong>OpenID Federation for a handful of partners.</strong> Trust chains, intermediates, trust marks and a resolver are machinery for ecosystems with an operator and many parties. With five strategic partners, bilateral metadata (Chapter 17) is simpler to operate and easier to audit; join a federation when one exists for your sector, rather than building one.</li>
+<li><strong>The FAPI 2.0 Security Profile for public clients.</strong> The profile is written for confidential clients and excludes public clients (Section 20.4.6); the customer mobile app keeps the Chapter 14 profile (Section 20.8.1). Do not claim FAPI conformance for a client the profile does not cover.</li>
+<li><strong>Message Signing where nobody needs non-repudiation.</strong> Signed requests and responses add keys, verification code and storage of evidence; use them where a regulator or contract requires proof of what was sent, and rely on TLS, PAR and sender-constrained tokens otherwise.</li>
+<li><strong>CIBA when the user is already on the device that initiates the request.</strong> A redirect-based authorization code flow is simpler and gives the user the context on the same screen. CIBA is for a <em>different</em> device or channel — call centre, branch, point of sale (Section 20.5.2).</li>
+<li><strong>CIBA without a binding message and transaction details.</strong> An approval prompt that says only "Approve sign-in?" can be triggered by a fraudster and approved by a tired customer — the decoupled version of MFA fatigue (Chapter 7). Show the binding message and the RAR details, require user verification, and rate-limit per customer (Section 20.5.3).</li>
+<li><strong>Trust marks as authorization.</strong> A trust mark says that an authority certified an entity (for example, FAPI conformance); it does not say what that entity may access at Enterprise One. Access decisions still come from client registration, scopes and policy (Chapters 15, 27).</li>
+</ul>
+<h2 id="208-production-reality">20.8 Production reality</h2>
+<h3 id="2081-architecture-at-enterprise-one">20.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Open-finance APIs (C-03, C-07).</strong> For the confidential clients of open-finance APIs, the customer and partner authorization servers run the FAPI 2.0 Security Profile (the customer mobile app is a public client, outside the profile's scope, and keeps the Chapter 14 profile): PAR, PKCE, <code>private_key_jwt</code> or mTLS, DPoP or mTLS-bound tokens, <code>iss</code> in responses; Message Signing for payment initiation where regulators require non-repudiation. Conformance tests run in CI on every authorization-server release.</li>
+<li><strong>Federation membership (TB-7).</strong> Enterprise One joins a national financial federation as a leaf under an intermediate operated by its banking association, publishing its Entity Configuration and accepting partner OPs and RPs through trust-chain resolution in the broker (C-06), with chains cached until expiry. Trust anchor keys are configured out of band and reviewed at each anchor rollover.</li>
+<li><strong>Keys (TB-9).</strong> Federation entity keys are distinct from token-signing keys and held in C-26 (federation signing is low-volume and suits HSM custody, unlike the Keycloak token keys recorded as an exception in Chapter 4A).</li>
+<li><strong>CIBA.</strong> Call-centre and branch payment initiation use CIBA poll mode with binding messages, RAR, per-customer rate limits and passkey approval in the app (AF-05).</li>
+</ul>
+<h3 id="2082-operations-and-monitoring">20.8.2 Operations and monitoring</h3>
+<p>Monitor chain resolution failures by reason, statement lifetimes and upcoming expiries, anchor and intermediate key changes, trust-mark validity, FAPI conformance results per release, CIBA requests per customer and denial rates (a spike suggests abuse), and approval latency.</p>
+<h2 id="209-security">20.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Trust anchor and intermediate keys; entity keys; metadata policy; trust marks; CIBA approval channel</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Rogue federation members; attackers controlling a member's web server or DNS; compromised intermediates; fraudsters triggering CIBA requests</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td><code>/.well-known/openid-federation</code>, fetch and resolve endpoints; CIBA endpoints; authentication-device notifications</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-7 (partners and federation), TB-9 (keys)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Key injection via hijacked configuration (Spoofing); fake membership via forged <code>authority_hints</code> (Spoofing); policy bypass by using self-declared metadata (Elevation of privilege); counterfeit trust marks (Spoofing); resolver SSRF and resource exhaustion (Denial of service); CIBA approval fatigue (Spoofing)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Superior-vouched keys; top-down validation; policy merge and apply; trust-mark issuer authorisation; depth, loop and URL limits; FAPI 2.0 profile; CIBA rate limits, binding messages, RAR, user verification</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Resolution failure telemetry; key-change alerts; CIBA anomaly detection (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Intermediate removes a member (no subordinate statement); anchor key rollover; trust-mark revocation via status (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 20.5 — Security considerations — Advanced Federation and Financial-Grade Identity.</em></p>
+<h2 id="2010-practice">20.10 Practice</h2>
+<h3 id="20101-practical-implementation-lab-31">20.10.1 Practical implementation: Lab 31</h3>
+<p>Lab 31 (<code>labs/lab-31-openid-federation/</code>) implements a trust anchor, an intermediate, leaves and a trust-mark issuer. Its 11 tests cover resolution through an intermediate with merged policy (implicit grant and client secrets removed, PAR required), an untrusted anchor, a leaf whose key was swapped (refused because its superior vouched for another key), a removed subordinate, an expired subordinate statement, <code>max_path_length</code>, <code>one_of</code> violations, policy conflicts between levels, a missing <code>essential</code> parameter, and trust marks accepted only from the authorised issuer, for the right subject and unexpired. The lab implements the protocol-independent core in-process. Run <code>make test</code>.</p>
+<h3 id="20102-exercises">20.10.2 Exercises</h3>
+<ol>
+<li>Add <code>superset_of</code> to Lab 31's policy merge and apply functions, with tests for conflicts.</li>
+<li>Implement chain caching keyed by leaf and anchor, expiring at the earliest <code>exp</code> in the chain.</li>
+<li>Write the metadata policy a banking federation's trust anchor should publish for <code>openid_provider</code> and <code>openid_relying_party</code> entities to enforce the FAPI 2.0 Security Profile.</li>
+<li>Compare the CIBA poll, ping and push modes for Enterprise One's branch terminals: endpoints exposed, latency and failure handling.</li>
+<li>List the FAPI 2.0 Security Profile requirements Enterprise One's Chapter 14 profile already meets and those it would need to change.</li>
+</ol>
+<h3 id="20103-investigation">20.10.3 Investigation</h3>
+<p>Read Fett, Hosseyni and Küsters' formal security analysis of the OpenID Financial-grade API [Fett2019FAPI]. Identify the attacks the analysis found against FAPI 1.0 as then specified, the assumptions (attacker capabilities) under which they work, and the changes they motivated. Then compare with the FAPI 2.0 Attacker Model: which of those attacker capabilities became explicit assumptions, and which FAPI 2.0 requirements address them? What does this suggest about writing an attacker model before writing a profile?</p>
+<h3 id="20104-architecture-challenge">20.10.4 Architecture challenge</h3>
+<p>A national open-finance scheme asks Enterprise One to help design its trust infrastructure for 400 banks and 1,500 licensed third-party providers, replacing a central directory with OpenID Federation. Design the hierarchy (anchor, intermediates per sector or country), who operates which entity, the metadata policy that enforces FAPI 2.0, the trust marks (licence status from the regulator, conformance from a certification body) and their status checks, key ceremonies and rollover for the anchor, removal of a provider whose licence is withdrawn within one hour, and the migration from the existing directory without downtime.</p>
+<h3 id="20105-review-questions">20.10.5 Review questions</h3>
+<ol>
+<li>What is the difference between an Entity Configuration and a Subordinate Statement?</li>
+<li>Why must a leaf's statements be verified with the keys its superior vouched for?</li>
+<li>How does metadata policy let a federation operator enforce a security profile?</li>
+<li>Who may issue trust marks, and how does a relying party know?</li>
+<li>What changed between OpenID Federation 1.0 and 1.1?</li>
+<li>Name four requirements of the FAPI 2.0 Security Profile and the attack each addresses.</li>
+<li>What risks does CIBA introduce, and how are they mitigated?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>OpenID Federation turns trust into verifiable paths from leaves to anchors configured out of band.</li>
+<li>Superiors vouch for subordinates' keys; policy flows down and narrows; trust marks certify properties.</li>
+<li>Implement 1.1 with the relevant protocol profile; validate chains top-down and apply merged policy.</li>
+<li>FAPI 2.0 is a fixed, attacker-model-driven OAuth profile with conformance tests; Message Signing adds non-repudiation.</li>
+<li>CIBA decouples approval from initiation; bind it to the transaction and rate-limit it.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OpenID Foundation, <em>FAPI 2.0 Attacker Model</em> and <em>Security Profile</em> — read the attacker model first; the profile is its consequence.</li>
+<li>OpenID Federation 1.1, §4–§7 — statements, trust chains, metadata policy and trust marks, the basis of Lab 31.</li>
+<li>Fett, Hosseyni and Küsters, <em>An Extensive Formal Security Analysis of the OpenID Financial-grade API</em> (IEEE S&amp;P 2019).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OpenID Foundation, <em>OpenID Federation 1.1</em>, OpenID Final [OIDF-FED-1.1]; <em>OpenID Federation 1.0</em>, OpenID Final, 2026 [OIDF-FED-1.0]; <em>OpenID Federation for OpenID Connect 1.1</em>, OpenID Final [OIDF-FED-CONNECT-1.1].</li>
+<li>OpenID Foundation, <em>FAPI 2.0 Security Profile</em>, OpenID Final, February 2025 [OIDF-FAPI2-SP]; <em>FAPI 2.0 Attacker Model</em> [OIDF-FAPI2-AM]; <em>FAPI 2.0 Message Signing</em>, OpenID Final, September 2025 [OIDF-FAPI2-MS].</li>
+<li>OpenID Foundation, <em>OpenID Connect Client-Initiated Backchannel Authentication Flow — Core 1.0</em>, OpenID Final, September 2021 [OIDF-CIBA].</li>
+<li>Fett, D., Hosseyni, P., Küsters, R., <em>An Extensive Formal Security Analysis of the OpenID Financial-grade API</em>, IEEE S&amp;P 2019 [Fett2019FAPI].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch19.html">← Chapter 19</a><a href="ch21.html">Chapter 21 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#201-why">20.1 Why</a><a href="#202-foundations">20.2 Foundations</a><a href="#203-mental-models">20.3 Mental models</a><a href="#204-mechanics">20.4 Mechanics</a><a href="#205-end-to-end-flows">20.5 End-to-end flows</a><a href="#206-failure-modes">20.6 Failure modes</a><a href="#207-trade-offs">20.7 Trade-offs</a><a href="#208-production-reality">20.8 Production reality</a><a href="#209-security">20.9 Security</a><a href="#2010-practice">20.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

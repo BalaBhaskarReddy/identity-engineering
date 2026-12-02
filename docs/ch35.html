@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 35 — Secrets and Credential Lifecycle Management — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html" aria-current="page"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 35 — Secrets and Credential Lifecycle Management</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Even an organisation that has moved most workloads to attested, short-lived identities (Chapters 32–34) holds secrets: database passwords for systems that support nothing else, third-party API keys, the private keys of CAs and token issuers, encryption keys, and the bootstrap credentials of the identity systems themselves. Each must be stored, distributed, used, rotated, revoked and eventually destroyed without being copied to places it should not be — and without the rotation itself causing outages. This chapter covers secrets management architecture (vaults and cloud secret stores), distribution to workloads (direct API, sidecars and agents, the External Secrets Operator), dynamic secrets, rotation of secrets, certificates and keys, revocation, HSM and cloud KMS key custody, CI/CD and Kubernetes secrets, leakage prevention, and the inventory that ties it together.</p>
+<p>Lab 25 implements rotation with overlap — certificate renewal and trust-bundle rollover over real TLS, staged database-secret rotation, dynamic credential leases, signing-key publication and retirement, and leak scanning.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Design a secrets management architecture with clear trust boundaries and key custody.</li>
+<li>Choose a distribution pattern for workloads and Kubernetes, and know the security properties of each.</li>
+<li>Use dynamic secrets and leases where systems support them.</li>
+<li>Rotate secrets, certificates, trust bundles and signing keys with overlap and without outages.</li>
+<li>Integrate HSMs and cloud KMS for keys that must never leave hardware.</li>
+<li>Prevent, detect and respond to secret leakage, including in CI/CD.</li>
+</ol>
+<h2 id="351-why">35.1 Why</h2>
+<h3 id="3511-historical-background">35.1.1 Historical background</h3>
+<p>Secrets started in configuration files and source code, readable by anyone with access to the repository or the host. Dedicated stores followed: HashiCorp Vault (announced April 2015) popularised centralised secrets with authentication methods, policies, audit and <em>dynamic secrets</em> — credentials generated on demand with leases; cloud providers offered managed stores (AWS Secrets Manager with rotation functions, Azure Key Vault, Google Secret Manager) and KMS services backed by HSMs. HashiCorp moved Vault from the MPL to the Business Source License in 2023; the community fork OpenBao, now governed under the Linux Foundation's OpenSSF and licensed MPL 2.0, released version 2.7.0 on 23 September 2026, with patch 2.7.3 on 19 November 2026 (openbao.org release notes). In Kubernetes, Secrets objects were long stored only base64-encoded in etcd, and the External Secrets Operator (ESO) emerged to synchronise secrets from external stores; ESO paused releases in August 2025 because of maintainer burnout while it sought a sustainable governance model as a CNCF sandbox project (accepted July 2022, still at sandbox level), and releases have since resumed on the v2.x line. cert-manager, which automates certificates in clusters, graduated in the CNCF in November 2024.</p>
+<p>Leaks kept pace. Secret-scanning reports year after year find millions of credentials in public repositories; CI/CD platforms became concentrated stores of every customer's secrets, as the CircleCI incident of January 2023 showed (Section 35.10.3); compromised build steps exfiltrated environment secrets (tj-actions, March 2025; Chapter 29); and an issuer's signing key that should have been retired was used to forge tokens (Storm-0558; Table 1.1). NIST IR 8587 (September 2026) recommends automated signing-key rotation and short-lived workload credentials.</p>
+<h3 id="3512-problems-being-solved">35.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Storage</strong> of secrets and keys with access control, audit and encryption.</li>
+<li><strong>Distribution</strong> to workloads without copies in images, repositories or logs.</li>
+<li><strong>Rotation</strong> that is routine, automated and outage-free.</li>
+<li><strong>Revocation</strong> that is fast and complete when a secret leaks.</li>
+<li><strong>Key custody</strong> for the keys whose compromise would be catastrophic (CA and token signing keys; TB-9).</li>
+<li><strong>Visibility:</strong> knowing every secret, its owner, consumers and age.</li>
+</ul>
+<h2 id="352-foundations">35.2 Foundations</h2>
+<h3 id="3521-where-this-sits">35.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch35-where" aria-labelledby="fig-ch35-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 35.0</div><div class="ifig-title" id="fig-ch35-where-t">Where secrets and credential lifecycle management sit in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where secrets and credential lifecycle management sit in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: ledger (workload); EKS Pod Identity (C-23); cert-manager (C-28); HSM / KMS (C-26); Private PKI (C-25); Secrets management (C-27); CI/CD pipeline (C-33)."><defs><marker id="ch35-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch35-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch35-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch35-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch35-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch35-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch35-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid hl" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch35-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch35-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch35-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch35-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch35-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch35-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch35-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch35-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch35-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch35-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch35-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch35-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted hl" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch35-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine hl" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine hl" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials. In this chapter: Reads its database credential directly with its Pod Identity session, caches it and re-reads once on an authentication failure.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Vouches for the pod and returns temporary AWS credentials for its role (AF-10).</td><td>→ WLB (credentials); → C-10</td></tr><tr><td>cert-manager</td><td>C-28</td><td>Certificates for ingress and non-SPIFFE workloads from the issuing CA.</td><td>← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control. In this chapter: Offline root in the HSM pair; issuing CA, token-signing and envelope keys in KMS; every use logged.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr><tr><td>Secrets management</td><td>C-27</td><td>For the secrets that cannot yet be eliminated: rotated, leased, audited. In this chapter: Secrets Manager with rotation functions; OpenBao for dynamic credentials; read only with workload identity (Section 35.5.3).</td><td>→ WLB</td></tr><tr><td>CI/CD pipeline</td><td>C-33</td><td>Issues OIDC tokens per job; federated to AWS by trust policy (AF-14).</td><td>→ C-10 (OIDC token)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch35-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials. In this chapter: Reads its database credential directly with its Pod Identity session, caches it and re-reads once on an authentication failure."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control. In this chapter: Offline root in the HSM pair; issuing CA, token-signing and envelope keys in KMS; every use logged."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited. In this chapter: Secrets Manager with rotation functions; OpenBao for dynamic credentials; read only with workload identity (Section 35.5.3)."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch35-where-a", "markerHl": "ch35-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 35.0 — Where secrets and credential lifecycle management sit in the machine identity architecture (CD-6).</em></p>
+<p>Figure 35.0 highlights key custody TB-9 and the paths by which the credentials that remain reach workloads. Secrets management C-27 — AWS Secrets Manager with rotation functions, OpenBao for dynamic credentials — stores what cannot yet be eliminated, encrypted under keys in HSM/KMS C-26; the same custody holds the private PKI's CA keys (C-25; Chapter 31), SPIRE's signing keys (Chapter 32) and the database encryption keys of the Keycloak issuers, whose token-signing keys stay in Keycloak's key providers as the recorded exception of Table 4A.6 (LF-09; Chapters 12A and 34). Workloads such as <code>ledger</code> read secrets with the role session that EKS Pod Identity C-23 gives them (AF-10; Chapter 33), so the secret store needs no secret of its own to authenticate them; cert-manager C-28 renews certificates in the clusters; pipelines on the CI/CD platform C-33 reach the store through OIDC federation rather than stored keys (AF-14). Every secret and key is an entry in the NHI inventory of the IGA platform C-11 with its owner, consumers and rotation method (Chapter 29), and every read, rotation and KMS operation is logged through C-38 to the SIEM C-29, where secret-scanning findings also arrive. Privileged human access to secrets and to the stores' administration goes through PAM C-13 (AF-07; Chapter 43). The lifecycle discipline this chapter teaches — overlap, staged rollover, revoke-and-rotate by inventory query — applies to every credential that Chapters 30–34 issue.</p>
+<h3 id="3522-before-you-read">35.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — key types, cryptoperiods (SP 800-57), key states.</li>
+<li><strong>Chapter 29</strong> — the NHI inventory and credential ladder.</li>
+<li><strong>Chapter 31</strong> — certificate lifecycle and automated renewal.</li>
+<li><strong>Chapter 33</strong> — workload federation, the alternative to stored secrets.</li>
+</ul>
+<h3 id="3523-key-terms">35.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secret</td>
+<td>Any value whose disclosure grants access: password, API key, token, private key, encryption key.</td>
+</tr>
+<tr>
+<td>Secrets manager / vault</td>
+<td>A service storing secrets with authentication, authorization, audit and often generation and rotation.</td>
+</tr>
+<tr>
+<td>Dynamic secret</td>
+<td>A credential generated on request with a lease, revoked when the lease ends.</td>
+</tr>
+<tr>
+<td>Lease</td>
+<td>The validity period of a dynamic secret, renewable up to a maximum TTL.</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>Replacing a credential with a new one, ideally with an overlap during which both are valid.</td>
+</tr>
+<tr>
+<td>Staging labels</td>
+<td>Version markers in AWS Secrets Manager: <code>AWSPENDING</code>, <code>AWSCURRENT</code>, <code>AWSPREVIOUS</code>.</td>
+</tr>
+<tr>
+<td>Envelope encryption</td>
+<td>Data encrypted with a data key, itself encrypted (wrapped) by a key in KMS or an HSM.</td>
+</tr>
+<tr>
+<td>HSM</td>
+<td>Hardware security module: tamper-resistant hardware that generates and uses keys without exporting them.</td>
+</tr>
+<tr>
+<td>KMS</td>
+<td>Key management service: an API (usually HSM-backed) for key generation, use and policy.</td>
+</tr>
+<tr>
+<td>External Secrets Operator (ESO)</td>
+<td>A Kubernetes operator that synchronises secrets from external stores into Kubernetes Secrets.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 35.1 — Secrets management terms.</em></p>
+<h2 id="353-mental-models">35.3 Mental models</h2>
+<h3 id="3531-the-best-secret-is-the-one-you-do-not-have">35.3.1 The best secret is the one you do not have</h3>
+<p>Every stored secret must be protected, distributed, rotated and inventoried; every one removed — replaced by federation, attestation or dynamic issuance — removes that work and that risk. Secrets management is the residual discipline for what cannot yet be eliminated.</p>
+<p><strong>Rule:</strong> before storing a secret, ask whether an attested identity (Chapters 32–34) or a dynamic credential can replace it; store it only if not, and record why.</p>
+<h3 id="3532-rotation-is-a-state-machine-with-an-overlap">35.3.2 Rotation is a state machine with an overlap</h3>
+<p>A safe rotation creates the new credential, installs it at the relying system, tests it, promotes it, and only later retires the old one. Between the first and last step both must work, and every consumer must be able to pick up the new one (re-read on failure or on change). Rotations without this overlap cause outages; outages cause rotation to be switched off.</p>
+<p><strong>Rule:</strong> implement rotation as idempotent, testable steps with an overlap window longer than the longest consumer cache.</p>
+<h3 id="3533-keys-that-sign-trust-belong-in-hardware">35.3.3 Keys that sign trust belong in hardware</h3>
+<p>CA keys, token-signing keys and the KMS root keys behind envelope encryption are not secrets to be distributed — they are capabilities to be <em>used</em> where they live. Storing them in HSMs or KMS with usage logs and separated administration converts "who has the key?" into "who could ask the HSM to sign?", which can be controlled and audited.</p>
+<p><strong>Rule:</strong> keep signing and root encryption keys non-exportable in HSM or KMS, with dual control for roots and every use logged (AP-09).</p>
+<h3 id="3534-a-leaked-secret-is-revoked-not-hidden">35.3.4 A leaked secret is revoked, not hidden</h3>
+<p>Deleting a secret from a repository, log or ticket does not un-leak it: copies exist in clones, caches, forks and backups. The only remedy is rotation and revocation, followed by investigation of use.</p>
+<p><strong>Rule:</strong> on any leak, rotate and revoke first, then clean up and investigate — and measure time-to-revoke.</p>
+<h2 id="354-mechanics">35.4 Mechanics</h2>
+<h3 id="3541-architecture">35.4.1 Architecture</h3>
+<p>Figure 35.1 shows Enterprise One's secrets architecture.</p>
+<figure class="ifig gf-fig" id="fig-ch35-mmd-1" aria-labelledby="fig-ch35-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 35.1</div><div class="ifig-title" id="fig-ch35-mmd-1-t">Secrets and keys at Enterprise One</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 855 702" style="max-width:889.2px;margin:0 auto" role="img" aria-label="Diagram: Secrets and keys at Enterprise One. Elements: On-prem HSM pair offline root CA key, dual control; AWS KMS C-26 CMKs per domain, key policies; AWS Secrets Manager rotation functions; OpenBao (labs, on-prem) dynamic DB credentials; External Secrets Operator; Kubernetes Secret etcd encrypted with KMS provider; Workload pod; cert-manager C-28; CI/CD C-33; Secret scanning repos, images, logs, tickets; SIEM C-29"><defs><marker id="ch35-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch35-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="TB9"><rect x="12" y="12" width="481" height="118" rx="12"/><text x="24" y="29"><tspan x="24" dy="0">TB-9 key custody</tspan></text></g><g class="gf-g" data-id="STORE"><rect x="146" y="194" width="492" height="102" rx="12"/><text x="158" y="211"><tspan x="158" dy="0">Secret stores C-27</tspan></text></g><g class="gf-g" data-id="K8S"><rect x="181" y="360" width="448" height="330" rx="12"/><text x="193" y="377"><tspan x="193" dy="0">EKS cluster TB-4</tspan></text></g><g class="gf-e solid" data-id="e0" data-from="KMS" data-to="SM" style="--d:110ms"><path d="M380,107 L389.5,110.8 C399,114.7 418,122.3 427.5,132.3 C437,142.3 437,154.7 437,167 C437,179.3 437,191.7 443.7,201.5 C450.3,211.3 463.7,218.7 477,226" marker-end="url(#ch35-mmd-1-a)"/><text x="437" y="171" text-anchor="middle">envelope encryption</text></g><g class="gf-e solid" data-id="e1" data-from="KMS" data-to="OB" style="--d:110ms"><path d="M272,108 L268.3,111.7 C264.7,115.3 257.3,122.7 253.7,132.5 C250,142.3 250,154.7 250,167 C250,179.3 250,191.7 250,201.5 C250,211.3 250,218.7 250,226" marker-end="url(#ch35-mmd-1-a)"/><text x="250" y="171" text-anchor="middle">seal / unseal</text></g><g class="gf-e solid" data-id="e2" data-from="SM" data-to="ESO" style="--d:220ms"><path d="M520,274 L520,277.7 C520,281.3 520,288.7 520,298.5 C520,308.3 520,320.7 520,333 C520,345.3 520,357.7 520,367.5 C520,377.3 520,384.7 520,392" marker-end="url(#ch35-mmd-1-a)"/><text x="520" y="330.5" text-anchor="middle">Pod Identity role, read</text><text x="520" y="343.5" text-anchor="middle">one path</text></g><g class="gf-e solid" data-id="e3" data-from="ESO" data-to="KS" style="--d:330ms"><path d="M520,424 L520,430.2 C520,436.3 520,448.7 520,461 C520,473.3 520,485.7 520,498" marker-end="url(#ch35-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="KS" data-to="POD" style="--d:440ms"><path d="M520,562 L520,568.2 C520,574.3 520,586.7 499.7,599 C479.3,611.3 438.7,623.7 398,636" marker-end="url(#ch35-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="OB" data-to="POD" style="--d:440ms"><path d="M250,274 L250,277.7 C250,281.3 250,288.7 250,298.5 C250,308.3 250,320.7 250,333 C250,345.3 250,357.7 250,370.2 C250,382.7 250,395.3 250,410.5 C250,425.7 250,443.3 250,463.7 C250,484 250,507 250,530 C250,553 250,576 261.3,593.7 C272.7,611.3 295.3,623.7 318,636" marker-end="url(#ch35-mmd-1-a)"/><text x="250" y="458.5" text-anchor="middle">lease via workload</text><text x="250" y="471.5" text-anchor="middle">identity</text></g><g class="gf-e solid" data-id="e6" data-from="CM" data-to="POD" style="--d:440ms"><path d="M338,546 L338,554.8 C338,563.7 338,581.3 339,596.3 C340,611.3 342,623.7 344,636" marker-end="url(#ch35-mmd-1-a)"/><text x="338" y="596.5" text-anchor="middle">certificates from issuing</text><text x="338" y="609.5" text-anchor="middle">CA</text></g><g class="gf-e solid" data-id="e7" data-from="CI" data-to="SM" style="--d:110ms"><path d="M583,92 L583,98.3 C583,104.7 583,117.3 583,129.8 C583,142.3 583,154.7 583,167 C583,179.3 583,191.7 578,201.5 C573,211.3 563,218.7 553,226" marker-end="url(#ch35-mmd-1-a)"/><text x="583" y="164.5" text-anchor="middle">OIDC federation, no</text><text x="583" y="177.5" text-anchor="middle">stored keys</text></g><g class="gf-e dotted" data-id="e8" data-from="SCAN" data-to="SIEM" style="--d:110ms"><path d="M750,100 L750,105 C750,110 750,120 750,131.2 C750,142.3 750,154.7 750,167 C750,179.3 750,191.7 750,202.8 C750,214 750,224 750,234" marker-end="url(#ch35-mmd-1-a)"/><text x="750" y="171" text-anchor="middle">findings</text></g><g class="gf-n" data-id="HSM" tabindex="0" role="button" aria-label="On-prem HSM pair offline root CA key, dual control" style="--d:0ms"><rect class="gf-box" x="33.5" y="44" width="165" height="64" rx="8"/><text class="gf-t" x="116" y="64.2" text-anchor="middle">On-prem HSM pair</text><text class="gf-t" x="116" y="79.8" text-anchor="middle">offline root CA key, dual</text><text class="gf-t" x="116" y="95.2" text-anchor="middle">control</text></g><g class="gf-n" data-id="KMS" tabindex="0" role="button" aria-label="AWS KMS C-26 CMKs per domain, key policies" style="--d:0ms"><rect class="gf-box" x="226" y="44" width="154" height="64" rx="8"/><text class="gf-t" x="303" y="64.2" text-anchor="middle">AWS KMS C-26</text><text class="gf-t" x="303" y="79.8" text-anchor="middle">CMKs per domain, key</text><text class="gf-t" x="303" y="95.2" text-anchor="middle">policies</text></g><g class="gf-n" data-id="SM" tabindex="0" role="button" aria-label="AWS Secrets Manager rotation functions" style="--d:110ms"><rect class="gf-box" x="443" y="226" width="154" height="48" rx="8"/><text class="gf-t" x="520" y="246" text-anchor="middle">AWS Secrets Manager</text><text class="gf-t" x="520" y="261.5" text-anchor="middle">rotation functions</text></g><g class="gf-n" data-id="OB" tabindex="0" role="button" aria-label="OpenBao (labs, on-prem) dynamic DB credentials" style="--d:110ms"><rect class="gf-box" x="167" y="226" width="166" height="48" rx="8"/><text class="gf-t" x="250" y="246" text-anchor="middle">OpenBao (labs, on-prem)</text><text class="gf-t" x="250" y="261.5" text-anchor="middle">dynamic DB credentials</text></g><g class="gf-n" data-id="ESO" tabindex="0" role="button" aria-label="External Secrets Operator" style="--d:220ms"><rect class="gf-box" x="432" y="392" width="176" height="32" rx="8"/><text class="gf-t" x="520" y="411.8" text-anchor="middle">External Secrets Operator</text></g><g class="gf-n" data-id="KS" tabindex="0" role="button" aria-label="Kubernetes Secret etcd encrypted with KMS provider" style="--d:330ms"><rect class="gf-box" x="434" y="498" width="172" height="64" rx="8"/><text class="gf-t" x="520" y="518.2" text-anchor="middle">Kubernetes Secret</text><text class="gf-t" x="520" y="533.8" text-anchor="middle">etcd encrypted with KMS</text><text class="gf-t" x="520" y="549.2" text-anchor="middle">provider</text></g><g class="gf-n" data-id="POD" tabindex="0" role="button" aria-label="Workload pod" style="--d:440ms"><rect class="gf-box" x="296" y="636" width="102" height="32" rx="8"/><text class="gf-t" x="347" y="655.8" text-anchor="middle">Workload pod</text></g><g class="gf-n" data-id="CM" tabindex="0" role="button" aria-label="cert-manager C-28" style="--d:330ms"><rect class="gf-box" x="271.5" y="514" width="133" height="32" rx="8"/><text class="gf-t" x="338" y="533.8" text-anchor="middle">cert-manager C-28</text></g><g class="gf-n" data-id="CI" tabindex="0" role="button" aria-label="CI/CD C-33" style="--d:0ms"><rect class="gf-box" x="536.5" y="60" width="93" height="32" rx="8"/><text class="gf-t" x="583" y="79.8" text-anchor="middle">CI/CD C-33</text></g><g class="gf-n" data-id="SCAN" tabindex="0" role="button" aria-label="Secret scanning repos, images, logs, tickets" style="--d:0ms"><rect class="gf-box" x="657" y="52" width="186" height="48" rx="8"/><text class="gf-t" x="750" y="72" text-anchor="middle">Secret scanning</text><text class="gf-t" x="750" y="87.5" text-anchor="middle">repos, images, logs, tickets</text></g><g class="gf-n" data-id="SIEM" tabindex="0" role="button" aria-label="SIEM C-29" style="--d:110ms"><rect class="gf-box" x="704.5" y="234" width="91" height="32" rx="8"/><text class="gf-t" x="750" y="253.8" text-anchor="middle">SIEM C-29</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch35-mmd-1", {"nodes": {"HSM": {"t": "On-prem HSM pair offline root CA key, dual control", "s": "", "d": ""}, "KMS": {"t": "AWS KMS C-26 CMKs per domain, key policies", "s": "", "d": ""}, "SM": {"t": "AWS Secrets Manager rotation functions", "s": "", "d": ""}, "OB": {"t": "OpenBao (labs, on-prem) dynamic DB credentials", "s": "", "d": ""}, "ESO": {"t": "External Secrets Operator", "s": "", "d": ""}, "KS": {"t": "Kubernetes Secret etcd encrypted with KMS provider", "s": "", "d": ""}, "POD": {"t": "Workload pod", "s": "", "d": ""}, "CM": {"t": "cert-manager C-28", "s": "", "d": ""}, "CI": {"t": "CI/CD C-33", "s": "", "d": ""}, "SCAN": {"t": "Secret scanning repos, images, logs, tickets", "s": "", "d": ""}, "SIEM": {"t": "SIEM C-29", "s": "", "d": ""}}, "edges": [["e0", "KMS", "SM", "envelope encryption"], ["e1", "KMS", "OB", "seal / unseal"], ["e2", "SM", "ESO", "Pod Identity role, read one path"], ["e3", "ESO", "KS", ""], ["e4", "KS", "POD", ""], ["e5", "OB", "POD", "lease via workload identity"], ["e6", "CM", "POD", "certificates from issuing CA"], ["e7", "CI", "SM", "OIDC federation, no stored keys"], ["e8", "SCAN", "SIEM", "findings"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch35-mmd-1-a", "markerHl": "ch35-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 35.1 — Secrets and keys at Enterprise One: key custody in HSM and KMS (TB-9), secret stores encrypted under KMS, distribution to pods through ESO or direct leases, certificates from cert-manager, CI/CD without stored cloud keys, and scanning feeding the SIEM.</em></p>
+<p>A secrets manager authenticates callers (preferably with workload identity: an IAM role session, a Kubernetes token, an SVID), authorizes each path or secret by policy, logs every read, encrypts at rest under KMS keys, and supports versions and rotation. The store itself has bootstrap secrets — unseal keys, root tokens, KMS grants — that sit in TB-9 with break-glass procedures.</p>
+<h3 id="3542-distribution-patterns">35.4.2 Distribution patterns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How the workload gets the secret</th>
+<th>Exposure</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct API with workload identity</td>
+<td>The application calls the store with its role session or SVID</td>
+<td>In process memory</td>
+<td>Best properties; application changes; caching required</td>
+</tr>
+<tr>
+<td>Agent or sidecar</td>
+<td>A local agent authenticates and writes the secret to a shared memory volume or renders a file</td>
+<td>Pod filesystem (tmpfs)</td>
+<td>No code change; agent must be trusted</td>
+</tr>
+<tr>
+<td>CSI secrets store driver</td>
+<td>Mounted as a volume at pod start, optionally synced</td>
+<td>Pod filesystem</td>
+<td>Refresh semantics vary</td>
+</tr>
+<tr>
+<td>External Secrets Operator</td>
+<td>Synchronised into a Kubernetes Secret on an interval</td>
+<td>etcd and every principal who can read Secrets in the namespace</td>
+<td>Widest exposure; Kubernetes RBAC and etcd encryption become part of the control</td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td>Injected at start</td>
+<td>Process environment, crash dumps, child processes, CI logs</td>
+<td>Avoid for high-value secrets</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 35.2 — Secret distribution patterns.</em></p>
+<p>Kubernetes Secrets are base64-encoded objects; confidentiality depends on etcd encryption (Enterprise One uses the Kubernetes KMS encryption provider, which envelope-encrypts Secrets with a key held in KMS), RBAC on <code>get</code>/<code>list</code>/<code>watch</code> of Secrets (which many operators and controllers hold), and node security (Secrets mounted into a pod are readable on its node). ESO's convenience — any store, standard Kubernetes consumption — comes with that exposure, so Enterprise One uses it for low- and medium-value secrets and direct leases for database credentials of payment systems.</p>
+<h3 id="3543-credential-issuance-and-dynamic-secrets">35.4.3 Credential issuance and dynamic secrets</h3>
+<p>Dynamic secret engines create a credential when a workload asks — a database user with a generated password, a cloud access key, a certificate — return it with a <strong>lease</strong>, and delete it when the lease expires or is revoked. Leases can be renewed only up to a maximum TTL, and all leases under a path can be revoked at once, which turns "rotate the shared password used by 40 services" into "revoke the role's leases". Lab 25's lease manager shows expiry, bounded renewal and revocation by prefix.</p>
+<h3 id="3544-rotation-of-static-secrets">35.4.4 Rotation of static secrets</h3>
+<p>For credentials that must remain static at the relying system, rotation follows the four steps of AWS Secrets Manager rotation functions: <code>createSecret</code> stores a new version labelled <code>AWSPENDING</code> (idempotently); <code>setSecret</code> installs it at the database or service after confirming that <code>AWSCURRENT</code> is valid and refers to the same resource; <code>testSecret</code> uses the pending version; <code>finishSecret</code> moves <code>AWSCURRENT</code> to the new version, and Secrets Manager labels the old one <code>AWSPREVIOUS</code>. With <strong>alternating users</strong>, two database users take turns, so the credential being changed is never the one consumers are using; with a single user, there is a window in which cached consumers fail until they re-read. Listing 35.1 is Lab 25's implementation.</p>
+<p><em>Listing 35.1 — Alternating-user rotation in four idempotent steps (excerpt of <code>labs/lab-25-rotation/src/rotation.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AlternatingUserRotation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Two database users take turns, so the credential in use is never the one being changed."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">db</span><span class="p">:</span> <span class="n">FakeDatabase</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="n">Secret</span><span class="p">,</span> <span class="n">users</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">users</span> <span class="o">=</span> <span class="n">db</span><span class="p">,</span> <span class="n">secret</span><span class="p">,</span> <span class="n">users</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">versions</span><span class="p">:</span>                              <span class="c1"># idempotent, as rotation steps must be</span>
+            <span class="k">return</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AWSCURRENT"</span><span class="p">)[</span><span class="s2">"user"</span><span class="p">]</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">current</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">versions</span><span class="p">[</span><span class="n">token</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"user"</span><span class="p">:</span> <span class="n">nxt</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">24</span><span class="p">)}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"AWSPENDING"</span><span class="p">]</span> <span class="o">=</span> <span class="n">token</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AWSCURRENT"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">cur</span><span class="p">[</span><span class="s2">"user"</span><span class="p">],</span> <span class="n">cur</span><span class="p">[</span><span class="s2">"password"</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"AWSCURRENT is not valid: abandon rotation"</span><span class="p">)</span>
+        <span class="n">pending</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">versions</span><span class="p">[</span><span class="n">token</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">users</span><span class="p">[</span><span class="n">pending</span><span class="p">[</span><span class="s2">"user"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">pending</span><span class="p">[</span><span class="s2">"password"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pending</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">versions</span><span class="p">[</span><span class="n">token</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="s2">"user"</span><span class="p">],</span> <span class="n">pending</span><span class="p">[</span><span class="s2">"password"</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"AWSPENDING credential does not work: rotation failed, AWSCURRENT unchanged"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">finish_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"AWSCURRENT"</span><span class="p">)</span> <span class="o">==</span> <span class="n">token</span><span class="p">:</span>        <span class="c1"># already finished: a retry must change nothing</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"AWSPENDING"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"AWSPREVIOUS"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"AWSCURRENT"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="s2">"AWSCURRENT"</span><span class="p">]</span> <span class="o">=</span> <span class="n">token</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"AWSPENDING"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">token</span> <span class="ow">or</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">create_secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">finish_secret</span><span class="p">):</span>
+            <span class="n">step</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">token</span>
+</code></pre></div>
+<p>Consumers are the other half: they cache the secret (to avoid calling the store per request) and, on an authentication failure, re-read once before failing. Lab 25's <code>CachingConsumer</code> survives two rotations without an outage.</p>
+<h3 id="3545-certificate-trust-bundle-and-key-rotation">35.4.5 Certificate, trust-bundle and key rotation</h3>
+<p><strong>Certificates</strong> renew before expiry — Lab 25 uses two-thirds of the lifetime with per-instance jitter so that a fleet does not renew in lockstep. <strong>Trust bundles</strong> roll in three phases: distribute the new root or intermediate to every relying party; switch issuance and servers to the new chain; remove the old trust only when nothing presents the old chain. Lab 25 runs this over real TLS and shows the failure when servers switch before clients have the new root. <strong>Signing keys</strong> (token issuers, SPIRE CAs, JWT-SVID keys) follow the same discipline: publish the new public key (JWKS, bundle) at least one verifier cache period before signing with it; sign with the active key; keep the retired key published for the longest token lifetime, then remove it. <strong>Encryption keys</strong> in KMS rotate their key material on a schedule while keeping the previous material for decryption, so ciphertexts never need bulk re-encryption (AWS KMS "Rotate AWS KMS keys"); envelope-encrypted data keys can be re-wrapped lazily.</p>
+<h3 id="3546-hsm-integration-and-cloud-kms">35.4.6 HSM integration and cloud KMS</h3>
+<p>HSMs (validated under FIPS 140-3 for regulated use) generate keys inside the boundary and perform signing and decryption on request; applications reach them through PKCS #11, KMIP or vendor APIs. Cloud KMS services expose the same operations through IAM-authorized APIs and log every use. Enterprise One's rules: the offline root CA key lives in the on-premises HSM pair with two custodians; issuing CA keys, and the token-signing keys of products that can sign through KMS, live in KMS (or CloudHSM where a regulator requires dedicated hardware) — the Keycloak issuers are the recorded exception (Table 4A.6); KMS key policies separate key administrators from key users; every <code>Sign</code>, <code>Decrypt</code> and <code>GenerateDataKey</code> call is logged to the SIEM.</p>
+<h3 id="3547-cicd-and-kubernetes-secrets">35.4.7 CI/CD and Kubernetes secrets</h3>
+<p>CI/CD platforms concentrate secrets — deployment credentials, signing keys, registry tokens — and run third-party code. Enterprise One's rules: cloud access through OIDC federation only (Chapter 33); remaining secrets scoped to environments with required reviewers; third-party actions pinned to commit SHAs; no secrets available to workflows triggered by pull requests from forks; secret masking treated as a convenience, not a control (encoded or transformed secrets bypass masking). In Kubernetes: no secrets in manifests or Helm values in Git (sealed or external references only); etcd encrypted with KMS; RBAC denies <code>list</code> and <code>watch</code> on Secrets to everything except the controllers that need them; service account tokens are bound and short-lived (Chapter 33).</p>
+<h3 id="3548-leakage-prevention-and-the-machine-identity-inventory">35.4.8 Leakage prevention and the machine identity inventory</h3>
+<p>Prevention: pre-commit and push-time scanning, image scanning, log redaction at the source, short lifetimes so leaks expire. Detection: scanners match provider-specific formats (for example AWS access key IDs beginning <code>AKIA</code> or <code>ASIA</code>, private key headers) and high-entropy assignments, and, where providers offer it, verify whether a found credential is live. Response: rotate and revoke, find every use since the earliest possible exposure, then remove the copies. The inventory (Chapter 29) records, for each secret: owner, consumers, location, age, rotation method and last rotation — so that "rotate everything the attacker could have read" is a query, not a project.</p>
+<h2 id="355-end-to-end-flows">35.5 End-to-end flows</h2>
+<h3 id="3551-rotating-a-database-password-without-an-outage">35.5.1 Rotating a database password without an outage</h3>
+<p>Figure 35.2 is interactive in the HTML edition: it steps through alternating-user rotation with two consumers, then the same rotation with a single user and a cached consumer.</p>
+<figure class="ifig" id="fig-ch35-rotation" aria-labelledby="fig-ch35-rotation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 35.2</div><div class="ifig-title" id="fig-ch35-rotation-t">Rotating a database credential: alternating users versus a single user</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the rotation</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Alternating users</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Single user</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: the rotation function, the secret store with staging labels, the database, a consumer with a cached credential and a new consumer. Alternating-user rotation changes only the idle user, tests it, promotes it, and keeps the cached consumer working; single-user rotation invalidates every cached copy at the set step, causing an outage for consumers that do not re-read."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch35-rotation .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch35-rotation .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch35-rotation .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch35-rotation .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch35-rotation .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["fn", "Rotation function", "4 steps"], ["sm", "Secret store", "staging labels"], ["db", "Database", "users"], ["c1", "Consumer A", "cached app_a"], ["c2", "Consumer B", "new connection"]], "modes": [[{"f": "fn", "t": "sm", "l": "createSecret: new version for app_b -> AWSPENDING", "k": "1 Create", "d": "Idempotent: if the version for this rotation token exists, nothing changes. The other user of the pair is chosen, so the credential in use is not touched."}, {"f": "fn", "t": "db", "l": "setSecret: confirm AWSCURRENT works, set app_b password", "k": "2 Set", "d": "First check the current credential is valid and points at the same resource; abandon otherwise. Then change app_b only. Consumers on app_a are unaffected."}, {"f": "fn", "t": "db", "l": "testSecret: log in as app_b with AWSPENDING", "k": "3 Test", "warn": true, "d": "Attack point and safety net: if the pending credential does not work, rotation stops here and AWSCURRENT is unchanged."}, {"f": "fn", "t": "sm", "l": "finishSecret: AWSCURRENT -> app_b, AWSPREVIOUS -> app_a", "k": "4 Finish", "d": "The store labels the old version AWSPREVIOUS: the last known good credential, still valid at the database."}, {"f": "c1", "t": "db", "l": "cached app_a still works", "k": "5 Overlap", "d": "Consumer A keeps its cached credential until its cache expires: no outage."}, {"f": "c2", "t": "sm", "l": "reads AWSCURRENT (app_b)", "k": "6 New readers", "d": "New connections pick up app_b immediately."}, {"f": "fn", "t": "db", "l": "next rotation changes app_a", "k": "7 Next cycle", "d": "Consumer A's next login fails once; it re-reads AWSCURRENT and succeeds. One retry, no outage."}], [{"f": "fn", "t": "sm", "l": "createSecret: new password for app -> AWSPENDING", "k": "1 Create", "d": "Same first step."}, {"f": "fn", "t": "db", "l": "setSecret: change app's password", "k": "2 Set", "warn": true, "d": "The credential every consumer is using changes now. From this moment cached copies are invalid."}, {"f": "c1", "t": "db", "l": "cached old password fails", "k": "3 Outage window", "warn": true, "d": "Consumer A fails until its cache expires — unless it re-reads on failure. The outage equals the cache TTL for consumers without retry."}, {"f": "fn", "t": "db", "l": "testSecret, finishSecret", "k": "4 Promote", "d": "The new version becomes AWSCURRENT."}, {"f": "c2", "t": "sm", "l": "reads AWSCURRENT (new password)", "k": "5 Recovery", "d": "Consumers that re-read recover. Teams that suffer outages here tend to disable rotation: design the overlap instead."}]], "play": "Play the rotation"};
+    var root = document.getElementById("fig-ch35-rotation"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 35.2 — Staged rotation of a database credential with alternating users, and the outage window of single-user rotation. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Alternating users</th>
+<th>Single user</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 <code>createSecret</code></td>
+<td>New version for <code>app_b</code> labelled AWSPENDING</td>
+<td>New password for <code>app</code> labelled AWSPENDING</td>
+</tr>
+<tr>
+<td>2 <code>setSecret</code></td>
+<td><code>app_b</code>'s password set; consumers on <code>app_a</code> unaffected</td>
+<td><code>app</code>'s password changed: cached consumers now fail</td>
+</tr>
+<tr>
+<td>3 <code>testSecret</code></td>
+<td>Login as <code>app_b</code> with the pending password</td>
+<td>Login with the pending password</td>
+</tr>
+<tr>
+<td>4 <code>finishSecret</code></td>
+<td>AWSCURRENT → <code>app_b</code>; AWSPREVIOUS → <code>app_a</code></td>
+<td>AWSCURRENT → new version</td>
+</tr>
+<tr>
+<td>5 Consumers</td>
+<td>Keep working on <code>app_a</code> until they re-read</td>
+<td>Fail until they re-read; outage equals cache TTL unless they retry</td>
+</tr>
+<tr>
+<td>6 Next rotation</td>
+<td><code>app_a</code> gets a new password; consumers re-read once and succeed</td>
+<td>Same window again</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3552-responding-to-a-leaked-api-key">35.5.2 Responding to a leaked API key</h3>
+<p>A scanner finds a partner API key in a support ticket. The inventory names the owner (integrations team), the consumers (two services) and the rotation method (vendor console plus Secrets Manager). The on-call engineer creates a new key at the vendor, stores it as a new version, lets the consumers re-read, revokes the old key at the vendor, then queries the vendor's audit log for use of the old key since the ticket was created — and only then redacts the ticket.</p>
+<h3 id="3553-a-database-credential-from-storage-to-emergency-rotation-a-complete-walkthrough">35.5.3 A database credential from storage to emergency rotation: a complete walkthrough</h3>
+<p>The walkthrough follows the credential <code>ledger</code> uses for its PostgreSQL database on Amazon RDS through a scheduled rotation and then a leak. It crosses the inventory C-11, Secrets Manager (part of C-27), KMS C-26, EKS Pod Identity C-23, the rotation function, the database, the consumers and the logging pipeline C-38.</p>
+<ol>
+<li><strong>Registration (C-11, C-27, C-26).</strong> The secret <code>prod/payments/ledger-db</code> holds a user name and password; it is encrypted under the KMS key <code>payments-secrets</code>, whose key policy lets only Secrets Manager use it on behalf of the payments roles. Its resource policy allows <code>GetSecretValue</code> only to <code>ledger</code>'s and <code>ledger-batch</code>'s roles. The inventory records owner (payments platform team), consumers (those two workloads), strategy (alternating users <code>ledger_a</code> and <code>ledger_b</code>), schedule (30 days) and the separate administrative secret the rotation function uses to change passwords.</li>
+<li><strong>Read path (C-23 → C-27 → C-26).</strong> At start-up <code>ledger</code> calls <code>GetSecretValue</code> with its Pod Identity session (Section 33.5.3); Secrets Manager decrypts with KMS and returns the <code>AWSCURRENT</code> version — say <code>ledger_a</code>. <code>ledger</code> caches it for 15 minutes and, on a database authentication failure, re-reads once before failing. CloudTrail records the read with the session's tags.</li>
+<li><strong><code>createSecret</code> (rotation function).</strong> The schedule invokes the rotation function with a fresh client request token. It creates a new version for the <em>other</em> user, <code>ledger_b</code>, with a generated password, labelled <code>AWSPENDING</code>; repeating the step with the same token changes nothing.</li>
+<li><strong><code>setSecret</code>.</strong> The function confirms that the <code>AWSCURRENT</code> credential still logs in and refers to the same database, then uses the administrative secret to set <code>ledger_b</code>'s password. <code>ledger</code>, still on <code>ledger_a</code>, is unaffected.</li>
+<li><strong><code>testSecret</code>.</strong> The function logs in as <code>ledger_b</code> with the pending password. If this fails, rotation stops here and <code>AWSCURRENT</code> is unchanged.</li>
+<li><strong><code>finishSecret</code>.</strong> <code>AWSCURRENT</code> moves to the new version; Secrets Manager labels the old one <code>AWSPREVIOUS</code>.</li>
+<li><strong>Consumers converge.</strong> Within one cache period <code>ledger</code> and <code>ledger-batch</code> re-read and switch to <code>ledger_b</code>. Nothing failed, because the credential that changed was not the one in use (Figure 35.2).</li>
+<li><strong>Records (C-38 → C-29, C-11).</strong> CloudTrail records the rotation and the version-stage changes; the function's logs record each step; C-11 updates "last rotated"; the SIEM alerts on rotation failures, on reads by any principal other than the two roles, and on reads from outside the cluster's network.</li>
+</ol>
+<p><strong>Failure branch — the credential leaks.</strong> Two days later the secret scanner finds <code>ledger_a</code>'s password in a debug log shipped to a ticket. (a) <em>One rotation is not enough.</em> With alternating users, the leaked password belongs to the <code>AWSPREVIOUS</code> user, which still works until the <em>next</em> rotation changes it; an immediate rotation would change <code>ledger_b</code> and leave <code>ledger_a</code>'s leaked password valid. The responder therefore rotates twice in succession — or changes <code>ledger_a</code>'s password directly with the administrative secret — and confirms with a login test that the leaked value is dead. (b) <em>Find every use.</em> Database audit logs are queried for <code>ledger_a</code> sessions from addresses outside the cluster since the log line was written; the inventory says which systems could have read the log. (c) <em>Remove the copies last.</em> Only after the credential is dead is the log line redacted and the ticket cleaned — deleting first would destroy evidence without reducing risk. (d) <em>Fix the cause.</em> The debug logging that printed the connection string is removed, and the payments team's next step up the credential ladder is evaluated: IAM database authentication or dynamic credentials with leases would leave nothing long-lived to leak (Table 29.3).</p>
+<h2 id="356-failure-modes">35.6 Failure modes</h2>
+<h3 id="3561-operational-failure-modes">35.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotation outage</td>
+<td>No overlap; consumers cache without retry</td>
+<td>Application failures</td>
+<td>Alternating users or dual secrets; re-read on failure (Lab 25)</td>
+</tr>
+<tr>
+<td>Secret store outage</td>
+<td>Store or KMS unavailable</td>
+<td>Workloads cannot start or refresh</td>
+<td>Caching with bounded staleness; multi-AZ/region stores; startup without hard dependency where safe</td>
+</tr>
+<tr>
+<td>Lease storms</td>
+<td>Many workloads renew together</td>
+<td>Store overload</td>
+<td>Jittered renewal; longer leases for stable workloads</td>
+</tr>
+<tr>
+<td>Lost unseal or break-glass material</td>
+<td>Poor custody</td>
+<td>Store cannot recover</td>
+<td>Split custody, tested recovery</td>
+</tr>
+<tr>
+<td>Trust bundle removed too early</td>
+<td>Rollover phases out of order</td>
+<td>TLS failures across services</td>
+<td>Phase gates with telemetry: no old-chain handshakes before removal</td>
+</tr>
+<tr>
+<td>Expired certificate in a forgotten system</td>
+<td>Not in inventory</td>
+<td>Outage (R-12)</td>
+<td>Discovery scanning; expiry monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 35.3 — Operational failure modes of secrets and credential lifecycle.</em></p>
+<h3 id="3562-common-mistakes">35.6.2 Common mistakes</h3>
+<ul>
+<li>Secrets in environment variables of CI jobs that run untrusted code.</li>
+<li>One shared secret for many consumers, so rotation requires coordinating all of them.</li>
+<li>Rotation scripts that are not idempotent and leave the system half-rotated after a retry.</li>
+<li>"Rotating" by changing the secret in the store without changing it at the relying system (or the reverse).</li>
+<li>Treating secret masking in logs as protection.</li>
+<li>Keeping signing keys exportable "for backup".</li>
+<li>Deleting a leaked secret from Git history and considering the incident closed.</li>
+</ul>
+<h2 id="357-trade-offs">35.7 Trade-offs</h2>
+<h3 id="3571-decisions">35.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secret store</td>
+<td>Cloud secrets manager · Vault/OpenBao · both</td>
+<td>Cloud store for AWS workloads; OpenBao for on-premises and dynamic DB credentials</td>
+<td>Two systems to operate and audit</td>
+</tr>
+<tr>
+<td>Kubernetes distribution</td>
+<td>Direct API · agent/CSI · ESO</td>
+<td>Direct or CSI for high-value; ESO for convenience secrets</td>
+<td>Code change vs exposure in etcd</td>
+</tr>
+<tr>
+<td>Static vs dynamic</td>
+<td>Rotated static · dynamic leases</td>
+<td>Dynamic where the target supports user creation; rotated static otherwise</td>
+<td>Target system load</td>
+</tr>
+<tr>
+<td>Rotation strategy</td>
+<td>Single user · alternating users · dual secrets</td>
+<td>Alternating users or dual secrets for anything with cached consumers</td>
+<td>Two accounts per credential</td>
+</tr>
+<tr>
+<td>Key custody</td>
+<td>Software · KMS · dedicated HSM</td>
+<td>KMS by default; HSM for offline roots and regulatory needs</td>
+<td>Cost and ceremony</td>
+</tr>
+<tr>
+<td>Rotation cadence</td>
+<td>Fixed (e.g., 30–90 days) · event-driven · both</td>
+<td>Both: scheduled plus on owner change, leak or incident</td>
+<td>Automation required</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 35.4 — Secrets lifecycle decisions.</em></p>
+<h3 id="3572-comparison-with-alternatives">35.7.2 Comparison with alternatives</h3>
+<p>Encrypted files in Git (SOPS, sealed secrets) keep secrets with the code and its review process but distribute decryption keys and make rotation a commit; they suit configuration more than credentials. Vault/OpenBao offer dynamic secrets, PKI and broad authentication methods at the cost of running a critical service; cloud secret stores are managed and integrated with IAM and KMS but provider-specific. Eliminating secrets with workload identity (Chapters 32–34) beats all of them where it is possible.</p>
+<h3 id="3573-when-not-to-use-it">35.7.3 When not to use it</h3>
+<ul>
+<li><strong>A secret store for a credential that can be eliminated.</strong> Vaulting an AWS access key, a CI deploy key or a service-to-service password improves storage but keeps a copyable secret. Where the platform can attest the workload, use workload identity instead (Chapters 32–34); keep the store for what genuinely cannot be federated.</li>
+<li><strong>Scheduled rotation before consumers can survive it.</strong> Rotating a secret whose consumers cache it without re-reading produces outages, and outages end rotation programmes. Make consumers re-read on authentication failure and adopt alternating users or dual secrets first; then turn on the schedule.</li>
+<li><strong>Dynamic credentials for targets that cannot absorb them.</strong> Databases with per-user licensing, connection pools that pin credentials, or systems with slow user provisioning suffer from a new user per lease. Use rotated static credentials with alternating users there.</li>
+<li><strong>The External Secrets Operator for high-value secrets.</strong> Synchronising into Kubernetes Secrets widens exposure to etcd, to every principal with <code>get</code> or <code>list</code> on Secrets in the namespace and to the node. Use direct reads with workload identity or a CSI driver for payment and signing credentials; keep ESO for convenience secrets.</li>
+<li><strong>Encrypted files in Git for credentials.</strong> SOPS and sealed secrets suit configuration that changes with code review; for credentials they distribute decryption keys and turn rotation into a commit and redeploy. Use a store with versions and rotation.</li>
+<li><strong>A dedicated HSM for every key.</strong> HSMs add cost, latency and ceremony; cloud KMS gives non-exportable keys, policies and usage logs for most purposes. Reserve dedicated hardware for offline roots and keys a regulator requires on dedicated devices.</li>
+<li><strong>Log masking as a control.</strong> Masking catches exact strings; base64, URL encoding or partial printing slips past it (the tj-actions payload was double-encoded). Keep secrets out of the environments of untrusted code instead.</li>
+</ul>
+<h2 id="358-production-reality">35.8 Production reality</h2>
+<h3 id="3581-architecture-at-enterprise-one">35.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Custody (TB-9):</strong> offline root in the HSM pair; issuing CA keys and custody-capable token-signing keys in KMS, with the Keycloak issuers as the recorded exception (Table 4A.6); key administrators separate from key users; usage logs to the SIEM (AP-09).</li>
+<li><strong>Stores (C-27):</strong> AWS Secrets Manager with rotation functions for RDS and partner keys; OpenBao for dynamic credentials on-premises and in labs; ESO for low-risk secrets; access by workload identity only.</li>
+<li><strong>Certificates (C-28):</strong> cert-manager in clusters; SPIRE for SVIDs; ACME for public names; trust-bundle rollovers as change-managed, telemetry-gated procedures.</li>
+<li><strong>CI/CD (C-33):</strong> OIDC federation; environment-scoped secrets; pinned actions; fork pull requests without secrets.</li>
+<li><strong>Inventory:</strong> every secret and key in the NHI inventory with owner, consumers, rotation method and last rotation (Chapter 29).</li>
+</ul>
+<h3 id="3582-operations-monitoring-and-performance">35.8.2 Operations, monitoring and performance</h3>
+<p>Monitor rotation success and failure per secret, secrets older than policy, lease counts and renewal rates, store and KMS latency and throttling, reads by unexpected principals, scanner findings by source and time-to-revoke, certificate expiry by class, and signing-key age. Cache secrets in workloads with bounded staleness; KMS data-key caching reduces calls for envelope encryption. Rotation is a routine change: run it in business hours, observe, and make failure safe (Lab 25's aborted rotation leaves <code>AWSCURRENT</code> unchanged).</p>
+<h2 id="359-security">35.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Secrets, keys, unseal material, rotation functions, the inventory, scanner findings</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers harvesting secrets from repositories, CI and logs; malware on engineer devices; insiders with store or KMS admin rights; compromised suppliers</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Repositories, CI jobs, container images, Kubernetes API (Secrets), store APIs, KMS key policies, tickets and chat</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-9 (key custody), TB-4 (clusters), TB-5 (accounts)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Secret harvested from CI or repository (Information disclosure); store admin reads all secrets (Elevation of privilege); signing key exported and used to forge tokens (Spoofing — R-04); rotation disabled after outage (Repudiation of control); Kubernetes <code>list secrets</code> abuse (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Eliminate secrets; workload identity to stores; least-privilege policies; non-exportable keys; etcd encryption; RBAC; scanning; pinned CI dependencies</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Read anomalies; KMS usage anomalies; scanner findings; rotation failures (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Rotate and revoke by inventory query; revoke leases by prefix; re-key and re-issue; incident playbooks (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 35.5 — Secrets lifecycle threat model.</em></p>
+<h2 id="3510-practice">35.10 Practice</h2>
+<h3 id="35101-practical-implementation-lab-25">35.10.1 Practical implementation: Lab 25</h3>
+<p>Lab 25 (<code>labs/lab-25-rotation/</code>) implements certificate renewal timing with jitter, a three-phase trust-bundle rollover over real TLS (with the failure when the order is wrong), alternating-user secret rotation with staging labels and caching consumers, refusal when the current credential is broken, idempotent steps, dynamic leases with bounded renewal and revocation by prefix, signing-key publication and retirement, and a leak scanner — 9 tests. The lab implements the rotation logic of cert-manager, Vault/OpenBao and External Secrets Operator in Python; running the products themselves needs a cluster. Run <code>make test</code>.</p>
+<h3 id="35102-exercises">35.10.2 Exercises</h3>
+<ol>
+<li>Implement single-user rotation in Lab 25 and measure the outage window for consumers with cache TTLs of 60 s and 600 s, with and without retry.</li>
+<li>Add a "dual secrets" strategy for an API that accepts two active keys, and compare it with alternating users.</li>
+<li>Write an ESO <code>ExternalSecret</code> manifest for one partner key and the RBAC that limits who can read the resulting Secret; explain what remains exposed.</li>
+<li>Design the KMS key policy for a token-signing key with separate administrators and a single signing role, and the CloudTrail alert for any other <code>kms:Sign</code> caller.</li>
+<li>Extend the scanner with a verification hook interface and a quarantine queue; describe how to avoid sending candidate secrets to third parties.</li>
+</ol>
+<h3 id="35103-investigation">35.10.3 Investigation</h3>
+<p>CircleCI's incident report for its January 2023 security incident describes how malware on an engineer's laptop, undetected by antivirus, stole a valid SSO session cookie backed by two-factor authentication on 16 December 2022; the attacker impersonated the employee, escalated to production systems because the employee could generate production access tokens, and on 22 December exfiltrated customer environment variables, tokens and keys, together with encryption keys extracted from a running process. CircleCI began rotating customers' GitHub OAuth tokens on 31 December, alerted customers on 4 January 2023, revoked project and personal API tokens, and advised every customer to rotate all secrets stored in the platform; it also recommended OIDC tokens to avoid storing long-lived credentials. Analyse: why a CI platform is a concentration of other organisations' NHIs; why encryption at rest did not help once keys were taken from a running process; what share of the rotated secrets OIDC federation would have made unnecessary; how an NHI inventory with consumers and rotation methods (Section 35.4.8) changes a customer's response from days to hours; and which controls on the engineer's side (device-bound sessions, Chapter 10; step-up for production access, Chapter 43) would have broken the chain.</p>
+<h3 id="35104-architecture-challenge">35.10.4 Architecture challenge</h3>
+<p>Enterprise One must rotate every credential its payment platform holds within 48 hours after a suspected compromise of its CI system. Design the capability: inventory queries that list affected secrets and keys, ordering (signing keys first or last?), automation per credential type, the overlap strategy for each, communication with partners whose keys must change, verification that old credentials are dead, and how to keep the platform running throughout.</p>
+<h3 id="35105-review-questions">35.10.5 Review questions</h3>
+<ol>
+<li>What are the four steps of a Secrets Manager rotation function and the labels each step touches?</li>
+<li>Why does alternating-user rotation avoid outages for cached consumers?</li>
+<li>What makes Kubernetes Secrets synchronised by ESO more exposed than secrets read directly by the workload?</li>
+<li>In what order should a trust-bundle rollover proceed, and what fails if servers switch first?</li>
+<li>Why should token-signing keys be non-exportable, and how are they rotated?</li>
+<li>What is the first action on discovering a leaked secret, and why is deletion not enough?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Eliminate secrets where workload identity can replace them; manage the rest with ownership and inventory.</li>
+<li>Rotation is a staged state machine with an overlap; consumers must re-read on failure.</li>
+<li>Dynamic secrets with leases make revocation fast and bulk.</li>
+<li>Keep signing and root keys in HSM or KMS, non-exportable, with every use logged.</li>
+<li>On a leak, rotate and revoke first; investigation and clean-up follow.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>AWS Secrets Manager User Guide — rotation function steps and strategies.</li>
+<li>NIST SP 800-57 Part 1 Rev. 5 — cryptoperiods and key states.</li>
+<li>OpenBao and Vault documentation — dynamic secrets, leases and revocation.</li>
+<li>CircleCI, <em>CircleCI incident report for January 4, 2023 security incident</em>.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>AWS, <em>AWS Secrets Manager User Guide — Lambda rotation functions</em>, accessed 2026-11-23 [AWS-SM-ROTATION].</li>
+<li>NIST SP 800-57 Part 1 Rev. 5, <em>Recommendation for Key Management</em>, NIST Final, May 2020 [NIST-SP-800-57-1R5].</li>
+<li>NIST IR 8587, <em>Protecting Tokens and Assertions from Forgery, Theft, and Misuse</em>, NIST Final, September 2026 [NIST-IR-8587].</li>
+<li>CNCF, <em>Cloud Native Computing Foundation Announces cert-manager Graduation</em>, 12 November 2024 [CNCF-CERTMANAGER-GRAD].</li>
+<li>OpenSSF, <em>Announcing OpenBao v2.6</em>, August 2026; OpenBao, <em>Release notes 2.7.0</em> (2.7.0: 23 September 2026; 2.7.3: 19 November 2026); InfoQ, <em>OpenBao 2.7</em>, November 2026 [OPENBAO-RELEASES].</li>
+<li>CircleCI, <em>CircleCI incident report for January 4, 2023 security incident</em>, January 2023 [INC-2023-CIRCLECI].</li>
+<li>IETF RFC 8555, <em>ACME</em>, Proposed Standard, March 2019, and RFC 9773, <em>ACME Renewal Information</em>, Proposed Standard, June 2025 [RFC8555], [RFC9773].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch34.html">← Chapter 34</a><a href="ch36.html">Chapter 36 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#351-why">35.1 Why</a><a href="#352-foundations">35.2 Foundations</a><a href="#353-mental-models">35.3 Mental models</a><a href="#354-mechanics">35.4 Mechanics</a><a href="#355-end-to-end-flows">35.5 End-to-end flows</a><a href="#356-failure-modes">35.6 Failure modes</a><a href="#357-trade-offs">35.7 Trade-offs</a><a href="#358-production-reality">35.8 Production reality</a><a href="#359-security">35.9 Security</a><a href="#3510-practice">35.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

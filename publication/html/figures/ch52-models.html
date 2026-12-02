@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch52-models" aria-labelledby="fig-ch52-models-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 52.2</div><div class="ifig-title" id="fig-ch52-models-t">Three agent authority models against six situations — choose a model</div></div>
+    <div class="controls"><span role="group" aria-label="Authority model" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six situations evaluated for three ways of giving an agent authority: a shared service account, impersonating the user with the user&#x27;s own token, and delegation with the user as subject and the agent as actor. Only delegation keeps the human, the scope and the accountability."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch52-models .controls, #fig-ch52-models .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch52-models .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch52-models .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch52-models .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch52-models .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch52-models .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch52-models .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch52-models .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch52-models .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["The agent is asked to read another customer's data", "Audit: who caused this action?", "Prompt injection requests a large payment", "The user withdraws consent", "The agent's owner leaves", "Least privilege for one task"], "opts": [["Service account", [["bad", "The account needs every customer's data to serve every customer, so it can read any of them."], ["bad", "The log shows the agent; nobody knows whose request it was."], ["bad", "Standing payment permission: the injected payment goes through."], ["bad", "There is no consent to withdraw."], ["bad", "The account lingers; nobody owns it."], ["bad", "Permissions are the union, not the task."]]], ["Impersonate the user", [["part", "Limited to the user's own data - but everything the user can do."], ["bad", "The log shows the user did it; the agent is invisible."], ["bad", "The user's full payment rights are available to the hijacked plan."], ["part", "Revoking the user's tokens also logs the user out everywhere."], ["part", "Not applicable: there is no agent identity to suspend."], ["bad", "All of the user's power for every task."]]], ["Delegation (sub + act)", [["good", "Intersection of the user's rights and consent: only this customer's data."], ["good", "Both: sub = the customer, act = the agent and version."], ["good", "Parameters must equal the approved RAR; fresh approval required."], ["good", "C-17 refuses further exchanges at once."], ["good", "Registry suspends the agent until reassigned (Lab 33)."], ["good", "Per-task audience, scope and five-minute lifetime."]]]], "tags": {"bad": "exposed", "part": "limited", "good": "bounded"}, "sum": ["bounded", "limited", "exposed"]};
+    var root = document.getElementById("fig-ch52-models"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

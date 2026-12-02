@@ -1,0 +1,78 @@
+<figure class="ifig" id="fig-ch12-sso" aria-labelledby="fig-ch12-sso-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 12.2</div><div class="ifig-title" id="fig-ch12-sso-t">SP-initiated SAML Web Browser SSO — the browser carries every message</div></div>
+    <div class="controls">
+      <button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button>
+      <button class="btn primary" type="button" data-act="play">Play the sign-in</button>
+      <button class="btn" type="button" data-act="next" aria-label="Next step">▶</button>
+      <button class="btn" type="button" data-act="mode" aria-pressed="false">IdP-initiated</button>
+    </div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Three columns: service provider, browser and identity provider. In SP-initiated SSO the SP sends an AuthnRequest through the browser by HTTP-Redirect, the IdP authenticates the user and returns a signed Response through the browser by HTTP-POST to the SP's assertion consumer service, which validates it and creates a session. In IdP-initiated SSO the first two steps are absent and the response is unsolicited."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch12-sso .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch12-sso .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch12-sso .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch12-sso .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch12-sso"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = { sp: 130, br: 450, idp: 770 }, cols = [["sp", "Service provider", "app.e1.example"], ["br", "Browser", "user agent"], ["idp", "Identity provider", "idp.e1.example"]];
+    cols.forEach(function (c) {
+      svg.appendChild(B.svg("rect", { x: X[c[0]] - 95, y: 10, width: 190, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: X[c[0]], y: 30, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: X[c[0]], y: 47, "text-anchor": "middle", "font-size": 11.5, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: X[c[0]], y1: 56, x2: X[c[0]], y2: 292, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var SP_STEPS = [
+      { f: "br", t: "sp", y: 78, l: "GET /accounts (no session)", k: "1 Request", d: "The user opens a protected page at the SP. There is no SP session yet.", m: "GET https://app.e1.example/accounts" },
+      { f: "sp", t: "br", y: 104, l: "302 + AuthnRequest (HTTP-Redirect)", k: "2 AuthnRequest", d: "The SP creates an AuthnRequest with a fresh ID, remembers it, deflates and base64-encodes it into the redirect URL with RelayState. Redirect-binding requests are signed with query parameters (SigAlg, Signature), not XML signatures.", m: "302 Location: https://idp.e1.example/sso?SAMLRequest=fZJb…&RelayState=…&SigAlg=…&Signature=…" },
+      { f: "br", t: "idp", y: 130, l: "GET /sso?SAMLRequest=…", k: "3 To the IdP", d: "The browser follows the redirect. The IdP checks the request's Issuer and AssertionConsumerServiceURL against the SP's registered metadata, never trusting a URL from the request alone." },
+      { f: "idp", t: "idp", y: 156, l: "authenticate user (passkey)", k: "4 Authenticate", d: "The IdP authenticates the user, or reuses its own SSO session. SAML says nothing about how; that is Part II's job." },
+      { f: "idp", t: "br", y: 182, l: "HTML form auto-POST: SAMLResponse", k: "5 Response", d: "The IdP builds a Response containing a signed Assertion: Issuer, Subject/NameID, bearer SubjectConfirmation (Recipient, InResponseTo, NotOnOrAfter), Conditions (Audience), AuthnStatement and attributes. It returns an auto-submitting form (HTTP-POST binding) because responses are too large for a URL.", m: "<form method=\"post\" action=\"https://app.e1.example/saml/acs\">\n  <input type=\"hidden\" name=\"SAMLResponse\" value=\"PHNhbWxwOlJlc3BvbnNl…\"/>\n  <input type=\"hidden\" name=\"RelayState\" value=\"…\"/>" },
+      { f: "br", t: "sp", y: 208, l: "POST /saml/acs", k: "6 To the ACS", d: "The browser posts the response to the SP's Assertion Consumer Service. The browser could alter it, so everything the SP relies on must be signed." },
+      { f: "sp", t: "sp", y: 234, l: "validate (Lab 07 checks)", k: "7 Validate", d: "Signature with the pinned IdP certificate, then only the signed element: Issuer, time window, Audience, Recipient, InResponseTo matches the pending request ID, assertion ID not seen before. Any failure: no session." },
+      { f: "sp", t: "br", y: 260, l: "302 to RelayState + session cookie", k: "8 Session", d: "The SP creates its own session (Chapter 10) and returns the user to the page they wanted. The SAML assertion is not the session; it was a one-time proof." }
+    ];
+    var IDP_STEPS = [SP_STEPS[3], SP_STEPS[4], SP_STEPS[5],
+      { f: "sp", t: "sp", y: 234, l: "validate — no InResponseTo", k: "Unsolicited", d: "In IdP-initiated SSO there was no AuthnRequest, so InResponseTo is absent and the SP cannot tie the response to anything it started. An attacker can post their own valid response to log the victim into the attacker's account (login CSRF). Enable it only per partner, with replay caching and short validity, or prefer SP-initiated SSO started from a portal link." }, SP_STEPS[7]];
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = SP_STEPS, idpMode = false;
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], col = on ? "var(--accent)" : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 80, y: s.y - 9, width: 160, height: 18, rx: 6, fill: on ? "var(--accent-soft)" : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: s.y, x2: x2 + (x2 > x1 ? -6 : 6), y2: s.y, stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: s.y - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11.5, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], s.y], [X[s.t], s.y]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = "Play the sign-in"; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    root.querySelector("[data-act=mode]").onclick = function () {
+      stopUi(); idpMode = !idpMode; this.setAttribute("aria-pressed", idpMode ? "true" : "false");
+      S = idpMode ? IDP_STEPS : SP_STEPS; mk(); stepper.go(0);
+    };
+    draw(0);
+  })();
+  </script>
+</figure>

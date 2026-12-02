@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch31-chain-validation" aria-labelledby="fig-ch31-chain-validation-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 31.2</div><div class="ifig-title" id="fig-ch31-chain-validation-t">Where certificate validation fails — choose a test certificate from Lab 20</div></div>
+    <div class="controls"><span role="group" aria-label="Test certificate" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Seven validation steps evaluated for eight Lab 20 certificates: a valid server certificate and seven faulty ones. Each faulty certificate fails at exactly one step — chain building, validity, basic constraints, name constraints, extended key usage, name match or revocation — and later steps are not reached."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch31-chain-validation .controls, #fig-ch31-chain-validation .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch31-chain-validation .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch31-chain-validation .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch31-chain-validation .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch31-chain-validation .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch31-chain-validation .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch31-chain-validation .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch31-chain-validation .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch31-chain-validation .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["1 Build the chain to a trust anchor", "2 Signatures and validity periods", "3 Basic constraints and path length", "4 Name constraints", "5 Extended key usage for this purpose", "6 Name matches the peer", "7 Revocation (CRL or OCSP)"], "opts": [["Valid server certificate", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."]]], ["Intermediate not supplied", [["bad", "No path to a trust anchor: the issuing CA certificate was not sent and is not in the store."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Expired", [["good", "Checked: no problem at this step."], ["bad", "notAfter is in the past at validation time (openssl: certificate has expired)."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Sub-CA below pathLen 0", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "The issuing CA has pathLenConstraint 0, so no CA may appear below it."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Name outside constrained CA", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "www.example.com is outside the CA's permitted subtree enterprise-one.test."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Client certificate as server", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "EKU is clientAuth only; a TLS server needs serverAuth (openssl: unsuitable certificate purpose)."], ["part", "Not evaluated: validation already failed."], ["part", "Not evaluated: validation already failed."]]], ["Wrong host name", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "SAN api.enterprise-one.test does not match payments.enterprise-one.test (openssl: hostname mismatch)."], ["part", "Not evaluated: validation already failed."]]], ["Revoked", [["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["good", "Checked: no problem at this step."], ["bad", "The serial number is on the issuing CA's current CRL (openssl: certificate revoked)."]]]], "tags": {"bad": "fails here", "part": "not reached", "good": "passes"}, "sum": ["passes", "not reached", "fails here"]};
+    var root = document.getElementById("fig-ch31-chain-validation"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

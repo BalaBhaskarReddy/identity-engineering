@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant KC as Key custody (HSM or KMS)
+    participant IdP as Identity provider
+    participant J as JWKS endpoint
+    participant RP as Relying party (caches JWKS)
+    IdP->>KC: Generate key K2 (non-exportable)
+    IdP->>J: Publish K1 and K2
+    Note over RP: Wait at least one JWKS cache period - RP now holds K2
+    IdP->>KC: Sign new tokens with K2 (kid = K2)
+    RP->>RP: Tokens signed with K1 or K2 both verify
+    Note over IdP,RP: Wait at least the longest token lifetime plus cache period
+    IdP->>J: Publish K2 only
+    IdP->>KC: Destroy K1 and record destruction

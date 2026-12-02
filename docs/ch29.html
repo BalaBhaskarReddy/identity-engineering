@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 29 — Non-Human Identity Engineering — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html" aria-current="page"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 29 — Non-Human Identity Engineering</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Most principals in a modern enterprise are not people. Service accounts, OAuth clients, API keys, CI/CD pipelines, Kubernetes workloads, cloud roles, devices and, increasingly, AI agents outnumber employees by a wide margin, and each holds a credential that grants access to something. Chapter 3 classified these principals; this chapter engineers their management: how a non-human identity (NHI) is created, owned, inventoried, credentialed, reviewed, rotated and retired, and why the controls designed for human identities — joiner-mover-leaver processes, MFA, periodic access review — do not transfer without change.</p>
+<p>Part V then descends into mechanism: service-to-service trust (Chapter 30), PKI and mutual TLS (31), device identity (31A), SPIFFE and SPIRE (32), cloud workload identity (33), machine-to-machine OAuth (34), secrets and credential lifecycle (35) and service mesh identity (36). This chapter is the governance frame those mechanisms serve, and the place where Enterprise One's NHI inventory, ownership model and risk register are defined.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Distinguish the kinds of non-human identity and the credential each typically holds.</li>
+<li>Describe the NHI lifecycle and the events that drive it, and explain why it differs from the human joiner-mover-leaver lifecycle.</li>
+<li>Design an NHI inventory with ownership, purpose, credential and usage attributes.</li>
+<li>Rank credential models from static secrets to attested, short-lived, federated credentials and choose among them.</li>
+<li>Map the OWASP Non-Human Identities Top 10 (2025) to preventive and detective controls.</li>
+<li>Define governance for machine identities: ownership, review, offboarding and human use.</li>
+</ol>
+<h2 id="291-why">29.1 Why</h2>
+<h3 id="2911-historical-background">29.1.1 Historical background</h3>
+<p>Machine identities began as an afterthought of human identity systems. Operating systems had service accounts; directories held "application users" with passwords that never expired because nothing could answer a password-change prompt; databases had shared logins written into configuration files. The first generation of web APIs added API keys — bearer strings with no expiry, no audience and frequently no owner. OAuth 2.0's client credentials grant (RFC 6749 §4.4, 2012) gave machines a standard way to obtain tokens, but the client secret it most often relied on was another long-lived shared secret.</p>
+<p>Cloud platforms changed the scale and the options. Every virtual machine, function and container needed to call cloud APIs; long-lived access keys proliferated in code, images and CI systems, and leaked. The platforms answered with <em>platform-attested</em> identities: instance roles delivered through a metadata service, then Kubernetes-integrated mechanisms (IAM Roles for Service Accounts, EKS Pod Identity, Azure and Google workload identity federation; Chapter 33), and federation of external OIDC tokens so that, for example, a GitHub Actions job can assume an AWS role without any stored key. In parallel, SPIFFE (a CNCF graduated project since September 2022) defined a platform-neutral workload identity and SPIRE an implementation (Chapter 32), and the IETF WIMSE working group began standardising workload identity across systems (Internet-Drafts).</p>
+<p>Governance lagged. Breach reports in the 2020s repeatedly trace initial access or lateral movement to a non-human credential: a CI system's stored secrets (CircleCI, January 2023; Chapter 35), a third-party integration's OAuth tokens (Salesloft Drift, August 2025; Chapter 34), a signing key that should have been retired (Storm-0558, 2023; Table 1.1), or secrets exposed by a compromised build step (tj-actions/changed-files, March 2025; Section 29.10.3). OWASP published a Non-Human Identities Top 10 for 2025, and NIST IR 8587 (Final, September 2026) recommends short-lived tokens for workload identities in place of static credentials.</p>
+<h3 id="2912-problems-being-solved">29.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Visibility:</strong> nobody can secure identities they cannot list. Most organisations cannot say how many service accounts, OAuth clients and keys they have.</li>
+<li><strong>Ownership:</strong> an NHI has no manager and no HR record; without an assigned human or team owner it is never reviewed and never retired.</li>
+<li><strong>Credential strength:</strong> static secrets that can be copied, pasted and leaked are still the default in many systems.</li>
+<li><strong>Privilege:</strong> machine identities are granted broad permissions "to make it work" and never narrowed.</li>
+<li><strong>Lifecycle:</strong> NHIs are created by deployments and automation, not by HR events, so the joiner-mover-leaver machinery never sees them.</li>
+<li><strong>Accountability:</strong> shared and reused NHIs make it impossible to tell which workload — or which human using a machine credential — did something.</li>
+</ul>
+<h2 id="292-foundations">29.2 Foundations</h2>
+<h3 id="2921-where-this-sits">29.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch29-where" aria-labelledby="fig-ch29-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 29.0</div><div class="ifig-title" id="fig-ch29-where-t">Where non-human identity governance sits: every issuer and holder of machine credentials</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where non-human identity governance sits: every issuer and holder of machine credentials. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: Managed device (P-DEV); Device management (C-31); payments-api (workload); ledger (workload); EKS Pod Identity (C-23); SPIRE server (C-22); Secrets management (C-27); AWS IAM / STS (C-10); IAM Roles Anywhere (C-24); CI/CD pipeline (C-33); On-prem workload (TB-6); Partner system (TB-7); M2M auth server (C-07)."><defs><marker id="ch29-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch29-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid hl" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch29-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch29-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch29-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch29-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch29-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid hl" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch29-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid hl" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch29-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch29-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch29-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch29-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch29-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch29-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch29-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid hl" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch29-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid hl" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch29-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid hl" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch29-where-a)"/></g><g class="gf-e solid hl" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch29-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted hl" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch29-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine hl" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine hl" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine hl" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine hl" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext hl" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Managed device</td><td>P-DEV</td><td>Laptop or phone with a TPM- or enclave-backed key (AF-08).</td><td>← C-31; → C-32</td></tr><tr><td>Device management</td><td>C-31</td><td>UEM: enrols devices, requests TPM-attested device certificates, reports posture.</td><td>→ P-DEV (device certificate); ← C-25</td></tr><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret.</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Vouches for the pod and returns temporary AWS credentials for its role (AF-10).</td><td>→ WLB (credentials); → C-10</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: Registration entries are created and deleted from the service catalogue record (LF-06).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>Secrets management</td><td>C-27</td><td>For the secrets that cannot yet be eliminated: rotated, leased, audited. In this chapter: Holds only the secrets that cannot yet be eliminated, each a recorded exception with expiry and owner.</td><td>→ WLB</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Exchanges federated tokens and certificates for temporary role credentials.</td><td>← C-23; ← C-33; ← C-24</td></tr><tr><td>IAM Roles Anywhere</td><td>C-24</td><td>X.509 from the private CA in exchange for temporary credentials (AF-11).</td><td>← ONPREM; → C-10</td></tr><tr><td>CI/CD pipeline</td><td>C-33</td><td>Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: One NHI per pipeline and environment; trust-policy conditions on the CI token are the authorization decision (AF-14, Section 29.5.3).</td><td>→ C-10 (OIDC token)</td></tr><tr><td>On-prem workload</td><td>ONPREM</td><td>Server in the data centre with a private-PKI certificate.</td><td>→ C-24 (certificate)</td></tr><tr><td>Partner system</td><td>PART</td><td>A partner&#x27;s backend calling Enterprise One APIs (AF-13). In this chapter: Third-party NHIs: one OAuth client per vendor, inventoried with the contract (LF-08).</td><td>→ C-07 (client credentials)</td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Client credentials with Private Key JWT or mTLS; sender-constrained tokens.</td><td>← PART</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch29-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09). In this chapter: Registration entries are created and deleted from the service catalogue record (LF-06)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited. In this chapter: Holds only the secrets that cannot yet be eliminated, each a recorded exception with expiry and owner."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: One NHI per pipeline and environment; trust-policy conditions on the CI token are the authorization decision (AF-14, Section 29.5.3)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13). In this chapter: Third-party NHIs: one OAuth client per vendor, inventoried with the contract (LF-08)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch29-where-a", "markerHl": "ch29-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 29.0 — Where non-human identity governance sits: every issuer and holder of machine credentials (CD-6).</em></p>
+<p>Figure 29.0 highlights every place where Enterprise One issues or holds a machine credential, because NHI governance has no single component of its own: it is the record and the rules that span them. Workload credentials come from SPIRE C-22 (X.509-SVIDs and JWT-SVIDs, AF-09; Chapter 32) and travel between services over mutual TLS (AF-12, TB-4; Chapters 30, 31, 36). AWS role sessions come from STS C-10, reached by pods through EKS Pod Identity C-23 (AF-10), by on-premises servers through IAM Roles Anywhere C-24 with a private-PKI certificate (AF-11, TB-6) and by pipelines on the CI/CD platform C-33 with a per-job OIDC token (AF-14, TB-5); Chapter 33 covers all three. Partner systems hold OAuth clients at the M2M authorization server C-07 and receive sender-constrained access tokens (AF-13, TB-7; Chapter 34). Devices receive TPM-backed certificates from device management C-31 (AF-08; Chapter 31A). The secrets that cannot yet be eliminated sit in C-27 (Chapter 35). What this chapter adds is not on the diagram: the NHI records in the IGA platform C-11, built from each issuer's registrations and joined with usage telemetry from C-38 (AP-08), and the lifecycle flows LF-06 (workload onboarding), LF-07 (client registration), LF-08 (partner contract) and LF-10 (agent registration) that create and retire those records. Human identity governance (Chapters 41 and 42) supplies the certification machinery; agents (C-35, Chapters 52 and 52A) add delegation on top of a workload identity.</p>
+<h3 id="2922-before-you-read">29.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 3</strong> — principal taxonomy: workload, device, application, API client and agent identities.</li>
+<li><strong>Chapter 13</strong> — OAuth clients and the client credentials grant.</li>
+<li><strong>Chapter 19</strong> — provisioning; Chapter 41 extends lifecycle automation.</li>
+<li><strong>Chapter 22</strong> — roles; least privilege for machine principals uses the same discipline.</li>
+</ul>
+<h3 id="2923-key-terms">29.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-human identity (NHI)</td>
+<td>Any principal that is not a natural person: application, service account, OAuth client, API key holder, workload, CI/CD pipeline, device, agent.</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>Software running for a purpose — a process, container, function or job (Chapter 3). A workload is not a device.</td>
+</tr>
+<tr>
+<td>Service account</td>
+<td>A directory, platform or application account used by software. In Kubernetes, a namespaced API object whose tokens identify pods.</td>
+</tr>
+<tr>
+<td>Application identity</td>
+<td>The identity of an application as an OAuth client or SAML service provider — never a user identity, even when acting for a user.</td>
+</tr>
+<tr>
+<td>API client</td>
+<td>A holder of credentials (API key, client secret, private key) for an API.</td>
+</tr>
+<tr>
+<td>Automation identity</td>
+<td>An identity used by scripts, schedulers, robotic process automation and infrastructure-as-code tools.</td>
+</tr>
+<tr>
+<td>CI/CD identity</td>
+<td>The identity of a pipeline run, ideally a short-lived token issued per job by the CI platform (C-33).</td>
+</tr>
+<tr>
+<td>Static credential</td>
+<td>A credential that is valid until someone revokes it: passwords, API keys, client secrets, access keys.</td>
+</tr>
+<tr>
+<td>Attested credential</td>
+<td>A credential issued after the platform verifies properties of the workload (where it runs, what it is), not after it presents a secret.</td>
+</tr>
+<tr>
+<td>Identity owner</td>
+<td>The accountable human or team for an NHI: approves its permissions, answers its reviews, retires it.</td>
+</tr>
+<tr>
+<td>NHI inventory</td>
+<td>The authoritative register of NHIs with owner, purpose, credentials, permissions, usage and lifecycle state.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.1 — Non-human identity terms.</em></p>
+<h2 id="293-mental-models">29.3 Mental models</h2>
+<h3 id="2931-an-nhi-is-a-credential-a-permission-set-and-an-owner">29.3.1 An NHI is a credential, a permission set and an owner</h3>
+<p>Every non-human identity reduces to three things: what proves it (the credential), what it may do (the permissions bound to it) and who answers for it (the owner). Incidents happen when one of the three is missing or wrong — a credential that leaks because it can be copied, permissions that exceed purpose, an owner who left. Inventory and governance are about keeping all three present and consistent for every NHI.</p>
+<p><strong>Rule:</strong> no NHI exists without a named owning team, a stated purpose and a credential type recorded in the inventory.</p>
+<h3 id="2932-prefer-proving-where-you-run-to-presenting-what-you-know">29.3.2 Prefer proving where you run to presenting what you know</h3>
+<p>A static secret proves only that the presenter has a copy. An attested credential proves something about the workload — the cluster, namespace and service account of a pod; the repository, branch and environment of a CI job; the instance a process runs on — and is issued fresh and short-lived. The ladder in Section 29.4.3 runs from secrets towards attestation; every step down the ladder removes a class of leak.</p>
+<p><strong>Rule:</strong> where a platform can attest a workload, use a platform-issued, short-lived credential instead of a stored secret (AP-04).</p>
+<h3 id="2933-lifecycle-events-come-from-deployments-not-from-hr">29.3.3 Lifecycle events come from deployments, not from HR</h3>
+<p>Human lifecycles are driven by hire, move and leave events from the HR system (Chapter 41). NHI lifecycles are driven by repository creation, deployments, decommissioning, contract signature and termination with a vendor, team reorganisations and credential expiry. If the NHI process is not wired to those events, NHIs accumulate: the deployment that created a role never deletes it.</p>
+<p><strong>Rule:</strong> bind every NHI's creation and deletion to the system that creates and deletes the thing it serves — the deployment pipeline, the service catalogue, the vendor contract.</p>
+<h3 id="2934-one-workload-one-identity">29.3.4 One workload, one identity</h3>
+<p>Reusing an identity across workloads — one service account for a whole namespace, one API key shared by three integrations, one CI role for every repository — merges their blast radius and destroys accountability. Splitting identities costs little where credentials are attested and automated, and much where they are static, which is one more reason to automate.</p>
+<p><strong>Rule:</strong> issue one identity per workload per environment, and never share an NHI between workloads, environments or humans.</p>
+<h2 id="294-mechanics">29.4 Mechanics</h2>
+<h3 id="2941-kinds-of-non-human-identity">29.4.1 Kinds of non-human identity</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples at Enterprise One</th>
+<th>Typical credential today</th>
+<th>Target credential</th>
+<th>Owning chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application (OAuth client, SAML SP)</td>
+<td>300 internal apps registered with C-01 and C-03</td>
+<td>Client secret; SAML signing key</td>
+<td>Private Key JWT or mTLS client auth; keys in KMS</td>
+<td>13, 14, 34</td>
+</tr>
+<tr>
+<td>Service account (directory, database)</td>
+<td>Legacy app accounts in AD; database logins</td>
+<td>Password, often non-expiring</td>
+<td>Group-managed service accounts; dynamic database credentials</td>
+<td>18, 35</td>
+</tr>
+<tr>
+<td>Microservice</td>
+<td>200 services on EKS</td>
+<td>Kubernetes SA token; shared secrets</td>
+<td>X.509-SVID and JWT-SVID from SPIRE (C-22)</td>
+<td>30, 32</td>
+</tr>
+<tr>
+<td>Cloud workload</td>
+<td>Pods, functions, instances calling AWS</td>
+<td>Access keys (legacy); instance roles</td>
+<td>EKS Pod Identity (C-23); IAM Roles Anywhere (C-24)</td>
+<td>33</td>
+</tr>
+<tr>
+<td>API client (partner)</td>
+<td>Several hundred partner integrations</td>
+<td>API key or client secret</td>
+<td>Client credentials with Private Key JWT or mTLS, sender-constrained tokens (C-07)</td>
+<td>34</td>
+</tr>
+<tr>
+<td>CI/CD pipeline</td>
+<td>Pipelines per repository (C-33)</td>
+<td>Stored cloud keys and tokens</td>
+<td>CI-issued OIDC token federated to AWS (AF-14)</td>
+<td>29, 33</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Schedulers, infrastructure as code, RPA bots</td>
+<td>Personal or shared accounts</td>
+<td>Dedicated workload identity per job</td>
+<td>29, 43</td>
+</tr>
+<tr>
+<td>Device</td>
+<td>17,000 managed devices</td>
+<td>Pre-shared Wi-Fi keys; user certificates</td>
+<td>TPM-backed device certificate (C-31)</td>
+<td>31A</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Enterprise and customer agents (C-35)</td>
+<td>—</td>
+<td>Workload identity plus bounded delegation</td>
+<td>52, 52A</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.2 — Kinds of non-human identity and their credentials.</em></p>
+<p>Two distinctions matter for design. An <strong>application identity</strong> is not a <strong>workload identity</strong>: the OAuth client "statements-portal" is one logical identity registered with the authorization server, while each of its pods is a workload with its own SVID. And a <strong>device</strong> is not a <strong>workload</strong>: a laptop's TPM-backed certificate identifies hardware (Chapter 31A), while the software running on it has its own identities.</p>
+<h3 id="2942-the-nhi-lifecycle">29.4.2 The NHI lifecycle</h3>
+<p>The NHI lifecycle has seven stages; Figure 29.1 shows them with the Enterprise One systems that drive each.</p>
+<figure class="ifig gf-fig" id="fig-ch29-mmd-1" aria-labelledby="fig-ch29-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 29.1</div><div class="ifig-title" id="fig-ch29-mmd-1-t">The non-human identity lifecycle at Enterprise One</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 818 396" style="max-width:850.7px;margin:0 auto" role="img" aria-label="Diagram: The non-human identity lifecycle at Enterprise One. Elements: Request owner, purpose, data, environment; Create service catalogue, IaC, app registry; Credential attested and short-lived by default; Authorize least privilege, reviewed by owner; Operate usage telemetry to C-38 and C-29; Review owner attests; unused permissions removed; Retire revoke credentials, delete grants, archive record"><defs><marker id="ch29-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch29-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="R" data-to="C" style="--d:110ms"><path d="M162,44 L212,44" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="C" data-to="K" style="--d:330ms"><path d="M374,44 L424,44" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e2" data-from="K" data-to="A" style="--d:440ms"><path d="M588,44 L638,44" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e3" data-from="A" data-to="O" style="--d:440ms"><path d="M722,76 L722,162" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e4" data-from="O" data-to="V" style="--d:440ms"><path d="M639.5,182 L519,182" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e5" data-from="V" data-to="A" style="--d:440ms"><path d="M442,162 L442,122 Q442,114 450,114 L674,114 Q682,114 682,106 L682,76" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e6" data-from="O" data-to="X" style="--d:440ms"><path d="M722,226 L722,304" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e solid" data-id="e7" data-from="V" data-to="X" style="--d:440ms"><path d="M442,226 L442,336 Q442,344 450,344 L646.5,344" marker-end="url(#ch29-mmd-1-a)"/></g><g class="gf-e dotted" data-id="e8" data-from="O" data-to="V" style="--d:440ms"><path d="M639.5,210 L519,210" marker-end="url(#ch29-mmd-1-a)"/><text x="579" y="227.5" text-anchor="middle">owner leaves or team</text><text x="579" y="240.5" text-anchor="middle">changes</text></g><g class="gf-n" data-id="R" tabindex="0" role="button" aria-label="Request owner, purpose, data, environment" style="--d:0ms"><rect class="gf-box" x="12" y="12" width="150" height="64" rx="8"/><text class="gf-t" x="87" y="32.2" text-anchor="middle">Request</text><text class="gf-t" x="87" y="47.8" text-anchor="middle">owner, purpose, data,</text><text class="gf-t" x="87" y="63.2" text-anchor="middle">environment</text></g><g class="gf-n" data-id="C" tabindex="0" role="button" aria-label="Create service catalogue, IaC, app registry" style="--d:110ms"><rect class="gf-box" x="212" y="12" width="162" height="64" rx="8"/><text class="gf-t" x="293" y="32.2" text-anchor="middle">Create</text><text class="gf-t" x="293" y="47.8" text-anchor="middle">service catalogue, IaC,</text><text class="gf-t" x="293" y="63.2" text-anchor="middle">app registry</text></g><g class="gf-n" data-id="K" tabindex="0" role="button" aria-label="Credential attested and short-lived by default" style="--d:330ms"><rect class="gf-box" x="424" y="12" width="164" height="64" rx="8"/><text class="gf-t" x="506" y="32.2" text-anchor="middle">Credential</text><text class="gf-t" x="506" y="47.8" text-anchor="middle">attested and short-lived</text><text class="gf-t" x="506" y="63.2" text-anchor="middle">by default</text></g><g class="gf-n" data-id="A" tabindex="0" role="button" aria-label="Authorize least privilege, reviewed by owner" style="--d:440ms"><rect class="gf-box" x="638" y="12" width="168" height="64" rx="8"/><text class="gf-t" x="722" y="32.2" text-anchor="middle">Authorize</text><text class="gf-t" x="722" y="47.8" text-anchor="middle">least privilege, reviewed</text><text class="gf-t" x="722" y="63.2" text-anchor="middle">by owner</text></g><g class="gf-n" data-id="O" tabindex="0" role="button" aria-label="Operate usage telemetry to C-38 and C-29" style="--d:440ms"><rect class="gf-box" x="639.5" y="162" width="165" height="64" rx="8"/><text class="gf-t" x="722" y="182.2" text-anchor="middle">Operate</text><text class="gf-t" x="722" y="197.8" text-anchor="middle">usage telemetry to C-38</text><text class="gf-t" x="722" y="213.2" text-anchor="middle">and C-29</text></g><g class="gf-n" data-id="V" tabindex="0" role="button" aria-label="Review owner attests; unused permissions removed" style="--d:220ms"><rect class="gf-box" x="365" y="162" width="154" height="64" rx="8"/><text class="gf-t" x="442" y="182.2" text-anchor="middle">Review</text><text class="gf-t" x="442" y="197.8" text-anchor="middle">owner attests; unused</text><text class="gf-t" x="442" y="213.2" text-anchor="middle">permissions removed</text></g><g class="gf-n" data-id="X" tabindex="0" role="button" aria-label="Retire revoke credentials, delete grants, archive record" style="--d:440ms"><rect class="gf-box" x="646.5" y="304" width="151" height="80" rx="8"/><text class="gf-t" x="722" y="324.5" text-anchor="middle">Retire</text><text class="gf-t" x="722" y="340" text-anchor="middle">revoke credentials,</text><text class="gf-t" x="722" y="355.5" text-anchor="middle">delete grants, archive</text><text class="gf-t" x="722" y="371" text-anchor="middle">record</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch29-mmd-1", {"nodes": {"R": {"t": "Request owner, purpose, data, environment", "s": "", "d": ""}, "C": {"t": "Create service catalogue, IaC, app registry", "s": "", "d": ""}, "K": {"t": "Credential attested and short-lived by default", "s": "", "d": ""}, "A": {"t": "Authorize least privilege, reviewed by owner", "s": "", "d": ""}, "O": {"t": "Operate usage telemetry to C-38 and C-29", "s": "", "d": ""}, "V": {"t": "Review owner attests; unused permissions removed", "s": "", "d": ""}, "X": {"t": "Retire revoke credentials, delete grants, archive record", "s": "", "d": ""}}, "edges": [["e0", "R", "C", ""], ["e1", "C", "K", ""], ["e2", "K", "A", ""], ["e3", "A", "O", ""], ["e4", "O", "V", ""], ["e5", "V", "A", ""], ["e6", "O", "X", ""], ["e7", "V", "X", ""], ["e8", "O", "V", "owner leaves or team changes"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch29-mmd-1-a", "markerHl": "ch29-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 29.1 — The non-human identity lifecycle at Enterprise One. Creation and retirement are bound to the systems that create and delete the workload (LF-06, LF-07, LF-10); reviews feed back into authorization; owner changes trigger a review rather than orphaning the identity.</em></p>
+<p><strong>Request and create.</strong> An NHI is requested as part of creating the thing it serves: a service catalogue entry (LF-06), an application registration (LF-07), an agent registration (LF-10), a partner contract (LF-08). The request records owner, purpose, environment, data classification and the target credential type. Creation is automated from the same source — infrastructure as code creates the IAM role and the EKS Pod Identity association; the service catalogue creates the SPIRE registration entry and the mesh policy.</p>
+<p><strong>Credential.</strong> The default is an attested, short-lived credential (Section 29.4.3). Any exception — a static secret for a vendor that supports nothing else — is recorded with an expiry date, a rotation period and a compensating control (IP restriction, narrow scope, monitoring).</p>
+<p><strong>Authorize.</strong> Permissions are derived from purpose and reviewed by the owner. For AWS, roles are scoped to resources and conditioned on session tags (Chapter 33); for internal APIs, scopes and mesh policies (Chapters 34 and 36).</p>
+<p><strong>Operate.</strong> Every use of an NHI credential emits telemetry — token issuance, role assumption, API calls — tagged with the NHI's inventory identifier (AP-08). Usage data is what makes the review meaningful.</p>
+<p><strong>Review.</strong> Owners attest periodically (quarterly for production, by default) that the NHI is still needed and its permissions still fit; unused permissions identified from telemetry are removed. A change of owner or team reorganisation triggers a review, not a silent transfer.</p>
+<p><strong>Retire.</strong> Decommissioning the workload revokes its credentials, deletes registration entries and role associations, removes grants in other systems (partner allowlists, database users) and archives the inventory record. Retirement is the step most often skipped — OWASP ranks improper offboarding first (NHI1:2025).</p>
+<h3 id="2943-the-credential-ladder">29.4.3 The credential ladder</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Credential</th>
+<th>Lifetime</th>
+<th>Copyable?</th>
+<th>Proves</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Password or API key in configuration</td>
+<td>Until revoked</td>
+<td>Yes</td>
+<td>Possession of a copy</td>
+<td>Legacy integration key</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Secret in a vault, fetched at run time</td>
+<td>Until rotated</td>
+<td>Yes, once fetched</td>
+<td>Access to the vault</td>
+<td>Secrets Manager entry (Chapter 35)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rotated or dynamic secret</td>
+<td>Hours to days</td>
+<td>Yes, briefly</td>
+<td>Vault authentication</td>
+<td>Dynamic database credential</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Asymmetric key (Private Key JWT, mTLS)</td>
+<td>Key: months; tokens: minutes</td>
+<td>Key: only if exported</td>
+<td>Possession of a private key</td>
+<td>Partner M2M client (Chapter 34)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Platform-attested short-lived credential</td>
+<td>Minutes to hours</td>
+<td>Token yes, briefly; no long-term secret</td>
+<td>Where and what the workload is</td>
+<td>EKS Pod Identity, SPIFFE SVID, CI OIDC token</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Attested and sender-constrained</td>
+<td>Minutes</td>
+<td>Useless without the key</td>
+<td>Attestation plus key possession</td>
+<td>SVID-based mTLS; mTLS- or DPoP-bound tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.3 — The non-human credential ladder.</em></p>
+<p>Every rung still has a <em>bootstrap</em> problem: something must prove the workload's identity the first time. Rungs 1–3 bootstrap from a secret placed by a human or a pipeline; rungs 5–6 bootstrap from the platform — the kubelet, the CI system, the hypervisor — so the trust moves to the platform's control plane, which must itself be protected (Chapter 32's "bottom turtle").</p>
+<h3 id="2944-the-nhi-inventory">29.4.4 The NHI inventory</h3>
+<p>The inventory is the control point for everything else. Its record for each NHI:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifier and kind</td>
+<td>Join key across systems (SPIFFE ID, client_id, role ARN, key ID)</td>
+<td>Issuer</td>
+</tr>
+<tr>
+<td>Owner (team) and technical contact</td>
+<td>Accountability; review routing</td>
+<td>Service catalogue / app registry</td>
+</tr>
+<tr>
+<td>Purpose and environment</td>
+<td>Least-privilege reasoning; environment isolation</td>
+<td>Request</td>
+</tr>
+<tr>
+<td>Credential type, issuer and location</td>
+<td>Rung on the ladder; rotation and revocation path</td>
+<td>Issuer, secret store</td>
+</tr>
+<tr>
+<td>Credential age and expiry</td>
+<td>Detect long-lived and expiring credentials</td>
+<td>Issuer</td>
+</tr>
+<tr>
+<td>Permissions (effective)</td>
+<td>Over-privilege detection</td>
+<td>IAM, AS, mesh, databases (CIEM in C-11)</td>
+</tr>
+<tr>
+<td>Last used, by whom, from where</td>
+<td>Unused-identity and anomaly detection</td>
+<td>Telemetry (C-38, CloudTrail)</td>
+</tr>
+<tr>
+<td>Third parties with access</td>
+<td>Vendor exposure</td>
+<td>Contract register</td>
+</tr>
+<tr>
+<td>Lifecycle state</td>
+<td>Active, under review, scheduled for retirement, retired</td>
+<td>Governance</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.4 — NHI inventory record.</em></p>
+<p>Discovery feeds the inventory from every issuer: the IdPs' client registries, AWS IAM (roles, users with access keys, trust policies), SPIRE registration entries, Kubernetes service accounts, secret stores, CI platforms, SaaS admin consoles (connected apps and OAuth grants), and code and log scanning for credentials that are not in any store. Discovered identities without an owner go to a triage queue; after a grace period they are disabled.</p>
+<h3 id="2945-ownership-and-governance">29.4.5 Ownership and governance</h3>
+<p>Ownership belongs to a team, not a person, with a named technical contact; when the contact leaves, the HR leaver event (LF-03) re-routes ownership to the team lead and triggers a review. Governance applies the same certification machinery as human entitlements (Chapter 42) with different evidence: usage telemetry rather than manager knowledge. Three policies are absolute at Enterprise One:</p>
+<ol>
+<li><strong>No human use of NHI credentials</strong> (OWASP NHI10). Humans use their own identities with JIT elevation (Chapter 43); break-glass for a machine identity is recorded and the credential rotated afterwards.</li>
+<li><strong>No reuse across environments</strong> (NHI8, NHI9). Production and non-production are separate trust domains (TB-4) and separate AWS accounts (TB-5); an identity never spans them.</li>
+<li><strong>No long-lived cloud keys</strong> where a federated alternative exists (NHI7, AP-04): an IAM user with access keys requires a recorded exception with an expiry.</li>
+</ol>
+<h3 id="2946-risks-the-owasp-non-human-identities-top-10-2025">29.4.6 Risks: the OWASP Non-Human Identities Top 10 (2025)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Primary controls in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NHI1:2025</td>
+<td>Improper Offboarding</td>
+<td>Lifecycle bound to deployments; retirement checklist (29.4.2); inventory</td>
+</tr>
+<tr>
+<td>NHI2:2025</td>
+<td>Secret Leakage</td>
+<td>Ladder rungs 5–6; secret scanning; vaults (Chapter 35)</td>
+</tr>
+<tr>
+<td>NHI3:2025</td>
+<td>Vulnerable Third-Party NHI</td>
+<td>Vendor inventory; narrow OAuth scopes; token revocation (Chapter 34)</td>
+</tr>
+<tr>
+<td>NHI4:2025</td>
+<td>Insecure Authentication</td>
+<td>Private Key JWT, mTLS, federation instead of secrets (Chapters 33, 34)</td>
+</tr>
+<tr>
+<td>NHI5:2025</td>
+<td>Overprivileged NHI</td>
+<td>Least privilege, usage-based reviews, CIEM (Chapter 42)</td>
+</tr>
+<tr>
+<td>NHI6:2025</td>
+<td>Insecure Cloud Deployment Configurations</td>
+<td>CI OIDC trust conditions (29.5.2, Chapter 33)</td>
+</tr>
+<tr>
+<td>NHI7:2025</td>
+<td>Long-Lived Secrets</td>
+<td>Short-lived credentials; rotation (Chapter 35)</td>
+</tr>
+<tr>
+<td>NHI8:2025</td>
+<td>Environment Isolation</td>
+<td>Separate trust domains and accounts</td>
+</tr>
+<tr>
+<td>NHI9:2025</td>
+<td>NHI Reuse</td>
+<td>One workload, one identity (29.3.4)</td>
+</tr>
+<tr>
+<td>NHI10:2025</td>
+<td>Human Use of NHI</td>
+<td>JIT for humans; detection of interactive use</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.5 — OWASP NHI Top 10 2025 and controls.</em></p>
+<h2 id="295-end-to-end-flows">29.5 End-to-end flows</h2>
+<h3 id="2951-onboarding-a-new-microservice-lf-06">29.5.1 Onboarding a new microservice (LF-06)</h3>
+<p>A team adds <code>statements-renderer</code> to the service catalogue with owner <code>channels-team</code>, purpose "render PDF statements", environment production and data classification confidential. The pipeline then creates, from that one record: a SPIRE registration entry with SPIFFE ID <code>spiffe://prod.enterprise-one.example/ns/channels/sa/statements-renderer</code> and Kubernetes selectors (Chapter 32); a mesh AuthorizationPolicy allowing calls only from the statements API (Chapter 36); an IAM role with read access to one S3 prefix and an EKS Pod Identity association for the namespace and service account (Chapter 33); and the inventory record linking all four identifiers. No secret exists anywhere. When the catalogue entry is deleted, the same pipeline deletes all four and marks the record retired.</p>
+<h3 id="2952-a-cicd-pipeline-deploying-to-aws-af-14">29.5.2 A CI/CD pipeline deploying to AWS (AF-14)</h3>
+<p>Figure 29.2 is interactive in the HTML edition; it compares credential designs against the incidents an NHI programme must survive. The pipeline case is the most common: a deployment job needs AWS permissions. With stored keys, every repository secret is a long-lived AWS credential, readable by any workflow step — including a compromised third-party action (Section 29.10.3). With OIDC federation, the job requests an ID token from the CI platform (requires the <code>id-token: write</code> permission in GitHub Actions), and AWS STS exchanges it for role credentials if the role's trust policy matches the token's claims: issuer <code>https://token.actions.githubusercontent.com</code>, audience <code>sts.amazonaws.com</code>, and a <code>sub</code> such as <code>repo:enterprise-one/payments-infra:environment:production</code>. The trust-policy condition on <code>sub</code> is the whole authorization decision: a wildcard such as <code>repo:enterprise-one/*</code> lets any workflow in any repository of the organisation assume the production role, and a repository-level wildcard such as <code>repo:enterprise-one/payments-infra:*</code> lets any branch or pull-request workflow of that repository do so — which is why the production role names the <code>environment</code> form of <code>sub</code> and the environment carries protection rules (NHI6). Chapter 33 builds and tests these trust policies (Lab 22).</p>
+<figure class="ifig" id="fig-ch29-credential-models" aria-labelledby="fig-ch29-credential-models-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 29.2</div><div class="ifig-title" id="fig-ch29-credential-models-t">Credential designs for non-human identities against six incidents — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Credential design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six NHI incidents evaluated for three credential designs: a static key in configuration, a secret fetched from a vault at run time, and an attested, short-lived, federated credential. The static key loses every scenario; the attested design contains most of them, and limits the build-step compromise to a short-lived, policy-scoped token."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch29-credential-models .controls, #fig-ch29-credential-models .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch29-credential-models .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch29-credential-models .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch29-credential-models .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch29-credential-models .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch29-credential-models .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch29-credential-models .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch29-credential-models .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch29-credential-models .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Credential committed to a repository", "Compromised build step reads the environment", "Owning team dissolved", "Third-party integration breached", "Human uses the NHI for convenience", "Same identity in nonprod and prod"], "opts": [["Static key in config", [["bad", "Valid until someone notices; copies live on in forks, caches and backups."], ["bad", "Every secret in the environment is exfiltrated and stays valid."], ["bad", "Orphaned and still valid; nobody reviews or rotates it."], ["bad", "The same key may be shared by several integrations; revoking it breaks all of them."], ["bad", "Undetectable: the human and the machine present the same secret."], ["bad", "A leak in non-production reaches production."]]], ["Vault-fetched secret", [["part", "Not in the repository, but any copy fetched to disk or logs is valid until rotation."], ["bad", "Secrets the job fetched are in the attacker's hands until rotated."], ["part", "Vault policies show the path still exists; rotation continues but nobody owns it."], ["part", "Rotation per consumer is possible if the vault knows the consumers."], ["part", "Detectable: the vault logs which identity fetched the secret, from where."], ["part", "Depends on vault path discipline; separate paths per environment work."]]], ["Attested, short-lived, federated", [["good", "Nothing long-lived exists to commit."], ["part", "The attacker gets a token valid for minutes, only for the roles the trust policy allows for this repository and environment."], ["good", "The identity is created and deleted with the deployment record; retirement is automatic."], ["good", "Per-integration tokens with narrow scopes, revocable at the authorization server."], ["good", "Impossible without running as the workload on the attesting platform."], ["good", "Separate trust domains and AWS accounts; tokens for one are rejected by the other."]]]], "tags": {"bad": "attacker wins", "part": "limited", "good": "contained"}, "sum": ["contained", "limited", "attacker wins"]};
+    var root = document.getElementById("fig-ch29-credential-models"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 29.2 — Credential designs for non-human identities against six NHI incidents. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Incident</th>
+<th>Static key in config</th>
+<th>Vault-fetched secret</th>
+<th>Attested, short-lived, federated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential committed to a repository</td>
+<td>Valid until someone notices</td>
+<td>Valid until rotated</td>
+<td>Nothing long-lived to commit</td>
+</tr>
+<tr>
+<td>Compromised build step reads the environment</td>
+<td>All secrets exfiltrated</td>
+<td>Secrets fetched by the job exfiltrated</td>
+<td>Short-lived token, scoped by trust policy</td>
+</tr>
+<tr>
+<td>Owning team dissolved</td>
+<td>Orphaned, still valid</td>
+<td>Orphaned, still valid</td>
+<td>Retired with the deployment record</td>
+</tr>
+<tr>
+<td>Third-party integration breached</td>
+<td>Shared key valid everywhere</td>
+<td>Rotation needed per consumer</td>
+<td>Per-integration, revocable, scoped tokens</td>
+</tr>
+<tr>
+<td>Human uses the NHI for convenience</td>
+<td>Undetectable</td>
+<td>Detectable at the vault</td>
+<td>Not possible without the workload platform</td>
+</tr>
+<tr>
+<td>Same identity in nonprod and prod</td>
+<td>Leak in nonprod reaches prod</td>
+<td>Depends on vault paths</td>
+<td>Separate trust domains and accounts</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="2953-a-pipeline-identity-from-request-to-retirement-a-complete-walkthrough">29.5.3 A pipeline identity from request to retirement: a complete walkthrough</h3>
+<p>The walkthrough follows one NHI through its whole lifecycle: the identity of the pipeline that applies infrastructure changes to the production payments AWS account (AF-14). It crosses the service catalogue, the IGA platform C-11, the CI/CD platform C-33, AWS STS and IAM C-10, the logging pipeline C-38 and the SIEM C-29.</p>
+<ol>
+<li><strong>Request (service catalogue; LF-06).</strong> The payments platform team files a catalogue record: owning team <code>payments-platform</code>, a named technical contact, purpose "apply Terraform to the payments production account", environment production, target credential "CI OIDC federation" (rung 5 of Table 29.3). The record receives an inventory identifier in C-11. Nobody creates anything by hand.</li>
+<li><strong>Create (infrastructure as code → C-10, TB-5).</strong> The platform pipeline creates the role <code>payments-infra-deploy</code> in the production payments account. Its trust policy names the CI platform's OIDC provider and requires, with exact-match conditions, audience <code>sts.amazonaws.com</code> and <code>sub</code> = <code>repo:enterprise-one/payments-infra:environment:production</code>; its permission policy covers only the resources the repository manages, under a permission boundary. The repository's <code>production</code> environment requires approval by a second engineer of the owning team. The role ARN, provider and conditions are written back to the inventory record.</li>
+<li><strong>Credential (C-33).</strong> A merged change starts the deployment job, which holds the <code>id-token: write</code> permission and, once the environment approval is given, requests an ID token from the CI platform's issuer. The token is short-lived and signed by the issuer; it carries <code>iss</code>, <code>aud</code>, the environment form of <code>sub</code>, and claims identifying the repository, ref, workflow and run. No secret is read from anywhere.</li>
+<li><strong>Exchange (C-10).</strong> The job calls <code>AssumeRoleWithWebIdentity</code> with the token. STS validates the signature against the provider's published keys, checks issuer, audience and expiry, and evaluates the trust-policy conditions. On a match it returns temporary credentials for one role session; on any mismatch it refuses and the job fails.</li>
+<li><strong>Use and enforcement (AWS, AZ-07).</strong> Every API call is signed with the session credentials and evaluated by IAM against the role policy, the permission boundary and the organisation's SCPs. CloudTrail records the role assumption — including the federated provider and the token's subject — and each call made under the session.</li>
+<li><strong>Telemetry (C-38 → C-11, C-29).</strong> The logging pipeline joins these events to the inventory identifier through the role ARN (AP-08). C-11 updates "last used" and the record of permissions actually exercised; C-29 alerts on failed assumptions of the role and on any assumption whose subject is not the one recorded in the inventory.</li>
+<li><strong>Review (C-11).</strong> Each quarter the owning team receives a usage-based review: permissions granted but unused for 90 days are proposed for removal and, if accepted, removed by a change to the same infrastructure code. When the technical contact leaves, the HR leaver event (LF-03) routes ownership to the team lead and opens an out-of-cycle review.</li>
+<li><strong>Retire.</strong> When the repository is archived, the catalogue record moves to "retired" and the pipeline deletes the role, its trust policy and the environment, then archives the inventory record. There is no secret to rotate, because none existed.</li>
+</ol>
+<p><strong>Failure branch — a wildcard trust policy.</strong> Suppose step 2 had used <code>StringLike</code> with <code>repo:enterprise-one/*</code>. An attacker who compromises a third-party action used in an unrelated repository (the pattern of Section 29.10.3), in a workflow that grants <code>id-token: write</code>, can request a valid token for that repository and present it to STS. Every authentication check in step 4 passes — the token is genuine — and the role is assumed, because the authorization condition was wrong. Enterprise One stops this at three points. <em>Prevention:</em> the policy check in the infrastructure pipeline rejects web-identity trust policies without an exact <code>aud</code> condition and an exact, environment-form <code>sub</code> (Chapter 33 tests such policies in Lab 22). <em>Detection:</em> C-29's rule compares the subject in each assumption event with the repository recorded in the inventory and pages the owner on a mismatch. <em>Recovery:</em> the trust policy is corrected, which stops new assumptions; sessions already issued stay valid until they expire, so the responders also revoke active sessions for the role (IAM attaches a policy denying sessions issued before the revocation time) and use CloudTrail to scope what the sessions did (Chapter 56). With stored access keys instead of federation, the same compromise would have yielded a credential valid until someone found and rotated it.</p>
+<h2 id="296-failure-modes">29.6 Failure modes</h2>
+<h3 id="2961-operational-failure-modes">29.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotation outage</td>
+<td>Credential rotated in the store but consumers cached the old one</td>
+<td>Service failures, then pressure to stop rotating</td>
+<td>Overlapping validity (Chapter 35); consumers reload on change</td>
+</tr>
+<tr>
+<td>Mass expiry</td>
+<td>Many credentials issued together expire together</td>
+<td>Simultaneous failures</td>
+<td>Jittered lifetimes; automated renewal; expiry monitoring</td>
+</tr>
+<tr>
+<td>Attestation dependency outage</td>
+<td>SPIRE server, CI OIDC issuer or STS unavailable</td>
+<td>Workloads cannot obtain credentials</td>
+<td>HA issuers; cached credentials with remaining lifetime; regional endpoints</td>
+</tr>
+<tr>
+<td>Inventory drift</td>
+<td>Identities created outside the pipeline</td>
+<td>Unowned NHIs</td>
+<td>Discovery from every issuer; disable after triage grace period</td>
+</tr>
+<tr>
+<td>Review fatigue</td>
+<td>Owners rubber-stamp hundreds of NHIs</td>
+<td>Over-privilege persists</td>
+<td>Usage-based recommendations; review by exception</td>
+</tr>
+<tr>
+<td>Deleted owner record</td>
+<td>Team renamed or merged</td>
+<td>Reviews route nowhere</td>
+<td>Ownership transfer workflow triggered by HR and org events</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.6 — Operational failure modes of NHI programmes.</em></p>
+<h3 id="2962-common-mistakes">29.6.2 Common mistakes</h3>
+<ul>
+<li>Treating service accounts as users: giving them mailboxes, interactive logon rights or MFA exemptions that become attack paths.</li>
+<li>One "integration" service account with broad rights shared by many systems.</li>
+<li>Rotating secrets without knowing every consumer, causing outages that end the rotation programme.</li>
+<li>Trust policies for OIDC federation with wildcards in <code>sub</code> or without an <code>aud</code> condition.</li>
+<li>Granting third-party SaaS integrations tenant-wide OAuth scopes and never reviewing them.</li>
+<li>Inventories that list identities but not owners, usage or credential age.</li>
+<li>Leaving NHIs out of incident response: after a breach, rotating human passwords but not the service tokens the attacker harvested.</li>
+</ul>
+<h2 id="297-trade-offs">29.7 Trade-offs</h2>
+<h3 id="2971-decisions">29.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential model per NHI</td>
+<td>Static secret · vaulted secret · asymmetric key · attested short-lived</td>
+<td>Attested where the platform supports it; asymmetric keys for partners and OAuth clients; vaulted secrets only for systems that support nothing else</td>
+<td>Platform integration; issuer availability</td>
+</tr>
+<tr>
+<td>Inventory approach</td>
+<td>Spreadsheet · CMDB extension · dedicated NHI platform · built from issuers</td>
+<td>Built from issuers into the CMDB for Enterprise One's scale; dedicated platforms where SaaS sprawl dominates</td>
+<td>Integration with every issuer</td>
+</tr>
+<tr>
+<td>Ownership unit</td>
+<td>Individual · team · service</td>
+<td>Team with named contact</td>
+<td>Team directory must be maintained</td>
+</tr>
+<tr>
+<td>Review cadence</td>
+<td>Fixed periodic · usage-triggered · both</td>
+<td>Both: quarterly for production plus triggers (owner change, unused 90 days, privilege increase)</td>
+<td>Telemetry pipeline</td>
+</tr>
+<tr>
+<td>Identity granularity</td>
+<td>Per workload · per service · per namespace</td>
+<td>Per workload per environment</td>
+<td>More identities to manage (automated)</td>
+</tr>
+<tr>
+<td>Third-party access</td>
+<td>Shared API key · OAuth client per vendor · federation</td>
+<td>OAuth client per vendor with narrow scopes and sender-constrained tokens</td>
+<td>Vendor capability</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.7 — Non-human identity programme decisions.</em></p>
+<h3 id="2972-comparison-with-alternatives">29.7.2 Comparison with alternatives</h3>
+<p>Treating NHIs as a special case of human IGA (same tools, same campaigns) reuses investment but asks managers to certify identities they do not understand; dedicated NHI discovery and posture tools see more issuers and usage, but add another inventory. Enterprise One extends its IGA platform (C-11) with NHI records built from issuer discovery and usage telemetry, so that one governance process covers both populations with different evidence. Eliminating secrets entirely is the direction, not a state: legacy databases, SaaS products and partners will hold static credentials for years, and the programme's measure is the share of NHIs on rungs 5–6 of the ladder.</p>
+<h3 id="2973-when-not-to-use-it">29.7.3 When not to use it</h3>
+<p>The prescriptions of this chapter have limits; applied blindly they cost more than they return.</p>
+<ul>
+<li><strong>Human-style certification campaigns for every NHI.</strong> Asking owners to certify hundreds of attested workload identities whose creation and deletion are already bound to the deployment record produces rubber-stamping (Table 29.6). Use automated reconciliation between the catalogue and the issuers and review by exception (unused, ownerless, privilege increase); keep campaigns for static credentials and third-party grants, where human judgement is the control.</li>
+<li><strong>A service account for an AI agent that acts for people.</strong> A service account records that "the agent" acted, but loses the human who delegated, the scope and duration of the delegation, and who is accountable for the outcome (Chapter 52). Give the agent its own workload identity and carry the delegation in a token that names both the person (subject) and the agent (actor), bound to one audience (AF-15, AF-16; FS-10 in Section 28.5.3).</li>
+<li><strong>OAuth client credentials as the universal machine credential.</strong> OAuth is the right tool where a machine crosses into another administrative domain or calls an API that needs scopes and audiences — partners at C-07 (Chapter 34). Inside the runtime trust domain, X.509-SVIDs over mutual TLS (Chapters 30–32) need no authorization server; for AWS, platform federation (Chapter 33) is simpler and stronger; for pipelines, the CI platform's own token is the credential (Chapter 34).</li>
+<li><strong>Per-pod or per-replica identities.</strong> "One workload, one identity" means one identity per workload per environment, not per process. Every replica of <code>payments-api</code> holds its own short-lived SVID, but they share one SPIFFE ID and one inventory record; separate identities per replica multiply records without adding accountability.</li>
+<li><strong>A dedicated NHI inventory beside the CMDB and the IGA platform</strong> when the issuers are few and already integrated. Another inventory is another place to drift; build the records from the issuers into the systems that already route reviews, and add a specialist discovery product only where SaaS sprawl or acquired estates hide identities that the issuers cannot list.</li>
+<li><strong>Pretending that every vendor can be federated.</strong> A SaaS product that accepts only an API key cannot be moved to rung 5 by policy. The honest control is a recorded exception — vaulted, rotated, IP-restricted, narrowly scoped, monitored, with an expiry date — not a federation project that will never finish.</li>
+<li><strong>Disabling discovered, unowned NHIs on sight.</strong> Discovery finds identities whose consumers are unknown; disabling them immediately causes outages that end the programme. Observe usage, attempt to find the owner through the systems it touches, and disable after the triage grace period (Section 29.4.4).</li>
+</ul>
+<h2 id="298-production-reality">29.8 Production reality</h2>
+<h3 id="2981-architecture-at-enterprise-one">29.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Issuers:</strong> SPIRE (C-22) for microservices and agents; EKS Pod Identity and IRSA (C-23) and IAM Roles Anywhere (C-24) for AWS access; the CI platform's OIDC issuer (C-33) for pipelines; the M2M authorization server (C-07) for partner and internal API clients; the private PKI (C-25) and UEM (C-31) for devices.</li>
+<li><strong>Inventory:</strong> NHI records in the IGA platform (C-11), assembled nightly and on change from each issuer, AWS IAM, Kubernetes, SaaS connected-app lists and secret stores (C-27); each record joined with usage from C-38 and CloudTrail.</li>
+<li><strong>Policy:</strong> AP-04 (no long-lived workload credentials where attestation exists), AP-11 (agents are principals with bounded delegation), one identity per workload per environment, no human use of NHIs.</li>
+<li><strong>Risk register:</strong> R-06 (leaked workload or CI secrets) and R-11 (incomplete deprovisioning of workloads and partners) are owned by this programme.</li>
+</ul>
+<h3 id="2982-operations-monitoring-and-performance">29.8.2 Operations, monitoring and performance</h3>
+<p>Programme metrics: share of NHIs by credential rung; NHIs without owner; credentials older than policy; unused NHIs (no use in 90 days); NHIs with permissions unused in 90 days; third-party integrations with tenant-wide scopes; mean time to revoke an NHI credential after a leak report. Detections: an NHI credential used from a new network or ASN; interactive logon with a service account; role assumption by a CI token from an unexpected repository or branch; bursts of API enumeration by an integration; secret-scanning hits in code, logs and tickets. The issuers' availability is a production dependency: SPIRE, STS and the CI OIDC issuer are monitored with the same objectives as the workloads they serve.</p>
+<h2 id="299-security">29.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>NHI credentials and signing keys; trust policies and registration entries; the inventory; issuer control planes</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers harvesting secrets from code, CI and SaaS; compromised suppliers and third-party integrations; insiders using machine credentials to evade attribution</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Repositories, CI logs and environments, container images, SaaS connected apps, metadata services, secret stores</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 (runtime trust domains), TB-5 (AWS account boundaries), TB-7 (partners), TB-9 (key custody)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Leaked static secret reused (Spoofing); compromised build step exfiltrates environment secrets (Information disclosure); wildcard OIDC trust lets another repository assume a role (Elevation of privilege); orphaned NHI used after its owner left (Elevation); human uses NHI to avoid audit (Repudiation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Attested short-lived credentials; one identity per workload; trust-policy conditions; scoped third-party grants; inventory with owners</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Secret scanning; anomalous NHI use; unused and ownerless NHI reports; interactive use of service accounts (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke and rotate NHI credentials by inventory query; disable trust relationships; replay telemetry to scope access (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 29.8 — Non-human identity threat model.</em></p>
+<p>The common thread in NHI incidents is that the credential outlived its purpose or its secrecy. Attackers who obtain one machine credential search the data it reaches for more — GTIG reported the Salesloft Drift actor searching stolen Salesforce data for AWS keys and Snowflake tokens (Chapter 34) — so a single long-lived secret becomes a chain.</p>
+<h2 id="2910-practice">29.10 Practice</h2>
+<h3 id="29101-practical-implementation">29.10.1 Practical implementation</h3>
+<p>This chapter has no dedicated laboratory. The mechanisms are built in the Part V labs: mTLS with a private CA (Labs 19, 20), SPIRE-style attestation and SVIDs (Lab 21), cloud workload federation trust policies (Lab 22), SVID mTLS with transaction tokens (Lab 23), mesh policies (Lab 24), rotation (Lab 25), M2M OAuth (Labs 17, 18) and TPM-backed device identity with EAP-TLS (Lab 36).</p>
+<h3 id="29102-exercises">29.10.2 Exercises</h3>
+<ol>
+<li>Design the NHI inventory schema for Enterprise One as a JSON Schema, including the attributes of Table 29.4 and lifecycle states, and write three example records (a microservice, a partner client, a CI pipeline).</li>
+<li>Write a discovery script outline that lists, for one AWS account, IAM users with access keys and their last-used dates, and roles whose trust policies allow <code>sts:AssumeRoleWithWebIdentity</code> without an <code>aud</code> condition.</li>
+<li>For each OWASP NHI Top 10 entry, name one detective control and the telemetry source it needs.</li>
+<li>Write the retirement checklist for a decommissioned microservice, listing every system in Section 29.5.1 that must change.</li>
+<li>Draft the exception process for a vendor that supports only static API keys: required compensating controls, maximum duration, and review trigger.</li>
+</ol>
+<h3 id="29103-investigation">29.10.3 Investigation</h3>
+<p>In March 2025 the widely used GitHub Action <code>tj-actions/changed-files</code> was compromised (CVE-2025-30066). CISA's alert states that affected use falls between 12 March 2025 00:00 UTC and 15 March 2025 12:00 UTC, that the compromise enabled disclosure of secrets including access keys, GitHub personal access tokens, npm tokens and private RSA keys, that secrets may appear as a double-encoded base64 payload, and that the related compromise of <code>reviewdog/action-setup@v1</code> (CVE-2025-30154, 11 March 2025) potentially enabled it; the action was patched in v46.0.1. Analyse: which NHIs were exposed and on which rung of the credential ladder they sat; why pipelines using OIDC federation to cloud providers had less to lose than pipelines with stored keys; what an NHI inventory would need to contain to answer "which secrets must we rotate?" within an hour; why the guidance is to rotate <em>every</em> identified secret rather than only those known to be exfiltrated; and how pinning third-party actions to a full commit SHA (a common practice, not stated in the CISA alert) changes the trust relationship with a supplier.</p>
+<h3 id="29104-architecture-challenge">29.10.4 Architecture challenge</h3>
+<p>Enterprise One acquires a smaller bank with 400 service accounts in its own Active Directory, 60 SaaS integrations using API keys, 30 IAM users with access keys and no inventory. Design the 12-month programme to bring these NHIs into Enterprise One's model: discovery order, triage rules for unowned identities, which credentials to federate first, how to avoid outages while rotating unknown consumers, the trust boundary between the two estates during migration, and the metrics that tell the board the risk is falling.</p>
+<h3 id="29105-review-questions">29.10.5 Review questions</h3>
+<ol>
+<li>Why does the human joiner-mover-leaver process not manage non-human identities?</li>
+<li>What three elements does every NHI reduce to, and what goes wrong when each is missing?</li>
+<li>Explain the credential ladder and the bootstrap problem at each rung.</li>
+<li>Which attributes must an NHI inventory record hold to support rotation after a leak?</li>
+<li>Why is a wildcard in a CI OIDC trust policy's <code>sub</code> condition an authorization failure, not an authentication failure?</li>
+<li>Name four OWASP NHI Top 10 risks and a control for each.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Non-human identities outnumber humans; each is a credential, a permission set and an owner, and all three must be present.</li>
+<li>NHI lifecycles are driven by deployments, registrations and contracts; bind creation and retirement to those systems.</li>
+<li>Move NHIs down the credential ladder: from copyable secrets to attested, short-lived and sender-constrained credentials.</li>
+<li>One identity per workload per environment; never shared, never used by humans.</li>
+<li>The inventory — with owner, credential, permissions and usage — is the control point for review, rotation and incident response.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>OWASP, <em>Non-Human Identities Top 10 — 2025</em> — each risk with examples and mitigations.</li>
+<li>IETF WIMSE, <em>Workload Identity Practices</em> (draft-ietf-wimse-workload-identity-practices) — a survey of how platforms issue workload credentials.</li>
+<li>NIST IR 8587 — token and assertion protection, including short-lived workload credentials and signing-key management.</li>
+<li>CircleCI, <em>CircleCI incident report for January 4, 2023 security incident</em> — an NHI-scale rotation exercise (Chapter 35).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OWASP, <em>Non-Human Identities Top 10 — 2025</em>, accessed 2026-11-23 [OWASP-NHI-2025].</li>
+<li>IETF, <em>Workload Identity in a Multi System Environment (WIMSE) Architecture</em>, draft-ietf-wimse-arch-09, Internet-Draft (WG), 16 Nov 2026, work in progress [I-D.wimse-arch].</li>
+<li>IETF, <em>Workload Identity Practices</em>, draft-ietf-wimse-workload-identity-practices-08, Internet-Draft (WG), intended Informational, 30 Oct 2026, work in progress [I-D.wimse-workload-identity-practices].</li>
+<li>NIST IR 8587, <em>Protecting Tokens and Assertions from Forgery, Theft, and Misuse</em>, NIST Final, September 2026 [NIST-IR-8587].</li>
+<li>IETF RFC 6749, <em>The OAuth 2.0 Authorization Framework</em>, §4.4, Proposed Standard, October 2012 [RFC6749].</li>
+<li>GitHub Docs, <em>OpenID Connect reference</em> (Actions OIDC token claims), accessed 2026-11-23 [GITHUB-ACTIONS-OIDC].</li>
+<li>CISA, <em>Supply Chain Compromise of Third-Party GitHub Action, tj-actions/changed-files (CVE-2025-30066)</em>, 18 March 2025 [INC-2025-TJ-ACTIONS].</li>
+<li>CNCF, <em>SPIFFE and SPIRE Projects Graduate from Cloud Native Computing Foundation Incubator</em>, 20 September 2022 [CNCF-SPIFFE-GRAD].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch28.html">← Chapter 28</a><a href="ch30.html">Chapter 30 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#291-why">29.1 Why</a><a href="#292-foundations">29.2 Foundations</a><a href="#293-mental-models">29.3 Mental models</a><a href="#294-mechanics">29.4 Mechanics</a><a href="#295-end-to-end-flows">29.5 End-to-end flows</a><a href="#296-failure-modes">29.6 Failure modes</a><a href="#297-trade-offs">29.7 Trade-offs</a><a href="#298-production-reality">29.8 Production reality</a><a href="#299-security">29.9 Security</a><a href="#2910-practice">29.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

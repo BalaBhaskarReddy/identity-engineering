@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 57 — Building an Enterprise Identity Platform — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html" aria-current="page"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XI · Enterprise Implementation and Reference Architectures</div><h1>Chapter 57 — Building an Enterprise Identity Platform</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Fifty-six chapters have described identity one capability at a time: how passkeys work, how OAuth tokens are bound, how a policy engine decides, how SPIRE attests a workload, how a forged assertion is detected. An enterprise does not buy or build fifty-six things. It runs one identity platform, operated by a small number of teams, consumed by hundreds of applications, and judged by whether a new application gets correct identity on its first day and whether a leaver loses access everywhere within minutes.</p>
+<p>This chapter assembles Enterprise One's platform from the capabilities of Parts II–X. It treats the platform as a product with consumers, defines its capability map on canonical diagram CD-8, decides which capabilities Enterprise One buys, builds or adopts from its cloud provider and why, sets the selection criteria for the identity providers, records the architectural decisions as ADRs, and shows the platform working end to end: every flagship scenario of the book mapped onto the capabilities it crosses, and one new API onboarded onto all of them.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe an enterprise identity platform as a set of capabilities with owners, consumers and interfaces, on CD-8.</li>
+<li>Make and defend build, buy and adopt decisions per capability, with explicit lock-in and exit costs.</li>
+<li>Write selection criteria for workforce and customer identity providers that test what matters.</li>
+<li>Explain how authentication, federation, authorization, directory, lifecycle and audit capabilities connect, by which token, event or record.</li>
+<li>Design the "paved road" by which applications consume the platform, and the controls for applications that do not.</li>
+<li>Record platform decisions as ADRs that a successor can challenge.</li>
+</ol>
+<h2 id="571-why">57.1 Why</h2>
+<h3 id="5711-the-problem-identity-assembled-application-by-application">57.1.1 The problem: identity assembled application by application</h3>
+<p>Without a platform, every application team solves identity itself. One embeds a login form against the directory; another adds an OAuth library with its own token lifetimes; a third keeps an API key in a configuration file; a fourth federates to a partner directly. Each decision is locally reasonable. Together they produce what the earlier parts of this book were written to prevent: passwords in places passkeys cannot reach, tokens without audience, authorization logic duplicated and divergent, leavers who keep access to the applications nobody connected to the lifecycle, logs in eleven formats, and an attack surface nobody can draw.</p>
+<h3 id="5712-what-came-before-and-its-limits">57.1.2 What came before, and its limits</h3>
+<p><strong>The directory as the platform.</strong> For two decades the enterprise identity "platform" was Active Directory plus whatever authenticated against it. <em>Limit:</em> it covered the corporate network and Windows; it did not reach SaaS, customers, partners, cloud workloads or agents.</p>
+<p><strong>The single-vendor suite.</strong> Identity and access management suites promised one product for everything. <em>Limit:</em> no product covers workforce, customers, partners, workloads, privileged access, governance and detection equally well; suites became several products under one brand, with the integration left to the customer.</p>
+<p><strong>Identity as an application feature.</strong> Application frameworks made authentication easy to add. <em>Limit:</em> easy to add means easy to add inconsistently; governance and detection were never features of the application.</p>
+<p>A platform answers these limits by being a set of shared capabilities with defined interfaces — protocols, events and APIs — that applications consume rather than re-implement, run by teams accountable for them.</p>
+<h3 id="5713-problems-being-solved">57.1.3 Problems being solved</h3>
+<ol>
+<li>One answer per question: who is this, may they, what happened — the same for every application.</li>
+<li>Day-one correctness: a new application receives identity, policy, enforcement and telemetry through a paved road.</li>
+<li>Lifecycle completeness: joiners, movers and leavers propagate everywhere (FS-01, FS-08).</li>
+<li>Replaceability: any capability can be swapped without rewriting consumers, because consumers depend on standards, not products.</li>
+<li>Accountability: each capability has an owner, objectives and evidence.</li>
+</ol>
+<h2 id="572-foundations">57.2 Foundations</h2>
+<h3 id="5721-where-this-sits">57.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch57-where" aria-labelledby="fig-ch57-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 57.0</div><div class="ifig-title" id="fig-ch57-where-t">The enterprise identity platform assembled: every capability layer of Enterprise One</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 640" style="max-width:936px;margin:0 auto" role="img" aria-label="The enterprise identity platform assembled: every capability layer of Enterprise One. Canonical diagram CD-8 (Enterprise identity platform) with these components highlighted: Workforce (P-EMP); Customers (P-CUST); Partners (P-PART); Workloads (P-WL); Agents (P-AGT); API gateway (C-18); Access proxy (C-19); Service mesh (C-21); MCP gateway (C-34); Workforce IdP (C-01); Customer IdP / AS (C-03); Federation broker (C-06); M2M auth server (C-07); Token exchange (C-17); Policy admin (C-14); Policy decision (C-15); ReBAC store (C-16); Risk engine (C-05); HR system (C-12); IGA / CIEM (C-11); SCIM services (C-37); PAM (C-13); Directory (AD) (C-02); SPIRE (C-22); EKS Pod Identity (C-23); HSM / KMS (C-26); Private PKI (C-25); Secrets mgmt (C-27); Logging pipeline (C-38); SIEM / ITDR (C-29); Shared Signals (C-30)."><defs><marker id="ch57-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch57-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="CONS"><rect x="10" y="6.8" width="870" height="76.5" rx="12"/><text x="22" y="23.8"><tspan x="22" dy="0">Consumers</tspan></text></g><g class="gf-g hl" data-id="L-ENF"><rect x="10" y="82.8" width="870" height="76.5" rx="12"/><text x="22" y="99.8"><tspan x="22" dy="0">Enforcement</tspan></text></g><g class="gf-g hl" data-id="L-ACC"><rect x="10" y="158.8" width="870" height="76.5" rx="12"/><text x="22" y="175.8"><tspan x="22" dy="0">Access management and token services</tspan></text></g><g class="gf-g hl" data-id="L-AZ"><rect x="10" y="234.8" width="870" height="76.5" rx="12"/><text x="22" y="251.8"><tspan x="22" dy="0">Authorization</tspan></text></g><g class="gf-g hl" data-id="L-GOV"><rect x="10" y="310.8" width="870" height="76.5" rx="12"/><text x="22" y="327.8"><tspan x="22" dy="0">Lifecycle, governance and privilege</tspan></text></g><g class="gf-g hl" data-id="L-WL"><rect x="10" y="386.8" width="870" height="76.5" rx="12"/><text x="22" y="403.8"><tspan x="22" dy="0">Workload and device identity</tspan></text></g><g class="gf-g hl" data-id="L-CUS"><rect x="10" y="462.8" width="870" height="76.5" rx="12"/><text x="22" y="479.8"><tspan x="22" dy="0">Keys, PKI and secrets</tspan></text></g><g class="gf-g hl" data-id="L-DET"><rect x="10" y="538.8" width="870" height="76.5" rx="12"/><text x="22" y="555.8"><tspan x="22" dy="0">Detection, audit and signals</tspan></text></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:735ms"><path d="M170,356 L195,356" marker-end="url(#ch57-where-a)"/></g><g class="gf-e solid hl" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:770ms"><path d="M345,356 L370,356" marker-end="url(#ch57-where-a)"/></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1085ms"><path d="M170,508 L195,508" marker-end="url(#ch57-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M170,584 L195,584" marker-end="url(#ch57-where-a)"/></g><g class="gf-e solid hl" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M345,584 L370,584" marker-end="url(#ch57-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:560ms"><path d="M170,280 L195,280" marker-end="url(#ch57-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Workforce (P-EMP): 10,000 employees and contractors." style="--d:0ms"><rect class="gf-box" x="20" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="49.2" text-anchor="middle">Workforce</text><text class="gf-id" x="95" y="65.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million customers." style="--d:35ms"><rect class="gf-box" x="195" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="49.2" text-anchor="middle">Customers</text><text class="gf-id" x="270" y="65.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal hl" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations." style="--d:70ms"><rect class="gf-box" x="370" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="49.2" text-anchor="middle">Partners</text><text class="gf-id" x="445" y="65.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal hl" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): 200 microservices, pipelines." style="--d:105ms"><rect class="gf-box" x="545" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="49.2" text-anchor="middle">Workloads</text><text class="gf-id" x="620" y="65.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal hl" data-id="P-AGT" tabindex="0" role="button" aria-label="Agents (P-AGT): Enterprise, customer-facing and partner agents." style="--d:140ms"><rect class="gf-box" x="720" y="30.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="31.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="49.2" text-anchor="middle">Agents</text><text class="gf-id" x="795" y="65.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-enforce hl" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP for APIs." style="--d:175ms"><rect class="gf-box" x="20" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="125.2" text-anchor="middle">API gateway</text><text class="gf-id" x="95" y="141.2" text-anchor="middle">C-18</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): PEP for workforce web access." style="--d:210ms"><rect class="gf-box" x="195" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="125.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="270" y="141.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce hl" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): PEP and mTLS between services." style="--d:245ms"><rect class="gf-box" x="370" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="125.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="445" y="141.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls." style="--d:280ms"><rect class="gf-box" x="545" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="125.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="620" y="141.2" text-anchor="middle">C-34</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Applications (SVC): Final, object-level enforcement." style="--d:315ms"><rect class="gf-box" x="720" y="106.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="107.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="125.2" text-anchor="middle">Applications</text><text class="gf-id" x="795" y="141.2" text-anchor="middle">SVC</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce sign-in and SSO." style="--d:350ms"><rect class="gf-box" x="20" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="201.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="95" y="217.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer sign-in, tokens." style="--d:385ms"><rect class="gf-box" x="195" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="201.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="270" y="217.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Partner federation." style="--d:420ms"><rect class="gf-box" x="370" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="201.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="445" y="217.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp hl" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials." style="--d:455ms"><rect class="gf-box" x="545" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="201.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="620" y="217.2" text-anchor="middle">C-07</text></g><g class="gf-n L-idp hl" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): Delegation and transaction tokens." style="--d:490ms"><rect class="gf-box" x="720" y="182.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="183.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="201.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="795" y="217.2" text-anchor="middle">C-17</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy as code, signed bundles." style="--d:525ms"><rect class="gf-box" x="20" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="277.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="95" y="293.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): PDP replicas, AuthZEN." style="--d:560ms"><rect class="gf-box" x="195" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="277.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="270" y="293.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz hl" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationships." style="--d:595ms"><rect class="gf-box" x="370" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="277.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="445" y="293.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM (C-10): Cloud authorization." style="--d:630ms"><rect class="gf-box" x="545" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="277.2" text-anchor="middle">AWS IAM</text><text class="gf-id" x="620" y="293.2" text-anchor="middle">C-10</text></g><g class="gf-n L-authz hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Risk as an input." style="--d:665ms"><rect class="gf-box" x="720" y="258.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="259.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="277.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="795" y="293.2" text-anchor="middle">C-05</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Source of truth for workers." style="--d:700ms"><rect class="gf-box" x="20" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="353.2" text-anchor="middle">HR system</text><text class="gf-id" x="95" y="369.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Joiner-mover-leaver, certification." style="--d:735ms"><rect class="gf-box" x="195" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="353.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="270" y="369.2" text-anchor="middle">C-11</text></g><g class="gf-n L-gov hl" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Provisioning." style="--d:770ms"><rect class="gf-box" x="370" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="353.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="445" y="369.2" text-anchor="middle">C-37</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged elevation." style="--d:805ms"><rect class="gf-box" x="545" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="353.2" text-anchor="middle">PAM</text><text class="gf-id" x="620" y="369.2" text-anchor="middle">C-13</text></g><g class="gf-n L-gov hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises directory and KDC." style="--d:840ms"><rect class="gf-box" x="720" y="334.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="335.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="353.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="795" y="369.2" text-anchor="middle">C-02</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload SVIDs." style="--d:875ms"><rect class="gf-box" x="20" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="429.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="95" y="445.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Pods to AWS." style="--d:910ms"><rect class="gf-box" x="195" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="429.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="270" y="445.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="Roles Anywhere (C-24): On-premises to AWS." style="--d:945ms"><rect class="gf-box" x="370" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="429.2" text-anchor="middle">Roles Anywhere</text><text class="gf-id" x="445" y="445.2" text-anchor="middle">C-24</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD OIDC (C-33): Pipelines to AWS." style="--d:980ms"><rect class="gf-box" x="545" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="429.2" text-anchor="middle">CI/CD OIDC</text><text class="gf-id" x="620" y="445.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): Device certificates, posture." style="--d:1015ms"><rect class="gf-box" x="720" y="410.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="411.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="429.2" text-anchor="middle">Device management</text><text class="gf-id" x="795" y="445.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody." style="--d:1050ms"><rect class="gf-box" x="20" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="505.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="95" y="521.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Root and issuing CAs." style="--d:1085ms"><rect class="gf-box" x="195" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="505.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="270" y="521.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificate automation." style="--d:1120ms"><rect class="gf-box" x="370" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="505.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="445" y="521.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): Secrets and dynamic credentials." style="--d:1155ms"><rect class="gf-box" x="545" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="505.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="620" y="521.2" text-anchor="middle">C-27</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): Federation into AWS accounts." style="--d:1190ms"><rect class="gf-box" x="720" y="486.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="487.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="505.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="795" y="521.2" text-anchor="middle">C-09</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): Identity telemetry." style="--d:1200ms"><rect class="gf-box" x="20" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="95" y="581.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="95" y="597.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and response." style="--d:1200ms"><rect class="gf-box" x="195" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="196" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="270" y="581.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="270" y="597.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): CAEP and RISC events." style="--d:1200ms"><rect class="gf-box" x="370" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="371" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="445" y="581.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="445" y="597.2" text-anchor="middle">C-30</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Agent principals and their telemetry." style="--d:1200ms"><rect class="gf-box" x="545" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="546" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="620" y="581.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="620" y="597.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-36" tabindex="0" role="button" aria-label="VC issuer / verifier (C-36): Verifiable credentials (Part IX)." style="--d:1200ms"><rect class="gf-box" x="720" y="562.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="721" y="563.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="795" y="581.2" text-anchor="middle">VC issuer / verifier</text><text class="gf-id" x="795" y="597.2" text-anchor="middle">C-36</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Workforce</td><td>P-EMP</td><td>10,000 employees and contractors.</td><td></td></tr><tr><td>Customers</td><td>P-CUST</td><td>Two million customers.</td><td></td></tr><tr><td>Partners</td><td>P-PART</td><td>500 partner organizations.</td><td></td></tr><tr><td>Workloads</td><td>P-WL</td><td>200 microservices, pipelines.</td><td></td></tr><tr><td>Agents</td><td>P-AGT</td><td>Enterprise, customer-facing and partner agents.</td><td></td></tr><tr><td>API gateway</td><td>C-18</td><td>Coarse PEP for APIs.</td><td></td></tr><tr><td>Access proxy</td><td>C-19</td><td>PEP for workforce web access.</td><td></td></tr><tr><td>Service mesh</td><td>C-21</td><td>PEP and mTLS between services.</td><td></td></tr><tr><td>MCP gateway</td><td>C-34</td><td>PEP for agent tool calls.</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce sign-in and SSO. In this chapter: Bought (Entra ID): workforce OP for 10,000 staff; single OP; the broker serves partners only (Section 57.7).</td><td></td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer sign-in, tokens. In this chapter: Built on Keycloak: customer AS/OP, separate plane (AP-02).</td><td></td></tr><tr><td>Federation broker</td><td>C-06</td><td>Partner federation.</td><td></td></tr><tr><td>M2M auth server</td><td>C-07</td><td>Client credentials.</td><td></td></tr><tr><td>Token exchange</td><td>C-17</td><td>Delegation and transaction tokens.</td><td></td></tr><tr><td>Policy admin</td><td>C-14</td><td>Policy as code, signed bundles.</td><td>→ C-15</td></tr><tr><td>Policy decision</td><td>C-15</td><td>PDP replicas, AuthZEN. In this chapter: Built on OPA/Cedar behind AuthZEN; one decision API for every PEP.</td><td>← C-14</td></tr><tr><td>ReBAC store</td><td>C-16</td><td>Relationships.</td><td></td></tr><tr><td>Risk engine</td><td>C-05</td><td>Risk as an input.</td><td></td></tr><tr><td>HR system</td><td>C-12</td><td>Source of truth for workers.</td><td>→ C-11</td></tr><tr><td>IGA / CIEM</td><td>C-11</td><td>Joiner-mover-leaver, certification. In this chapter: Bought (product-neutral criteria): HR-driven lifecycle, certification, CIEM.</td><td>← C-12; → C-37</td></tr><tr><td>SCIM services</td><td>C-37</td><td>Provisioning.</td><td>← C-11</td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged elevation.</td><td></td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises directory and KDC.</td><td></td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload SVIDs.</td><td></td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Pods to AWS.</td><td></td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Root and issuing CAs.</td><td>← C-26</td></tr><tr><td>Secrets mgmt</td><td>C-27</td><td>Secrets and dynamic credentials.</td><td></td></tr><tr><td>Logging pipeline</td><td>C-38</td><td>Identity telemetry.</td><td>→ C-29</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Detection and response. In this chapter: Bought SIEM plus detections as code (Chapter 53).</td><td>← C-38; → C-30</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>CAEP and RISC events.</td><td>← C-29</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch57-where", {"nodes": {"P-EMP": {"t": "Workforce", "s": "P-EMP", "d": "10,000 employees and contractors."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million customers."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "200 microservices, pipelines."}, "P-AGT": {"t": "Agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner agents."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP for APIs."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "PEP for workforce web access."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "PEP and mTLS between services."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls."}, "SVC": {"t": "Applications", "s": "SVC", "d": "Final, object-level enforcement."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce sign-in and SSO. In this chapter: Bought (Entra ID): workforce OP for 10,000 staff; single OP; the broker serves partners only (Section 57.7)."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer sign-in, tokens. In this chapter: Built on Keycloak: customer AS/OP, separate plane (AP-02)."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Partner federation."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "Delegation and transaction tokens."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy as code, signed bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "PDP replicas, AuthZEN. In this chapter: Built on OPA/Cedar behind AuthZEN; one decision API for every PEP."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationships."}, "C-10": {"t": "AWS IAM", "s": "C-10", "d": "Cloud authorization."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Risk as an input."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Source of truth for workers."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Joiner-mover-leaver, certification. In this chapter: Bought (product-neutral criteria): HR-driven lifecycle, certification, CIEM."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Provisioning."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged elevation."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises directory and KDC."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Pods to AWS."}, "C-24": {"t": "Roles Anywhere", "s": "C-24", "d": "On-premises to AWS."}, "C-33": {"t": "CI/CD OIDC", "s": "C-33", "d": "Pipelines to AWS."}, "C-31": {"t": "Device management", "s": "C-31", "d": "Device certificates, posture."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Root and issuing CAs."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificate automation."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "Secrets and dynamic credentials."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "Federation into AWS accounts."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "Identity telemetry."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and response. In this chapter: Bought SIEM plus detections as code (Chapter 53)."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "CAEP and RISC events."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Agent principals and their telemetry."}, "C-36": {"t": "VC issuer / verifier", "s": "C-36", "d": "Verifiable credentials (Part IX)."}}, "edges": [["C-12>C-11", "C-12", "C-11", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-14>C-15", "C-14", "C-15", ""]], "intro": "<strong>CD-8 · Enterprise identity platform.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch57-where-a", "markerHl": "ch57-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 57.0 — The enterprise identity platform assembled: every capability layer of Enterprise One (CD-8).</em></p>
+<p>Canonical diagram CD-8 draws Enterprise One's identity platform as layers serving five populations — workforce, customers, partners, workloads and agents. <strong>Enforcement</strong> sits at the edges of use: the API gateway C-18 (AZ-01; Chapter 45), the identity-aware proxy C-19 (Chapter 38), the mesh C-21 (AZ-06; Chapter 36) and the MCP gateway C-34 (AZ-09; Chapter 52A). <strong>Access</strong> issues identity: the workforce IdP C-01 (AF-01; Chapter 16), the customer AS/OP C-03 (AF-04; Chapters 13–16), the federation broker C-06 (AF-06; Chapter 17), the M2M authorization server C-07 (AF-13; Chapter 34) and token exchange C-17 (Chapter 15). <strong>Authorization</strong> decides: C-14 administers policy, C-15 decides, C-16 holds relationships (Part IV). <strong>Governance</strong> keeps identities true: HR C-12 feeds IGA C-11, which provisions through SCIM C-37 (LF-01…LF-03; Chapters 19, 41, 42); PAM C-13 governs privilege (Chapter 43); the directory C-02 serves legacy (Chapter 44). <strong>Workload identity</strong> issues machine credentials: SPIRE C-22 and EKS Pod Identity C-23 (Part V). <strong>Custody</strong> holds keys and secrets: C-26, C-25, C-27 (Chapter 35). <strong>Detection</strong> watches everything: C-38, C-29 and C-30 (Part X). What crosses between layers is always one of a small set of artefacts — an assertion or token, a decision request and response, a SCIM message, a certificate, a Shared Signals event, or a log record — and those artefacts are the platform's interfaces.</p>
+<h3 id="5722-before-you-read">57.2.2 Before you read</h3>
+<p>This chapter applies the whole book. The most relevant are Chapter 4 (Enterprise One), Chapter 17 (federation), Chapter 27 (authorization architecture), Chapter 41 (lifecycle), Chapter 45 (APIs) and Chapters 53–56 (detection and response).</p>
+<h3 id="5723-key-terms">57.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity platform</td>
+<td>The shared identity capabilities an enterprise runs, with owners, interfaces and objectives.</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>A function the platform provides (for example "customer authentication"), independent of the product that implements it.</td>
+</tr>
+<tr>
+<td>Paved road</td>
+<td>The default, supported way for an application to consume the platform; faster than any alternative.</td>
+</tr>
+<tr>
+<td>Consumer</td>
+<td>An application, workload, pipeline or agent that uses platform capabilities.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>The standard artefact through which a capability is consumed: OIDC, SAML, OAuth tokens, AuthZEN, SCIM, SPIFFE, SSF, OCSF.</td>
+</tr>
+<tr>
+<td>Exit cost</td>
+<td>The work required to replace the product behind a capability.</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>Architecture decision record (Appendix C).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.1 — Platform terms.</em></p>
+<h2 id="573-mental-models">57.3 Mental models</h2>
+<h3 id="5731-capabilities-not-products">57.3.1 Capabilities, not products</h3>
+<p>A capability is a promise to consumers ("this API's callers are authenticated with tokens bound to their client"); a product is how the promise is kept this year. Applications that depend on the capability's standard interface (OIDC, OAuth, AuthZEN, SCIM) survive a product change; applications that depend on a product's SDK quirks do not.</p>
+<p><strong>Rule:</strong> consumers integrate with standards; products sit behind them.</p>
+<h3 id="5732-the-platform-is-a-product-with-customers">57.3.2 The platform is a product with customers</h3>
+<p>Application teams choose the easiest path. If the platform's path is slower than embedding a login library, teams will embed the library. The platform therefore competes on developer experience: self-service registration, templates, documentation, test environments, fast support.</p>
+<p><strong>Rule:</strong> make the secure path the fastest path, and measure how often teams leave it.</p>
+<h3 id="5733-every-edge-carries-one-kind-of-artefact">57.3.3 Every edge carries one kind of artefact</h3>
+<p>Each connection on CD-8 carries a defined artefact: assertions and tokens from access to consumers, decision requests and responses between enforcement and authorization, SCIM messages from governance to applications, certificates from custody to workloads, SETs between IdPs and receivers, log records into detection. When a team asks for a new connection, the first question is which artefact crosses it.</p>
+<p><strong>Rule:</strong> define every platform interface by the artefact that crosses it, and refuse integrations that cannot name it.</p>
+<h3 id="5734-separate-what-must-fail-separately">57.3.4 Separate what must fail separately</h3>
+<p>Workforce, customer and partner identities have different attackers, regulators and availability needs. A shared administrative plane couples their breaches; a shared signing key couples their compromises. AP-02 separates them deliberately, at the price of running more than one IdP.</p>
+<p><strong>Rule:</strong> share interfaces and practices across planes, never administrators, keys or failure domains.</p>
+<h3 id="5735-build-where-you-are-different-buy-where-you-are-not">57.3.5 Build where you are different, buy where you are not</h3>
+<p>Enterprise One is not different from other firms in how employees sign in; it is different in its payment flows, its partner model and its agents. Buying commodity capabilities and building differentiating ones is the oldest rule of platform engineering, and it applies to identity.</p>
+<p><strong>Rule:</strong> buy commodity identity, build where Enterprise One's model is unusual, and never build cryptographic custody.</p>
+<h2 id="574-mechanics">57.4 Mechanics</h2>
+<h3 id="5741-the-capability-map">57.4.1 The capability map</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Capability</th>
+<th>Component(s)</th>
+<th>Interface to consumers</th>
+<th>Owner chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td>Workforce authentication and SSO</td>
+<td>C-01, C-08</td>
+<td>OIDC, SAML; passkeys</td>
+<td>8, 16, 17</td>
+</tr>
+<tr>
+<td></td>
+<td>Customer authentication and authorization</td>
+<td>C-03, C-04, C-05</td>
+<td>OIDC, OAuth 2.0 (PAR, DPoP, RAR)</td>
+<td>13–16, 20</td>
+</tr>
+<tr>
+<td></td>
+<td>Partner federation</td>
+<td>C-06</td>
+<td>SAML/OIDC upstream, OIDC downstream</td>
+<td>17, 48</td>
+</tr>
+<tr>
+<td></td>
+<td>Machine-to-machine tokens</td>
+<td>C-07</td>
+<td>OAuth client credentials, mTLS-bound</td>
+<td>34</td>
+</tr>
+<tr>
+<td></td>
+<td>Token exchange and transaction tokens</td>
+<td>C-17</td>
+<td>RFC 8693; Txn-Tokens</td>
+<td>15, 30</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Policy administration, decision, relationships</td>
+<td>C-14, C-15, C-16</td>
+<td>AuthZEN; Rego/Cedar bundles; OpenFGA API</td>
+<td>21–28</td>
+</tr>
+<tr>
+<td>Enforcement</td>
+<td>Gateway, proxy, mesh, agent gateway</td>
+<td>C-18, C-19, C-21, C-34</td>
+<td>Token validation; decision calls</td>
+<td>36, 38, 45, 52A</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Lifecycle, certification, CIEM</td>
+<td>C-12, C-11, C-37</td>
+<td>SCIM 2.0; events</td>
+<td>19, 41, 42</td>
+</tr>
+<tr>
+<td></td>
+<td>Privileged access</td>
+<td>C-13, C-09</td>
+<td>Just-in-time elevation; session recording</td>
+<td>43</td>
+</tr>
+<tr>
+<td></td>
+<td>Directory and legacy</td>
+<td>C-02</td>
+<td>Kerberos, LDAP</td>
+<td>18, 44</td>
+</tr>
+<tr>
+<td>Workload identity</td>
+<td>Service identity, cloud federation</td>
+<td>C-22, C-23, C-24, C-33</td>
+<td>SPIFFE SVIDs; cloud STS</td>
+<td>29–33, 58, 59</td>
+</tr>
+<tr>
+<td>Custody</td>
+<td>Keys, PKI, secrets</td>
+<td>C-26, C-25, C-27, C-28</td>
+<td>KMS/HSM APIs; ACME/EST; secret stores</td>
+<td>31, 35</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>Telemetry, detection, signals</td>
+<td>C-38, C-29, C-30</td>
+<td>OCSF; SSF/CAEP/RISC</td>
+<td>40A, 53–56</td>
+</tr>
+<tr>
+<td>Emerging</td>
+<td>Verifiable credentials; agents</td>
+<td>C-36; C-35</td>
+<td>OpenID4VCI/VP; MCP authorization</td>
+<td>50, 52, 52A</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.2 — Enterprise One's identity platform capabilities.</em></p>
+<h3 id="5742-build-buy-or-adopt">57.4.2 Build, buy or adopt</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Decision</th>
+<th>Why</th>
+<th>Exit cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workforce IdP (C-01)</td>
+<td><strong>Buy</strong> (Microsoft Entra ID, the reference choice)</td>
+<td>Commodity; integrates with SaaS and Microsoft 365; conditional access, device signals and backup authentication come with it</td>
+<td>High: every SaaS federation and conditional-access policy; mitigated by OIDC/SAML-only integration</td>
+</tr>
+<tr>
+<td>Customer IdP (C-03)</td>
+<td><strong>Build</strong> on Keycloak (ADR-001)</td>
+<td>FAPI 2.0, DPoP, RAR and payment step-up shaped by Enterprise One's regulation; data residency; 2,000,000 users priced per user would be costly</td>
+<td>Medium: standard protocols; credential store migration is the hard part</td>
+</tr>
+<tr>
+<td>Federation broker (C-06)</td>
+<td><strong>Build</strong> on Keycloak</td>
+<td>Partner model specific to Enterprise One; isolates 500 external IdPs</td>
+<td>Low–medium</td>
+</tr>
+<tr>
+<td>Policy decision (C-15, C-16)</td>
+<td><strong>Build</strong> on OPA/Cedar and OpenFGA (open source)</td>
+<td>Decisions encode the business; AuthZEN keeps the interface standard</td>
+<td>Low: AuthZEN interface</td>
+</tr>
+<tr>
+<td>Workload identity (C-22, C-23)</td>
+<td><strong>Adopt and build</strong>: SPIRE (open source) plus EKS Pod Identity (ADR-003)</td>
+<td>No product spans SPIFFE and clouds; cloud-native path for AWS</td>
+<td>Low: SPIFFE is a standard</td>
+</tr>
+<tr>
+<td>Privileged access (C-13)</td>
+<td><strong>Buy</strong> (product-neutral criteria)</td>
+<td>Session recording, vaulting and approvals are mature commodities</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Governance (C-11)</td>
+<td><strong>Buy</strong> (product-neutral criteria)</td>
+<td>Certification workflows, connectors and evidence are commodity; SCIM keeps provisioning standard</td>
+<td>Medium–high</td>
+</tr>
+<tr>
+<td>SIEM (C-29)</td>
+<td><strong>Buy</strong>, detections <strong>built</strong> as code</td>
+<td>Storage and search are commodity; identity detections are Enterprise One-specific (Chapter 53)</td>
+<td>Medium: OCSF eases it</td>
+</tr>
+<tr>
+<td>Custody (C-26, C-25)</td>
+<td><strong>Buy</strong> HSMs; <strong>adopt</strong> AWS KMS</td>
+<td>Never build cryptographic custody</td>
+<td>High, by design</td>
+</tr>
+<tr>
+<td>MCP gateway (C-34)</td>
+<td><strong>Build</strong></td>
+<td>Market immature; decisions specific to Enterprise One's agents</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.3 — Sourcing decisions. This resolves Appendix A, §12's open item on product selection for IGA, PAM and SIEM: buy, against product-neutral criteria (Section 57.4.3).</em></p>
+<p>Figure 57.1 compares the three sourcing options for each capability.</p>
+<figure class="ifig" id="fig-ch57-buildbuy" aria-labelledby="fig-ch57-buildbuy-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 57.1</div><div class="ifig-title" id="fig-ch57-buildbuy-t">Build, buy or adopt cloud-native: Enterprise One&#x27;s capability decisions</div></div>
+    <div class="controls"><span role="group" aria-label="Sourcing option" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten platform capabilities against three sourcing options: buy a product, build on open source, or adopt the cloud provider&#x27;s native service. Each card states whether the option fits Enterprise One and why; the chosen option for each capability is the one marked as fitting in Table 57.3."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch57-buildbuy .controls, #fig-ch57-buildbuy .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch57-buildbuy .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch57-buildbuy .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch57-buildbuy .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch57-buildbuy .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch57-buildbuy .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch57-buildbuy .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch57-buildbuy .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch57-buildbuy .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Workforce SSO and MFA (C-01, C-08)", "Customer identity (C-03)", "Federation broker (C-06)", "Policy decision (C-15, C-16)", "Workload identity (C-22, C-23)", "Privileged access (C-13)", "Governance (C-11)", "Detection (C-29)", "Key custody (C-26)", "Agent gateway (C-34)"], "opts": [["Buy a product", [["good", "Chosen: Entra ID"], ["part", "Possible; lock-in on customer data"], ["part", "Possible"], ["part", "Few mature products"], ["bad", "No product spans SPIFFE + clouds"], ["good", "Chosen: commercial PAM"], ["good", "Chosen: commercial IGA"], ["good", "Chosen: SIEM"], ["good", "Chosen: HSMs"], ["bad", "Immature market"]]], ["Build on open source", [["bad", "Unjustified for 10,000 staff"], ["good", "Chosen: Keycloak on EKS"], ["good", "Chosen: Keycloak realm"], ["good", "Chosen: OPA/Cedar, OpenFGA"], ["good", "Chosen: SPIRE"], ["bad", "Session recording is hard"], ["bad", "Workflow and certification UI"], ["part", "Detections as code on top"], ["bad", "Never build custody"], ["good", "Chosen: in-house gateway"]]], ["Adopt cloud-native", [["part", "Identity Center for AWS only"], ["part", "Region-locked CIAM"], ["bad", "Not for 500 partners"], ["part", "AWS Verified Permissions possible"], ["good", "Chosen with SPIRE: Pod Identity"], ["part", "Cloud-only"], ["bad", "No HR-driven lifecycle"], ["part", "Cloud logs only"], ["good", "Chosen: AWS KMS"], ["part", "Vendor agent gateways emerging"]]]], "tags": {"bad": "poor fit", "part": "conditional", "good": "fits"}, "sum": ["fits", "conditional", "poor fit"]};
+    var root = document.getElementById("fig-ch57-buildbuy"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 57.1 — Build, buy or adopt cloud-native: Enterprise One's capability decisions. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Buy</th>
+<th>Build on open source</th>
+<th>Adopt cloud-native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workforce SSO and MFA</td>
+<td>Chosen</td>
+<td>Unjustified</td>
+<td>AWS-only</td>
+</tr>
+<tr>
+<td>Customer identity</td>
+<td>Possible</td>
+<td>Chosen (Keycloak)</td>
+<td>Region-locked</td>
+</tr>
+<tr>
+<td>Federation broker</td>
+<td>Possible</td>
+<td>Chosen</td>
+<td>Not for 500 partners</td>
+</tr>
+<tr>
+<td>Policy decision</td>
+<td>Few products</td>
+<td>Chosen</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>Workload identity</td>
+<td>No product spans</td>
+<td>Chosen (SPIRE)</td>
+<td>Chosen with SPIRE</td>
+</tr>
+<tr>
+<td>Privileged access</td>
+<td>Chosen</td>
+<td>Hard</td>
+<td>Cloud-only</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Chosen</td>
+<td>Hard</td>
+<td>No HR lifecycle</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>Chosen (SIEM)</td>
+<td>Detections as code</td>
+<td>Cloud logs only</td>
+</tr>
+<tr>
+<td>Key custody</td>
+<td>Chosen (HSMs)</td>
+<td>Never</td>
+<td>Chosen (KMS)</td>
+</tr>
+<tr>
+<td>Agent gateway</td>
+<td>Immature</td>
+<td>Chosen</td>
+<td>Emerging</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5743-identity-provider-selection">57.4.3 Identity provider selection</h3>
+<p>Selection criteria for C-01 and C-03 test what Enterprise One actually needs, with evidence, not checklists:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Test (evidence required)</th>
+<th>Why it matters at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phishing-resistant authentication</td>
+<td>Passkeys (device-bound and synced), attestation policy, recovery flows; demonstration with Enterprise One's devices</td>
+<td>AP-03; Chapters 8, 11</td>
+</tr>
+<tr>
+<td>Protocol conformance</td>
+<td>OpenID certification for the profiles needed (OIDC, FAPI 2.0 for C-03); SAML interoperability</td>
+<td>Chapters 16, 20</td>
+</tr>
+<tr>
+<td>Token features</td>
+<td>DPoP, PAR, RAR, token exchange, JWT access tokens (RFC 9068), introspection</td>
+<td>Chapters 14, 15, 45</td>
+</tr>
+<tr>
+<td>Signals</td>
+<td>SSF transmitter and receiver (CAEP, RISC); continuous access evaluation</td>
+<td>Chapters 40, 40A</td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td>Export of sign-in, token, audit and administrative events in near real time, with retention control</td>
+<td>Chapter 55</td>
+</tr>
+<tr>
+<td>Key custody</td>
+<td>HSM-backed signing keys; rotation without downtime; key-revoked handling</td>
+<td>Chapters 35, 56</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>Multi-Region; documented behaviour during outages (for example Microsoft Entra's backup authentication system)</td>
+<td>Chapter 60</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Granular administrative roles, PAM integration, configuration as code, audit of admin actions</td>
+<td>Chapters 43, 55</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>Export of users, credentials (where possible), clients and configuration in documented formats</td>
+<td>Section 57.4.2</td>
+</tr>
+<tr>
+<td>Assurance</td>
+<td>SOC 2 Type II report, PCI DSS attestation where in scope, regulator-acceptable outsourcing terms (DORA)</td>
+<td>Chapter 55, 61</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.4 — Identity provider selection criteria.</em></p>
+<h3 id="5744-authentication-architecture">57.4.4 Authentication architecture</h3>
+<p>Workforce: passkeys on managed devices (AAL2), hardware security keys for administrators (AAL3), conditional access using device compliance from C-31 (Chapters 8, 40). Customers: synced passkeys with password-plus-OTP fallback, risk-based step-up through C-05, and transaction-bound step-up for payments (AF-05). Partners: their IdPs' authentication, with step-up at Enterprise One for sensitive roles (Halyard's lesson, Chapter 56). Machines: no passwords at all — SVIDs, cloud federation, private-key client authentication.</p>
+<h3 id="5745-federation-architecture-and-the-broker">57.4.5 Federation architecture and the broker</h3>
+<p>Workforce applications trust C-01 directly; C-06 exists only for partners and subsidiaries in transition (ADR-004, resolving Appendix A, §12's "single OP vs broker"). Customers never federate through C-06 except for the specific delegated-access cases of Chapter 48. SaaS applications federate with C-01 by OIDC where they can and SAML where they cannot (ADR-002). Partner IdPs are pinned at C-06, their roles narrowed (AZ-10), and their logs connected to C-38 (Chapter 53).</p>
+<h3 id="5746-authorization-architecture">57.4.6 Authorization architecture</h3>
+<p>Enforcement points never embed policy. C-18 performs coarse admission (AZ-01); services call C-15 through AuthZEN for business decisions (AZ-02); relationship questions go to C-16 (AZ-03); the mesh enforces SPIFFE-based service policy (AZ-06); C-34 decides agent tool calls (AZ-09). Policies live in C-14 as code with tests, deployed as signed bundles (Chapter 25). This is AP-06: central policy, distributed enforcement.</p>
+<h3 id="5747-directory-integration">57.4.7 Directory integration</h3>
+<p>Active Directory (C-02) remains authoritative for Kerberos-dependent applications and Windows devices; it is fed by C-11, not edited by hand, and synchronised to C-01 for hybrid sign-in. Its tiering, service-account hygiene and <code>krbtgt</code> procedures follow Chapter 44 and Chapter 56. The modernisation path — applications moved behind C-19 with OIDC — shrinks it over time (Chapter 60).</p>
+<h3 id="5748-identity-lifecycle">57.4.8 Identity lifecycle</h3>
+<p>The HR system C-12 is authoritative for the workforce (E1-A4). C-11 turns HR events into identities and birthright access, provisions applications through SCIM C-37, runs certifications and detects drift; leavers trigger disablement, session revocation through C-30 and token revocation (FS-08). Non-human identities have owners in the service catalogue (LF-06), and agents in the agent registry (LF-10).</p>
+<h3 id="5749-audit-and-compliance">57.4.9 Audit and compliance</h3>
+<p>Every capability emits its decisions to C-38 in OCSF (Chapter 55). Evidence for PCI DSS, SOC 2, SOX and DORA is generated by versioned queries over the sealed store, not by screenshots. The platform team owns the evidence for its capabilities; application teams own evidence for their own authorization decisions, which they emit through the same pipeline.</p>
+<h3 id="57410-enterprise-integration-patterns">57.4.10 Enterprise integration patterns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use</th>
+<th>Artefact</th>
+<th>Anti-pattern it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OIDC relying party via platform library or BFF</td>
+<td>Web applications</td>
+<td>ID token, session cookie</td>
+<td>Login forms against the directory</td>
+</tr>
+<tr>
+<td>OAuth resource server behind C-18</td>
+<td>APIs</td>
+<td>Access token (JWT or opaque per Table 45.5)</td>
+<td>API keys in configuration</td>
+</tr>
+<tr>
+<td>AuthZEN call to C-15</td>
+<td>Business authorization</td>
+<td>Decision request/response</td>
+<td><code>if role == "admin"</code> in code</td>
+</tr>
+<tr>
+<td>SCIM endpoint</td>
+<td>Provisioning into applications</td>
+<td>SCIM resources</td>
+<td>Nightly CSV imports</td>
+</tr>
+<tr>
+<td>SSF receiver</td>
+<td>Session revocation</td>
+<td>SET (CAEP)</td>
+<td>Waiting for session expiry</td>
+</tr>
+<tr>
+<td>SPIFFE Workload API</td>
+<td>Service identity</td>
+<td>X.509-SVID, JWT-SVID</td>
+<td>Shared service passwords</td>
+</tr>
+<tr>
+<td>Cloud workload federation</td>
+<td>Cloud access</td>
+<td>Federated token → STS credentials</td>
+<td>Long-lived cloud keys</td>
+</tr>
+<tr>
+<td>Identity-aware proxy</td>
+<td>Legacy web applications</td>
+<td>Signed identity headers over mTLS</td>
+<td>VPN access to everything</td>
+</tr>
+<tr>
+<td>MCP authorization</td>
+<td>Agent tools</td>
+<td>Audience-bound token</td>
+<td>Agent with a service account</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.5 — Integration patterns on the paved road.</em></p>
+<h3 id="57411-reference-adrs">57.4.11 Reference ADRs</h3>
+<p>Platform decisions are recorded so that a successor can challenge them. This chapter accepts ADR-004 (separate planes; one workforce OP; broker for partners only). Related decisions: ADR-001 (Keycloak for CIAM), ADR-002 (OIDC default, SAML retained), ADR-003 (SPIFFE plus cloud-native federation), ADR-010 (cloud identity, Chapter 58), ADR-019 (CIAM multi-Region, Chapter 60), ADR-020 (post-quantum sequencing, Chapter 60A). Each ADR names the requirement it serves, the options rejected and the consequences accepted.</p>
+<h2 id="575-end-to-end-flows">57.5 End-to-end flows</h2>
+<h3 id="5751-the-flagship-scenarios-on-the-platform">57.5.1 The flagship scenarios on the platform</h3>
+<p>Every flagship scenario of the book crosses several capability layers. Table 57.6 is the synthesis: which layers each crosses, which chapter owns its walkthrough, and what would break if one layer were missing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Owner</th>
+<th>Layers crossed (CD-8)</th>
+<th>If one layer were missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FS-01 Joiner</td>
+<td>Ch 19 (ext. 41)</td>
+<td>Governance → access → enforcement → detection</td>
+<td>Without C-11, access is granted by ticket and never certified</td>
+</tr>
+<tr>
+<td>FS-02 Passkey sign-in</td>
+<td>Ch 8</td>
+<td>Access</td>
+<td>Without passkeys, Halyard's spray and fatigue work</td>
+</tr>
+<tr>
+<td>FS-03 SaaS via federation</td>
+<td>Ch 17</td>
+<td>Access → enforcement (SaaS)</td>
+<td>Without C-01 as single OP, each SaaS has its own MFA</td>
+</tr>
+<tr>
+<td>FS-04 Mobile app calls API</td>
+<td>Ch 14 (ext. 45, 46)</td>
+<td>Access → enforcement → authorization</td>
+<td>Without C-15, BOLA (Chapter 45)</td>
+</tr>
+<tr>
+<td>FS-05 Service to service</td>
+<td>Ch 30</td>
+<td>Workload → enforcement → authorization</td>
+<td>Without SPIRE, shared secrets</td>
+</tr>
+<tr>
+<td>FS-06 Kubernetes workload to external service</td>
+<td>Ch 33 (ext. 59)</td>
+<td>Workload → custody → cloud</td>
+<td>Without Pod Identity, static keys</td>
+</tr>
+<tr>
+<td>FS-07 Authorization engine decides</td>
+<td>Ch 27</td>
+<td>Authorization → enforcement → detection</td>
+<td>Without C-14, untested policy</td>
+</tr>
+<tr>
+<td>FS-08 Leaver</td>
+<td>Ch 19 (ext. 41, 40A)</td>
+<td>Governance → access → detection (SSF)</td>
+<td>Without C-30, sessions outlive the leaver</td>
+</tr>
+<tr>
+<td>FS-09 Stolen refresh token</td>
+<td>Ch 10 (ext. 53, 56)</td>
+<td>Access → detection → response</td>
+<td>Without rotation, replay is silent</td>
+</tr>
+<tr>
+<td>FS-10 Agent acts for a user</td>
+<td>Ch 28 (ext. 52, 52A, 54)</td>
+<td>Agents → access (exchange) → enforcement (C-34)</td>
+<td>Without C-34, prompt injection moves money</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.6 — Flagship scenarios mapped to platform layers.</em></p>
+<h3 id="5752-onboarding-an-api">57.5.2 Onboarding an API</h3>
+<p>Figure 57.2 is interactive in the HTML edition: the paved road and the side road.</p>
+<figure class="ifig" id="fig-ch57-onboarding" aria-labelledby="fig-ch57-onboarding-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 57.2</div><div class="ifig-title" id="fig-ch57-onboarding-t">Onboarding an API onto the identity platform: the paved road and the side road</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play onboarding</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Paved road</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Side road</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Six columns: application team, service catalogue, authorization servers, policy administration and decision, API gateway, telemetry. The first flow registers an API and receives identity, policy, enforcement and telemetry from the platform. The second shows an API shipped outside the platform and found later."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch57-onboarding .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch57-onboarding .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch57-onboarding .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch57-onboarding .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch57-onboarding .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["team", "App team", "new partner API"], ["cat", "Catalogue", "LF-06/LF-07"], ["idp", "C-03 / C-07", "clients, audiences"], ["pol", "C-14 / C-15", "policy"], ["gw", "C-18 gateway", "AZ-01"], ["obs", "C-38 / C-29", "telemetry"]], "modes": [[{"f": "team", "t": "cat", "l": "register settlement-api: owner, data class, partners", "k": "1 Register"}, {"f": "cat", "t": "idp", "l": "resource indicator, scopes, M2M clients for partners (mTLS-bound)", "k": "2 Identity", "d": "Created by pipeline from the catalogue entry; nobody clicks in an admin console."}, {"f": "cat", "t": "pol", "l": "policy package from template; tests in CI", "k": "3 Policy"}, {"f": "cat", "t": "gw", "l": "route with audience, scope, rate limit, fail closed", "k": "4 Enforcement"}, {"f": "cat", "t": "obs", "l": "log stream, decision logs, detections enabled", "k": "5 Telemetry"}, {"f": "team", "t": "gw", "l": "first call in staging: 401 -> token -> 200", "k": "6 Ready", "d": "Platform as product: the paved road is faster than the side road."}], [{"f": "team", "t": "team", "l": "API key in config", "k": "1 Side road", "warn": true, "d": "Attack point: an API outside the platform has no audience, no policy, no logs and no owner in the catalogue."}, {"f": "team", "t": "gw", "l": "exposed through a cloud load balancer, not C-18", "k": "2 Bypass"}, {"f": "obs", "t": "obs", "l": "external attack-surface scan finds an unknown host", "k": "3 Found late"}, {"f": "cat", "t": "team", "l": "onboard or shut down within 30 days", "k": "4 Remediate"}]], "play": "Play onboarding"};
+    var root = document.getElementById("fig-ch57-onboarding"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 57.2 — Onboarding an API onto the identity platform: the paved road and the side road. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Paved road</th>
+<th>Side road</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Register in catalogue</td>
+<td>API key in a config file</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Resource indicator, scopes, partner clients created</td>
+<td>Exposed through a cloud load balancer, not C-18</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Policy package from template, tested</td>
+<td>Found by an attack-surface scan</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gateway route, fail closed</td>
+<td>Onboard or shut down within 30 days</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Log stream and detections enabled</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>First call in staging: 401 → token → 200</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="5753-a-settlement-api-for-partners-across-the-whole-platform-a-complete-walkthrough">57.5.3 A settlement API for partners, across the whole platform: a complete walkthrough</h3>
+<p>The payments team builds <code>settlement-api</code>, which lets partner merchants' systems read settlement reports and lets Halden's finance administrators (after migration, Chapter 60) approve payout-account changes. The walkthrough follows it from registration to its first production decision.</p>
+<ol>
+<li><strong>Registration (catalogue, LF-06/LF-07).</strong> The team registers <code>settlement-api</code> in the service catalogue: owner, data classification (confidential, PCI DSS out of scope), consumers (partner systems, partner administrators, the support agent), and the risk of each operation (<code>read_settlement</code> low, <code>update_payout_account</code> high).</li>
+<li><strong>Workload identity (C-22, C-23).</strong> The deployment pipeline creates the Kubernetes service account <code>settlement-api</code> in namespace <code>payments</code>; SPIRE issues <code>spiffe://prod.enterprise-one.example/ns/payments/sa/settlement-api</code> (Chapter 59); a Pod Identity association grants an IAM role for its DynamoDB table (Chapter 58).</li>
+<li><strong>Resource registration (C-07, C-03, C-06).</strong> The pipeline registers the resource identifier <code>https://api.enterprise-one.example/settlement</code> at C-07 (partner systems, mTLS-bound tokens, AF-13), at C-06 (partner administrators through the portal's BFF, AF-06) and at C-17 for agent token exchange (AF-15). Scopes: <code>settlement:read</code>, <code>payout:update</code>.</li>
+<li><strong>Policy (C-14 → C-15).</strong> From the template, the team writes Cedar policies: partners read only their own merchants' settlements (AZ-10 tenant scope); <code>payout:update</code> requires role <code>partner-finance-admin</code>, AAL2 at Enterprise One within five minutes, and a four-eyes approval; agents may never call <code>update_payout_account</code> without a fresh human approval bound to the parameters (AZ-09). Tests run in CI against fixtures; the bundle is signed and published (Chapter 25).</li>
+<li><strong>Enforcement (C-18, C-21, C-34).</strong> C-18 gets a route with audience, scope and rate-limit rules, failing closed; the mesh policy admits only the gateway and the support agent's tool gateway as callers; C-34 lists the tool with its risk class.</li>
+<li><strong>Governance (C-11).</strong> Entitlements <code>settlement-reader</code> and <code>payout-approver</code> are created in C-11 with owners; partner administrators' role assignments come from the partner's delegated administration (Chapter 48), certified quarterly.</li>
+<li><strong>Telemetry (C-38, C-29).</strong> The service emits decision logs (subject, action, resource, decision, policy revision) in OCSF; Chapter 53's ITDR-07 rule covers its high-risk denials; Chapter 55's evidence query for privileged actions includes <code>payout:update</code>.</li>
+<li><strong>First production call.</strong> A partner's system calls <code>GET /settlement/2026-11</code> with an mTLS-bound token from C-07. C-18 validates the token and the certificate binding (AZ-01); the service validates the transaction token from C-17 and asks C-15 (AZ-02 via AuthZEN): partner <code>merchant-77</code> owns these settlements → permit. Decision and request are logged with one correlation identifier.</li>
+<li><strong>Final state.</strong> One API, consuming nine platform capabilities through standard artefacts, with no identity code of its own beyond calling the PDP, onboarded in two days.</li>
+</ol>
+<p><strong>Failure branch — the side road.</strong> A different team ships a reporting endpoint for the same data behind a cloud load balancer, authenticated by a shared API key in the partner's configuration. It has no audience, no policy, no decision logs and no owner in C-11. Chapter 53's detections cannot see it; Chapter 55's evidence does not include it. Enterprise One's external attack-surface scan finds the host three weeks later; the platform team's rule is "onboard or shut down within 30 days", and the endpoint is moved onto the paved road. The lesson is in the economics: the side road was chosen because the paved road then took two weeks, not two days.</p>
+<h2 id="576-failure-modes">57.6 Failure modes</h2>
+<h3 id="5761-platform-failure-modes">57.6.1 Platform failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Symptom</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paved road too slow</td>
+<td>Teams embed libraries, keep API keys</td>
+<td>Shadow identity</td>
+<td>Self-service; measure time-to-onboard; templates</td>
+</tr>
+<tr>
+<td>Platform as gatekeeper</td>
+<td>Every change needs a ticket to the identity team</td>
+<td>Bottleneck; workarounds</td>
+<td>Policy and configuration as code with review by owners</td>
+</tr>
+<tr>
+<td>Capability without owner</td>
+<td>Nobody answers for the broker or the agent gateway</td>
+<td>Drift; incidents unowned</td>
+<td>Named owner per capability, objectives, on-call</td>
+</tr>
+<tr>
+<td>Product coupling</td>
+<td>Applications use vendor SDK features beyond standards</td>
+<td>Exit impossible</td>
+<td>Standards-only integration; conformance tests</td>
+</tr>
+<tr>
+<td>Plane coupling</td>
+<td>Shared admin accounts across workforce and CIAM</td>
+<td>One breach becomes two</td>
+<td>ADR-004; separate admin identities and keys</td>
+</tr>
+<tr>
+<td>Telemetry gap</td>
+<td>New capability not connected to C-38</td>
+<td>Undetectable abuse</td>
+<td>"Not production-ready until logged" rule</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.7 — How identity platforms fail.</em></p>
+<h3 id="5762-common-mistakes">57.6.2 Common mistakes</h3>
+<ul>
+<li><strong>Buying a suite and declaring the platform done.</strong> The suite still needs ownership, integration and a paved road.</li>
+<li><strong>Building the commodity.</strong> A home-grown workforce IdP for 10,000 people is a liability, not a differentiator.</li>
+<li><strong>Skipping governance because authentication works.</strong> FS-08 fails without C-11, however good the IdP.</li>
+<li><strong>One platform team for everything.</strong> Capabilities need different skills: cryptographic custody is not policy engineering.</li>
+</ul>
+<h2 id="577-trade-offs">57.7 Trade-offs</h2>
+<h3 id="5771-decisions">57.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Enterprise One's choice</th>
+<th>Cost accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of identity planes</td>
+<td>One; two; three</td>
+<td>Two IdPs (workforce, customer) plus a partner broker (ADR-004)</td>
+<td>Two admin teams; duplicate capability in places</td>
+</tr>
+<tr>
+<td>Broker placement</td>
+<td>In front of everything; partners only</td>
+<td>Partners only</td>
+<td>Workforce apps depend on C-01 directly</td>
+</tr>
+<tr>
+<td>Policy location</td>
+<td>In applications; central PDP</td>
+<td>Central PDP with distributed enforcement (AP-06)</td>
+<td>Latency and availability engineering (Chapter 27)</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>Suite; best-of-breed; build</td>
+<td>Mixed per Table 57.3</td>
+<td>Integration work owned by the platform team</td>
+</tr>
+<tr>
+<td>Team model</td>
+<td>Central team; federated; platform + embedded</td>
+<td>Platform teams per layer with embedded identity engineers in large product areas</td>
+<td>Coordination</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.8 — Platform decisions.</em></p>
+<h3 id="5772-comparison-with-alternatives">57.7.2 Comparison with alternatives</h3>
+<p>A single-vendor suite reduces integration work and concentrates risk: one vendor's outage or compromise touches every population. Best-of-breed with standard interfaces spreads risk and increases integration work; it is viable only with strong platform engineering. Enterprise One chooses the latter because its regulation and partner model would push a suite into customisation anyway, and because Part X showed the value of independent failure domains.</p>
+<h3 id="5773-when-not-to-use-it">57.7.3 When not to use it</h3>
+<ul>
+<li><strong>A full platform for a small organisation.</strong> A 200-person firm should buy one SaaS IdP, use its built-in MFA and SCIM, and stop. Capability layers with separate owners are overhead without scale.</li>
+<li><strong>Building on open source without operational capacity.</strong> Keycloak, SPIRE and OPA are excellent and are also software you operate at 03:00. Without an on-call team, buy managed equivalents.</li>
+<li><strong>Separate planes when one population dominates and the risks are equal.</strong> A firm with only employees does not need a CIAM plane; one IdP with good administration is better.</li>
+<li><strong>A broker for a handful of partners — where partner identities may enter the workforce plane.</strong> With five partners, federating them into the workforce IdP's B2B features costs less than a broker realm, and an organisation that accepts partner identities in its workforce plane can stop there. Enterprise One does not: AP-02 keeps partners out of the workforce plane (Chapter 17), so it runs the broker at any number of partners; the broker earns its cost at hundreds.</li>
+<li><strong>Platform mandates without a paved road.</strong> Forbidding alternatives before the platform is faster than them produces shadow identity, not compliance.</li>
+</ul>
+<h2 id="578-production-reality">57.8 Production reality</h2>
+<h3 id="5781-teams-and-ownership">57.8.1 Teams and ownership</h3>
+<p>Enterprise One runs four platform teams: <strong>Access</strong> (C-01, C-03, C-06, C-07, C-17), <strong>Authorization and enforcement</strong> (C-14–C-16, C-18, C-19, C-34), <strong>Workload identity and custody</strong> (C-22–C-28), and <strong>Identity governance and detection</strong> (C-11–C-13, C-37, C-29, C-30, C-38), each with an owner, service-level objectives and an on-call rotation. Security engineering owns detection content; the platform teams own the telemetry.</p>
+<h3 id="5782-objectives">57.8.2 Objectives</h3>
+<p>Examples (illustrative): customer authentication availability 99.95% monthly, with workforce sign-in at the SaaS provider's commitment (Section 60.4.1); customer token endpoint p99 latency under 300 ms at 250 requests per second; leaver revocation complete within 15 minutes (FS-08); new API onboarding under three working days; percentage of applications on the paved road; percentage of identity components reporting to C-38 in the last hour.</p>
+<h3 id="5783-roadmap">57.8.3 Roadmap</h3>
+<p>Halden's migration to C-01 (Chapter 60); hybrid post-quantum key agreement at the edge (Chapter 60A); agent gateway coverage for every internal tool (Chapter 52A); retirement of the remaining Kerberos-only applications behind C-19 (Chapter 44).</p>
+<h2 id="579-security">57.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Every IdP's signing keys and admin planes; policy repository; provisioning connectors; telemetry</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attackers targeting the platform for leverage; malicious insiders in platform teams; compromised vendors</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Admin consoles and APIs; CI pipelines that deploy policy and configuration; vendor support channels; partner IdPs</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2W/TB-2C separation; TB-7 partners; TB-8 privileged plane; TB-9 custody</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Platform admin compromise grants everything (Elevation of privilege); policy pipeline tampering (Tampering; AT-13); vendor support compromise (Spoofing; Okta 2023); plane coupling turns one breach into two</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>PAM for all platform administration; signed policy bundles; separate admin identities per plane; vendor support access governed and logged</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Configuration drift detection; admin-action alerts; Chapter 53 detections</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Configuration as code for rebuild; Chapter 56 playbooks per capability</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 57.9 — Threat model of the identity platform.</em></p>
+<h2 id="5710-practice">57.10 Practice</h2>
+<h3 id="57101-practical-implementation-exercises-over-the-labs">57.10.1 Practical implementation: exercises over the labs</h3>
+<p>This chapter has no dedicated lab; the platform is the labs combined. Run, in order: Lab 05 (customer AS), Lab 16 (gateway and PDP), Lab 21 (SPIRE model), Lab 46 (SCIM lifecycle), Lab 39 (SSF), Lab 44 and Lab 35 (telemetry and detection). For each, write down which artefact it consumes from the previous lab and which it emits to the next.</p>
+<h3 id="57102-exercises">57.10.2 Exercises</h3>
+<ol>
+<li>Draw the settlement API walkthrough (Section 57.5.3) on CD-8 and label each edge with its artefact.</li>
+<li>Write the selection scorecard for C-11 (IGA) using Table 57.4's style: ten criteria, each with a test and the chapter that motivates it.</li>
+<li>Enterprise One considers moving C-03 from Keycloak to a commercial CIAM service. Write the exit plan: what is exported, what cannot be (password hashes in a given algorithm, passkey credentials bound to the RP ID), and what customers experience.</li>
+<li>Define three objectives for the agent gateway C-34 and the measurements behind them.</li>
+</ol>
+<h3 id="57103-investigation-a-test-tenant-outside-the-platform">57.10.3 Investigation: a test tenant outside the platform</h3>
+<p>Return to Microsoft's account of the Midnight Blizzard intrusion (Chapter 53, Section 53.10.3): the entry point was "a legacy, non-production test tenant account" without MFA, and a legacy test OAuth application that had elevated access to the corporate environment. Questions: (a) Which platform capabilities of Table 57.2 should have covered a test tenant, and which ownership rule (Section 57.8.1) would have assigned it? (b) Write the platform rule that governs non-production tenants and applications with access to production. (c) How would the paved road discourage a "legacy test" application from holding production permissions?</p>
+<h3 id="57104-architecture-challenge">57.10.4 Architecture challenge</h3>
+<p>Enterprise One acquires a 3,000-person insurer with its own Okta tenant, a CIAM product for 500,000 policyholders and no PAM. Design the integration plan on CD-8: what connects on day one (telemetry, partner federation through C-06), what migrates in year one (workforce to C-01; Chapter 60), what stays separate (policyholders — or not?), and which ADRs you would write. State the residual risks of each phase.</p>
+<h3 id="57105-review-questions">57.10.5 Review questions</h3>
+<ol>
+<li>Why should consumers integrate with standards rather than products, and what does that buy at exit?</li>
+<li>What crosses each layer boundary of CD-8?</li>
+<li>Which capabilities does Enterprise One build, and what makes them different from the ones it buys?</li>
+<li>Why does the broker serve partners only?</li>
+<li>What is the paved road, and how do you know it is working?</li>
+<li>Name three flagship scenarios and the layers each crosses.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>An identity platform is a set of capabilities with owners and standard interfaces, not a product.</li>
+<li>Make the secure path the fastest path; measure departures from it.</li>
+<li>Separate planes for populations with different attackers and regulators; share practices, not keys or administrators.</li>
+<li>Buy commodity identity, build where the business is different, never build custody.</li>
+<li>Every flagship scenario crosses several layers; a missing layer breaks it predictably.</li>
+<li>Record decisions as ADRs so they can be challenged.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Appendix C — ADR-001 to ADR-004, ADR-010, ADR-019, ADR-020.</li>
+<li>Chapters 4 and 17 — Enterprise One and the federation broker.</li>
+<li>OpenID Foundation certification programme — conformance evidence for IdP selection.</li>
+<li>AuthZEN Authorization API (OpenID) — the decision interface that keeps authorization replaceable (Chapter 27).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>OpenID Connect Core 1.0; OAuth 2.0 (RFC 6749) and RFC 9700; SCIM 2.0 (RFC 7643, RFC 7644); SSF, CAEP, RISC 1.0 (OpenID Final) — cited as in Chapters 13–19 and 40A.</li>
+<li>Microsoft Learn, "Microsoft Entra backup authentication system" — https://learn.microsoft.com/entra/architecture/backup-authentication-system (accessed 2026-11-24).</li>
+<li>Microsoft Threat Intelligence, Midnight Blizzard guidance (25 January 2024) — as in Chapter 53.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch56.html">← Chapter 56</a><a href="ch58.html">Chapter 58 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#571-why">57.1 Why</a><a href="#572-foundations">57.2 Foundations</a><a href="#573-mental-models">57.3 Mental models</a><a href="#574-mechanics">57.4 Mechanics</a><a href="#575-end-to-end-flows">57.5 End-to-end flows</a><a href="#576-failure-modes">57.6 Failure modes</a><a href="#577-trade-offs">57.7 Trade-offs</a><a href="#578-production-reality">57.8 Production reality</a><a href="#579-security">57.9 Security</a><a href="#5710-practice">57.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

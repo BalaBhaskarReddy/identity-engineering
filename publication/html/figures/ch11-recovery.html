@@ -1,0 +1,53 @@
+<figure class="ifig" id="fig-ch11-recovery" aria-labelledby="fig-ch11-recovery-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 11.3</div><div class="ifig-title" id="fig-ch11-recovery-t">Account recovery: what the user still has decides the path</div></div>
+    <div class="controls cases" role="group" aria-label="Recovery situation"></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 200" role="img" aria-label="A recovery flow: the user's remaining factors are checked, a recovery method is applied, a new authenticator is bound, notifications go to every registered address, and a cooling-off period applies before high-risk actions."></svg>
+    <dl class="panel" aria-live="polite"></dl>
+  </div>
+  <style>
+    #fig-ch11-recovery .cases { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch11-recovery dl { display: grid; grid-template-columns: 11em 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 13.5px; }
+    #fig-ch11-recovery dt { color: var(--muted); } #fig-ch11-recovery dd { margin: 0; }
+    @media (max-width: 640px) { #fig-ch11-recovery dl { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var root = document.getElementById("fig-ch11-recovery"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel");
+    var steps = ["What remains?", "Recovery method", "Bind new passkey", "Notify all addresses", "Cooling-off"], rects = [];
+    steps.forEach(function (t, i) {
+      var x = 20 + i * 176;
+      rects.push(B.svg("rect", { x: x, y: 60, width: 150, height: 64, rx: 10, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(rects[i]);
+      svg.appendChild(B.svg("text", { x: x + 75, y: 97, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: "var(--ink)" }, t));
+      if (i < steps.length - 1) svg.appendChild(B.svg("line", { x1: x + 150, y1: 92, x2: x + 176, y2: 92, stroke: "var(--muted)", "stroke-width": 1.6 }));
+    });
+    var label = B.svg("text", { x: 450, y: 165, "text-anchor": "middle", "font-size": 13, fill: "var(--accent)" }, ""); svg.appendChild(label);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var C = [
+      { b: "Lost phone, has second passkey", has: "A second bound passkey (security key or another device)", m: "No recovery needed: sign in with the remaining passkey and remove the lost one. This is why enrolment should bind at least two authenticators.", n: "Notice that an authenticator was removed and one added", c: "None needed", short: "sign in with the other passkey" },
+      { b: "Has a saved recovery code", has: "Saved recovery code (≥ 64 bits, stored hashed) and a still-bound password", m: "AAL2 recovery: one code plus a still-bound single-factor authenticator. The used code is invalidated and replaced.", n: "Every registered address, with instructions if the user did not request it", c: "24 h before payee changes or limit increases (illustrative E1 policy)", short: "code + still-bound factor" },
+      { b: "Codes only (email + SMS)", has: "Access to the registered email and phone, nothing else", m: "AAL2 recovery: two issued codes by different methods (SMS/voice valid ≤ 10 min, email ≤ 24 h). Conforms, but both channels are phishable and SIM swap targets the second: Enterprise One adds risk checks and a cooling-off period.", n: "Every address; postal mail if the only other address received the code", c: "72 h with outbound payments blocked (illustrative E1 policy)", short: "two codes by different channels" },
+      { b: "Lost everything (high-value account)", has: "Nothing bound; account was proofed at IAL2", m: "Repeated identity proofing at the account's IAL: present an EUDI Wallet PID or mDL, or government ID plus face match with PAD and injection detection, compared against the record from enrolment. No knowledge questions, no help-desk override.", n: "Every address, plus postal mail", c: "72 h, outbound payments blocked; relationship manager call-back (illustrative)", short: "repeated proofing (wallet or ID + face)" }
+    ];
+    var bar = root.querySelector(".cases"), btns = [];
+    C.forEach(function (c, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = c.b;
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var c = C[i];
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      var last = i === 0 ? 3 : 4;
+      rects.forEach(function (r, j) { r.setAttribute("stroke", j <= last && !(i === 0 && j === 1) ? "var(--accent)" : "var(--rule)"); r.setAttribute("stroke-width", j <= last && !(i === 0 && j === 1) ? 2.4 : 1.5); });
+      label.textContent = c.short;
+      panel.innerHTML = "<dt>User still has</dt><dd>" + c.has + "</dd><dt>Path</dt><dd>" + c.m + "</dd><dt>Notification</dt><dd>" + c.n + "</dd><dt>Cooling-off</dt><dd>" + c.c + "</dd>";
+      var pts = []; for (var j = 0; j <= last; j++) pts.push([95 + j * 176, 92]);
+      B.travel(dot, pts, 400 * last + 400);
+    }
+    show(0);
+  })();
+  </script>
+</figure>

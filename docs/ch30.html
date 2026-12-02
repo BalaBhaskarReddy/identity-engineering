@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 30 — Service-to-Service Authentication and Authorization — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html" aria-current="page"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 30 — Service-to-Service Authentication and Authorization</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Inside a microservice architecture most requests are made by software to software. A customer's payment enters through the API gateway once and then crosses half a dozen internal services, each of which must decide whether to act. Two questions arise at every hop, and they are different: <em>which workload is calling me?</em> and <em>on whose behalf, for which transaction?</em> Network location answered the first question badly for decades; the user's access token, forwarded from service to service, answered the second dangerously. This chapter builds the modern answer: workload identities authenticated with mutual TLS (or signed workload tokens), service authorization on those identities, and request context propagated with purpose-built tokens.</p>
+<p>Lab 23 runs three services on real TLS 1.3 sockets with X.509-SVIDs from Lab 21's SPIRE model and propagates a transaction token through the call chain, with tests for the attacks the design must stop.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain why network location is not service identity and what replaces it.</li>
+<li>Compare mutual TLS, signed workload tokens and HTTP message signatures for service authentication.</li>
+<li>Separate workload authorization ("may this service call me?") from transaction authorization ("may this request do this?").</li>
+<li>Choose between forwarding, exchanging and transaction tokens for propagating user context, and explain the confused deputy risk.</li>
+<li>Design trust boundaries and federation between service trust domains.</li>
+<li>Implement and test SVID-based mTLS with Txn-Token propagation.</li>
+</ol>
+<h2 id="301-why">30.1 Why</h2>
+<h3 id="3011-historical-background">30.1.1 Historical background</h3>
+<p>The first internal service architectures trusted the network: anything inside the data centre perimeter could call anything else, sometimes with a shared password in configuration. Firewalls and VLANs segmented that trust, but a segment is not an identity — every process in it looks the same to its neighbours — and lateral movement after a single compromise became the defining pattern of large breaches. Service-oriented architectures added WS-Security and SAML tokens between services; web APIs replaced them with API keys and, later, OAuth access tokens forwarded downstream.</p>
+<p>The modern design came from large platform operators. Google's internal system (described publicly in the BeyondProd paper, December 2019) authenticated every service with a platform-issued identity and mutual TLS and treated the network as hostile; SPIFFE (accepted into the CNCF sandbox in March 2018 and graduated in September 2022) generalised the identity format; service meshes (Chapter 36) made mutual TLS between workloads the default. For user context, OAuth token exchange (RFC 8693, January 2020) provided a standard way to obtain a downstream token, and the IETF OAuth working group's Transaction Tokens draft (draft-ietf-oauth-transaction-tokens-11, July 2026, Internet-Draft (WG)) defines short-lived tokens that carry the subject and transaction context through a call chain inside one trust domain. The IETF WIMSE working group is standardising workload-to-workload authentication across systems: workload credentials, a workload proof token, mutual TLS and HTTP message signatures, all still Internet-Drafts.</p>
+<h3 id="3012-problems-being-solved">30.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Service identity</strong> that survives IP reuse, autoscaling and multi-cluster deployment.</li>
+<li><strong>Mutual authentication</strong> so that both caller and callee know whom they talk to.</li>
+<li><strong>Credential distribution</strong> to thousands of short-lived workloads without secrets in images.</li>
+<li><strong>Service authorization</strong> that is least-privilege at the level of individual services and operations.</li>
+<li><strong>Context propagation</strong> so that the fifth service in a chain still knows the customer, the transaction and its limits — and cannot be tricked into acting with authority it was not given.</li>
+<li><strong>Containment</strong> of a compromised service (R-07).</li>
+</ul>
+<h2 id="302-foundations">30.2 Foundations</h2>
+<h3 id="3021-where-this-sits">30.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch30-where" aria-labelledby="fig-ch30-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 30.0</div><div class="ifig-title" id="fig-ch30-where-t">Where service-to-service authentication sits in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where service-to-service authentication sits in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: payments-api (workload); ledger (workload); SPIRE agent (per node); SPIRE server (C-22); HSM / KMS (C-26); Private PKI (C-25)."><defs><marker id="ch30-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch30-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch30-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch30-where-a)"/></g><g class="gf-e solid hl" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch30-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid hl" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch30-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid hl" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch30-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch30-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch30-where-a)"/></g><g class="gf-e solid" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch30-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch30-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch30-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch30-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch30-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch30-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch30-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch30-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch30-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch30-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch30-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine hl" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>payments-api</td><td>WLA</td><td>A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Calls ledger over mTLS with its X.509-SVID and forwards the Txn-Token from the edge (AF-12, Section 30.5.3).</td><td>← AGENT; → WLB (mTLS)</td></tr><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials. In this chapter: Authorizes the peer SPIFFE ID (AZ-06) and, separately, the transaction in the Txn-Token (AZ-02).</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>SPIRE agent</td><td>AGENT</td><td>Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API. In this chapter: Attests each workload and delivers SVIDs and the trust bundle; the key never leaves the node (AF-09).</td><td>→ WLA (SVID); ← C-22</td></tr><tr><td>SPIRE server</td><td>C-22</td><td>Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09).</td><td>→ AGENT (node attestation); ← C-25</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Root and signing keys; dual control.</td><td>→ C-25</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root and constrained issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26; → C-28; → C-31 (device CA)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch30-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret. In this chapter: Calls ledger over mTLS with its X.509-SVID and forwards the Txn-Token from the edge (AF-12, Section 30.5.3)."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials. In this chapter: Authorizes the peer SPIFFE ID (AZ-06) and, separately, the transaction in the Txn-Token (AZ-02)."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API. In this chapter: Attests each workload and delivers SVIDs and the trust bundle; the key never leaves the node (AF-09)."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch30-where-a", "markerHl": "ch30-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 30.0 — Where service-to-service authentication sits in the machine identity architecture (CD-6).</em></p>
+<p>Figure 30.0 highlights the path of a service-to-service call in the runtime trust domain TB-4: two workloads (<code>payments-api</code> and <code>ledger</code>) holding X.509-SVIDs delivered by the per-node SPIRE agent, the SPIRE server C-22 that attests nodes and signs SVIDs (AF-09; Chapter 32), and the private PKI C-25 and HSM/KMS C-26 that anchor its signing key in key custody TB-9 (Chapter 31). The call itself is AF-12: mutual TLS carries the peer's SPIFFE ID, and the <code>Txn-Token</code> header carries the customer and the transaction. Three neighbours sit on the authorization diagram CD-5 rather than on this one: the API gateway C-18, where the customer's access token from C-03 is validated and stops (AZ-01, TB-3; Chapters 14 and 45); the token exchange and Txn-Token service C-17, which turns that token into a Txn-Token for the trust domain (Chapter 15); and the enforcement points that decide on what arrives — the mesh C-21 on the peer SPIFFE ID (AZ-06; Chapter 36) and the service with the policy decision service C-15 on the transaction (AZ-02; Chapter 27). Every hop's decision record goes to the logging pipeline C-38 and the SIEM C-29 with the same <code>txn</code> identifier. This chapter owns flagship scenario FS-05 — a service-to-service call with workload identity — walked through in Section 30.5.3; Chapters 32 and 36 extend it.</p>
+<h3 id="3022-before-you-read">30.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 15</strong> — token exchange (RFC 8693), actor claims, delegation chains.</li>
+<li><strong>Chapter 14</strong> — sender-constrained tokens (mTLS-bound, DPoP).</li>
+<li><strong>Chapter 27</strong> — PEP and PDP placement, layered enforcement.</li>
+<li><strong>Chapters 31 and 32</strong> — X.509 and SPIFFE mechanics, which this chapter uses.</li>
+</ul>
+<h3 id="3023-key-terms">30.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service identity</td>
+<td>The identity of a workload, independent of network address; at Enterprise One a SPIFFE ID such as <code>spiffe://prod.enterprise-one.example/ns/payments/sa/ledger</code>.</td>
+</tr>
+<tr>
+<td>East-west traffic</td>
+<td>Requests between services inside the runtime plane, as opposed to north-south traffic through the edge.</td>
+</tr>
+<tr>
+<td>Trust domain</td>
+<td>The administrative boundary within which one authority issues workload identities (TB-4).</td>
+</tr>
+<tr>
+<td>Workload authorization</td>
+<td>A decision on the calling workload's identity: may <code>payments-api</code> call <code>ledger</code>'s <code>post-entry</code>? (AZ-06).</td>
+</tr>
+<tr>
+<td>Transaction authorization</td>
+<td>A decision on the request's subject and context: may this customer's payment of this amount be posted?</td>
+</tr>
+<tr>
+<td>Token propagation</td>
+<td>Passing user or request context downstream: forwarding, exchanging, or issuing transaction tokens.</td>
+</tr>
+<tr>
+<td>Transaction token (Txn-Token)</td>
+<td>A short-lived JWT (<code>typ</code> <code>txntoken+jwt</code>) issued by a trust domain's Transaction Token Service (TTS), carrying subject, scope and immutable transaction context through the call chain.</td>
+</tr>
+<tr>
+<td>Confused deputy</td>
+<td>A service that uses its own authority on behalf of a caller who should not have it.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.1 — Service-to-service terms.</em></p>
+<h2 id="303-mental-models">30.3 Mental models</h2>
+<h3 id="3031-two-questions-at-every-hop">30.3.1 Two questions at every hop</h3>
+<p>A service receiving a request must answer <em>who is calling</em> (a workload) and <em>for whom and for what</em> (a subject and a transaction). Neither answer substitutes for the other. A valid peer identity does not mean the request is legitimate — a compromised <code>payments-api</code> is still <code>payments-api</code>. A valid user token does not mean the caller is the service that should be presenting it — anyone who obtained the token can present it.</p>
+<p><strong>Rule:</strong> authorize every inbound request on both the authenticated peer workload and the propagated transaction context, and log both.</p>
+<h3 id="3032-the-network-is-not-an-identity">30.3.2 The network is not an identity</h3>
+<p>IP addresses are reused within seconds in an autoscaled cluster, shared behind proxies and NAT, and spoofable within a compromised segment. Network policy remains useful as a coarse outer layer — it reduces reachable surface — but authentication must be cryptographic and bound to a workload identity.</p>
+<p><strong>Rule:</strong> never grant access based on source address alone inside the runtime plane; use network policy only to narrow what identity-based authorization then decides.</p>
+<h3 id="3033-narrow-as-you-go-never-widen">30.3.3 Narrow as you go, never widen</h3>
+<p>Context propagated down a call chain may be narrowed at each hop (fewer scopes, a single resource) but never widened. Token exchange and transaction tokens are mechanisms for narrowing; forwarding the original user token is not, because every downstream service receives the full authority the user granted to the client, and any of them can replay it anywhere it is accepted.</p>
+<p><strong>Rule:</strong> do not forward the inbound user access token beyond the first resource server; derive a narrower, audience-restricted token for each downstream purpose.</p>
+<h3 id="3034-trust-domains-are-blast-radius-boundaries">30.3.4 Trust domains are blast-radius boundaries</h3>
+<p>A trust domain's issuer can mint any identity in it. Production and non-production must therefore be separate trust domains (Enterprise One: <code>prod.enterprise-one.example</code>, <code>nonprod.enterprise-one.example</code>), and identities from another domain are accepted only through explicit federation with explicit authorization.</p>
+<p><strong>Rule:</strong> treat a foreign trust domain's identities as external callers — federate bundles deliberately and authorize foreign SPIFFE IDs explicitly, never by trust-domain wildcard.</p>
+<h2 id="304-mechanics">30.4 Mechanics</h2>
+<h3 id="3041-service-identity">30.4.1 Service identity</h3>
+<p>A service identity must be issued by an authority both sides trust, bound to a key the workload holds, short-lived and rotated automatically, and expressive enough for policy. SPIFFE IDs satisfy this when issued as X.509-SVIDs (exactly one URI SAN carrying the SPIFFE ID; leaf <code>cA</code> false; key usage <code>digitalSignature</code>; both <code>serverAuth</code> and <code>clientAuth</code> if extended key usage is present) or as JWT-SVIDs (<code>sub</code> the SPIFFE ID, <code>aud</code> required, <code>exp</code> required). Kubernetes service account tokens are also workload identities, but their audience and issuer are cluster-specific; Enterprise One uses them only to bootstrap other credentials (Chapters 32 and 33).</p>
+<h3 id="3042-mutual-authentication">30.4.2 Mutual authentication</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Proves</th>
+<th>Strengths</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mTLS with X.509-SVIDs</td>
+<td>Both peers hold keys for their SVIDs</td>
+<td>Transport-level, no application changes with a mesh; confidentiality included; channel-bound</td>
+<td>Terminates at proxies and load balancers: identity of the original caller lost across L7 hops</td>
+</tr>
+<tr>
+<td>JWT-SVID or other workload token as bearer</td>
+<td>Caller obtained a token for this audience</td>
+<td>Survives proxies; simple</td>
+<td>Bearer: replayable within lifetime and audience; needs TLS</td>
+</tr>
+<tr>
+<td>Workload Proof Token (WIMSE draft)</td>
+<td>Caller holds the key bound to its workload credential, for this request</td>
+<td>Proof of possession at application layer</td>
+<td>Internet-Draft (draft-ietf-wimse-wpt-02); little deployment</td>
+</tr>
+<tr>
+<td>HTTP message signatures (RFC 9421, WIMSE profile)</td>
+<td>Caller signed these request components</td>
+<td>Survives proxies; integrity of selected fields</td>
+<td>WIMSE profile still a draft (draft-ietf-wimse-http-signature-09, AD Evaluation)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.2 — Service authentication mechanisms.</em></p>
+<p>In SPIFFE-style mTLS, the client validates the server's chain against the trust bundle and then checks the server's <strong>SPIFFE ID</strong>, not a DNS name — a ledger client wants to talk to <code>.../sa/ledger</code>, wherever it runs. The server validates the client's chain and extracts the client's SPIFFE ID for authorization. Lab 23's client refuses to send anything until the server's ID matches (Listing 30.1's caller), and its server authorizes the peer before reading the Txn-Token.</p>
+<h3 id="3043-credential-distribution">30.4.3 Credential distribution</h3>
+<p>Workloads obtain their SVIDs from a node-local agent over the SPIFFE Workload API, which by specification does not authenticate callers directly; the agent attests them out of band from kernel and orchestrator facts (Chapter 32). The private key is generated by the agent or workload and never leaves the node; SVIDs are rotated well before expiry, and libraries (go-spiffe, java-spiffe, py-spiffe) or a mesh proxy (Envoy via SDS, Chapter 36) reload them without restarts. Distribution by copying certificates into images or Kubernetes Secrets defeats the purpose and is prohibited at Enterprise One.</p>
+<h3 id="3044-service-authorization">30.4.4 Service authorization</h3>
+<p>Workload authorization (AZ-06) is expressed as an allowlist of caller SPIFFE IDs per operation, enforced in the mesh (Istio AuthorizationPolicy <code>principals</code>, Chapter 36) and, for sensitive operations, again in the service. Transaction authorization happens in the service with the PDP (AZ-02, Chapter 27), using the subject and context from the Txn-Token. Listing 30.1 shows Lab 23's decision function: peer first, then Txn-Token verification, required scope, and a limit check on immutable transaction context.</p>
+<p><em>Listing 30.1 — A service PEP that authorizes peer workload and transaction separately (excerpt of <code>labs/lab-23-service-to-service/src/s2s.py</code>; Python 3.13; teaching code)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">peer</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">peer</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">allowed_peers</span><span class="p">:</span>                                     <span class="c1"># workload-level (AZ-06)</span>
+        <span class="k">raise</span> <span class="n">Denied</span><span class="p">(</span><span class="sa">f</span><span class="s2">"peer </span><span class="si">{</span><span class="n">peer</span><span class="si">}</span><span class="s2"> not allowed to call </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">txn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tts</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Txn-Token"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>                         <span class="c1"># transaction-level context</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_scope</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">txn</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">Denied</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Txn-Token scope lacks </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">required_scope</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit</span><span class="p">:</span>                                                         <span class="c1"># fail closed: no amount, no pass</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">amount</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">txn</span><span class="p">[</span><span class="s2">"tctx"</span><span class="p">][</span><span class="s2">"amount"</span><span class="p">])</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">Denied</span><span class="p">(</span><span class="s2">"transaction context has no valid amount"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit</span><span class="p">:</span>                                       <span class="c1"># also refuses NaN</span>
+            <span class="k">raise</span> <span class="n">Denied</span><span class="p">(</span><span class="s2">"amount above this service's limit"</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">audit</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"peer"</span><span class="p">:</span> <span class="n">peer</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">:</span> <span class="n">txn</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">],</span> <span class="s2">"txn"</span><span class="p">:</span> <span class="n">txn</span><span class="p">[</span><span class="s2">"txn"</span><span class="p">],</span> <span class="s2">"op"</span><span class="p">:</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"op"</span><span class="p">)})</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">downstream</span><span class="p">:</span>
+        <span class="n">target_port</span><span class="p">,</span> <span class="n">target_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">downstream</span>
+        <span class="k">return</span> <span class="n">call</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">svid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bundle</span><span class="p">,</span> <span class="n">target_port</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"post-entry"</span><span class="p">,</span> <span class="s2">"Txn-Token"</span><span class="p">:</span> <span class="n">msg</span><span class="p">[</span><span class="s2">"Txn-Token"</span><span class="p">]})</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"by"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">:</span> <span class="n">txn</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">],</span> <span class="s2">"txn"</span><span class="p">:</span> <span class="n">txn</span><span class="p">[</span><span class="s2">"txn"</span><span class="p">]}</span>
+</code></pre></div>
+<h3 id="3045-token-propagation">30.4.5 Token propagation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Downstream receives</th>
+<th>Audience</th>
+<th>Risk</th>
+<th>Use at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward the user's access token</td>
+<td>The client's full grant</td>
+<td>The first API's audience</td>
+<td>Replay against any service accepting that audience; downstream services gain user authority</td>
+<td>Never beyond the first resource server</td>
+</tr>
+<tr>
+<td>Token exchange per hop (RFC 8693)</td>
+<td>A new token for the downstream audience, optional <code>act</code></td>
+<td>Downstream service</td>
+<td>AS load and latency per hop; nested <code>act</code></td>
+<td>At trust-boundary crossings and for partner APIs (C-17)</td>
+</tr>
+<tr>
+<td>Transaction token (draft)</td>
+<td><code>txntoken+jwt</code> with <code>sub</code>, <code>scope</code>, <code>tctx</code>, <code>rctx</code>, <code>txn</code>, <code>req_wl</code></td>
+<td>The trust domain</td>
+<td>Bearer within the domain for minutes</td>
+<td>Inside <code>prod.enterprise-one.example</code> (AF-12)</td>
+</tr>
+<tr>
+<td>JWT-SVID</td>
+<td>The calling workload's identity only</td>
+<td>One downstream service</td>
+<td>Bearer; no user context</td>
+<td>Across L7 proxies where mTLS identity is lost</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.3 — Token propagation patterns.</em></p>
+<p>A Txn-Token is obtained by an edge workload from the trust domain's TTS with an RFC 8693 token-exchange request (<code>grant_type</code> <code>urn:ietf:params:oauth:grant-type:token-exchange</code>, <code>requested_token_type</code> <code>urn:ietf:params:oauth:token-type:txn_token</code>, <code>audience</code> the trust domain, <code>scope</code>, <code>subject_token</code>, and recommended <code>request_context</code> and <code>request_details</code>). The token's required claims are <code>iat</code>, <code>aud</code> (the trust domain), <code>exp</code>, <code>txn</code> (a unique transaction identifier), <code>sub</code>, <code>scope</code> and <code>req_wl</code> (the requesting workload); <code>tctx</code> (immutable transaction context) and <code>rctx</code> (request context) are recommended. It travels in the <code>Txn-Token</code> HTTP header, not in <code>Authorization</code>. A replacement Txn-Token may narrow but must not expand permitted actions and must not change <code>txn</code>, <code>sub</code> or <code>aud</code>; lifetimes should be minutes or less.</p>
+<p>An illustrative Txn-Token payload from Lab 23 (generated with a throw-away key; <em>illustrative value — not a real credential</em>):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795430000</span><span class="p">,</span><span class="w"> </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prod.enterprise-one.example"</span><span class="p">,</span><span class="w"> </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795430060</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"txn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f6c1e0b9a7d42e8c5b1a0f9"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cust-4711"</span><span class="p">,</span><span class="w"> </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payments:post"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"req_wl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spiffe://prod.enterprise-one.example/ns/edge/sa/gateway"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"tctx"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"120.00"</span><span class="p">,</span><span class="w"> </span><span class="nt">"account"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a-200"</span><span class="p">},</span><span class="w"> </span><span class="nt">"rctx"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"client_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"198.51.100.7"</span><span class="p">}}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aud</code></td>
+<td>The trust domain; services in another domain must reject it</td>
+</tr>
+<tr>
+<td><code>txn</code></td>
+<td>One identifier for the whole call chain — the join key for audit</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>The customer, as known inside the trust domain</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>The narrowest purpose, set by the TTS (not necessarily the client's scope)</td>
+</tr>
+<tr>
+<td><code>req_wl</code></td>
+<td>The workload that requested the token (here the gateway)</td>
+</tr>
+<tr>
+<td><code>tctx</code></td>
+<td>Immutable transaction facts downstream services may rely on</td>
+</tr>
+<tr>
+<td><code>rctx</code></td>
+<td>Environmental request facts</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.4 — Transaction token claims used in Lab 23.</em></p>
+<h3 id="3046-delegated-service-access-and-federation">30.4.6 Delegated service access and federation</h3>
+<p>When a service must act for a user in another trust domain or at a partner, token exchange at the boundary produces a token for that audience with <code>act</code> naming the service (Chapter 15). Service identity federation between SPIFFE trust domains exchanges trust bundles (Chapter 32) so that mTLS can authenticate foreign workloads; authorization must then name foreign SPIFFE IDs explicitly. Federation to cloud providers uses JWT-SVIDs or Kubernetes tokens as OIDC assertions (Chapter 33).</p>
+<h3 id="3047-microservice-trust-boundaries">30.4.7 Microservice trust boundaries</h3>
+<p>Enterprise One draws service trust boundaries at the trust domain (TB-4), at the namespace (team ownership; default-deny mesh policy per namespace), and around high-value services (payments, ledger, key management) that re-check authorization in-service even when the mesh has allowed the call. The token boundary TB-3 separates tokens issued to clients by the identity plane from tokens used inside the runtime plane: external access tokens stop at the first API; Txn-Tokens never leave the trust domain.</p>
+<h2 id="305-end-to-end-flows">30.5 End-to-end flows</h2>
+<h3 id="3051-a-payment-through-three-services-af-12">30.5.1 A payment through three services (AF-12)</h3>
+<p>Figure 30.1 is the sequence implemented in Lab 23.</p>
+<figure class="ifig gf-fig" id="fig-ch30-mmd-1" aria-labelledby="fig-ch30-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 30.1</div><div class="ifig-title" id="fig-ch30-mmd-1-t">A payment through gateway, payments-api and ledger with SVID mTLS at each hop and a transaction token carrying subject and context</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 690" role="img" aria-label="Sequence diagram: A payment through gateway, payments-api and ledger with SVID mTLS at each hop and a transaction token carrying subject and context. Participants: Gateway (edge), Txn-Token Service, payments-api, ledger."><defs><marker id="ch30-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch30-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="124.5" y1="57" x2="124.5" y2="684"/><line class="sq-life" x1="341.5" y1="57" x2="341.5" y2="684"/><line class="sq-life" x1="558.5" y1="57" x2="558.5" y2="684"/><line class="sq-life" x1="775.5" y1="57" x2="775.5" y2="684"/><g class="sq-head"><rect x="24.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="124.5" y="30.5" text-anchor="middle">Gateway</text><text class="sq-hs" x="124.5" y="46" text-anchor="middle">edge</text></g><g class="sq-head"><rect x="241.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="341.5" y="37.2" text-anchor="middle">Txn-Token Service</text></g><g class="sq-head"><rect x="458.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="558.5" y="37.2" text-anchor="middle">payments-api</text></g><g class="sq-head"><rect x="675.5" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="775.5" y="37.2" text-anchor="middle">ledger</text></g><g class="sq-i sq-n" data-step="0" data-y="91.8"><rect x="16" y="81" width="258.5" height="25.5" rx="6"/><text class="sq-l" x="145.2" y="96.5" text-anchor="middle">Customer access token validated (AZ-01)</text></g><g class="sq-i sq-m" data-step="1" data-x1="124.5" data-x2="341.5" data-y="182.5"><text class="sq-l" x="233" y="132.5" text-anchor="middle">Token exchange over mTLS -</text><text class="sq-l" x="233" y="146" text-anchor="middle">subject_token, audience prod trust</text><text class="sq-l" x="233" y="159.5" text-anchor="middle">domain, scope payments:post,</text><text class="sq-l" x="233" y="173" text-anchor="middle">request_details</text><line x1="134.5" y1="182.5" x2="340" y2="182.5" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="182.5" r="9"/><text class="sq-nt" x="124.5" y="186.1" text-anchor="middle">1</text></g><g class="sq-i sq-n" data-step="2" data-y="216"><rect x="191.5" y="198.5" width="300" height="39" rx="6"/><text class="sq-l" x="341.5" y="214" text-anchor="middle">Requester must be an edge workload, scope within</text><text class="sq-l" x="341.5" y="227.5" text-anchor="middle">subject token</text></g><g class="sq-i sq-m dotted" data-step="3" data-x1="341.5" data-x2="124.5" data-y="286.5"><text class="sq-l" x="233" y="263.5" text-anchor="middle">Txn-Token (typ txntoken+jwt, txn,</text><text class="sq-l" x="233" y="277" text-anchor="middle">sub, tctx amount 120.00)</text><line x1="331.5" y1="286.5" x2="126" y2="286.5" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="341.5" cy="286.5" r="9"/><text class="sq-nt" x="341.5" y="290.1" text-anchor="middle">2</text></g><g class="sq-i sq-m" data-step="4" data-x1="124.5" data-x2="558.5" data-y="324"><text class="sq-l" x="341.5" y="314.5" text-anchor="middle">mTLS (SVID gateway) + Txn-Token header</text><line x1="134.5" y1="324" x2="557" y2="324" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="124.5" cy="324" r="9"/><text class="sq-nt" x="124.5" y="327.6" text-anchor="middle">3</text></g><g class="sq-i sq-n" data-step="5" data-y="357.5"><rect x="408.5" y="340" width="300" height="39" rx="6"/><text class="sq-l" x="558.5" y="355.5" text-anchor="middle">Peer gateway allowed, Txn-Token valid, scope</text><text class="sq-l" x="558.5" y="369" text-anchor="middle">payments:post</text></g><g class="sq-i sq-m" data-step="6" data-x1="558.5" data-x2="775.5" data-y="428"><text class="sq-l" x="667" y="405" text-anchor="middle">mTLS (SVID payments-api) + same</text><text class="sq-l" x="667" y="418.5" text-anchor="middle">Txn-Token</text><line x1="568.5" y1="428" x2="774" y2="428" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="428" r="9"/><text class="sq-nt" x="558.5" y="431.6" text-anchor="middle">4</text></g><g class="sq-i sq-n" data-step="7" data-y="461.5"><rect x="625.5" y="444" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="459.5" text-anchor="middle">Peer payments-api allowed, amount within</text><text class="sq-l" x="754.8" y="473" text-anchor="middle">ledger limit</text></g><g class="sq-i sq-m dotted" data-step="8" data-x1="775.5" data-x2="558.5" data-y="518.5"><text class="sq-l" x="667" y="509" text-anchor="middle">posted (txn id)</text><line x1="765.5" y1="518.5" x2="560" y2="518.5" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="775.5" cy="518.5" r="9"/><text class="sq-nt" x="775.5" y="522.1" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="9" data-x1="558.5" data-x2="124.5" data-y="556"><text class="sq-l" x="341.5" y="546.5" text-anchor="middle">accepted</text><line x1="548.5" y1="556" x2="126" y2="556" marker-end="url(#ch30-mmd-1-a)"/><circle class="sq-num" cx="558.5" cy="556" r="9"/><text class="sq-nt" x="558.5" y="559.6" text-anchor="middle">6</text></g><g class="sq-i sq-n warn" data-step="10" data-y="589.5"><rect x="625.5" y="572" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="587.5" text-anchor="middle">Attack point - reporting service with a valid</text><text class="sq-l" x="754.8" y="601" text-anchor="middle">SVID is refused by peer policy</text></g><g class="sq-i sq-n warn" data-step="11" data-y="642.5"><rect x="625.5" y="625" width="258.5" height="39" rx="6"/><text class="sq-l" x="754.8" y="640.5" text-anchor="middle">Attack point - forwarded customer access</text><text class="sq-l" x="754.8" y="654" text-anchor="middle">token refused (typ at+jwt)</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch30-mmd-1", {"steps": [{"k": "Note", "d": "Over Gateway: Customer access token validated (AZ-01)", "w": false}, {"k": "Step 1", "d": "Gateway → Txn-Token Service: Token exchange over mTLS - subject_token, audience prod trust domain, scope payments:post, request_details", "w": false}, {"k": "Note", "d": "Over Txn-Token Service: Requester must be an edge workload, scope within subject token", "w": false}, {"k": "Step 2", "d": "Txn-Token Service → Gateway: Txn-Token (typ txntoken+jwt, txn, sub, tctx amount 120.00)", "w": false}, {"k": "Step 3", "d": "Gateway → payments-api: mTLS (SVID gateway) + Txn-Token header", "w": false}, {"k": "Note", "d": "Over payments-api: Peer gateway allowed, Txn-Token valid, scope payments:post", "w": false}, {"k": "Step 4", "d": "payments-api → ledger: mTLS (SVID payments-api) + same Txn-Token", "w": false}, {"k": "Note", "d": "Over ledger: Peer payments-api allowed, amount within ledger limit", "w": false}, {"k": "Step 5", "d": "ledger → payments-api: posted (txn id)", "w": false}, {"k": "Step 6", "d": "payments-api → Gateway: accepted", "w": false}, {"k": "Note", "d": "Over ledger: Attack point - reporting service with a valid SVID is refused by peer policy", "w": true}, {"k": "Note", "d": "Over ledger: Attack point - forwarded customer access token refused (typ at+jwt)", "w": true}], "intro": "6 steps between 4 participants, with 6 notes. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 30.1 — A payment through gateway, payments-api and ledger with SVID mTLS at each hop and a transaction token carrying subject and context (AF-12, AZ-06, TB-4).</em></p>
+<h3 id="3052-stepping-through-the-attacks">30.5.2 Stepping through the attacks</h3>
+<p>Figure 30.2 is interactive in the HTML edition: the normal flow, then four attacks the design stops.</p>
+<figure class="ifig" id="fig-ch30-call-chain" aria-labelledby="fig-ch30-call-chain-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 30.2</div><div class="ifig-title" id="fig-ch30-call-chain-t">A payment through three services with SVID mTLS and a Txn-Token — and four attacks</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the chain</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal payment</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Attacks</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 272" role="img" aria-label="Five columns: gateway, transaction token service, payments-api, ledger and another workload. In the normal flow the gateway exchanges the customer token for a Txn-Token, each hop authenticates the peer by SPIFFE ID and verifies the Txn-Token, and the ledger makes both a workload and a transaction decision. The attack flow shows a valid but unauthorized peer, a forwarded user token, a tampered context and an over-limit amount, each refused."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch30-call-chain .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch30-call-chain .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch30-call-chain .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch30-call-chain .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch30-call-chain .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["gw", "Gateway", "edge workload"], ["tts", "TTS", "Txn-Token service"], ["pay", "payments-api", "SVID mTLS"], ["led", "ledger", "SVID mTLS"], ["att", "Other workload", "valid SVID"]], "modes": [[{"f": "gw", "t": "gw", "l": "customer access token valid (AZ-01)", "k": "1 Edge admission", "d": "The gateway has validated the customer's access token: issuer, audience, scope payments:post. It does not forward this token inside the trust domain."}, {"f": "gw", "t": "tts", "l": "token exchange: requested_token_type txn_token", "k": "2 Ask for a Txn-Token", "d": "RFC 8693 request with audience = prod.enterprise-one.example, scope payments:post, the customer token as subject_token and request_details amount 120.00, account a-200.", "m": "grant_type=urn:ietf:params:oauth:grant-type:token-exchange\nrequested_token_type=urn:ietf:params:oauth:token-type:txn_token\naudience=prod.enterprise-one.example&scope=payments:post"}, {"f": "tts", "t": "tts", "l": "requester is edge? scope within subject token?", "k": "3 TTS policy", "warn": true, "d": "Attack point: if any workload could ask, a compromised service could mint transactions. Only the gateway's SPIFFE ID may request; scope may only narrow."}, {"f": "tts", "t": "gw", "l": "Txn-Token (typ txntoken+jwt, 60 s)", "k": "4 Issue", "d": "Claims iat, aud (trust domain), exp, txn, sub cust-4711, scope payments:post, req_wl gateway, tctx {amount, account}, rctx {client_ip}. Signed by the TTS key."}, {"f": "gw", "t": "pay", "l": "mTLS (SVID gateway) + Txn-Token header", "k": "5 Hop 1", "d": "payments-api authenticates the peer's X.509-SVID against the trust bundle, extracts spiffe://.../edge/sa/gateway and checks it is allowed. Then it verifies the Txn-Token."}, {"f": "pay", "t": "led", "l": "mTLS (SVID payments-api) + same Txn-Token", "k": "6 Hop 2", "d": "The client checks the server presents the ledger's SPIFFE ID before sending anything. The Txn-Token is passed on unchanged; the txn id stays the same."}, {"f": "led", "t": "led", "l": "peer allowed; scope; tctx.amount <= limit", "k": "7 Two decisions", "d": "Workload authorization: only payments-api may call post-entry. Transaction authorization: scope payments:post and amount 120.00 within the ledger's own limit. Posted; audit records peer, sub and txn."}], [{"f": "att", "t": "led", "l": "reporting (valid SVID) calls post-entry", "k": "A1 Valid peer, wrong peer", "warn": true, "d": "TLS succeeds: the reporting service has a genuine SVID. The ledger's allowlist does not include it, so the request is denied before the Txn-Token is read."}, {"f": "pay", "t": "led", "l": "forwards customer access token as Txn-Token", "k": "A2 Forwarded user token", "warn": true, "d": "The header contains a JWT with typ at+jwt and the API audience. The ledger requires typ txntoken+jwt and aud = the trust domain: rejected."}, {"f": "pay", "t": "led", "l": "tctx.amount changed to 9,000,000.00", "k": "A3 Tampered context", "warn": true, "d": "The payload was edited in transit or by a compromised hop. The TTS signature no longer verifies: rejected."}, {"f": "pay", "t": "led", "l": "authentic chain, amount 25,000.00", "k": "A4 Authentic but over limit", "d": "Everything is genuine, but the ledger applies its own limit to the immutable transaction context and denies. Inner services keep their own checks."}, {"f": "led", "t": "led", "l": "each refusal logged with peer and reason", "k": "A5 Evidence", "d": "Refusals are security telemetry: peer SPIFFE ID, txn (if any), reason. New call-graph edges are alerted."}]], "play": "Play the chain"};
+    var root = document.getElementById("fig-ch30-call-chain"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 264, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 30.2 — Lab 23's call chain and four attacks: a valid but unauthorized peer, a forwarded user token, a tampered transaction context and an authentic but over-limit amount. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal</th>
+<th>Attack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Gateway exchanges the customer token for a Txn-Token</td>
+<td>Reporting service (valid SVID) calls ledger directly → peer not allowed</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gateway → payments-api over mTLS; peer and Txn-Token checked</td>
+<td>payments-api forwards the customer access token → <code>typ</code> <code>at+jwt</code> rejected</td>
+</tr>
+<tr>
+<td>3</td>
+<td>payments-api → ledger with the same Txn-Token</td>
+<td>Amount in <code>tctx</code> changed in transit → signature fails</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ledger checks its own limit on <code>tctx.amount</code> and posts</td>
+<td>25,000 EUR payment → ledger's limit denies even though the chain is authentic</td>
+</tr>
+<tr>
+<td>5</td>
+<td>One <code>txn</code> identifier in every audit record</td>
+<td>Every refusal logged with peer SPIFFE ID and reason</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3053-fs-05-a-service-to-service-call-with-workload-identity-a-complete-walkthrough">30.5.3 FS-05 — a service-to-service call with workload identity: a complete walkthrough</h3>
+<p>This is the book's flagship walkthrough of a service-to-service call (FS-05). A customer pays 120.00 EUR from account <code>a-200</code> in the mobile app; the request crosses the API gateway, <code>payments-api</code> and <code>ledger</code> in production cluster A. Figure 30.1 shows the message sequence; the steps below say what each component checks and why.</p>
+<ol>
+<li><strong>Node attestation (C-20 → C-22).</strong> Before any workload runs, the SPIRE agent on each EKS node proves which node it is to the SPIRE server with a projected service account token (the <code>k8s_psat</code> node attestor) and receives its own agent SVID. The server signs under an intermediate chained to the services issuing CA of the private PKI C-25, whose keys are held in C-26 (TB-9; Chapters 31 and 32).</li>
+<li><strong>Workload attestation and SVID issuance (AF-09).</strong> When the <code>payments-api</code> pod starts, its Envoy sidecar asks the agent for credentials over the Workload API socket (SDS). The Workload API does not authenticate callers with secrets; the agent identifies the calling process from the kernel, asks the kubelet for its pod's namespace and service account, matches the registration entry that the service catalogue created (LF-06), and returns an X.509-SVID for <code>spiffe://prod.enterprise-one.example/ns/payments/sa/payments-api</code> together with the trust bundle. The private key never leaves the node; the agent rotates the SVID at half its lifetime. The gateway, the TTS and <code>ledger</code> obtain their SVIDs in the same way.</li>
+<li><strong>Edge admission (C-18, AZ-01).</strong> The app calls <code>POST /payments</code> at the API gateway C-18 with its DPoP-bound access token from the customer authorization server C-03 (FS-04, Chapter 14). The gateway checks signature, issuer, audience, expiry, the DPoP proof and the scope. The customer's token stops here: it is never sent into the runtime plane (TB-3).</li>
+<li><strong>Txn-Token issuance (C-17).</strong> The gateway sends an RFC 8693 token-exchange request to the Txn-Token service C-17 over mTLS with its own SVID: the customer token as <code>subject_token</code>, <code>requested_token_type</code> <code>urn:ietf:params:oauth:token-type:txn_token</code>, <code>audience</code> <code>prod.enterprise-one.example</code>, <code>scope</code> <code>payments:post</code> and the amount and account as request details. The TTS accepts requests only from edge workloads' SPIFFE IDs, checks that the scope is within the customer's grant, and returns a 60-second Txn-Token (<code>typ</code> <code>txntoken+jwt</code>) with a fresh <code>txn</code>, <code>sub</code> <code>cust-4711</code>, <code>req_wl</code> the gateway and the amount and account in the immutable <code>tctx</code>. It logs the issuance with the <code>txn</code>.</li>
+<li><strong>Hop 1: gateway → <code>payments-api</code> (C-21, AZ-06).</strong> The gateway opens mutual TLS to <code>payments-api</code>'s sidecar. Each side validates the other's chain against the trust bundle; the gateway also checks that the server's SPIFFE ID is <code>payments-api</code>'s, not merely that the certificate chains to the bundle. The receiving sidecar evaluates the mesh AuthorizationPolicy generated from the catalogue: the gateway's identity may call <code>POST /payments</code>; everything else in the namespace is denied by default.</li>
+<li><strong>Transaction authorization in <code>payments-api</code> (AZ-02, C-15).</strong> The service verifies the Txn-Token — signature with the TTS key, <code>typ</code>, <code>aud</code> equal to its own trust domain, expiry — and the <code>payments:post</code> scope, then asks the policy decision service C-15 (AuthZEN) whether <code>cust-4711</code> may pay from <code>a-200</code>, with the amount from <code>tctx</code>. The PDP checks account ownership against the system of record and permits (FS-07, Chapter 27).</li>
+<li><strong>Hop 2: <code>payments-api</code> → <code>ledger</code>.</strong> <code>payments-api</code> calls <code>ledger</code>'s <code>post-entry</code> over mTLS with its own SVID and the <em>same</em> Txn-Token. <code>ledger</code>'s sidecar allows only <code>payments-api</code> for that operation; because <code>ledger</code> is a high-value service it also re-checks the peer SPIFFE ID in-service (as reported by its own proxy; Chapter 36 explains why such a header must never be accepted from the network) and applies its own limit to <code>tctx.amount</code>, independent of every earlier decision (Section 30.4.7).</li>
+<li><strong>Result and records (C-38 → C-29).</strong> <code>ledger</code> posts the entry and the responses return along the chain. Every hop has logged the peer SPIFFE ID, <code>sub</code>, <code>txn</code>, operation and decision; mesh access logs and PDP decision records carry the same <code>txn</code>, so the logging pipeline C-38 can reassemble the transaction, and the SIEM C-29 watches for call-graph edges that are not in the catalogue and for spikes of peer denials.</li>
+</ol>
+<p><strong>Failure branch — a compromised service with a valid identity.</strong> An attacker gains code execution in <code>reporting</code> (namespace <code>analytics</code>), which holds a perfectly valid SVID. (a) It calls <code>ledger</code>'s <code>post-entry</code> directly: the mTLS handshake <em>succeeds</em> — authentication works exactly as designed — and <code>ledger</code>'s sidecar refuses the request because <code>reporting</code> is not in the operation's allowlist; the denial is logged with the peer SPIFFE ID and C-29 alerts on a new call-graph edge. This is why mTLS alone is not authorization: it told <code>ledger</code> precisely who was calling, and only the policy said no. (b) It asks the TTS for a Txn-Token to impersonate a customer: refused, because <code>reporting</code> is not an edge workload. (c) It adds an <code>X-User-Id</code> header: ignored, because services take the subject only from a verified Txn-Token. Containment: responders delete <code>reporting</code>'s registration entries so that its SVID cannot be renewed — the current one stays valid until it expires (one hour by default) — and add a mesh deny policy for its SPIFFE ID immediately (Chapter 56). A separate operational failure ends the same way: if the SPIRE agent on a node is unreachable for longer than the SVIDs' remaining lifetime, handshakes from that node fail closed (Table 30.5).</p>
+<h2 id="306-failure-modes">30.6 Failure modes</h2>
+<h3 id="3061-operational-failure-modes">30.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVID expiry</td>
+<td>Agent unreachable longer than SVID lifetime</td>
+<td>Handshakes fail across the node</td>
+<td>Lifetimes longer than agent outage budget; HA SPIRE; alerts on rotation failures</td>
+</tr>
+<tr>
+<td>Bundle mismatch</td>
+<td>Trust bundle not yet propagated after CA rotation</td>
+<td>Peers reject each other</td>
+<td>Overlapping bundles (Chapter 35); bundle distribution before issuance from new keys</td>
+</tr>
+<tr>
+<td>TTS outage</td>
+<td>Edge cannot mint Txn-Tokens</td>
+<td>New transactions fail</td>
+<td>TTS replicas per cluster; fail closed for payments (AP-07)</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Node clocks drift</td>
+<td>Short-lived tokens rejected or accepted late</td>
+<td>NTP monitoring; small leeway (seconds)</td>
+</tr>
+<tr>
+<td>L7 proxy terminates mTLS</td>
+<td>Ingress or gateway in the path</td>
+<td>Downstream sees the proxy's identity</td>
+<td>JWT-SVID or message signatures across the hop; proxy forwards no caller-asserted identity headers</td>
+</tr>
+<tr>
+<td>Policy drift</td>
+<td>Mesh allowlists edited by hand</td>
+<td>Unexpected denies or allows</td>
+<td>Policies generated from the service catalogue; tests in CI (Lab 24)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.5 — Operational failure modes of service-to-service security.</em></p>
+<h3 id="3062-common-mistakes">30.6.2 Common mistakes</h3>
+<ul>
+<li>Trusting an <code>X-User-Id</code> or <code>X-Forwarded-Client-Cert</code> header that any caller can set.</li>
+<li>Forwarding the customer's access token to every internal service.</li>
+<li>Authenticating services with mTLS and then authorizing on the trust domain alone ("anything in prod may call me").</li>
+<li>Using DNS hostname verification for workload identities that move between hosts.</li>
+<li>One Txn-Token audience shared by production and non-production.</li>
+<li>Accepting a JWT-SVID with a trust-domain-wide audience (the JWT-SVID specification discourages broad audiences).</li>
+</ul>
+<h2 id="307-trade-offs">30.7 Trade-offs</h2>
+<h3 id="3071-decisions">30.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service authentication</td>
+<td>Mesh mTLS · library mTLS · JWT-SVID · message signatures</td>
+<td>Mesh mTLS by default; library mTLS where no mesh; JWT-SVID across L7 proxies</td>
+<td>Mesh operations; library adoption</td>
+</tr>
+<tr>
+<td>Where to enforce workload authorization</td>
+<td>Mesh only · service only · both</td>
+<td>Mesh for all; service as well for payments, ledger, keys</td>
+<td>Duplicate policy maintenance</td>
+</tr>
+<tr>
+<td>User context propagation</td>
+<td>Forward · exchange per hop · Txn-Token</td>
+<td>Txn-Token inside the domain; exchange at boundaries</td>
+<td>TTS operation; draft standard</td>
+</tr>
+<tr>
+<td>Trust domain layout</td>
+<td>One per environment · per cluster · per business unit</td>
+<td>One per environment (ADR-003 evaluated in Chapter 32)</td>
+<td>Federation complexity if split</td>
+</tr>
+<tr>
+<td>Txn-Token lifetime</td>
+<td>Seconds · minutes</td>
+<td>60 seconds for synchronous paths; replacement tokens for long chains</td>
+<td>Replacement calls</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.6 — Service-to-service design decisions.</em></p>
+<h3 id="3072-comparison-with-alternatives">30.7.2 Comparison with alternatives</h3>
+<p>Network segmentation alone is cheaper to run but cannot distinguish two workloads on the same segment. API keys between services are easy to adopt and impossible to govern at scale. Per-hop OAuth token exchange gives every hop a properly scoped, audience-restricted token and works across organisations, at the price of an authorization server call per hop; transaction tokens trade that per-hop cost for a domain-wide audience, which is acceptable only within one trust domain with strong workload authentication. Enterprise One combines them: mTLS identity everywhere, Txn-Tokens inside the domain, exchange at its edges.</p>
+<h3 id="3073-when-not-to-use-it">30.7.3 When not to use it</h3>
+<ul>
+<li><strong>mTLS as the authorization decision.</strong> Mutual TLS authenticates the peer; it does not decide whether the peer may perform this operation, and accepting "any certificate from our CA" or "anything in <code>prod</code>" turns every compromised service into a skeleton key (Chapter 31; the failure branch of Section 30.5.3). Use mTLS for identity and add a per-operation allowlist on the peer SPIFFE ID, plus transaction authorization where the request carries a subject.</li>
+<li><strong>Transaction tokens across trust domains or organisations.</strong> A Txn-Token's audience is one trust domain and its key is known only there; sending it to a partner or another domain leaks a domain-wide bearer token. At those boundaries use token exchange (RFC 8693) for an audience-restricted token naming the partner API (Chapter 15).</li>
+<li><strong>Transaction tokens for asynchronous or long-running work.</strong> A message consumed from a queue an hour later finds its 60-second Txn-Token expired, and long chains of replacement tokens weaken the "minutes or less" property. Authorize the job when it is enqueued, carry a signed job record with the subject and purpose, and let the consumer act with its own workload identity, authorized for that job type.</li>
+<li><strong>OAuth client credentials for east-west calls inside one trust domain.</strong> A client secret or key per service plus an authorization-server round trip adds a credential to manage and an availability dependency without adding identity that SVID mTLS does not already provide (Chapter 34). Use OAuth where the callee is in another administrative domain or needs scopes issued by an authorization server.</li>
+<li><strong>JWT-SVIDs as bearer tokens where mTLS reaches end to end.</strong> A bearer JWT can be replayed within its lifetime to its audience; use it only to cross L7 proxies that terminate TLS, with the narrowest audience, and prefer mTLS elsewhere.</li>
+<li><strong>HTTP message signatures or workload proof tokens as the default today.</strong> RFC 9421 is a standard, but the WIMSE profiles are drafts with little deployment (Table 30.2); adopt them where untrusted intermediaries must be crossed and both ends are under your control, not as a general replacement for mTLS.</li>
+<li><strong>The full SPIRE, mesh and TTS stack for a handful of services.</strong> For three services owned by one team, a platform's own identity (cloud IAM roles, a mesh's default CA) or library mTLS with cert-manager certificates is cheaper to run and easier to get right; the Enterprise One design pays off with hundreds of services, many teams and regulated transactions.</li>
+</ul>
+<h2 id="308-production-reality">30.8 Production reality</h2>
+<h3 id="3081-architecture-at-enterprise-one">30.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>Identity:</strong> SPIRE (C-22) issues X.509-SVIDs and JWT-SVIDs per workload; trust domains per environment (TB-4).</li>
+<li><strong>Transport:</strong> Istio (C-21) enforces STRICT mTLS mesh-wide; workloads outside the mesh use go-spiffe or java-spiffe.</li>
+<li><strong>Workload authorization:</strong> mesh AuthorizationPolicies generated from the service catalogue, default deny per namespace (AZ-06); payments, ledger and key services re-check peers in-service.</li>
+<li><strong>Context:</strong> the token exchange and Txn-Token service (C-17) issues 60-second Txn-Tokens to edge workloads only; external access tokens stop at the first API (TB-3).</li>
+<li><strong>Transaction authorization:</strong> in-service PEPs call the PDP (C-15) with subject and <code>tctx</code> (AZ-02).</li>
+</ul>
+<h3 id="3082-operations-monitoring-and-performance">30.8.2 Operations, monitoring and performance</h3>
+<p>mTLS handshakes with ECDSA P-256 keys add little latency on persistent connections; meshes reuse connections, so per-request cost is dominated by policy evaluation. Txn-Token issuance adds one round trip at the edge per transaction; verification downstream is a local signature check. Monitor: handshake failures by reason (unknown CA, expired, name mismatch), peer-denied counts per service pair, Txn-Token rejections by reason (<code>typ</code>, audience, expiry, signature), TTS latency and error rate, and call-graph edges not in the catalogue. Every service logs the peer SPIFFE ID, <code>sub</code> and <code>txn</code>, so that one transaction can be traced across the chain.</p>
+<h2 id="309-security">30.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Workload keys and SVIDs; trust bundles; TTS signing keys; Txn-Tokens in flight; service authorization policies</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker with code execution in one service; malicious insider deploying a rogue workload; attacker on the network path</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Compromised pods; mis-registered workloads; L7 proxies; headers; TTS endpoint</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-3 (identity plane to runtime), TB-4 (trust domains), namespace boundaries</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Lateral movement from a compromised service (Elevation of privilege); replay of a forwarded user token (Spoofing); forged identity header behind a proxy (Spoofing); tampered transaction context (Tampering); cross-environment token reuse (Elevation); TTS abuse by non-edge workload (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>SVID mTLS; peer allowlists per operation; Txn-Tokens with domain audience and short lifetime; edge-only TTS access; separate trust domains</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Peer-denied and token-rejected alerts; new call-graph edges; one <code>txn</code> with unexpected services (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Delete the compromised workload's registration entries; rotate TTS keys; tighten policies (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 30.7 — Service-to-service threat model.</em></p>
+<h2 id="3010-practice">30.10 Practice</h2>
+<h3 id="30101-practical-implementation-lab-23">30.10.1 Practical implementation: Lab 23</h3>
+<p>Lab 23 (<code>labs/lab-23-service-to-service/</code>) obtains X.509-SVIDs for four workloads from Lab 21's SPIRE teaching model, runs <code>payments-api</code> and <code>ledger</code> as TLS 1.3 servers requiring client SVIDs, and propagates a Txn-Token minted by a Transaction Token Service that only accepts requests from the gateway. 11 tests cover the end-to-end chain with one <code>txn</code>, an authenticated but unauthorized peer, a forwarded access token, a tampered <code>tctx</code>, the ledger's own limit, a token for another trust domain, expiry and non-replacement of expired tokens, scope non-expansion in replacement tokens, TTS requester restriction, and server authentication by SPIFFE ID. SVIDs come from a teaching model of SPIRE (Chapter 32), messages are JSON lines rather than HTTP, and the TTS identifies requesters by an argument rather than by its own mTLS endpoint. Run <code>make test</code>.</p>
+<h3 id="30102-exercises">30.10.2 Exercises</h3>
+<ol>
+<li>Add a JWT-SVID hop through an L7 proxy to Lab 23: the proxy terminates mTLS, and <code>ledger</code> must authenticate <code>payments-api</code> from a JWT-SVID with <code>aud</code> set to the ledger's SPIFFE ID.</li>
+<li>Make the TTS an mTLS service and derive <code>req_wl</code> from the requester's peer certificate rather than from an argument.</li>
+<li>Implement replacement Txn-Token issuance with a counter that limits how many times a chain may extend a token's lifetime.</li>
+<li>Write the catalogue-to-policy generator: from a YAML list of allowed service edges, produce the allowlists Lab 23's services use, and a test that fails when an edge is missing.</li>
+<li>Add a decision log to <code>ledger</code> recording peer, <code>sub</code>, <code>txn</code>, decision and reason, and query it for all hops of one transaction.</li>
+</ol>
+<h3 id="30103-investigation">30.10.3 Investigation</h3>
+<p>In 2023 the actor Microsoft calls Storm-0558 used a Microsoft account (MSA) consumer signing key, issued in 2016, to forge tokens that Exchange Online accepted for enterprise mailboxes. The Cyber Safety Review Board's report (April 2024) found that the key's planned retirement in 2021 had been delayed and manual rotation paused, that Microsoft's common OpenID Connect metadata listed both consumer and enterprise signing keys while its SDKs had not been updated to distinguish the key types, so that enterprise systems could accept a consumer key, and that 22 enterprise organisations and 503 related personal accounts were accessed; the State Department detected the intrusion from MailItemsAccessed logs on 15–16 June 2023. Analyse the token-validation side of the incident as a service-to-service problem: which check (issuer, key-to-issuer binding, audience, tenant) would have stopped a token signed by the wrong authority; why "the library validates it" is not a design control; how a Txn-Token's <code>aud</code> pinned to a trust domain and a TTS key known only to that domain apply the same lesson; and what monitoring a resource server needs so that, like the State Department, it can see anomalous access by valid-looking tokens.</p>
+<h3 id="30104-architecture-challenge">30.10.4 Architecture challenge</h3>
+<p>Enterprise One will expose its ledger to a newly acquired bank whose services run in their own Kubernetes clusters with their own SPIRE deployment (<code>acquired-bank.example</code>). Design the integration: federation of trust bundles, which foreign SPIFFE IDs may call which ledger operations, how the acquired bank's user context reaches the ledger (exchange at the boundary, transaction tokens on each side, or both), how audit joins transactions across the two domains, and how the trust is revoked if the acquired bank's issuer is compromised.</p>
+<h3 id="30105-review-questions">30.10.5 Review questions</h3>
+<ol>
+<li>What are the two questions every service must answer about an inbound request, and why can neither substitute for the other?</li>
+<li>Why must SPIFFE-style mTLS clients check the server's SPIFFE ID rather than its DNS name?</li>
+<li>Compare forwarding a user token, token exchange per hop and transaction tokens.</li>
+<li>Which Txn-Token claims are required by draft -11, and why is <code>aud</code> the trust domain?</li>
+<li>What happens to caller identity when an L7 proxy terminates mTLS, and how do you restore it?</li>
+<li>Why must production and non-production be separate trust domains?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Authenticate the calling workload cryptographically and separately authorize the transaction it carries.</li>
+<li>SPIFFE IDs in X.509-SVIDs make mTLS identity independent of network location; check IDs, not host names.</li>
+<li>Do not forward user access tokens; exchange at boundaries and use short-lived transaction tokens inside a trust domain.</li>
+<li>Narrow context at every hop; never widen it.</li>
+<li>Trust domains bound the blast radius; federate explicitly and authorize foreign identities by name.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>IETF, <em>Transaction Tokens</em> (draft-ietf-oauth-transaction-tokens-11) — the token format, TTS and security considerations.</li>
+<li>IETF WIMSE documents — architecture, workload credentials, proof tokens, mTLS and HTTP signature profiles.</li>
+<li>Google, <em>BeyondProd</em> (December 2019) — the design rationale for identity-based service security at platform scale.</li>
+<li>Cyber Safety Review Board, <em>Review of the Summer 2023 Microsoft Exchange Online Intrusion</em> (April 2024).</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF, <em>Transaction Tokens</em>, draft-ietf-oauth-transaction-tokens-11, Internet-Draft (WG), July 2026, work in progress [I-D.oauth-transaction-tokens].</li>
+<li>IETF RFC 8693, <em>OAuth 2.0 Token Exchange</em>, Proposed Standard, January 2020 [RFC8693].</li>
+<li>SPIFFE, <em>X509-SVID</em>, <em>JWT-SVID</em>, <em>SPIFFE Workload API</em> and <em>Workload Endpoint</em> specifications, accessed 2026-11-23 [SPIFFE-STD].</li>
+<li>IETF WIMSE WG, <em>WIMSE Workload Credentials</em> (draft-ietf-wimse-workload-creds-03), <em>WIMSE Workload Proof Token</em> (draft-ietf-wimse-wpt-02), <em>Workload Authentication Using Mutual TLS</em> (draft-ietf-wimse-mutual-tls-03), <em>Workload-to-Workload Authentication with HTTP Signatures</em> (draft-ietf-wimse-http-signature-09), Internet-Drafts (WG), work in progress [I-D.wimse-workload-creds].</li>
+<li>IETF RFC 9421, <em>HTTP Message Signatures</em>, Proposed Standard, February 2024 [RFC9421].</li>
+<li>Cyber Safety Review Board, <em>Review of the Summer 2023 Microsoft Exchange Online Intrusion</em>, released April 2024 [INC-2024-CSRB-M365].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch29.html">← Chapter 29</a><a href="ch31.html">Chapter 31 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#301-why">30.1 Why</a><a href="#302-foundations">30.2 Foundations</a><a href="#303-mental-models">30.3 Mental models</a><a href="#304-mechanics">30.4 Mechanics</a><a href="#305-end-to-end-flows">30.5 End-to-end flows</a><a href="#306-failure-modes">30.6 Failure modes</a><a href="#307-trade-offs">30.7 Trade-offs</a><a href="#308-production-reality">30.8 Production reality</a><a href="#309-security">30.9 Security</a><a href="#3010-practice">30.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

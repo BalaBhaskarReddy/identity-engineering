@@ -1,0 +1,45 @@
+# Default deny for the namespace: an ALLOW policy with an empty spec matches nothing.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: payments
+spec: {}
+---
+# AZ-06: only payments-api may post ledger entries.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-post-entries
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - prod.enterprise-one.example/ns/payments/sa/payments-api
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/entries"]
+---
+# Explicit deny of the analytics namespace, evaluated before any ALLOW policy (even one added later by mistake).
+# Deny by identity, not by path: path-based DENY rules are fragile to normalisation (Section 36.10.3).
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-deny-analytics
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  action: DENY
+  rules:
+    - from:
+        - source:
+            namespaces: ["analytics"]

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 38 — NIST Zero Trust and BeyondCorp — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html" aria-current="page"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VI · Zero Trust Architecture</div><h1>Chapter 38 — NIST Zero Trust and BeyondCorp</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Two documents shaped how the industry builds Zero Trust. Google's BeyondCorp articles, from 2014 onwards, showed a large enterprise removing its privileged corporate network and putting every internal application behind an access proxy that decided on the user and the device. NIST Special Publication 800-207 (2020) abstracted that experience, and others, into vendor-neutral vocabulary: a <strong>policy engine</strong> that decides, a <strong>policy administrator</strong> that acts on the decision, <strong>policy enforcement points</strong> that open and close the path, the <strong>information sources</strong> the engine relies on, a <strong>trust algorithm</strong>, and a set of <strong>deployment models</strong> for where the pieces sit.</p>
+<p>This chapter explains each of these components and how they interact, maps them onto Enterprise One, and compares the deployment models. It reads BeyondCorp as the worked example behind the abstraction: device inventory, device certificates, an unprivileged network, an access proxy and an access control engine. Lab 27 builds the three NIST components with a real OPA policy engine. The investigation analyses Cloudflare's November 2023 incident, in which credentials that should have been rotated met an architecture that limited what they could reach.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain the roles of the policy engine, policy administrator and policy enforcement point, and why SP 800-207 separates them.</li>
+<li>Describe the policy decision process and the variants of the trust algorithm.</li>
+<li>Map SP 800-207's information sources to Enterprise One's systems.</li>
+<li>Compare the three approaches and four deployment models of SP 800-207 and choose one for a given resource.</li>
+<li>Identify BeyondCorp's components and their counterparts in SP 800-207.</li>
+<li>Build and test a PE/PA/PEP chain (Lab 27).</li>
+</ol>
+<h2 id="381-why">38.1 Why</h2>
+<h3 id="3811-historical-background">38.1.1 Historical background</h3>
+<p>Chapter 37 traced Zero Trust from de-perimeterisation to the federal mandates. Two steps in that history are this chapter's subject, and each answered the limits of what came before.</p>
+<p><strong>BeyondCorp</strong> answered the question "can an enterprise actually work without a trusted network?". Google began the programme in 2011 and described it in six USENIX <em>;login:</em> articles, the first — Rory Ward and Betsy Beyer's "BeyondCorp: A New Approach to Enterprise Security" — in December 2014, followed by "Design to Deployment at Google", "The Access Proxy", "Migrating to BeyondCorp: Maintaining Productivity While Improving Security", "The User Experience" and "Building a Healthy Fleet". Its principles were three: network location does not determine access; access is granted on what is known about the user and the device; all access is authenticated, authorized and encrypted. Its limitation as a model for others was that it was one company's system, described in that company's terms.</p>
+<p><strong>NIST SP 800-207</strong>, <em>Zero Trust Architecture</em> (August 2020), answered the next question: "what are the parts, in words every vendor and agency can share?". It defines Zero Trust and a Zero Trust architecture, states seven tenets (Table 37.2), names the logical components and their information sources, describes approaches and deployment models, and discusses the trust algorithm, threats and migration. It is deliberately conceptual: it does not specify protocols or products. NIST's National Cybersecurity Center of Excellence filled that gap with SP 1800-35, <em>Implementing a Zero Trust Architecture</em>, finalised in June 2025 with 19 example implementations built with 24 industry collaborators and mapped to the NIST Cybersecurity Framework and SP 800-53. For cloud-native applications, SP 800-207A (September 2023) describes access control for cloud-native applications with service meshes (Chapter 36).</p>
+<h3 id="3812-problems-being-solved">38.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Shared vocabulary</strong> for architects, auditors and vendors: what decides, what enforces, what informs.</li>
+<li><strong>Separation of decision from enforcement</strong>, so that policy is central and enforcement is close to resources (AP-06).</li>
+<li><strong>A model of inputs</strong>: which systems the decision depends on, and therefore which systems are security-critical.</li>
+<li><strong>Choices of deployment</strong> for different resources, from web applications to legacy protocols and unmanaged devices.</li>
+</ul>
+<h2 id="382-foundations">38.2 Foundations</h2>
+<h3 id="3821-where-this-sits">38.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch38-where" aria-labelledby="fig-ch38-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 38.0</div><div class="ifig-title" id="fig-ch38-where-t">Where the NIST SP 800-207 logical components sit in the Zero Trust reference architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 470" style="max-width:936px;margin:0 auto" role="img" aria-label="Where the NIST SP 800-207 logical components sit in the Zero Trust reference architecture. Canonical diagram CD-7 (Zero Trust reference architecture) with these components highlighted: Identity management (C-01 · C-03 · C-11); Device posture (C-31); PKI (C-25); Policy engine (C-15 (PE)); Policy administrator (C-01 · C-03 · istiod); Data access policy (C-14); Activity logs (C-38); Threat intelligence / SIEM (C-29 · C-30); Policy enforcement (C-19 · C-18 · C-21); Enterprise resource (apps · APIs · data)."><defs><marker id="ch38-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch38-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="IN1"><rect x="18" y="12" width="164" height="271.2" rx="12"/><text x="30" y="29"><tspan x="30" dy="0">Inputs: identity,</tspan><tspan x="30" dy="13">device, PKI</tspan></text></g><g class="gf-g hl" data-id="CP"><rect x="363" y="62.8" width="174" height="180.5" rx="12"/><text x="375" y="79.8"><tspan x="375" dy="0">Control plane</tspan></text></g><g class="gf-g hl" data-id="IN2"><rect x="718" y="19.8" width="164" height="271.2" rx="12"/><text x="730" y="36.8"><tspan x="730" dy="0">Inputs: policy,</tspan><tspan x="730" dy="13">logs, threats</tspan></text></g><g class="gf-g hl" data-id="DP"><rect x="18" y="372.8" width="864" height="80.5" rx="12"/><text x="30" y="389.8"><tspan x="30" dy="0">Data plane</tspan></text></g><g class="gf-e solid hl" data-id="C-01&gt;C-15" data-from="C-01" data-to="C-15" style="--d:35ms"><path d="M170,80 L292,80 Q300,80 300,88 L300,102 Q300,110 308,110 L375,110" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid hl" data-id="C-31&gt;C-15" data-from="C-31" data-to="C-15" style="--d:105ms"><path d="M170,165 L292,165 Q300,165 300,157 L300,118 Q300,110 308,110 L375,110" marker-end="url(#ch38-where-a)"/><text x="300" y="179" text-anchor="middle">inputs</text></g><g class="gf-e solid hl" data-id="C-25&gt;C-15" data-from="C-25" data-to="C-15" style="--d:210ms"><path d="M170,250 L292,250 Q300,250 300,242 L300,118 Q300,110 308,110 L375,110" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid hl" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:70ms"><path d="M730,80 L608,80 Q600,80 600,88 L600,102 Q600,110 592,110 L525,110" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid hl" data-id="C-38&gt;C-15" data-from="C-38" data-to="C-15" style="--d:140ms"><path d="M730,165 L608,165 Q600,165 600,157 L600,118 Q600,110 592,110 L525,110" marker-end="url(#ch38-where-a)"/><text x="600" y="179" text-anchor="middle">inputs</text></g><g class="gf-e solid hl" data-id="C-29&gt;C-15" data-from="C-29" data-to="C-15" style="--d:245ms"><path d="M730,250 L608,250 Q600,250 600,242 L600,118 Q600,110 592,110 L525,110" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid hl" data-id="C-15&gt;ZT-PA" data-from="C-15" data-to="ZT-PA" style="--d:175ms"><path d="M450,131.2 L450,188.8" marker-end="url(#ch38-where-a)"/><text x="450" y="164" text-anchor="middle">decision</text></g><g class="gf-e dotted hl" data-id="ZT-PA&gt;C-19" data-from="ZT-PA" data-to="C-19" style="--d:350ms"><path d="M450,231.2 L450,398.8" marker-end="url(#ch38-where-a)"/><text x="450" y="334" text-anchor="middle">allow, revoke session</text></g><g class="gf-e solid" data-id="P-SUBJ&gt;EDGE" data-from="P-SUBJ" data-to="EDGE" style="--d:315ms"><path d="M170,420 L215,420" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid" data-id="EDGE&gt;C-19" data-from="EDGE" data-to="C-19" style="--d:350ms"><path d="M345,420 L375,420" marker-end="url(#ch38-where-a)"/></g><g class="gf-e solid hl" data-id="C-19&gt;RES" data-from="C-19" data-to="RES" style="--d:385ms"><path d="M525,420 L730,420" marker-end="url(#ch38-where-a)"/><text x="650" y="407.5" text-anchor="middle">only path to the</text><text x="650" y="420.5" text-anchor="middle">resource</text></g><g class="gf-e dotted hl" data-id="C-19&gt;C-38" data-from="C-19" data-to="C-38" style="--d:350ms"><path d="M525,430 L692,430 Q700,430 700,422 L700,180 Q700,172 708,172 L730,172" marker-end="url(#ch38-where-a)"/><text x="700" y="304" text-anchor="middle">logs</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Identity management (C-01 · C-03 · C-11): Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to." style="--d:0ms"><rect class="gf-box" x="30" y="51" width="140" height="58" rx="8"/><rect class="gf-bar" x="31" y="52" width="4" height="56" rx="2"/><text class="gf-t" x="100" y="69.5" text-anchor="middle">Identity</text><text class="gf-t" x="100" y="85" text-anchor="middle">management</text><text class="gf-id" x="100" y="101" text-anchor="middle">C-01 · C-03 · C-11</text></g><g class="gf-n L-machine hl" data-id="C-31" tabindex="0" role="button" aria-label="Device posture (C-31): Continuous diagnostics and mitigation: UEM compliance and attestation (C-31)." style="--d:105ms"><rect class="gf-box" x="30" y="143.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="162.2" text-anchor="middle">Device posture</text><text class="gf-id" x="100" y="178.2" text-anchor="middle">C-31</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="PKI (C-25): Certificates for devices, workloads and TLS (C-25)." style="--d:210ms"><rect class="gf-box" x="30" y="228.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="229.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="247.2" text-anchor="middle">PKI</text><text class="gf-id" x="100" y="263.2" text-anchor="middle">C-25</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy engine (C-15 (PE)): Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15)." style="--d:35ms"><rect class="gf-box" x="375" y="88.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="89.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="107.2" text-anchor="middle">Policy engine</text><text class="gf-id" x="450" y="123.2" text-anchor="middle">C-15 (PE)</text></g><g class="gf-n L-idp hl" data-id="ZT-PA" tabindex="0" role="button" aria-label="Policy administrator (C-01 · C-03 · istiod): Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session." style="--d:175ms"><rect class="gf-box" x="375" y="188.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="189.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="207.2" text-anchor="middle">Policy administrator</text><text class="gf-id" x="450" y="223.2" text-anchor="middle">C-01 · C-03 · istiod</text></g><g class="gf-n L-authz hl" data-id="C-14" tabindex="0" role="button" aria-label="Data access policy (C-14): Policies authored and governed centrally (C-14)." style="--d:70ms"><rect class="gf-box" x="730" y="58.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="59.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="77.2" text-anchor="middle">Data access policy</text><text class="gf-id" x="800" y="93.2" text-anchor="middle">C-14</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Activity logs (C-38): Access and decision logs (C-38)." style="--d:140ms"><rect class="gf-box" x="730" y="143.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="144.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="162.2" text-anchor="middle">Activity logs</text><text class="gf-id" x="800" y="178.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="Threat intelligence / SIEM (C-29 · C-30): Detections and threat context (C-29) and shared signals (C-30)." style="--d:245ms"><rect class="gf-box" x="730" y="221" width="140" height="58" rx="8"/><rect class="gf-bar" x="731" y="222" width="4" height="56" rx="2"/><text class="gf-t" x="800" y="239.5" text-anchor="middle">Threat intelligence /</text><text class="gf-t" x="800" y="255" text-anchor="middle">SIEM</text><text class="gf-id" x="800" y="271" text-anchor="middle">C-29 · C-30</text></g><g class="gf-n L-principal" data-id="P-SUBJ" tabindex="0" role="button" aria-label="Subject on device (P-EMP · P-DEV): An employee on a managed device, a customer, a workload or an agent." style="--d:280ms"><rect class="gf-box" x="30" y="398.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="31" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="100" y="417.2" text-anchor="middle">Subject on device</text><text class="gf-id" x="100" y="433.2" text-anchor="middle">P-EMP · P-DEV</text></g><g class="gf-n L-enforce" data-id="EDGE" tabindex="0" role="button" aria-label="Edge filtering (TB-0 perimeter): CDN, WAF, DDoS protection and rate limiting at TB-0: perimeter controls that Zero Trust keeps." style="--d:315ms"><rect class="gf-box" x="215" y="398.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="216" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="280" y="417.2" text-anchor="middle">Edge filtering</text><text class="gf-id" x="280" y="433.2" text-anchor="middle">TB-0 perimeter</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Policy enforcement (C-19 · C-18 · C-21): PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up." style="--d:350ms"><rect class="gf-box" x="375" y="398.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="376" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="417.2" text-anchor="middle">Policy enforcement</text><text class="gf-id" x="450" y="433.2" text-anchor="middle">C-19 · C-18 · C-21</text></g><g class="gf-n L-enforce hl" data-id="RES" tabindex="0" role="button" aria-label="Enterprise resource (apps · APIs · data): Applications, APIs and data, reachable only through a PEP." style="--d:385ms"><rect class="gf-box" x="730" y="398.8" width="140" height="42.5" rx="8"/><rect class="gf-bar" x="731" y="399.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="800" y="417.2" text-anchor="middle">Enterprise resource</text><text class="gf-id" x="800" y="433.2" text-anchor="middle">apps · APIs · data</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Identity management</td><td>C-01</td><td>Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to.</td><td>→ C-15</td></tr><tr><td>Device posture</td><td>C-31</td><td>Continuous diagnostics and mitigation: UEM compliance and attestation (C-31).</td><td>→ C-15 (inputs)</td></tr><tr><td>PKI</td><td>C-25</td><td>Certificates for devices, workloads and TLS (C-25).</td><td>→ C-15</td></tr><tr><td>Policy engine</td><td>C-15</td><td>Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15). In this chapter: Policy engine: the trust algorithm over identity, device, threat and activity inputs (Lab 27).</td><td>← C-01; ← C-31; ← C-25; ← C-14; ← C-38; ← C-29; → ZT-PA (decision)</td></tr><tr><td>Policy administrator</td><td>ZT-PA</td><td>Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session. In this chapter: Policy administrator: turns a decision into a per-session credential and configures or tears down the PEP.</td><td>← C-15; → C-19 (allow, revoke session)</td></tr><tr><td>Data access policy</td><td>C-14</td><td>Policies authored and governed centrally (C-14).</td><td>→ C-15</td></tr><tr><td>Activity logs</td><td>C-38</td><td>Access and decision logs (C-38).</td><td>→ C-15 (inputs); ← C-19</td></tr><tr><td>Threat intelligence / SIEM</td><td>C-29</td><td>Detections and threat context (C-29) and shared signals (C-30).</td><td>→ C-15</td></tr><tr><td>Policy enforcement</td><td>C-19</td><td>PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up. In this chapter: Policy enforcement point for workforce web access; the mesh (C-21) and gateway (C-18) are the PEPs for services and APIs.</td><td>← ZT-PA; ← EDGE; → RES (only path to the resource); → C-38 (logs)</td></tr><tr><td>Enterprise resource</td><td>RES</td><td>Applications, APIs and data, reachable only through a PEP.</td><td>← C-19</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch38-where", {"nodes": {"C-01": {"t": "Identity management", "s": "C-01 · C-03 · C-11", "d": "Workforce and customer IdPs and IGA (C-01, C-03, C-11): who the subject is and what it is entitled to."}, "C-31": {"t": "Device posture", "s": "C-31", "d": "Continuous diagnostics and mitigation: UEM compliance and attestation (C-31)."}, "C-25": {"t": "PKI", "s": "C-25", "d": "Certificates for devices, workloads and TLS (C-25)."}, "C-15": {"t": "Policy engine", "s": "C-15 (PE)", "d": "Decides grant, deny or revoke per request from policy and inputs (policy decision service, C-15). In this chapter: Policy engine: the trust algorithm over identity, device, threat and activity inputs (Lab 27)."}, "ZT-PA": {"t": "Policy administrator", "s": "C-01 · C-03 · istiod", "d": "Establishes or tears down the session for the PEP: IdP session and token issuance, mesh control plane, proxy session. In this chapter: Policy administrator: turns a decision into a per-session credential and configures or tears down the PEP."}, "C-14": {"t": "Data access policy", "s": "C-14", "d": "Policies authored and governed centrally (C-14)."}, "C-38": {"t": "Activity logs", "s": "C-38", "d": "Access and decision logs (C-38)."}, "C-29": {"t": "Threat intelligence / SIEM", "s": "C-29 · C-30", "d": "Detections and threat context (C-29) and shared signals (C-30)."}, "P-SUBJ": {"t": "Subject on device", "s": "P-EMP · P-DEV", "d": "An employee on a managed device, a customer, a workload or an agent."}, "EDGE": {"t": "Edge filtering", "s": "TB-0 perimeter", "d": "CDN, WAF, DDoS protection and rate limiting at TB-0: perimeter controls that Zero Trust keeps."}, "C-19": {"t": "Policy enforcement", "s": "C-19 · C-18 · C-21", "d": "PEP: access proxy (C-19), API gateway (C-18) or mesh sidecar (C-21); enforces the session the PA set up. In this chapter: Policy enforcement point for workforce web access; the mesh (C-21) and gateway (C-18) are the PEPs for services and APIs."}, "RES": {"t": "Enterprise resource", "s": "apps · APIs · data", "d": "Applications, APIs and data, reachable only through a PEP."}}, "edges": [["C-01>C-15", "C-01", "C-15", ""], ["C-31>C-15", "C-31", "C-15", "inputs"], ["C-25>C-15", "C-25", "C-15", ""], ["C-14>C-15", "C-14", "C-15", ""], ["C-38>C-15", "C-38", "C-15", "inputs"], ["C-29>C-15", "C-29", "C-15", ""], ["C-15>ZT-PA", "C-15", "ZT-PA", "decision"], ["ZT-PA>C-19", "ZT-PA", "C-19", "allow, revoke session"], ["P-SUBJ>EDGE", "P-SUBJ", "EDGE", ""], ["EDGE>C-19", "EDGE", "C-19", ""], ["C-19>RES", "C-19", "RES", "only path to the resource"], ["C-19>C-38", "C-19", "C-38", "logs"]], "intro": "<strong>CD-7 · Zero Trust reference architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch38-where-a", "markerHl": "ch38-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 38.0 — Where the NIST SP 800-207 logical components sit in the Zero Trust reference architecture (CD-7).</em></p>
+<p>Canonical diagram CD-7 <em>is</em> SP 800-207's logical architecture with Enterprise One's systems in each box, and Figure 38.0 highlights its decision machinery. The <strong>policy engine</strong> is Enterprise One's policy decision service C-15 (OPA and Cedar behind an AuthZEN interface; Chapters 26–27), evaluating policies authored and tested in the policy administration repository C-14 (Chapter 25). The <strong>policy administrator</strong> — a role rather than a product at Enterprise One — is split between the session logic of the access proxy C-19 and the control channels to the other PEPs: the API gateway C-18 (Chapter 45) and the mesh C-21 via istiod (Chapter 36). The <strong>information sources</strong> are identity management C-01 with HR status from IGA C-11 (Part VII), device posture from C-31 (Chapter 31A), certificates from the PKI C-25 (Chapter 31), the risk engine C-05 (Chapter 40), activity logs C-38 and threat intelligence and detections from SIEM/ITDR C-29 (Chapter 55). The PE's revocation decisions reach PEPs at other organisations through the Shared Signals hub C-30 (Chapter 40A). This chapter's walkthrough (Section 38.5.3) follows an engineer through the enclave-based deployment model to a legacy on-premises host across TB-6.</p>
+<h3 id="3822-before-you-read">38.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 37</strong> — Zero Trust principles and SP 800-207's tenets.</li>
+<li><strong>Chapter 27</strong> — PEP and PDP, fail modes, decision logs.</li>
+<li><strong>Chapter 25</strong> — policy as code (the trust algorithm is a policy).</li>
+<li><strong>Chapter 31A</strong> — device identity and posture, 802.1X.</li>
+</ul>
+<h3 id="3823-key-terms">38.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning (after NIST SP 800-207)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td>A user, application or device requesting access to a resource.</td>
+</tr>
+<tr>
+<td>Enterprise resource</td>
+<td>Data source or computing service: application, API, data store, administrative interface.</td>
+</tr>
+<tr>
+<td>Policy engine (PE)</td>
+<td>Makes and logs the decision to grant, deny or revoke access to a resource for a subject.</td>
+</tr>
+<tr>
+<td>Policy administrator (PA)</td>
+<td>Establishes or shuts down the communication path between subject and resource by commanding PEPs; may generate session-specific credentials.</td>
+</tr>
+<tr>
+<td>Policy enforcement point (PEP)</td>
+<td>Enables, monitors and terminates connections between subject and resource.</td>
+</tr>
+<tr>
+<td>Policy decision point (PDP)</td>
+<td>The PE and PA together.</td>
+</tr>
+<tr>
+<td>Trust algorithm</td>
+<td>The process the PE uses to grant or deny access, from policy and inputs.</td>
+</tr>
+<tr>
+<td>Control plane / data plane</td>
+<td>The network used by PE, PA and PEPs to communicate / the network carrying application traffic.</td>
+</tr>
+<tr>
+<td>Implicit trust zone</td>
+<td>The area behind a PEP where entities are trusted to the level of that PEP's last check.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.1 — NIST SP 800-207 terms.</em></p>
+<h2 id="383-mental-models">38.3 Mental models</h2>
+<h3 id="3831-the-engine-decides-the-administrator-acts-the-enforcement-point-holds-the-door">38.3.1 The engine decides, the administrator acts, the enforcement point holds the door</h3>
+<p>The separation is the point. The PE knows policy and inputs but touches no traffic. The PEP touches traffic but knows no policy. The PA translates between them: it turns "grant for 30 minutes" into a credential and a configured path, and "revoke" into a torn-down session. Each can be scaled, secured and audited on its own terms.</p>
+<p><strong>Rule:</strong> never let a PEP make policy decisions, and never let a policy engine sit in the data path; keep the PA as the only component that changes what PEPs allow.</p>
+<h3 id="3832-the-trust-algorithm-is-only-as-good-as-its-freshest-input">38.3.2 The trust algorithm is only as good as its freshest input</h3>
+<p>The trust algorithm is a policy over inputs. An input that is wrong or old makes a correct algorithm produce a wrong decision. Every information source is therefore part of the security architecture, with its own integrity, availability and freshness requirements.</p>
+<p><strong>Rule:</strong> give every PE input an owner, a freshness limit and a defined behaviour when it is missing — and treat missing as deny for sensitive resources.</p>
+<h3 id="3833-the-deployment-model-is-a-decision-about-where-the-implicit-trust-zone-ends">38.3.3 The deployment model is a decision about where the implicit trust zone ends</h3>
+<p>Behind every PEP is an implicit trust zone: the PEP checked the request, and whatever is behind it trusts that check. A device agent shrinks the zone to the device; a gateway in front of one application shrinks it to the application; an enclave gateway leaves a whole segment behind it.</p>
+<p><strong>Rule:</strong> choose the deployment model by how large an implicit trust zone you can accept behind each PEP, and make the zone smaller over time.</p>
+<h3 id="3834-beyondcorps-root-is-the-device-inventory">38.3.4 BeyondCorp's root is the device inventory</h3>
+<p>BeyondCorp decided on users <em>and devices</em>, and the device side needed a source of truth: an inventory consolidated from many systems, and per-device certificates whose keys the device could not give away. Without the inventory there is nothing to infer trust from.</p>
+<p><strong>Rule:</strong> before deciding on device trust, have an inventory you trust and a device credential that cannot be copied.</p>
+<h2 id="384-mechanics">38.4 Mechanics</h2>
+<h3 id="3841-the-policy-engine">38.4.1 The policy engine</h3>
+<p>The PE makes the decision to grant, deny or revoke access for a subject to a resource, using enterprise policy and inputs from external sources, and logs it. At Enterprise One it is C-15: OPA and Cedar replicas evaluating signed policy bundles (Chapters 25–27). Three properties matter:</p>
+<ul>
+<li><strong>Statelessness about sessions.</strong> The PE evaluates; it does not hold the sessions it created. The PA does.</li>
+<li><strong>Revocation as a decision.</strong> "Revoke" is a PE output like "grant" — produced when the PA asks again after an input changed (Section 38.5.1).</li>
+<li><strong>Logged reasons.</strong> Each decision is logged with inputs, policy version and reasons, as Chapter 27's decision log requires.</li>
+</ul>
+<h3 id="3842-the-policy-administrator">38.4.2 The policy administrator</h3>
+<p>The PA executes the PE's decision by establishing or shutting down the communication path between subject and resource through commands to PEPs; SP 800-207 notes that it may generate session-specific authentication tokens or credentials. In Lab 27, the PA issues a signed session credential bound to subject, device, resource and the PEP, with the lifetime the PE chose, and keeps a table of live sessions so it can ask the PE again when a signal arrives. Products implement the PA under many names — session manager, connector controller, istiod pushing configuration — and in many products the PE and PA are one service. What matters is that the <em>path-changing</em> function is one place, audited, and that it can revoke as well as grant.</p>
+<h3 id="3843-the-policy-enforcement-point">38.4.3 The policy enforcement point</h3>
+<p>The PEP enables, monitors and terminates connections between subject and resource. SP 800-207 notes it may be broken into a client side (an agent on a laptop) and a resource side (a gateway in front of the resource). Enterprise One has four kinds: the identity-aware proxy C-19 for workforce web access (Chapter 39), the API gateway C-18 for APIs (Chapter 45), the mesh proxies C-21 for services (Chapter 36) and the PAM session gateway C-13 for privileged sessions (Chapter 43). Each holds a verification key or configuration from the PA and nothing more.</p>
+<h3 id="3844-the-policy-decision-process-and-the-trust-algorithm">38.4.4 The policy decision process and the trust algorithm</h3>
+<p>The decision process is a loop. A subject's request reaches a PEP; the PEP forwards it to the PA, which asks the PE; the PE gathers inputs and evaluates the <strong>trust algorithm</strong>; the PA configures the PEP or refuses; the PEP enforces; and the loop runs again when the session expires or an input changes.</p>
+<p>SP 800-207 groups the trust algorithm's inputs into five categories — the access request itself, a subject database (the "who"), an asset database (the known status of each device), resource requirements, and threat intelligence — and describes two pairs of variants: <strong>criteria-based</strong> algorithms grant only when every required attribute is met, while <strong>score-based</strong> algorithms grant when a weighted confidence level passes a threshold; <strong>singular</strong> algorithms evaluate each request alone, while <strong>contextual</strong> ones also consider the subject's recent history. Enterprise One uses a criteria-based, contextual algorithm: criteria keep decisions explainable to users and auditors, and context (recent denials, impossible travel) catches abuse that a single request does not show. A risk <em>score</em> from the risk engine C-05 is one input among the criteria (Chapter 40), never the decision. Listing 38.1 is the core of Lab 27's trust algorithm.</p>
+<p><em>Listing 38.1 — Criteria-based, contextual trust algorithm (excerpt of <code>labs/lab-27-zt-pe-pa-pep/policy/zt.rego</code>; Rego v1, evaluated by OPA 1.22.4; teaching policy, thresholds illustrative).</em></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Conditions are written positively ("not &lt;fact holds&gt;") so an absent attribute adds a reason instead of</span>
+<span class="c1"># leaving the rule undefined and the request allowed (Chapters 23 and 26: negative conditions fail open).</span>
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"subject is not an active employee"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">hr_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"active"</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"subject lacks the resource's entitlement"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">not</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">required_group</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">groups</span>
+<span class="p">}</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"unknown resource sensitivity"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">sensitivity_rank</span><span class="p">[</span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">sensitivity</span><span class="p">]</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"device is not managed"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="k">not</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">device</span><span class="p">.</span><span class="n">managed</span>
+<span class="p">}</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"device is not compliant"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">device</span><span class="p">.</span><span class="n">managed</span>
+<span class="w">    </span><span class="k">not</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">device</span><span class="p">.</span><span class="n">compliant</span>
+<span class="p">}</span>
+
+<span class="n">posture_fresh</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">device</span><span class="p">.</span><span class="n">posture_as_of</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">3600</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"device posture is stale or missing"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">posture_fresh</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"device certificate is not valid"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rank</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">3</span>
+<span class="w">    </span><span class="k">not</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">device</span><span class="p">.</span><span class="n">cert_valid</span>
+<span class="p">}</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"source address is on a threat-intelligence block list"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">ip_reputation</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"malicious"</span>
+<span class="p">}</span>
+
+<span class="c1"># Contextual criterion: recent history of the subject, from activity logs.</span>
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"too many recent denials for this subject"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">recent_denials</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">5</span>
+
+<span class="n">reasons</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"impossible travel since the previous session"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">impossible_travel</span>
+
+<span class="n">allow</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">count</span><span class="p">(</span><span class="n">reasons</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">aal</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">required_aal</span><span class="p">[</span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">sensitivity</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="n">obligations</span><span class="w"> </span><span class="k">contains</span><span class="w"> </span><span class="s2">"step_up:aal3"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">count</span><span class="p">(</span><span class="n">reasons</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">aal</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">required_aal</span><span class="p">[</span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">sensitivity</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Two details are deliberate. The policy collects <em>reasons</em> rather than returning a bare boolean, so the PEP can tell the user what to fix and the log shows why. And an assurance shortfall is an <em>obligation</em> (<code>step_up:aal3</code>), not a reason: the subject is not refused but asked to authenticate more strongly, as Chapter 7's step-up and RFC 9470 describe.</p>
+<h3 id="3845-information-sources">38.4.5 Information sources</h3>
+<p>SP 800-207 lists the data sources that feed the PE: a continuous diagnostics and mitigation (CDM) system, an industry compliance system, threat intelligence feeds, network and system activity logs, data access policies, an enterprise PKI, an ID management system and a security information and event management (SIEM) system. Table 38.2 maps them to Enterprise One.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>SP 800-207 information source</th>
+<th>Enterprise One system</th>
+<th>What the PE uses from it</th>
+<th>Freshness (illustrative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDM system</td>
+<td>Device management C-31 (Chapter 31A)</td>
+<td>Managed, compliant, patch age, EDR health, attestation</td>
+<td>1 hour; stale = unknown</td>
+</tr>
+<tr>
+<td>Industry compliance system</td>
+<td>Policy repository C-14 (PCI DSS scope, data residency rules)</td>
+<td>Which policies apply to a resource</td>
+<td>Per policy release</td>
+</tr>
+<tr>
+<td>Threat intelligence feeds</td>
+<td>SIEM/ITDR C-29 feeds</td>
+<td>Address and domain reputation, known-bad indicators</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td>Network and system activity logs</td>
+<td>Logging pipeline C-38</td>
+<td>Recent denials, impossible travel, new devices</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td>Data access policies</td>
+<td>Policy repository C-14 → C-15 bundles (Chapter 25)</td>
+<td>The rules themselves</td>
+<td>Per release; signed bundles</td>
+</tr>
+<tr>
+<td>Enterprise PKI</td>
+<td>Private PKI C-25 (Chapter 31)</td>
+<td>Device and workload certificate validity, revocation</td>
+<td>Per CRL/OCSP interval</td>
+</tr>
+<tr>
+<td>ID management system</td>
+<td>Workforce IdP C-01, IGA C-11 (Part VII)</td>
+<td>Identity, groups, HR status, authentication strength</td>
+<td>Seconds (token) / 1 day (HR)</td>
+</tr>
+<tr>
+<td>SIEM system</td>
+<td>SIEM/ITDR C-29, risk engine C-05</td>
+<td>User and session risk level</td>
+<td>Minutes, pushed as signals</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.2 — SP 800-207 information sources and their Enterprise One counterparts.</em></p>
+<p>The table doubles as a dependency list: each row is a system whose compromise or outage changes access decisions, so each sits inside the architecture's threat model (Section 38.9).</p>
+<h3 id="3846-enterprise-resources-identity-systems-and-device-security">38.4.6 Enterprise resources, identity systems and device security</h3>
+<p>SP 800-207's first tenet treats every data source and computing service as a resource. The practical consequence is an <strong>inventory of resources</strong> with owners, sensitivity and the PEP that guards each (Section 37.8.1); a resource missing from the inventory has no policy and, usually, no PEP. <strong>Identity systems</strong> supply the subject side: SP 800-207 expects the enterprise to know its subjects and their attributes, which is the work of Parts II, III and VII. <strong>Device security</strong> supplies the asset side: the fifth tenet asks the enterprise to monitor the integrity and posture of all owned and associated assets, which BeyondCorp implemented with its device inventory and per-device certificates (Section 38.4.8) and Enterprise One with C-31 and TPM-backed certificates (Chapter 31A).</p>
+<h3 id="3847-network-architecture-approaches-and-deployment-models">38.4.7 Network architecture, approaches and deployment models</h3>
+<p>SP 800-207 separates a <strong>control plane</strong> — the network over which PE, PA and PEPs communicate — from the <strong>data plane</strong> that carries application traffic; the two are logically separate, and the PEP is the only component that accesses the PA as part of a business flow. It describes three <strong>approaches</strong> — enhanced identity governance, micro-segmentation, and network infrastructure with software-defined perimeters — and four <strong>deployment models</strong>. Table 38.3 compares them with Enterprise One's use.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Deployment model (SP 800-207 §3.2)</th>
+<th>Where the PEP sits</th>
+<th>Implicit trust zone behind it</th>
+<th>Enterprise One use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device agent/gateway-based</td>
+<td>Agent on the device + gateway in front of each resource</td>
+<td>The resource only</td>
+<td>Managed laptops to thick-client and SSH resources via C-19's gateway (Section 38.5.3)</td>
+</tr>
+<tr>
+<td>Enclave-based</td>
+<td>Gateway in front of a segment of resources</td>
+<td>The whole enclave</td>
+<td>Legacy on-premises systems (TB-6) and devices that cannot authenticate; transitional</td>
+</tr>
+<tr>
+<td>Resource portal-based</td>
+<td>A portal or proxy in front of resources, no agent on the device</td>
+<td>The resource behind the portal</td>
+<td>Workforce web applications through C-19; contractors and unmanaged devices with limited access</td>
+</tr>
+<tr>
+<td>Device application sandboxing</td>
+<td>Sandboxed application on the device + resource-side PEP</td>
+<td>The resource; the device's other applications are excluded</td>
+<td>Not used today; considered for contractor laptops</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.3 — SP 800-207 deployment models and where Enterprise One uses each.</em></p>
+<p>The approaches are not alternatives so much as emphases: Enterprise One's architecture is <strong>enhanced identity governance</strong> (decisions on identity and attributes) for users and services, with <strong>micro-segmentation</strong> (Chapter 39, Lab 30) inside clusters and around legacy enclaves.</p>
+<h3 id="3848-beyondcorps-components">38.4.8 BeyondCorp's components</h3>
+<p>The 2014 article names the components Google built. Each has a counterpart in SP 800-207 and at Enterprise One:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>BeyondCorp component</th>
+<th>Role</th>
+<th>SP 800-207 counterpart</th>
+<th>Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device Inventory Database (with a meta-inventory)</td>
+<td>Source of truth about devices</td>
+<td>CDM system</td>
+<td>C-31</td>
+</tr>
+<tr>
+<td>Device identity: per-device certificates in a TPM or qualified store</td>
+<td>Unforgeable device credential</td>
+<td>Enterprise PKI</td>
+<td>C-25 with TPM keys (Chapter 31A)</td>
+</tr>
+<tr>
+<td>User and Group Database; Single Sign-On</td>
+<td>Subject identity and authentication</td>
+<td>ID management system</td>
+<td>C-01, C-11</td>
+</tr>
+<tr>
+<td>Unprivileged network; 802.1X with RADIUS</td>
+<td>No network is privileged; network access still authenticated</td>
+<td>(Network infrastructure)</td>
+<td>802.1X via C-32 (AF-08)</td>
+</tr>
+<tr>
+<td>Internet-facing Access Proxy; public DNS entries</td>
+<td>Every application reached through the proxy</td>
+<td>PEP (resource portal)</td>
+<td>C-19</td>
+</tr>
+<tr>
+<td>Trust inference for devices and users</td>
+<td>Derives trust levels from inventory and signals</td>
+<td>Part of the PE's inputs</td>
+<td>C-15 inputs, C-05</td>
+</tr>
+<tr>
+<td>Access Control Engine; pipeline into it</td>
+<td>Evaluates per-request policy with the inferred trust</td>
+<td>PE (+ PA)</td>
+<td>C-15</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.4 — BeyondCorp's components mapped to SP 800-207 and Enterprise One.</em></p>
+<p>The later articles add what any adopter meets: the access proxy became a shared front end for many services with one codebase supporting a web proxy and an SSH gateway, a common logging point, and faster, more consistent policy changes; migration needed traffic analysis and simulation of the unprivileged network before cut-over. Google later offered the model commercially; the product names have changed over time, and this book does not depend on them.</p>
+<h2 id="385-end-to-end-flows">38.5 End-to-end flows</h2>
+<h3 id="3851-the-decision-loop-in-lab-27">38.5.1 The decision loop in Lab 27</h3>
+<p>Figure 38.2 is interactive in the HTML edition: a grant, then re-evaluation and revocation, across the five SP 800-207 roles.</p>
+<figure class="ifig" id="fig-ch38-pe-pa-pep" aria-labelledby="fig-ch38-pe-pa-pep-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 38.2</div><div class="ifig-title" id="fig-ch38-pe-pa-pep-t">SP 800-207 components in action — a grant, then re-evaluation and revocation</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the decision</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Grant</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Re-evaluate and revoke</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Five columns: subject and device, policy enforcement point, policy administrator, policy engine and data sources. The first flow shows a request, the policy engine gathering identity, device, threat and activity inputs, a grant with a session lifetime, and the policy administrator configuring the PEP with a bound session credential. The second flow shows a device-compliance signal leading to re-evaluation and the PEP tearing the session down."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch38-pe-pa-pep .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch38-pe-pa-pep .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch38-pe-pa-pep .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch38-pe-pa-pep .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch38-pe-pa-pep .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["sub", "Subject + device", "employee laptop"], ["pep", "PEP", "access proxy C-19"], ["pa", "Policy administrator", "session control"], ["pe", "Policy engine", "C-15, trust algorithm"], ["src", "Data sources", "IdM, CDM, TI, logs"]], "modes": [[{"f": "sub", "t": "pep", "l": "request ops-console (device cert + ID token)", "k": "1 Request", "d": "An analyst on a managed laptop opens the operations console. The PEP authenticates the device certificate and the user's ID token; it knows who and on what, but has decided nothing."}, {"f": "pep", "t": "pa", "l": "access request: subject, device, resource", "k": "2 Ask the PA", "d": "The PEP forwards the request on the control plane. In SP 800-207 the PE and PA together form the policy decision point."}, {"f": "pa", "t": "pe", "l": "evaluate", "k": "3 Ask the PE", "d": "The PA asks the policy engine for a decision about this subject, device and resource, now."}, {"f": "pe", "t": "src", "l": "HR status, groups, posture, IP reputation, recent denials", "k": "4 Gather inputs", "d": "ID management: active, in ops-console. CDM: managed, compliant, posture 10 minutes old. Threat intelligence: address clean. Activity log: no recent denials.", "m": "subject.hr_status=active  subject.aal=2\ndevice.managed=true compliant=true posture_age=600s\nenv.ip_reputation=clean recent_denials=0"}, {"f": "pe", "t": "pe", "l": "trust algorithm: criteria-based, contextual", "k": "5 Decide", "d": "Every criterion holds and AAL2 suffices for a confidential resource: grant, with a 30-minute session lifetime. The decision and its inputs are logged."}, {"f": "pe", "t": "pa", "l": "grant, ttl 1800 s", "k": "6 Decision", "d": "The PE returns grant with reasons (none) and a session lifetime chosen by resource sensitivity. It keeps no session state; the PA does."}, {"f": "pa", "t": "pep", "l": "per-session credential bound to subject, device, resource", "k": "7 Configure the PEP", "d": "The PA issues a signed session credential for this PEP only and opens the path. Nothing else on the network has become reachable."}, {"f": "pep", "t": "sub", "l": "200 OK - session admitted", "k": "8 Enforce", "d": "Each request presents the session credential; the PEP checks signature, binding and expiry. After 30 minutes the PEP sends the subject back through the PA."}], [{"f": "sub", "t": "pep", "l": "requests on the live session", "k": "1 Session in use", "d": "The session from the first flow is in use; the PEP admits each request with the session credential."}, {"f": "src", "t": "pa", "l": "CAEP device-compliance-change: not-compliant", "k": "2 Signal", "warn": true, "d": "Device management reports that endpoint protection stopped on the laptop. The signal arrives at the PA (Chapter 40A carries it as a SET)."}, {"f": "pa", "t": "pe", "l": "re-evaluate every live session of the subject", "k": "3 Re-evaluate", "d": "The PA does not decide itself: it asks the PE again with the new posture."}, {"f": "pe", "t": "pa", "l": "deny: device is not compliant", "k": "4 New decision"}, {"f": "pa", "t": "pep", "l": "tear down session", "k": "5 Revoke", "d": "The PA tells the PEP to end the session. The PEP refuses the next request even though the credential has not expired."}, {"f": "sub", "t": "pep", "l": "next request", "k": "6 Refused", "warn": true, "d": "403 with a reason the help desk can act on. When the device is compliant again, a new request starts at step 1 of the first flow."}]], "play": "Play the decision"};
+    var root = document.getElementById("fig-ch38-pe-pa-pep"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 38.2 — SP 800-207 components in action: a grant, then re-evaluation and revocation. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Grant</th>
+<th>Re-evaluate and revoke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Subject requests ops-console with device certificate and ID token</td>
+<td>Session in use</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PEP forwards the access request to the PA</td>
+<td>Device management reports not-compliant (signal)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PA asks the PE</td>
+<td>PA asks the PE again for every live session of the subject</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PE gathers HR status, groups, posture, IP reputation, recent denials</td>
+<td>PE: deny, device is not compliant</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Trust algorithm: all criteria hold; AAL2 suffices; decision logged</td>
+<td>PA tells the PEP to tear down the session</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PE returns grant with a 1,800-second lifetime</td>
+<td>Next request refused with a reason</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PA issues a session credential bound to subject, device, resource and PEP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>PEP admits requests until expiry, then sends the subject back to the PA</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Listing 38.2 is the PA's re-evaluation: it never decides itself; it asks the PE and acts on the answer.</p>
+<p><em>Listing 38.2 — The policy administrator re-evaluates live sessions on a signal (excerpt of <code>labs/lab-27-zt-pe-pa-pep/src/zt.py</code>; Python 3.13; teaching code).</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reevaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sub</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""A signal about `sub` arrived (Chapter 40): ask the PE again for each live session; revoke the denied ones."""</span>
+    <span class="n">torn</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">sid</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"sub"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sub</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pe</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"resource"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"src_ip"</span><span class="p">],</span> <span class="n">now</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">d</span><span class="p">[</span><span class="s2">"allow"</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">peps</span><span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"pep"</span><span class="p">]]</span><span class="o">.</span><span class="n">tear_down</span><span class="p">(</span><span class="n">sid</span><span class="p">)</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">[</span><span class="n">sid</span><span class="p">]</span>
+            <span class="n">torn</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sid</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s2">"reasons"</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">torn</span>
+</code></pre></div>
+<h3 id="3852-choosing-the-model-per-resource">38.5.2 Choosing the model per resource</h3>
+<p>Enterprise One assigns a deployment model when a resource enters the inventory: web applications get the resource-portal model through C-19; thick clients, SSH and database tools from managed laptops get the device-agent/gateway model; systems that cannot sit behind either — an on-premises reporting cluster with its own protocols, building management controllers — go into an enclave with a gateway and a retirement or replacement date.</p>
+<h3 id="3853-an-engineer-reaches-a-legacy-host-through-the-gateway-model-a-complete-walkthrough">38.5.3 An engineer reaches a legacy host through the gateway model: a complete walkthrough</h3>
+<p>A data engineer needs a shell on <code>rpt-07</code>, a host in the on-premises reporting enclave (TB-6), to restart a stuck batch job. The host runs SSH only. This walkthrough maps every step to an SP 800-207 role.</p>
+<ol>
+<li><strong>Subject and device (subject).</strong> The engineer works on a managed laptop with a TPM-backed device certificate (C-25, Chapter 31A); the device agent — Enterprise One's access client — is installed and signed in with her workforce identity from C-01 (passkey, AF-01).</li>
+<li><strong>Request (client-side PEP).</strong> She runs <code>ssh rpt-07</code>. The access client intercepts the connection: <code>rpt-07</code> has no route from her laptop; the only reachable endpoint is the SSH gateway of the access proxy C-19 at the enclave's edge. The agent presents the device certificate and a short-lived access token that C-01 issued to the access client with the gateway as its audience — not her ID token, which is addressed to the client and is not an access credential (Chapter 16).</li>
+<li><strong>Forward to the PA (resource-side PEP → PA).</strong> The gateway authenticates the device certificate and validates the token (signature, issuer, audience, expiry), then asks C-19's session service (the PA) for a session to <code>rpt-07</code> as user <code>svc-batch-ops</code> — the unprivileged operations account her team uses on the host. Root and other administrative access to enclave hosts does not use this path: it is privileged access through the PAM session gateway C-13 (Chapter 43).</li>
+<li><strong>Decision (PA → PE → sources).</strong> The PA asks the policy decision service C-15. The PE gathers: from C-01 and C-11, that she is active and in <code>reporting-ops</code>; from C-31, that her laptop is managed and compliant with posture 20 minutes old; from C-29, that her source address is clean; from C-38, no recent denials. <code>rpt-07</code> is classified <em>confidential</em>: all criteria hold at AAL2. Decision: grant for 60 minutes (illustrative), logged with policy version.</li>
+<li><strong>Session credential (PA).</strong> The PA issues a short-lived SSH user certificate for <code>svc-batch-ops</code>, valid for 60 minutes, bound to her identity in the certificate's key ID, signed by the enclave's SSH certificate authority, whose key is held in KMS (C-26). It configures the gateway to allow her session to <code>rpt-07</code> on port 22 only.</li>
+<li><strong>Enforcement (PEP).</strong> The gateway opens a connection to <code>rpt-07</code> and proxies her SSH session; <code>rpt-07</code> trusts only certificates from the enclave CA (no static keys in <code>authorized_keys</code>). The session is logged at the gateway: who, which device, which host, start and end.</li>
+<li><strong>Work and expiry.</strong> She restarts the job. After 60 minutes the certificate expires; a new connection goes back through steps 2–5.</li>
+<li><strong>Records (C-38 → C-29).</strong> The decision, the certificate issuance (serial, key ID, validity) and the gateway's session record go to C-38 and C-29, where the access review for <code>reporting-ops</code> (Chapter 42) can see actual use.</li>
+</ol>
+<p><strong>Failure branch — the implicit trust zone behind the enclave gateway.</strong> The enclave model leaves a segment behind the PEP, and that is where it fails. Suppose <code>rpt-07</code> itself is compromised through an unpatched service. From <code>rpt-07</code>, the attacker can reach every other host in the enclave on any port — the gateway sees none of that traffic, because it does not cross the gateway. Enterprise One's controls address exactly this: hosts in the enclave accept SSH only from the gateway's address and only with enclave CA certificates, so a stolen key or a shell on one host does not authenticate to another; host firewalls inside the enclave allow only the flows in the service catalogue (micro-segmentation, Chapter 39); and the enclave has a retirement date. A second, operational failure is a stale input: if C-31 had not reported for six hours, step 4 would treat posture as unknown and deny — which is correct, and is why the help desk can see the reason in the denial.</p>
+<h2 id="386-failure-modes">38.6 Failure modes</h2>
+<h3 id="3861-operational-failure-modes">38.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PE unavailable</td>
+<td>Replica outage, bundle failure</td>
+<td>No new sessions (fail closed)</td>
+<td>Replicas near PEPs; last-known-good bundles; documented fail mode (AP-07)</td>
+</tr>
+<tr>
+<td>PA cannot reach a PEP</td>
+<td>Control-plane network failure</td>
+<td>Revocations not applied</td>
+<td>Bounded session lifetimes; PEP refuses to extend sessions without PA contact</td>
+</tr>
+<tr>
+<td>Input source stale or down</td>
+<td>Posture, HR or threat feed lag</td>
+<td>Wrong decisions</td>
+<td>Freshness limits; stale = unknown = deny for sensitive resources</td>
+</tr>
+<tr>
+<td>PE/PA merged in a product without revocation</td>
+<td>Product only grants</td>
+<td>Sessions run to expiry after signals</td>
+<td>Require revocation APIs in procurement</td>
+</tr>
+<tr>
+<td>Control plane reachable from data plane</td>
+<td>Flat management network</td>
+<td>Attackers query or tamper with PE/PA</td>
+<td>Separate control plane; authenticate PEP–PA channels</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.5 — Operational failure modes of the SP 800-207 components.</em></p>
+<h3 id="3862-common-mistakes">38.6.2 Common mistakes</h3>
+<ul>
+<li>Building a PEP that embeds policy logic, so policy changes need software releases.</li>
+<li>A trust algorithm that returns only allow/deny, leaving users and the help desk guessing.</li>
+<li>Score-based algorithms with thresholds nobody can explain.</li>
+<li>Treating the enclave model as the end state.</li>
+<li>Mapping products to SP 800-207 boxes without checking that the PA can revoke.</li>
+</ul>
+<h2 id="387-trade-offs">38.7 Trade-offs</h2>
+<h3 id="3871-decisions">38.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PE/PA separation</td>
+<td>Separate services · one service</td>
+<td>Separate where several PEP types share a PE (Enterprise One); one service in a single product</td>
+<td>Separate: more components; merged: revocation often weaker</td>
+</tr>
+<tr>
+<td>Trust algorithm</td>
+<td>Criteria · score · hybrid</td>
+<td>Criteria with a risk score as one input (Enterprise One)</td>
+<td>Pure scores are hard to audit</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Singular · contextual</td>
+<td>Contextual for interactive users; singular for high-volume service calls</td>
+<td>Contextual needs fresh activity data</td>
+</tr>
+<tr>
+<td>Deployment model per resource</td>
+<td>Agent/gateway · enclave · portal · sandbox</td>
+<td>Portal for web; agent/gateway for non-web from managed devices; enclave only for what cannot do better</td>
+<td>Agents need managed devices; enclaves keep implicit trust</td>
+</tr>
+<tr>
+<td>Session credential</td>
+<td>Signed token · mTLS session · SSH certificate</td>
+<td>Matches the protocol the PEP fronts</td>
+<td>Key custody for each issuing key</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.6 — SP 800-207 component and deployment decisions.</em></p>
+<h3 id="3872-comparison-with-alternatives">38.7.2 Comparison with alternatives</h3>
+<p>SP 800-207 is a reference model, not a protocol: it competes with nothing and is used alongside CISA's maturity model (planning), SP 1800-35 (worked implementations), SP 800-207A (service meshes) and vendor architectures. BeyondCorp is one realisation, strongest for web access from managed devices. The Cloud Security Alliance's Software-Defined Perimeter specification is another realisation of the network-infrastructure approach (Chapter 39).</p>
+<h3 id="3873-when-not-to-use-it">38.7.3 When not to use it</h3>
+<p>SP 800-207's model fits almost any enterprise; the wrong uses are in <em>how</em> it is applied.</p>
+<ul>
+<li><strong>As a certification checklist.</strong> SP 800-207 is conceptual; there is nothing to certify against, and mapping products to boxes does not show that decisions are explicit or continuous. Use SP 1800-35's example implementations and Chapter 37's coverage measures to assess an architecture.</li>
+<li><strong>Separate PE and PA services in a small deployment.</strong> For one PEP type and one product, splitting the decision and administration functions into separate services adds failure points without benefit; use the product's integrated decision service, provided it can revoke.</li>
+<li><strong>Score-based trust algorithms for decisions that must be explained.</strong> For regulated access (payment approval, customer data), use criteria; use scores as one input, as Enterprise One does with C-05.</li>
+<li><strong>The device-agent model for devices you do not manage.</strong> Contractors' and partners' laptops cannot take an agent; use the resource-portal model with limited, browser-only access (Chapter 39), or sandboxing.</li>
+<li><strong>The resource-portal model for non-web protocols.</strong> A web proxy cannot carry SSH, database protocols or thick clients; use an agent/gateway, not a protocol-translation hack.</li>
+<li><strong>The enclave model as a destination.</strong> Enclaves keep a perimeter inside; use them for what cannot authenticate (Section 37.7.3), with a retirement date for everything else.</li>
+</ul>
+<h2 id="388-production-reality">38.8 Production reality</h2>
+<h3 id="3881-architecture-at-enterprise-one">38.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>PE:</strong> C-15 replicas per region with signed bundles from C-14; decision logs with reasons and policy versions to C-38.</li>
+<li><strong>PA:</strong> session services of C-19 (web and SSH gateway), istiod for the mesh, gateway configuration for C-18, PAM's session broker for privileged access (Chapter 43); all revocation-capable, all driven by C-15 decisions and by signals from C-30.</li>
+<li><strong>PEPs:</strong> C-19, C-18, C-21, C-13; resource inventory records one PEP per resource.</li>
+<li><strong>Inputs:</strong> Table 38.2, each with an owner and freshness limit.</li>
+<li><strong>Deployment models:</strong> Table 38.3; the reporting enclave has a 2028 retirement date (illustrative).</li>
+</ul>
+<h3 id="3882-operations-and-monitoring">38.8.2 Operations and monitoring</h3>
+<p>Monitor PE latency and error rate per PEP; the fraction of decisions made with stale inputs; PA revocation latency (signal to torn-down session); sessions extended without PA contact (should be zero); denials by reason (a sudden rise in "posture stale" means a feed problem, not a user problem). Test the loop end to end with synthetic subjects whose inputs are changed on a schedule.</p>
+<h2 id="389-security">38.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Policies and bundles; PE and PA; PA signing keys; input sources; PEP configuration</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>External attacker with a foothold; insider with policy-repository access; compromised input source</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Control-plane network; policy repository; input feeds; PEPs exposed to subjects</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>Control plane ↔ data plane; PEP ↔ resource (implicit trust zone); TB-6 for enclaves</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Poisoned input (posture or threat feed) changes decisions (Tampering); PA key theft forges sessions (Spoofing); denial of service on the PE (Denial of service); lateral movement inside an enclave (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Signed bundles; authenticated control channels; KMS-held PA keys; freshness limits; small implicit trust zones</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Decision logs; input-source integrity monitoring; sessions without PA records</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Roll back bundles; rotate PA keys; revoke sessions in bulk (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 38.7 — Threat model of the SP 800-207 components.</em></p>
+<h2 id="3810-practice">38.10 Practice</h2>
+<h3 id="38101-practical-implementation-lab-27">38.10.1 Practical implementation: Lab 27</h3>
+<p>Lab 27 (<code>labs/lab-27-zt-pe-pa-pep/</code>) implements the PE as a Rego trust algorithm evaluated by the real OPA binary, the PA as a Python component that issues EdDSA session credentials bound to subject, device, resource and PEP, and a PEP that verifies them; data sources are in-memory systems of record. 8 Rego and 10 Python tests cover grants, device and assurance criteria, binding, expiry, re-evaluation and revocation on a signal, threat intelligence, contextual history, forgery and engine failure. The PE, PA and PEP run in-process rather than as a Kubernetes deployment with a mesh. Run <code>make tools</code>, <code>make opa-test</code> and <code>make test</code>.</p>
+<h3 id="38102-exercises">38.10.2 Exercises</h3>
+<ol>
+<li>Change Lab 27's trust algorithm to a score-based one (weights per criterion, threshold per sensitivity). Which test outcomes change, and which decisions become harder to explain?</li>
+<li>Add an input for impossible travel computed from the activity log, and a test.</li>
+<li>Add a second PEP and show that a credential issued for one is refused by the other.</li>
+<li>Make the PA refuse to grant when the PE's decision log write fails. Argue whether that is the right fail mode.</li>
+<li>Classify ten resources you know by SP 800-207 deployment model, with the implicit trust zone each leaves.</li>
+</ol>
+<h3 id="38103-investigation">38.10.3 Investigation</h3>
+<p>On 1 February 2024 Cloudflare published its account of an intrusion between 14 and 24 November 2023. The attacker used one access token and three service account credentials taken in the October 2023 Okta compromise (Chapter 40), which Cloudflare had failed to rotate because they were mistakenly believed to be unused. With them it accessed Cloudflare's Atlassian Confluence, Jira and Bitbucket, viewed 120 code repositories and downloaded 76, reached a segmented AWS environment with no access to the global network or customer data, and failed in attempts to reach Okta, the Cloudflare dashboard and a non-production console server in São Paulo. Cloudflare attributed the limits on lateral movement to access controls, firewall rules and hardware security keys enforced through its own Zero Trust tools; it rotated more than 5,000 production credentials, triaged 4,893 systems, reimaged its global network and replaced the São Paulo hardware, and attributed the attack to a nation-state actor. Analyse: which SP 800-207 input was missing when the unrotated credentials were used (who decided they were unused, and from what data?); which deployment model the denied systems sat behind; why service-account credentials passed controls that stopped interactive access; what a PE input for "credential last rotated before a known compromise" would look like; and how Shared Signals (Chapter 40A) from Okta to its customers could have shortened the window.</p>
+<h3 id="38104-architecture-challenge">38.10.4 Architecture challenge</h3>
+<p>Enterprise One wants one policy engine to serve four PEP types (proxy, gateway, mesh, PAM) across two regions. Design the PE/PA split: where policies are evaluated (central, regional, embedded), how PEP-specific inputs (mesh peer identity, proxy device certificate, PAM ticket) reach the PE, which component holds each PA key, how revocation reaches each PEP type and within what time, how the system behaves when a region loses contact with the policy repository, and how you would test that a policy change produces the same decision at every PEP.</p>
+<h3 id="38105-review-questions">38.10.5 Review questions</h3>
+<ol>
+<li>What does each of the PE, PA and PEP do, and which two form the PDP?</li>
+<li>What is the difference between criteria-based and score-based, and between singular and contextual, trust algorithms?</li>
+<li>Name SP 800-207's information sources and one Enterprise One counterpart for each.</li>
+<li>Name the four deployment models and the implicit trust zone each leaves.</li>
+<li>Which BeyondCorp components correspond to the PE, the PEP and the CDM system?</li>
+<li>Why must the PA be able to revoke as well as grant?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>SP 800-207 separates deciding (PE), acting (PA) and enforcing (PEP); keep policy out of PEPs and the PE out of the data path.</li>
+<li>The trust algorithm is a policy over inputs; every input source is security-critical and needs a freshness limit.</li>
+<li>Deployment models differ in the implicit trust zone they leave behind the PEP; enclaves are transitional.</li>
+<li>BeyondCorp is the worked example: device inventory and certificates, an unprivileged network, an access proxy and an access control engine.</li>
+<li>A PA that cannot revoke turns continuous verification into "decide once".</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-207, Sections 3 (logical components, approaches, deployment models, trust algorithm) and 7 (migration).</li>
+<li>R. Ward and B. Beyer, "BeyondCorp: A New Approach to Enterprise Security", <em>;login:</em> 39(6), December 2014; and "BeyondCorp: The Access Proxy", <em>;login:</em>, 2016.</li>
+<li>NIST SP 1800-35, <em>Implementing a Zero Trust Architecture</em>, June 2025 — the example builds.</li>
+<li>Cloudflare, "Thanksgiving 2023 security incident", 1 February 2024.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>NIST SP 800-207, <em>Zero Trust Architecture</em>, NIST Final, August 2020 [NIST-SP-800-207].</li>
+<li>NIST SP 800-207A, NIST Final, September 2023 [NIST-SP-800-207A].</li>
+<li>NIST SP 1800-35, <em>Implementing a Zero Trust Architecture</em>, NIST Final, June 2025 [NIST-SP-1800-35].</li>
+<li>R. Ward, B. Beyer, "BeyondCorp: A New Approach to Enterprise Security", USENIX <em>;login:</em> 39(6), December 2014 [BEYONDCORP-2014].</li>
+<li>B. Spear, B. Beyer, L. Cittadini, M. Saltonstall, "BeyondCorp: The Access Proxy", USENIX <em>;login:</em>, 2016 [BEYONDCORP-PROXY].</li>
+<li>Cloudflare, <em>Thanksgiving 2023 security incident</em>, 1 February 2024 [CLOUDFLARE-2023].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch37.html">← Chapter 37</a><a href="ch39.html">Chapter 39 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#381-why">38.1 Why</a><a href="#382-foundations">38.2 Foundations</a><a href="#383-mental-models">38.3 Mental models</a><a href="#384-mechanics">38.4 Mechanics</a><a href="#385-end-to-end-flows">38.5 End-to-end flows</a><a href="#386-failure-modes">38.6 Failure modes</a><a href="#387-trade-offs">38.7 Trade-offs</a><a href="#388-production-reality">38.8 Production reality</a><a href="#389-security">38.9 Security</a><a href="#3810-practice">38.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

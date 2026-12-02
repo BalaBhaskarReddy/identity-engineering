@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 63 — Future of Authentication and Authorization — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html" aria-current="page"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part XII · Standards, Governance and the Future</div><h1>Chapter 63 — Future of Authentication and Authorization</h1><div class="meta"><span class="chip">Standards checked 2026-11-24</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Predictions about identity have a poor record. The password has been declared dead many times; federated identity for consumers was expected to sweep the web a decade before it did; decentralized identity has been "two years away" for longer than that. This chapter does not add to that record. It looks at the next five years of authentication and authorization with three disciplines: separate what is <strong>standardised</strong> from what is <strong>drafted</strong> from what is <strong>speculative</strong>; base every statement of fact on a dated source; and, for every forecast, say what evidence would change the author's mind.</p>
+<p>The topics are the ones that will change Enterprise One's architecture: passkeys and the trade-offs of synced credentials, account recovery, identity proofing under deepfake and injection attacks, verifiable credentials and wallets, agentic authorization, workload identity standardisation, continuous authorization, externalised authorization and policy as code, post-quantum cryptography, and the next steps of federation.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Classify an emerging identity technology as standardised, drafted or speculative, with a dated source.</li>
+<li>Explain the trade-offs of synced passkeys and why recovery becomes the primary attack path.</li>
+<li>Describe how deepfake and injection attacks change identity proofing and what controls exist today.</li>
+<li>Summarise the state of verifiable credentials, agentic authorization, workload identity, continuous authorization and externalised authorization as of November 2026.</li>
+<li>Define leading indicators that would justify adopting, piloting or waiting on an emerging technology.</li>
+<li>Plan the adoption of a draft specification without betting the architecture on it.</li>
+</ol>
+<h2 id="631-why">63.1 Why</h2>
+<h3 id="6311-the-problem-architecture-lasts-longer-than-predictions">63.1.1 The problem: architecture lasts longer than predictions</h3>
+<p>Enterprise One's identity platform will outlive most of the specifications it uses today in their current revisions. Its signing keys, trust anchors and credential choices made in 2026 constrain it in 2031. An architect therefore has to make decisions about technologies whose futures are uncertain: commit too early and the architecture carries a dead draft; commit too late and it carries the risk the new technology would have removed (harvested ciphertext does not wait for a cautious migration plan, Chapter 60A).</p>
+<h3 id="6312-what-came-before-and-its-limits">63.1.2 What came before, and its limits</h3>
+<p>Two habits have served the industry badly. <strong>Hype-driven adoption</strong> treated each new idea — consumer federation, blockchain identity, behavioural biometrics as a replacement for authentication — as inevitable, and built on it before its standards, its threat model or its users were ready. <strong>Status-quo defence</strong> treated established mechanisms as permanent: SMS one-time passwords stayed long after SIM-swap fraud was routine, and shared secrets between services survived because they worked on the day they were configured.</p>
+<p>What replaced both, in the better-run organisations, was evidence-based horizon scanning: a list of technologies with their status, the conditions under which each would be adopted, and the indicators that show whether those conditions are being met. This chapter is that list for Enterprise One, written in November 2026.</p>
+<h3 id="6313-problems-being-solved">63.1.3 Problems being solved</h3>
+<ul>
+<li>Separating standardised facts from drafts and from forecasts, so that design decisions rest on the right kind of evidence.</li>
+<li>Naming the indicators that would justify a change of plan before the change is needed.</li>
+<li>Identifying where new technology moves risk rather than removing it (recovery, proofing, delegation).</li>
+</ul>
+<h2 id="632-foundations">63.2 Foundations</h2>
+<h3 id="6321-where-this-sits">63.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch63-where" aria-labelledby="fig-ch63-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 63.0</div><div class="ifig-title" id="fig-ch63-where-t">Where the emerging standards and threats of the next five years touch the enterprise identity ecosystem</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 962 610" style="max-width:1000.5px;margin:0 auto" role="img" aria-label="Where the emerging standards and threats of the next five years touch the enterprise identity ecosystem. Canonical diagram CD-1 (Enterprise identity ecosystem) with these components highlighted: Customers (P-CUST); AI agents (P-AGT); Workloads (P-WL); MFA and passkeys (C-08); Customer IdP / AS (C-03); Risk engine (C-05); Policy decision (C-15); Token exchange (C-17); SPIRE (C-22); MCP gateway (C-34); Agent runtime (C-35); Private PKI (C-25); HSM / KMS (C-26); Shared Signals (C-30)."><defs><marker id="ch63-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch63-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PRIN"><rect x="6" y="46.8" width="148" height="360.5" rx="12"/><text x="18" y="63.8"><tspan x="18" dy="0">Principals</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="174" y="46.8" width="304" height="136.5" rx="12"/><text x="186" y="63.8"><tspan x="186" dy="0">TB-2W Workforce</tspan></text></g><g class="gf-g hl" data-id="TB-2C"><rect x="174" y="206.8" width="304" height="80.5" rx="12"/><text x="186" y="223.8"><tspan x="186" dy="0">TB-2C Customer plane</tspan></text></g><g class="gf-g" data-id="TB-7"><rect x="174" y="304.8" width="304" height="80.5" rx="12"/><text x="186" y="321.8"><tspan x="186" dy="0">TB-7 Partner federation</tspan></text></g><g class="gf-g" data-id="TB-0"><rect x="488" y="46.8" width="304" height="80.5" rx="12"/><text x="500" y="63.8"><tspan x="500" dy="0">TB-0 Edge</tspan></text></g><g class="gf-g hl" data-id="AUTHZ"><rect x="488" y="144.8" width="304" height="136.5" rx="12"/><text x="500" y="161.8"><tspan x="500" dy="0">Authorization platform</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="488" y="298.8" width="304" height="192.5" rx="12"/><text x="500" y="315.8"><tspan x="500" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="802" y="46.8" width="152" height="136.5" rx="12"/><text x="814" y="63.8"><tspan x="814" dy="0">TB-5 AWS accounts</tspan></text></g><g class="gf-g" data-id="TB-6"><rect x="802" y="206.8" width="152" height="136.5" rx="12"/><text x="814" y="223.8"><tspan x="814" dy="0">TB-6 On-premises</tspan></text></g><g class="gf-g" data-id="TB-8"><rect x="802" y="347.8" width="152" height="93.5" rx="12"/><text x="814" y="364.8"><tspan x="814" dy="0">TB-8 Privileged</tspan><tspan x="814" dy="13">admin</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="6" y="516.8" width="472" height="80.5" rx="12"/><text x="18" y="533.8"><tspan x="18" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="SECOPS"><rect x="488" y="516.8" width="466" height="80.5" rx="12"/><text x="500" y="533.8"><tspan x="500" dy="0">Security operations</tspan></text></g><g class="gf-e solid" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:35ms"><path d="M142,94 L186,94" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid hl" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:490ms"><path d="M142,150 L162,150 Q170,150 170,158 L170,246 Q170,254 178,254 L186,254" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="P-PART&gt;C-06" data-from="P-PART" data-to="C-06" style="--d:700ms"><path d="M142,206 L150,206 Q158,206 158,214 L158,344 Q158,352 166,352 L186,352" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid hl" data-id="P-WL&gt;C-22" data-from="P-WL" data-to="C-22" style="--d:910ms"><path d="M142,318 L145,318 Q148,318 148,321 L148,478 Q148,486 156,486 L466,486 Q474,486 474,478 L474,404 Q474,396 482,396 L500,396" marker-end="url(#ch63-where-a)"/><text x="310" y="490" text-anchor="middle">attest</text></g><g class="gf-e solid" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:70ms"><path d="M334,94 L318,94" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:245ms"><path d="M252,115.2 L252,128.8" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:280ms"><path d="M400,115.2 L400,128.8" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:700ms"><path d="M252,330.8 L252,275.2" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid hl" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:525ms"><path d="M318,254 L334,254" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-19" data-from="C-01" data-to="C-19" style="--d:105ms"><path d="M314,73 L314,38 Q314,30 322,30 L592,30 Q600,30 600,38 L600,73" marker-end="url(#ch63-where-a)"/><text x="460" y="34" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="C-03&gt;C-18" data-from="C-03" data-to="C-18" style="--d:490ms"><path d="M318,262 L322,262 Q326,262 326,266 L326,282 Q326,290 334,290 L475,290 Q483,290 483,282 L483,143 Q483,135 491,135 L690,135 Q698,135 698,127 L698,115" marker-end="url(#ch63-where-a)"/><text x="405" y="294" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:420ms"><path d="M740.4,115.2 L740.4,143 L740.4,143 L740.4,170.8" marker-end="url(#ch63-where-a)"/><text x="760" y="150" text-anchor="middle">decision</text></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:420ms"><path d="M632,192 L648,192" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;SVC" data-from="C-21" data-to="SVC" style="--d:805ms"><path d="M632,346 L648,346" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-22&gt;C-21" data-from="C-22" data-to="C-21" style="--d:910ms"><path d="M566,380.8 L566,367.2" marker-end="url(#ch63-where-a)"/><text x="566" y="378" text-anchor="middle">SVIDs</text></g><g class="gf-e solid hl" data-id="C-35&gt;C-34" data-from="C-35" data-to="C-34" style="--d:1050ms"><path d="M648,458 L632,458" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;SVC" data-from="C-34" data-to="SVC" style="--d:1015ms"><path d="M632,452 L636,452 Q640,452 640,448 L640,356 Q640,352 644,352 L648,352" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:945ms"><path d="M780,402 L789,402 Q797,402 797,394 L797,166 Q797,158 805,158 L814,158" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M304,73 L304,22 Q304,14 312,14 L928,14 Q936,14 936,22 L936,73" marker-end="url(#ch63-where-a)"/><text x="720" y="18" text-anchor="middle">federation into AWS</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:315ms"><path d="M878,115.2 L878,128.8" marker-end="url(#ch63-where-a)"/></g><g class="gf-e dotted" data-id="C-13&gt;C-02" data-from="C-13" data-to="C-02" style="--d:980ms"><path d="M942,408 L946.5,408 Q951,408 951,403.5 L951,258.5 Q951,254 946.5,254 L942,254" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid hl" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:1120ms"><path d="M252,543 L252,510 Q252,502 260,502 L476,502 Q484,502 484,494 L484,418 Q484,410 492,410 L500,410" marker-end="url(#ch63-where-a)"/><text x="368" y="506" text-anchor="middle">upstream CA</text></g><g class="gf-e solid hl" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1155ms"><path d="M334,564 L318,564" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M632,564 L648,564" marker-end="url(#ch63-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M780,564 L814,564" marker-end="url(#ch63-where-a)"/></g><g class="gf-n L-principal" data-id="P-EMP" tabindex="0" role="button" aria-label="Employees (P-EMP): 10,000 employees and contractors; workforce identities governed from the HR record." style="--d:0ms"><rect class="gf-box" x="18" y="72.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="91.2" text-anchor="middle">Employees</text><text class="gf-id" x="80" y="107.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal hl" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million retail payment and lending customers; customer identities live in the CIAM plane." style="--d:210ms"><rect class="gf-box" x="18" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="147.2" text-anchor="middle">Customers</text><text class="gf-id" x="80" y="163.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)." style="--d:350ms"><rect class="gf-box" x="18" y="184.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="185.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="203.2" text-anchor="middle">Partners</text><text class="gf-id" x="80" y="219.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal hl" data-id="P-AGT" tabindex="0" role="button" aria-label="AI agents (P-AGT): Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)." style="--d:455ms"><rect class="gf-box" x="18" y="240.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="241.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="259.2" text-anchor="middle">AI agents</text><text class="gf-id" x="80" y="275.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-principal hl" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads." style="--d:665ms"><rect class="gf-box" x="18" y="296.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="297.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="315.2" text-anchor="middle">Workloads</text><text class="gf-id" x="80" y="331.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Devices (P-DEV): About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)." style="--d:875ms"><rect class="gf-box" x="18" y="352.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="353.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="371.2" text-anchor="middle">Devices</text><text class="gf-id" x="80" y="387.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS." style="--d:35ms"><rect class="gf-box" x="186" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="91.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="252" y="107.2" text-anchor="middle">C-01</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM." style="--d:70ms"><rect class="gf-box" x="334" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="91.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="400" y="107.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp hl" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers." style="--d:245ms"><rect class="gf-box" x="186" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="147.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="252" y="163.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS." style="--d:280ms"><rect class="gf-box" x="334" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="147.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="400" y="163.2" text-anchor="middle">C-37</text></g><g class="gf-n L-idp hl" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)." style="--d:490ms"><rect class="gf-box" x="186" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="251.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="252" y="267.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp hl" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Authentication risk signals for adaptive authentication and step-up." style="--d:525ms"><rect class="gf-box" x="334" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="251.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="400" y="267.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims." style="--d:700ms"><rect class="gf-box" x="186" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="349.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="252" y="365.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication." style="--d:735ms"><rect class="gf-box" x="334" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="349.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="400" y="365.2" text-anchor="middle">C-07</text></g><g class="gf-n L-enforce" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)." style="--d:105ms"><rect class="gf-box" x="500" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="91.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="566" y="107.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)." style="--d:140ms"><rect class="gf-box" x="648" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="91.2" text-anchor="middle">API gateway</text><text class="gf-id" x="714" y="107.2" text-anchor="middle">C-18</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy administration point: policy repository and CI pipeline that tests and signs policy bundles." style="--d:385ms"><rect class="gf-box" x="500" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="189.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="566" y="205.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships." style="--d:420ms"><rect class="gf-box" x="648" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="189.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="714" y="205.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship store (OpenFGA) for sharing and delegation relationships." style="--d:560ms"><rect class="gf-box" x="500" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="245.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="566" y="261.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz hl" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): RFC 8693 token exchange and the transaction-token service for call chains and agents." style="--d:595ms"><rect class="gf-box" x="648" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="245.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="714" y="261.2" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Fine-grained PEP and mutual TLS between services (Istio)." style="--d:770ms"><rect class="gf-box" x="500" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="343.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="566" y="359.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Microservices (APIs): Resource servers and business services: the final, object-level enforcement point." style="--d:805ms"><rect class="gf-box" x="648" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="343.2" text-anchor="middle">Microservices</text><text class="gf-id" x="714" y="359.2" text-anchor="middle">APIs</text></g><g class="gf-n L-machine hl" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs." style="--d:910ms"><rect class="gf-box" x="500" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="399.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="566" y="415.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys." style="--d:945ms"><rect class="gf-box" x="648" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="399.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="714" y="415.2" text-anchor="middle">C-23</text></g><g class="gf-n L-enforce hl" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls and resource server for MCP." style="--d:1015ms"><rect class="gf-box" x="500" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="455.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="566" y="471.2" text-anchor="middle">C-34</text></g><g class="gf-n L-machine hl" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Where enterprise agents run, each with its own workload identity." style="--d:1050ms"><rect class="gf-box" x="648" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="455.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="714" y="471.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: workforce federation from C-01 into AWS accounts." style="--d:175ms"><rect class="gf-box" x="814" y="72.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="91.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="878" y="107.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues temporary AWS credentials and evaluates IAM policies for every AWS API call." style="--d:315ms"><rect class="gf-box" x="814" y="128.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="147.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="878" y="163.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises Active Directory forest: directory and Kerberos KDC." style="--d:630ms"><rect class="gf-box" x="814" y="232.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="251.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="878" y="267.2" text-anchor="middle">C-02</text></g><g class="gf-n L-enforce" data-id="LEG" tabindex="0" role="button" aria-label="Legacy apps (on-prem): Kerberos, LDAP and SAML applications in the data centres, reached through C-19." style="--d:840ms"><rect class="gf-box" x="814" y="288.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="289.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="307.2" text-anchor="middle">Legacy apps</text><text class="gf-id" x="878" y="323.2" text-anchor="middle">on-prem</text></g><g class="gf-n L-gov" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged access: vault, just-in-time elevation and session recording for about 300 administrators." style="--d:980ms"><rect class="gf-box" x="814" y="386.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="387.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="405.2" text-anchor="middle">PAM</text><text class="gf-id" x="878" y="421.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): AWS Secrets Manager and a vault: secret storage and dynamic secrets." style="--d:1085ms"><rect class="gf-box" x="18" y="542.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="561.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="80" y="577.2" text-anchor="middle">C-27</text></g><g class="gf-n L-custody hl" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root CA and issuing CAs; upstream authority for SPIRE." style="--d:1120ms"><rect class="gf-box" x="186" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="561.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="252" y="577.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody: HSM pair on premises and AWS KMS; dual control for root keys." style="--d:1155ms"><rect class="gf-box" x="334" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="561.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="400" y="577.2" text-anchor="middle">C-26</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema." style="--d:1190ms"><rect class="gf-box" x="500" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="561.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="566" y="577.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and correlation of identity threats." style="--d:1200ms"><rect class="gf-box" x="648" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="561.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="714" y="577.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops hl" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03." style="--d:1200ms"><rect class="gf-box" x="814" y="542.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="561.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="878" y="577.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Customers</td><td>P-CUST</td><td>Two million retail payment and lending customers; customer identities live in the CIAM plane.</td><td>→ C-03</td></tr><tr><td>AI agents</td><td>P-AGT</td><td>Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16).</td><td></td></tr><tr><td>Workloads</td><td>P-WL</td><td>About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads.</td><td>→ C-22 (attest)</td></tr><tr><td>MFA and passkeys</td><td>C-08</td><td>Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers. In this chapter: Passkeys: synced-credential custody and portability (CXF/CXP) decide recovery risk.</td><td>← C-01</td></tr><tr><td>Customer IdP / AS</td><td>C-03</td><td>Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS).</td><td>← P-CUST; ← C-06; → C-05; → C-18 (tokens)</td></tr><tr><td>Risk engine</td><td>C-05</td><td>Authentication risk signals for adaptive authentication and step-up. In this chapter: Deepfake and injection attacks move risk into proofing and recovery.</td><td>← C-03</td></tr><tr><td>Policy decision</td><td>C-15</td><td>Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships.</td><td>← C-18; ← C-14</td></tr><tr><td>Token exchange</td><td>C-17</td><td>RFC 8693 token exchange and the transaction-token service for call chains and agents.</td><td></td></tr><tr><td>SPIRE</td><td>C-22</td><td>Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs.</td><td>← P-WL; → C-21 (SVIDs); ← C-25</td></tr><tr><td>MCP gateway</td><td>C-34</td><td>PEP for agent tool calls and resource server for MCP. In this chapter: Agentic authorization: MCP, ID-JAG and agent-to-agent protocols are drafts or young specifications.</td><td>← C-35; → SVC</td></tr><tr><td>Agent runtime</td><td>C-35</td><td>Where enterprise agents run, each with its own workload identity.</td><td>→ C-34</td></tr><tr><td>Private PKI</td><td>C-25</td><td>Offline root CA and issuing CAs; upstream authority for SPIRE.</td><td>→ C-22 (upstream CA); ← C-26</td></tr><tr><td>HSM / KMS</td><td>C-26</td><td>Key custody: HSM pair on premises and AWS KMS; dual control for root keys. In this chapter: Post-quantum migration: deadlines are set; HSM and relying-party support are the constraint.</td><td>→ C-25</td></tr><tr><td>Shared Signals</td><td>C-30</td><td>SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03.</td><td>← C-29</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch63-where", {"nodes": {"P-EMP": {"t": "Employees", "s": "P-EMP", "d": "10,000 employees and contractors; workforce identities governed from the HR record."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million retail payment and lending customers; customer identities live in the CIAM plane."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)."}, "P-AGT": {"t": "AI agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads."}, "P-DEV": {"t": "Devices", "s": "P-DEV", "d": "About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers. In this chapter: Passkeys: synced-credential custody and portability (CXF/CXP) decide recovery risk."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Authentication risk signals for adaptive authentication and step-up. In this chapter: Deepfake and injection attacks move risk into proofing and recovery."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy administration point: policy repository and CI pipeline that tests and signs policy bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship store (OpenFGA) for sharing and delegation relationships."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "RFC 8693 token exchange and the transaction-token service for call chains and agents."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Fine-grained PEP and mutual TLS between services (Istio)."}, "SVC": {"t": "Microservices", "s": "APIs", "d": "Resource servers and business services: the final, object-level enforcement point."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls and resource server for MCP. In this chapter: Agentic authorization: MCP, ID-JAG and agent-to-agent protocols are drafts or young specifications."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Where enterprise agents run, each with its own workload identity."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: workforce federation from C-01 into AWS accounts."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues temporary AWS credentials and evaluates IAM policies for every AWS API call."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises Active Directory forest: directory and Kerberos KDC."}, "LEG": {"t": "Legacy apps", "s": "on-prem", "d": "Kerberos, LDAP and SAML applications in the data centres, reached through C-19."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged access: vault, just-in-time elevation and session recording for about 300 administrators."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "AWS Secrets Manager and a vault: secret storage and dynamic secrets."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root CA and issuing CAs; upstream authority for SPIRE."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody: HSM pair on premises and AWS KMS; dual control for root keys. In this chapter: Post-quantum migration: deadlines are set; HSM and relying-party support are the constraint."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and correlation of identity threats."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", ""], ["P-CUST>C-03", "P-CUST", "C-03", ""], ["P-PART>C-06", "P-PART", "C-06", ""], ["P-WL>C-22", "P-WL", "C-22", "attest"], ["C-11>C-01", "C-11", "C-01", ""], ["C-01>C-08", "C-01", "C-08", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-06>C-03", "C-06", "C-03", ""], ["C-03>C-05", "C-03", "C-05", ""], ["C-01>C-19", "C-01", "C-19", "tokens"], ["C-03>C-18", "C-03", "C-18", "tokens"], ["C-18>C-15", "C-18", "C-15", "decision"], ["C-14>C-15", "C-14", "C-15", ""], ["C-21>SVC", "C-21", "SVC", ""], ["C-22>C-21", "C-22", "C-21", "SVIDs"], ["C-35>C-34", "C-35", "C-34", ""], ["C-34>SVC", "C-34", "SVC", ""], ["C-23>C-10", "C-23", "C-10", ""], ["C-01>C-09", "C-01", "C-09", "federation into AWS"], ["C-09>C-10", "C-09", "C-10", ""], ["C-13>C-02", "C-13", "C-02", ""], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""]], "intro": "<strong>CD-1 · Enterprise identity ecosystem.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch63-where-a", "markerHl": "ch63-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 63.0 — Where the emerging standards and threats of the next five years touch the enterprise identity ecosystem (CD-1).</em></p>
+<p>The future arrives at specific components of CD-1. <strong>Passkeys and recovery</strong> change C-08 and the customer IdP C-03 (AF-04, LF-05; Chapters 8 and 11), with the risk engine C-05 carrying more of the recovery decision as deepfakes degrade remote proofing. <strong>Wallets</strong> add a verifier, C-36 on CD-4, that presents verified claims to C-03 (AF-18; Chapter 50). <strong>Agents</strong> — the population "AI agents" with their runtime C-35 — obtain delegated tokens from token exchange C-17 and call tools through the Model Context Protocol (MCP) gateway C-34 (AF-15, AF-17, AZ-09, TB-10; Chapters 52 and 52A); what crosses is an audience-bound access token carrying the delegating human and the acting agent. <strong>Workloads</strong> receive SVIDs from SPIRE C-22 (Chapter 32), and the Workload Identity in Multi System Environments (WIMSE) drafts may change what those credentials look like on the wire. <strong>Continuous authorization</strong> runs through Security Event Tokens on the Shared Signals hub C-30 (AZ-12; Chapter 40A) and decisions from C-15 through the AuthZEN API (Chapter 27). <strong>Post-quantum migration</strong> starts at custody: the PKI C-25 and HSM/KMS C-26 (TB-9; Chapter 60A).</p>
+<h3 id="6322-before-you-read">63.2.2 Before you read</h3>
+<p>This chapter applies Chapters 8, 11, 40A, 50, 52, 52A and 60A, and the standards map of Chapter 61. It does not re-explain mechanisms; each topic links to its owner.</p>
+<h3 id="6323-key-terms-and-evidence-classes">63.2.3 Key terms and evidence classes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standardised</strong></td>
+<td>A final standard (RFC, OpenID Final, W3C Recommendation, FIDO Proposed Standard, NIST Final) or a law in force, with a dated source.</td>
+</tr>
+<tr>
+<td><strong>Drafted</strong></td>
+<td>A draft specification, a pending law, chartered work without a draft, or products shipping a pre-standard version.</td>
+</tr>
+<tr>
+<td><strong>Speculative</strong></td>
+<td>A forecast. In this chapter every forecast is labelled <em>Forecast (author's opinion)</em> and is not a statement of fact.</td>
+</tr>
+<tr>
+<td>Leading indicator</td>
+<td>Observable evidence that precedes a change (a working-group last call, a platform shipping a feature by default, a supervisor's guideline).</td>
+</tr>
+<tr>
+<td>Synced passkey</td>
+<td>A passkey whose private key is copied between a user's devices by a credential provider (Chapter 8).</td>
+</tr>
+<tr>
+<td>Injection attack</td>
+<td>Feeding synthetic or replayed media into a capture pipeline so that it bypasses the camera (Chapter 11).</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 63.1 — Evidence classes and terms used in this chapter.</em></p>
+<h2 id="633-mental-models">63.3 Mental models</h2>
+<h3 id="6331-deployment-and-standards-overtake-each-other">63.3.1 Deployment and standards overtake each other</h3>
+<p>Some technologies are deployed before their standards settle (agent authorization in 2025–2026), others are standardised long before deployment follows (OpenID Connect for consumers took years). Neither order predicts success. What predicts it is whether the parties who must change — platforms, relying parties, users — gain more than it costs them.</p>
+<p><strong>Rule:</strong> judge adoption by who must change and what they gain, not by the existence of a standard.</p>
+<h3 id="6332-every-stronger-credential-moves-the-attack-to-recovery">63.3.2 Every stronger credential moves the attack to recovery</h3>
+<p>Phishing-resistant authentication removes the cheapest attack; attackers move to the path that issues new credentials. The future of authentication is mostly the future of recovery and proofing.</p>
+<p><strong>Rule:</strong> design recovery to the assurance of sign-in, or the sign-in's assurance is fiction.</p>
+<h3 id="6333-authorization-is-becoming-continuous-and-external">63.3.3 Authorization is becoming continuous and external</h3>
+<p>Authorization decisions are moving out of application code into decision services (AuthZEN) and out of the moment of sign-in into the whole session (Continuous Access Evaluation Profile (CAEP)). The direction is clear; the pace is set by how many enforcement points can consume external decisions and events.</p>
+<p><strong>Rule:</strong> make every new enforcement point able to ask for a decision and to receive a revocation.</p>
+<h3 id="6334-agents-are-delegation-at-machine-speed">63.3.4 Agents are delegation at machine speed</h3>
+<p>An agent is a principal acting for someone else (Chapter 52). Every delegation problem the book has discussed — scope, expiry, consent, accountability, revocation — becomes harder when the delegate acts thousands of times a day and can be instructed by the content it reads.</p>
+<p><strong>Rule:</strong> treat agent authorization as delegation with tighter bounds, never as a service account with a model attached.</p>
+<h3 id="6335-cryptographic-change-takes-a-decade">63.3.5 Cryptographic change takes a decade</h3>
+<p>Algorithms are standardised in years and replaced across an enterprise in a decade, because trust anchors, hardware and relying parties move slowly (Chapter 60A).</p>
+<p><strong>Rule:</strong> start cryptographic migrations when the standard is final, not when the threat is imminent.</p>
+<h2 id="634-mechanics-the-outlook-by-topic">63.4 Mechanics: the outlook by topic</h2>
+<p>Each topic gives what is standardised, what is drafted, the author's forecast and the indicators that would change it. Figure 63.1 summarises all of them.</p>
+<h3 id="6341-passkeys-ubiquity-and-the-synced-credential-trade-off">63.4.1 Passkeys: ubiquity and the synced-credential trade-off</h3>
+<p><strong>Standardised.</strong> WebAuthn Level 3 became a W3C Recommendation on 25 August 2026; CTAP 2.2 (July 2025) and CTAP 2.3 (February 2026) are FIDO Proposed Standards; the FIDO Credential Exchange Format 1.0 is a Proposed Standard (document dated 9 March 2026). NIST SP 800-63B-4 permits syncable authenticators at AAL2 but not at AAL3 (Chapter 8).</p>
+<p><strong>Drafted.</strong> The Credential Exchange Protocol, which would let users move passkeys between providers over a defined protocol, is a FIDO working draft (October 2024). WebAuthn Level 4 is chartered work with no First Public Working Draft. Post-quantum passkeys exist only as an individual IETF draft for ML-DSA in WebAuthn and a vendor public beta not intended for production (Chapter 60A, Section 60A.4.7).</p>
+<p><strong>Evidence of adoption.</strong> The FIDO Alliance's Passkey Index (15 October 2026), drawn from fifteen consumer services, reports that 36% of successful sign-ins at those services used a passkey, up from about 26% in 2025; that passkey sign-ins succeeded 93% of the time against 78% for traditional MFA; and that they were nearly three times faster. The FIDO Alliance separately estimates that about 7 billion passkeys are in use worldwide; the post that announces the estimate does not describe its method. Both are industry-association figures from self-selected participants, useful as direction and not as a population statistic.</p>
+<p><strong>Trade-off.</strong> Synced passkeys solve the device-loss problem by moving the private key into a credential provider's account. That makes the provider account the recovery path: whoever can take over the provider account can use every passkey in it. For Enterprise One's customers that is acceptable at AAL2 with risk-based step-up for payments (AF-05); for its administrators it is not, which is why they hold device-bound keys at AAL3 (AP-03, Chapter 43).</p>
+<p><strong>Forecast (author's opinion).</strong> By 2030, passkeys will be the default first sign-in method at most large consumer services, and passwords will persist as a fallback for a long tail of users and relying parties; the share of <em>accounts without any password</em> will grow much more slowly than the share of <em>sign-ins with a passkey</em>. Credential exchange between providers will become routine for consumers only after the protocol, not just the format, is final and shipped by the major platforms.</p>
+<p><strong>What would change my mind.</strong> Major platforms removing password fallback by default for new accounts; relying parties publishing account-takeover rates that show recovery fraud <em>falling</em> after passkey rollout rather than shifting; the Credential Exchange Protocol reaching Proposed Standard with platform implementations.</p>
+<h3 id="6342-account-recovery-the-new-weakest-link">63.4.2 Account recovery: the new weakest link</h3>
+<p><strong>Standardised.</strong> SP 800-63B-4's recovery rules and the FIDO Alliance's recovery guidance (September 2025) describe recovery methods and their assurance (Chapter 11). There is no protocol standard for recovery; it is product design.</p>
+<p><strong>Evidence.</strong> CISA's advisory on Scattered Spider (AA23-320A, updated 29 July 2025) documents social engineering of IT help desks to obtain password and MFA resets (Chapters 1 and 11); the technique targets recovery, not authentication.</p>
+<p><strong>Forecast (author's opinion).</strong> Over the next five years, the majority of successful account takeovers against organisations with phishing-resistant authentication will go through recovery and help-desk paths rather than through sign-in. Recovery will increasingly use re-proofing with high-assurance digital evidence (wallet credentials, Section 63.4.4) where it is available.</p>
+<p><strong>What would change my mind.</strong> Incident data from organisations with mature passkey deployments showing session theft after sign-in (Chapter 10) overtaking recovery abuse as the leading takeover path — which is plausible, because infostealers target sessions regardless of authenticator.</p>
+<h3 id="6343-identity-proofing-under-deepfakes-and-injection">63.4.3 Identity proofing under deepfakes and injection</h3>
+<p><strong>Standardised.</strong> CEN/TS 18099:2024, a technical specification of the European Committee for Standardization (CEN), specifies biometric data injection attack detection and test methods; European Telecommunications Standards Institute (ETSI) TS 119 461 V2.1.1 sets identity-proofing requirements for trust service components; NIST SP 800-63A-4 sets proofing assurance (Chapter 11). The FIDO Alliance's biometric requirements (review draft of version 5.0, September 2026) extend certification to injection attacks for face verification (Chapter 9).</p>
+<p><strong>Evidence.</strong> FinCEN's alert FIN-2024-Alert004 (13 November 2024) reported an increase in suspicious-activity reports describing suspected deepfake media, particularly fraudulent identity documents used to circumvent identity verification and authentication, and gave red-flag indicators for financial institutions.</p>
+<p><strong>Forecast (author's opinion).</strong> Remote proofing that relies only on a document image and a selfie will become insufficient for high-value accounts within this period, not because detection fails everywhere but because the cost of a convincing synthetic attempt keeps falling while detectors must be retested continuously. Proofing will shift toward cryptographically verifiable evidence — chip reads of identity documents, wallet credentials — with image-based flows as a monitored fallback, which is already Enterprise One's design in Chapter 11.</p>
+<p><strong>What would change my mind.</strong> Independent test results (not vendor claims) showing injection-attack detection keeping pace across successive generations of synthetic-media tools; or wallet adoption stalling so that verifiable evidence is unavailable for most customers.</p>
+<h3 id="6344-verifiable-credentials-and-wallets">63.4.4 Verifiable credentials and wallets</h3>
+<p><strong>Standardised.</strong> The W3C Verifiable Credentials Data Model 2.0 and Bitstring Status List (May 2025) are Recommendations; SD-JWT is RFC 9901 (November 2025); OpenID4VCI 1.0, OpenID4VP 1.0 and the OpenID4VC High Assurance Interoperability Profile (HAIP) 1.0 are OpenID Finals (2025); ISO/IEC 18013-5 defines the mobile driving licence. eIDAS 2.0 requires each EU Member State to provide a wallet by the end of 2026 and requires private relying parties that must use strong user authentication — banks among them — to accept wallets at the user's request by December 2027 (Chapter 11).</p>
+<p><strong>Drafted.</strong> SD-JWT VC is in Internet Engineering Steering Group (IESG) evaluation (revision -27, 16 November 2026); the Token Status List is in the RFC Editor queue; the W3C Digital Credentials API is a Working Draft; DID 1.1 is a Candidate Recommendation; the IETF Secure Patterns for Internet CrEdentials (SPICE) working group's CBOR-based selective-disclosure and identity drafts are approaching the IESG (Chapter 61).</p>
+<p><strong>Forecast (author's opinion).</strong> In the EU, wallet <em>acceptance</em> by regulated relying parties will be near-universal by 2028 because it is mandated; wallet <em>use</em> by customers will lag acceptance and vary widely by Member State. Outside regulated identification, verifiable credentials will grow in narrow, high-value uses (age, professional qualifications, onboarding) before general sign-in. Workforce single sign-on will not move to wallets in this period.</p>
+<p><strong>What would change my mind.</strong> Member-State wallet usage figures showing majority adoption in the first year; or major platforms shipping the Digital Credentials API by default with relying parties using it beyond the EU's mandated cases.</p>
+<h3 id="6345-agentic-authorization">63.4.5 Agentic authorization</h3>
+<p><strong>Standardised.</strong> OAuth 2.0 token exchange (RFC 8693) and protected resource metadata (RFC 9728), on which agent delegation and the MCP authorization model rest, are Proposed Standards. Two stable project releases sit beside them, neither a standards-body specification: the Model Context Protocol's current revision is 2026-07-28, governed under the Linux Foundation, and the Agent2Agent protocol reached its first stable version, 1.0, in 2026 under the Linux Foundation (Chapter 52A).</p>
+<p><strong>Drafted.</strong> The Identity Assertion JWT Authorization Grant (ID-JAG), behind MCP's enterprise-managed authorization extension, is a working-group draft at revision -06 (31 October 2026). Transaction Tokens are at revision -11. NIST's National Cybersecurity Center of Excellence (NCCoE) published a concept paper on software and AI agent identity and authorization in February 2026 — a concept paper, not guidance. Individual SCIM drafts propose agent resource types and governance extensions (June–November 2026), none adopted by the working group.</p>
+<p><strong>Forecast (author's opinion).</strong> Enterprise agent authorization will converge on the pattern this book uses: agents as workload principals, delegated user authority through token exchange or an ID-JAG-like grant issued under the organisation's control, and a gateway that enforces per-tool policy. The weak point for the next five years is not token formats but <em>intent</em>: binding what a human approved to what an agent does, especially for high-risk actions. Human approval for high-risk actions (AZ-09) will remain necessary longer than vendors suggest.</p>
+<p><strong>What would change my mind.</strong> ID-JAG or an equivalent reaching RFC with broad identity-provider support; standardised representations of approved intent (parameters bound into tokens, as rich authorization requests do for payments) adopted by agent platforms; and published evidence that prompt-injection defences reduce successful tool misuse to rates acceptable for payments.</p>
+<h3 id="6346-workload-identity-standardisation">63.4.6 Workload identity standardisation</h3>
+<p><strong>Standardised.</strong> SPIFFE specifications under the CNCF (graduated project), X.509 and JWT SVIDs, and cloud-provider workload federation (vendor features) are in production use (Chapters 32–33). Kubernetes pod certificates — a project feature, not a standard — are generally available in Kubernetes 1.37 (Chapter 59).</p>
+<p><strong>Drafted.</strong> The IETF WIMSE working group's architecture is at revision -09 (16 November 2026), with drafts for workload identifiers, credentials, proof tokens, mutual TLS and HTTP signatures; SPIFFE's WIT-SVID profile of the WIMSE workload identity token is incubating (Chapter 29).</p>
+<p><strong>Forecast (author's opinion).</strong> SPIFFE identifiers and X.509 SVIDs will remain the dominant in-cluster workload credential; WIMSE's main effect will be a standard way to carry workload identity across HTTP intermediaries and between organisations, adopted first by service meshes and API gateways.</p>
+<p><strong>What would change my mind.</strong> A WIMSE credential document reaching RFC with implementations in two or more major meshes, or a cloud provider accepting WIMSE tokens natively for federation.</p>
+<h3 id="6347-continuous-authorization">63.4.7 Continuous authorization</h3>
+<p><strong>Standardised.</strong> The OpenID Shared Signals Framework, CAEP and Risk Incident Sharing and Coordination (RISC) are OpenID Finals (August 2025); SCIM's Security Event Token profile is RFC 9967 (May 2026) (Chapters 19, 40A).</p>
+<p><strong>Drafted.</strong> Interoperability Profiling for Secure Identity in the Enterprise (IPSIE), the OpenID working group profiling enterprise SaaS for session control, provisioning and signals, has working-group drafts only, with no Implementer's Draft as of 24 November 2026.</p>
+<p><strong>Forecast (author's opinion).</strong> The mechanism is settled; adoption will be driven by enterprise buyers writing SSF/CAEP receiver support into SaaS contracts, and by IPSIE once it has an Implementer's Draft. By 2030 most large SaaS providers that sell to regulated enterprises will receive session-revocation events; few smaller ones will.</p>
+<p><strong>What would change my mind.</strong> An IPSIE Implementer's Draft with a certification programme; or, negatively, a year in which major SaaS providers ship proprietary revocation APIs instead of SSF receivers.</p>
+<h3 id="6348-externalised-authorization-and-policy-as-code">63.4.8 Externalised authorization and policy as code</h3>
+<p><strong>Standardised.</strong> The AuthZEN Authorization API 1.0 is an OpenID Final (January 2026). OPA is a CNCF graduated project, OpenFGA incubating and Cedar a sandbox project (Chapters 24–27).</p>
+<p><strong>Forecast (author's opinion).</strong> AuthZEN will become the default interface between enforcement points and decision services in new enterprise designs, much as SCIM became the default for provisioning, because it lets PDPs be replaced. Policy as code will be routine for high-risk decisions; it will not replace roles for the majority of entitlements (Chapter 22's correction stands).</p>
+<p><strong>What would change my mind.</strong> Major API gateways and SaaS platforms shipping AuthZEN-compatible enforcement by default (positive), or the ecosystem fragmenting into product-specific decision APIs (negative).</p>
+<h3 id="6349-post-quantum-cryptography">63.4.9 Post-quantum cryptography</h3>
+<p><strong>Standardised.</strong> FIPS 203, 204 and 205 (August 2024); NIST IR 8547 final (27 October 2026: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035); RFC 10024 (hybrid ML-KEM key agreement in TLS 1.3), RFC 9964 (ML-DSA in JOSE and COSE) and RFC 10073 (composite ML-DSA). For US federal high-value and high-impact systems, Executive Order 14412 and OMB M-26-15 set post-quantum key establishment by 31 December 2030 and signatures by 31 December 2031 (Chapter 60A).</p>
+<p><strong>Drafted.</strong> ML-DSA in TLS 1.3 authentication; JOSE composite signatures; XML Signature identifiers (individual draft); FIPS 206 (FN-DSA), for which no initial public draft had been found as of 24 November 2026.</p>
+<p><strong>Forecast (author's opinion).</strong> Hybrid key agreement will be the default on most public TLS connections well before 2030; post-quantum <em>signatures</em> in identity tokens will lag because token size and relying-party libraries are the constraint, not the standards. Enterprise One's sequencing (ADR-020: transport, then trust anchors, then token signing) remains right.</p>
+<p><strong>What would change my mind.</strong> A credible public demonstration of cryptanalytic progress against RSA or elliptic-curve keys at meaningful sizes (accelerate everything); or a structural weakness found in ML-KEM or ML-DSA (slow signature migration, keep hybrids).</p>
+<h3 id="63410-the-next-steps-of-federation">63.4.10 The next steps of federation</h3>
+<p><strong>Standardised.</strong> OpenID Federation 1.1 is an OpenID Final (2026); FAPI 2.0 is final; RFC 9700 and RFC 10017 consolidate OAuth security practice (Chapters 14, 20, 46).</p>
+<p><strong>Drafted.</strong> OAuth 2.1 remains a working-group draft (revision -17, 31 October 2026); Identity Chaining is in the RFC Editor queue.</p>
+<p><strong>Forecast (author's opinion).</strong> Federation between enterprises will move slowly from bilateral metadata exchange toward trust frameworks (OpenID Federation) in sectors that already have a central authority — open banking, research and education, public sector — and remain bilateral elsewhere. OAuth 2.1's publication, when it comes, will change little in practice because its content is already final in other documents.</p>
+<p><strong>What would change my mind.</strong> A large commercial federation (for example a payment scheme) adopting OpenID Federation for thousands of participants.</p>
+<h3 id="63411-privacy-preserving-authentication">63.4.11 Privacy-preserving authentication</h3>
+<p><strong>Standardised.</strong> Selective disclosure (SD-JWT, RFC 9901; mdoc) and pairwise subject identifiers (OpenID Connect) exist and are used (Chapters 16, 50, 51).</p>
+<p><strong>Drafted.</strong> BBS signatures, the basis of the best-known unlinkable credential schemes, are an Internet Research Task Force (IRTF) Crypto Forum Research Group draft (draft-irtf-cfrg-bbs-signatures-12, September 2026) — research-group work in progress, not a standard (Chapter 51).</p>
+<p><strong>Speculative.</strong> Broader use of zero-knowledge proofs and unlinkable credential schemes in mainstream identity flows is, as of this writing, a research and pilot topic; no scheme of that kind is part of the final specifications Enterprise One uses.</p>
+<p><strong>Forecast (author's opinion).</strong> Unlinkability will be pushed by regulation and wallet design (age verification without identification is the first mass use case) rather than by enterprise demand.</p>
+<p><strong>What would change my mind.</strong> A final standard for unlinkable credentials adopted in a major wallet's default flows.</p>
+<h3 id="63412-the-horizon-in-one-figure">63.4.12 The horizon in one figure</h3>
+<figure class="ifig" id="fig-ch63-horizon" aria-labelledby="fig-ch63-horizon-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 63.1</div><div class="ifig-title" id="fig-ch63-horizon-t">The horizon board: what is standardised, drafted or speculative, by topic (November 2026)</div></div>
+    <div class="controls"><span role="group" aria-label="Filter by topic" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 64" role="img" aria-label="A board in three columns — standardised, drafted, speculative — for eleven identity topics. Standardised and drafted entries give a dated status; speculative entries are the author&#x27;s forecasts, each with the evidence that would change it. Filter by topic."></svg>
+    <div class="panel" aria-live="polite"></div>
+    <div class="board"></div>
+  </div>
+  <style>
+    #fig-ch63-horizon .controls, #fig-ch63-horizon .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch63-horizon .panel { font-size: 14px; margin: 6px 0 8px; }
+    #fig-ch63-horizon .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    #fig-ch63-horizon .col { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 8px; min-width: 0; }
+    #fig-ch63-horizon .col h4 { margin: 0 0 2px; font-size: 14px; }
+    #fig-ch63-horizon .col .sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    #fig-ch63-horizon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    #fig-ch63-horizon li { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 6px 8px; font-size: 13px; overflow-wrap: anywhere; }
+    #fig-ch63-horizon li b { display: block; font-weight: 600; }
+    #fig-ch63-horizon li .st { display: block; color: var(--accent); font-size: 12px; }
+    #fig-ch63-horizon li .nt { display: block; color: var(--muted); font-size: 12px; }
+    #fig-ch63-horizon li .tg { display: inline-block; font-size: 11px; border: 1px solid var(--rule); border-radius: 9px; padding: 0 6px; margin-top: 3px; color: var(--muted); }
+    #fig-ch63-horizon li[hidden] { display: none; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["std", "Standardised", "final standard, stable release or law in force"], ["drf", "Drafted", "drafts, pending law, chartered work"], ["spec", "Speculative", "forecast: the author's opinion"]], "items": [{"c": "std", "f": ["Passkeys"], "t": "WebAuthn Level 3", "s": "W3C Recommendation, 25 Aug 2026", "n": ""}, {"c": "std", "f": ["Passkeys"], "t": "CTAP 2.2, 2.3; CXF 1.0", "s": "FIDO Proposed Standards", "n": ""}, {"c": "std", "f": ["Passkeys"], "t": "SP 800-63B-4: syncable at AAL2, not AAL3", "s": "NIST Final", "n": ""}, {"c": "drf", "f": ["Passkeys"], "t": "Credential Exchange Protocol", "s": "FIDO Working Draft", "n": ""}, {"c": "drf", "f": ["Passkeys"], "t": "WebAuthn Level 4", "s": "Chartered; no FPWD", "n": ""}, {"c": "spec", "f": ["Passkeys"], "t": "Default first sign-in at most large consumer services by 2030", "s": "", "n": "Changes if: platforms drop password fallback by default"}, {"c": "std", "f": ["Recovery"], "t": "SP 800-63B-4 recovery rules; FIDO recovery guidance", "s": "NIST Final; FIDO white paper, Sep 2025", "n": ""}, {"c": "spec", "f": ["Recovery"], "t": "Most takeovers via recovery and help desk", "s": "", "n": "Changes if: session theft overtakes recovery abuse"}, {"c": "std", "f": ["Proofing"], "t": "CEN/TS 18099; ETSI TS 119 461; SP 800-63A-4", "s": "Published", "n": ""}, {"c": "drf", "f": ["Proofing"], "t": "FIDO biometric requirements v5.0", "s": "Review draft, Sep 2026", "n": ""}, {"c": "spec", "f": ["Proofing"], "t": "Image-only proofing insufficient for high value", "s": "", "n": "Changes if: independent tests show detectors keep pace"}, {"c": "std", "f": ["Wallets"], "t": "VCDM 2.0; SD-JWT (RFC 9901); OpenID4VCI/VP; HAIP", "s": "W3C Rec; RFC; OpenID Final", "n": ""}, {"c": "std", "f": ["Wallets"], "t": "eIDAS 2.0 deadlines", "s": "Wallets end 2026; acceptance Dec 2027", "n": ""}, {"c": "drf", "f": ["Wallets"], "t": "SD-JWT VC; Token Status List; DC API; DID 1.1; SPICE", "s": "IESG eval.; RFC Editor queue; WD; CR; WG drafts", "n": ""}, {"c": "spec", "f": ["Wallets"], "t": "EU acceptance near-universal by 2028; usage lags", "s": "", "n": "Changes if: majority usage in year one"}, {"c": "std", "f": ["Agents"], "t": "RFC 8693; RFC 9728", "s": "Proposed Standards", "n": ""}, {"c": "std", "f": ["Agents"], "t": "MCP 2026-07-28; A2A 1.0", "s": "Stable project releases, not standards-body specifications", "n": ""}, {"c": "drf", "f": ["Agents"], "t": "ID-JAG -06; Transaction Tokens -11", "s": "IETF WG drafts", "n": ""}, {"c": "drf", "f": ["Agents"], "t": "NCCoE agent identity concept paper; SCIM agent drafts", "s": "Concept paper; individual drafts", "n": ""}, {"c": "spec", "f": ["Agents"], "t": "Convergence on exchange + gateway; intent binding is the gap", "s": "", "n": "Changes if: ID-JAG RFC and intent binding adopted"}, {"c": "std", "f": ["Workloads"], "t": "SPIFFE; Kubernetes pod certificates", "s": "CNCF Graduated project; Kubernetes feature, GA in 1.37", "n": ""}, {"c": "drf", "f": ["Workloads"], "t": "WIMSE architecture -09 and credential drafts; WIT-SVID", "s": "WG drafts; incubating", "n": ""}, {"c": "spec", "f": ["Workloads"], "t": "WIMSE for cross-boundary use; SVIDs stay in-cluster", "s": "", "n": "Changes if: WIMSE RFC with two meshes"}, {"c": "std", "f": ["Continuous authorization"], "t": "SSF, CAEP, RISC; RFC 9967", "s": "OpenID Final; Proposed Standard", "n": ""}, {"c": "drf", "f": ["Continuous authorization"], "t": "IPSIE", "s": "WG drafts only", "n": ""}, {"c": "spec", "f": ["Continuous authorization"], "t": "Contract-driven SaaS adoption", "s": "", "n": "Changes if: IPSIE Implementer's Draft with certification"}, {"c": "std", "f": ["Externalised authorization"], "t": "AuthZEN Authorization API 1.0", "s": "OpenID Final, Jan 2026", "n": ""}, {"c": "spec", "f": ["Externalised authorization"], "t": "AuthZEN as default PEP-PDP interface", "s": "", "n": "Changes if: gateways ship it by default (or fragment)"}, {"c": "std", "f": ["Post-quantum"], "t": "FIPS 203-205; IR 8547; RFC 10024, 9964, 10073; EO 14412 dates", "s": "Final", "n": ""}, {"c": "drf", "f": ["Post-quantum"], "t": "ML-DSA in TLS; FIPS 206", "s": "WG draft; no draft found", "n": ""}, {"c": "spec", "f": ["Post-quantum"], "t": "Hybrid KEM default before 2030; token signatures lag", "s": "", "n": "Changes if: cryptanalytic progress or ML-DSA weakness"}, {"c": "std", "f": ["Federation"], "t": "OpenID Federation 1.1; FAPI 2.0; RFC 9700, 10017", "s": "Final", "n": ""}, {"c": "drf", "f": ["Federation"], "t": "OAuth 2.1 -17; Identity Chaining", "s": "WG draft; RFC Editor queue", "n": ""}, {"c": "spec", "f": ["Federation"], "t": "Trust frameworks where a central authority exists", "s": "", "n": "Changes if: a payment scheme adopts OpenID Federation"}, {"c": "std", "f": ["Privacy"], "t": "SD-JWT; mdoc; pairwise identifiers", "s": "Final", "n": ""}, {"c": "drf", "f": ["Privacy"], "t": "BBS signatures (draft-irtf-cfrg-bbs-signatures-12)", "s": "IRTF CFRG research-group draft, Sep 2026", "n": ""}, {"c": "spec", "f": ["Privacy"], "t": "Unlinkability driven by regulation and wallets", "s": "", "n": "Changes if: unlinkable credentials in a major wallet's defaults"}], "facets": ["Passkeys", "Recovery", "Proofing", "Wallets", "Agents", "Workloads", "Continuous authorization", "Externalised authorization", "Post-quantum", "Federation", "Privacy"], "noun": "entries"};
+    var root = document.getElementById("fig-ch63-horizon"), B = window.Book, svg = root.querySelector("svg"), bar = root.querySelector(".opts"),
+        panel = root.querySelector(".panel"), board = root.querySelector(".board"), btns = [], lis = [], heads = {};
+    D.cols.forEach(function (c) {
+      var col = document.createElement("div"); col.className = "col";
+      var h = document.createElement("h4"); h.textContent = c[1]; col.appendChild(h); heads[c[0]] = h;
+      var s = document.createElement("div"); s.className = "sub"; s.textContent = c[2]; col.appendChild(s);
+      var ul = document.createElement("ul"); col.appendChild(ul); board.appendChild(col);
+      D.items.forEach(function (it) {
+        if (it.c !== c[0]) return;
+        var li = document.createElement("li");
+        li.innerHTML = "<b></b><span class='st'></span><span class='nt'></span>";
+        li.querySelector("b").textContent = it.t; li.querySelector(".st").textContent = it.s || ""; li.querySelector(".nt").textContent = it.n || "";
+        it.f.forEach(function (f) { var t = document.createElement("span"); t.className = "tg"; t.textContent = f; li.appendChild(t); li.appendChild(document.createTextNode(" ")); });
+        li._f = it.f; li._c = it.c; ul.appendChild(li); lis.push(li);
+      });
+    });
+    var g = B.svg("g", {}); svg.appendChild(g);
+    function draw(counts, total) {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var w = 860 / D.cols.length;
+      D.cols.forEach(function (c, i) {
+        var n = counts[c[0]] || 0, bw = total ? Math.max(2, (w - 16) * n / total) : 2;
+        g.appendChild(B.svg("rect", { x: 20 + w * i, y: 10, width: w - 16, height: 22, rx: 6, fill: "var(--paper)", stroke: "var(--rule)" }));
+        var r = B.svg("rect", { x: 20 + w * i, y: 10, width: bw, height: 22, rx: 6, fill: "var(--accent)", opacity: 0.8 }); g.appendChild(r);
+        g.appendChild(B.svg("text", { x: 20 + w * i + (w - 16) / 2, y: 50, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, c[1] + ": " + n));
+      });
+    }
+    function show(f) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b._f === f ? "true" : "false"); });
+      var counts = {}, shown = 0;
+      lis.forEach(function (li) {
+        var on = f === null || li._f.indexOf(f) >= 0; li.hidden = !on;
+        if (on) { shown++; counts[li._c] = (counts[li._c] || 0) + 1; }
+      });
+      D.cols.forEach(function (c) { heads[c[0]].textContent = c[1] + " (" + (counts[c[0]] || 0) + ")"; });
+      draw(counts, shown);
+      panel.textContent = "Showing " + shown + " of " + lis.length + " " + D.noun + (f === null ? " (all)." : " for " + f + ".");
+    }
+    [null].concat(D.facets).forEach(function (f) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = f === null ? "All" : f; b._f = f;
+      b.onclick = function () { show(f); }; bar.appendChild(b); btns.push(b);
+    });
+    show(null);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 63.1 — The horizon board: what is standardised, drafted or speculative, by topic (November 2026). Interactive in the HTML edition (filter by topic).</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Standardised</th>
+<th>Drafted</th>
+<th>Speculative (forecast)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passkeys</td>
+<td>WebAuthn L3 (Aug 2026); CTAP 2.2, 2.3; CXF 1.0; SP 800-63B-4 syncable at AAL2 only</td>
+<td>CXP; WebAuthn L4 (chartered); ML-DSA passkeys (individual draft, beta)</td>
+<td>Passkeys default first sign-in by 2030; passwords persist as fallback</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>SP 800-63B-4 recovery rules; FIDO recovery guidance (white paper, Sep 2025)</td>
+<td>—</td>
+<td>Most takeovers via recovery and help desk</td>
+</tr>
+<tr>
+<td>Proofing</td>
+<td>CEN/TS 18099; ETSI TS 119 461; SP 800-63A-4</td>
+<td>FIDO biometric requirements v5.0 (review draft)</td>
+<td>Image-only proofing insufficient for high value</td>
+</tr>
+<tr>
+<td>Wallets and VCs</td>
+<td>VCDM 2.0; SD-JWT (RFC 9901); OpenID4VCI/VP, HAIP; eIDAS 2.0 deadlines</td>
+<td>SD-JWT VC; Token Status List (RFC Editor queue); DC API; DID 1.1; SPICE drafts</td>
+<td>EU acceptance near-universal by 2028; usage lags</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>RFC 8693; RFC 9728; MCP 2026-07-28 and A2A 1.0 (stable project releases, not standards)</td>
+<td>ID-JAG -06; Txn-Tokens -11; NCCoE concept paper; SCIM agent drafts (individual)</td>
+<td>Convergence on exchange + gateway; intent binding is the gap</td>
+</tr>
+<tr>
+<td>Workloads</td>
+<td>SPIFFE; pod certificates (Kubernetes feature, GA in 1.37)</td>
+<td>WIMSE drafts; WIT-SVID</td>
+<td>WIMSE for cross-boundary use; SVIDs remain in-cluster</td>
+</tr>
+<tr>
+<td>Continuous authorization</td>
+<td>SSF, CAEP, RISC (Aug 2025); RFC 9967</td>
+<td>IPSIE (WG drafts only)</td>
+<td>Contract-driven SaaS adoption</td>
+</tr>
+<tr>
+<td>Externalised authorization</td>
+<td>AuthZEN 1.0 (Jan 2026)</td>
+<td>—</td>
+<td>AuthZEN default PEP–PDP interface</td>
+</tr>
+<tr>
+<td>Post-quantum</td>
+<td>FIPS 203–205; IR 8547; RFC 10024, 9964, 10073; EO 14412 dates</td>
+<td>ML-DSA in TLS; FIPS 206 (no draft found)</td>
+<td>Hybrid KEM default before 2030; token signatures lag</td>
+</tr>
+<tr>
+<td>Federation</td>
+<td>OpenID Federation 1.1; FAPI 2.0; RFC 9700, 10017</td>
+<td>OAuth 2.1 -17; Identity Chaining (RFC Editor queue)</td>
+<td>Trust frameworks in sectors with a central authority</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>SD-JWT; mdoc; pairwise identifiers</td>
+<td>BBS signatures (IRTF CFRG draft -12)</td>
+<td>Unlinkability driven by regulation and wallets</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="635-end-to-end-flows">63.5 End-to-end flows</h2>
+<h3 id="6351-a-deepfake-assisted-recovery-attempt-in-2027-a-complete-walkthrough">63.5.1 A deepfake-assisted recovery attempt in 2027: a complete walkthrough</h3>
+<p>This walkthrough is set in 2027 and is illustrative: it uses Enterprise One's recovery design from Chapter 11 and the controls of this chapter, with attacker capabilities of the kind FinCEN's alert describes. The target is a customer, Ines, whose only passkey was on a phone that was stolen.</p>
+<ol>
+<li><strong>Trigger (attacker → C-03).</strong> An attacker who holds Ines's stolen phone (locked) and personal data bought from a breach starts recovery at Enterprise One's web channel, claiming device loss. C-03 starts LF-05 and asks C-05 for a risk assessment: new device, new network, a recovery request within 24 hours of a data-breach notification for the same email domain — high risk.</li>
+<li><strong>Route choice (C-03, C-05).</strong> Because risk is high and the account can move money, C-03 offers only re-proofing routes, never knowledge questions or one-time codes to the registered phone (Chapter 11). Two routes are offered: present a wallet person-identification credential, or document-and-selfie proofing.</li>
+<li><strong>Wallet route attempted (attacker → C-36).</strong> The attacker chooses the wallet route. The verifier C-36 sends an OpenID4VP request (AF-18); a valid presentation requires the holder's device-bound key and the wallet's user authentication. The attacker has no access to Ines's wallet and abandons the route. The attempt is logged with its reason.</li>
+<li><strong>Document-and-selfie route (attacker → proofing service).</strong> The attacker submits a forged document image and a synthetic face video <em>injected</em> into the capture pipeline through a virtual camera. The proofing component runs presentation-attack and injection-attack detection tested to CEN/TS 18099, and a document check that prefers the chip read where the device supports it.</li>
+<li><strong>Detection (proofing service → C-03, C-05).</strong> Injection detection flags the virtual capture device; the document has no readable chip and its image fails a template check. The proofing result is "fail — suspected injection"; C-03 denies recovery and C-05 raises the account's risk level.</li>
+<li><strong>Signals (C-03 → C-29, C-30).</strong> C-03 emits an Open Cybersecurity Schema Framework (OCSF) account-change attempt and a proofing-failure record to C-38/C-29 (Chapter 55); C-29's rule for recovery attacks opens a case; C-30 sends a RISC <code>recovery-activated</code> event to the relying parties that consume Enterprise One's stream, so that they can apply their own recovery-fraud checks (Chapter 40A).</li>
+<li><strong>Customer contact (C-03).</strong> Ines receives a notification on her email and in the branch-app channel she still has on her tablet: a recovery was attempted and refused. She re-proofs with her wallet credential the next day, enrols a new passkey on her tablet and a second on a security key (Chapter 11's two-passkey advice).</li>
+<li><strong>Final state.</strong> The attacker gained nothing; Ines's account has two new passkeys; the recovery attempt, its route, its proofing result and the case are on record.</li>
+</ol>
+<p><strong>Failure branch — the detector misses.</strong> Suppose the injection detector has not been retested against the latest synthetic-media tool and passes the video (Chapter 11's "vendor detector ageing" failure mode). Recovery succeeds and the attacker enrols a passkey. Enterprise One's design still limits the loss: every recovery starts a cooling-off period during which payees cannot be added; the first payment after recovery requires step-up (AF-05) with the new passkey <em>and</em> a risk check that sees the recovery; notifications go to every channel on file; and C-29 correlates "recovery via fallback route" with "new payee attempt" (Chapter 53). Ines sees the notification and calls; the fraud team reverses the recovery, revokes the attacker's passkey and sessions (AZ-12), and Enterprise One reports the attempt to its financial intelligence unit as its anti-money-laundering obligations require. The post-incident review adds the tool to the detector test set and lowers the risk threshold above which document-and-selfie recovery is offered at all. The lesson of the branch is the lesson of the chapter: when proofing degrades, the controls after recovery carry the weight.</p>
+<figure class="ifig" id="fig-ch63-recovery" aria-labelledby="fig-ch63-recovery-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 63.2</div><div class="ifig-title" id="fig-ch63-recovery-t">A deepfake-assisted recovery attempt: injection detected, and detector missed</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the attempt</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Injection detected</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Detector misses</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 298" role="img" aria-label="Six columns: attacker, customer IdP C-03, risk engine C-05, proofing and the wallet verifier C-36, telemetry and signals, and the customer. The first flow shows the wallet route failing and injected media being detected. The second shows a detector that misses, and the controls after recovery that limit the loss."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch63-recovery .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch63-recovery .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch63-recovery .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch63-recovery .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch63-recovery .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["att", "Attacker", "stolen phone"], ["c03", "C-03", "customer IdP"], ["c05", "C-05", "risk engine"], ["prf", "Proofing, C-36", "wallet, document"], ["det", "C-38, C-29, C-30", "records, signals"], ["ana", "Ana", "customer"]], "modes": [[{"f": "att", "t": "c03", "l": "recovery request: device lost", "k": "1 Trigger", "d": "High-value account; C-03 starts LF-05 and asks C-05 for risk.", "m": ""}, {"f": "c03", "t": "c05", "l": "risk: new device, new network, breach notice", "k": "2 Risk", "d": "High risk: only re-proofing routes are offered.", "m": ""}, {"f": "att", "t": "prf", "l": "wallet route: no holder key, abandoned", "k": "3 Wallet", "m": "OpenID4VP request (AF-18) needs the holder's device-bound key", "d": ""}, {"f": "att", "t": "prf", "l": "forged document + injected synthetic video", "k": "4 Inject", "warn": true, "d": "Attack point: a virtual camera injects synthetic media into the capture pipeline.", "m": ""}, {"f": "prf", "t": "c03", "l": "injection flagged; no chip; template fails", "k": "5 Detect", "d": "Detection tested to CEN/TS 18099; recovery denied.", "m": ""}, {"f": "c03", "t": "det", "l": "records, case, RISC recovery-activated", "k": "6 Signal", "d": "", "m": ""}, {"f": "c03", "t": "ana", "l": "notification: recovery attempted and refused", "k": "7 Notify", "d": "", "m": ""}, {"f": "ana", "t": "prf", "l": "re-proofs with wallet; two new passkeys", "k": "8 Final", "d": "The attacker gained nothing; every step is on record.", "m": ""}], [{"f": "att", "t": "c03", "l": "recovery request: device lost", "k": "1 Trigger", "d": "", "m": ""}, {"f": "att", "t": "prf", "l": "injected video passes an untested detector", "k": "2 Miss", "warn": true, "d": "Attack point: detector ageing (Chapter 11). Recovery succeeds and the attacker enrols a passkey.", "m": ""}, {"f": "c03", "t": "c03", "l": "cooling-off: no new payees", "k": "3 Cooling-off", "d": "", "m": ""}, {"f": "att", "t": "c03", "l": "first payment: step-up (AF-05) + recovery-aware risk", "k": "4 Step-up", "d": "", "m": ""}, {"f": "det", "t": "det", "l": "C-29 correlates recovery + new payee attempt", "k": "5 Correlate", "d": "", "m": ""}, {"f": "c03", "t": "ana", "l": "notifications on every channel", "k": "6 Notify", "d": "", "m": ""}, {"f": "ana", "t": "c03", "l": "Ana calls; recovery reversed; sessions and passkey revoked (AZ-12)", "k": "7 Reverse", "d": "Post-incident: the tool joins the detector test set; the fallback route's risk threshold is lowered.", "m": ""}]], "play": "Play the attempt"};
+    var root = document.getElementById("fig-ch63-recovery"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 290, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 63.2 — A deepfake-assisted recovery attempt: wallet route, injection detected, and detector missed. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Injection detected</th>
+<th>Detector misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Recovery request; C-05 rates high risk</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Re-proofing routes only</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Wallet route abandoned (no holder key)</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Injected video flagged; chip absent; template fails</td>
+<td>Injected video passes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Recovery denied; case opened; account-at-risk signal</td>
+<td>Recovery succeeds; attacker enrols a passkey</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ines re-proofs with wallet; two new passkeys</td>
+<td>Cooling-off blocks new payee; first payment step-up; notification; Ines calls</td>
+</tr>
+<tr>
+<td>7</td>
+<td>—</td>
+<td>Recovery reversed; sessions and passkey revoked; detector test set updated</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="6352-adopting-a-draft-id-jag-for-enterprise-agents">63.5.2 Adopting a draft: ID-JAG for enterprise agents</h3>
+<p>How Enterprise One moves from watching a draft to depending on it, using ID-JAG (Chapter 52A) as the example; the steps after November 2026 are illustrative.</p>
+<ol>
+<li><strong>Watch (Chapter 61).</strong> The inventory row records <code>draft-ietf-oauth-identity-assertion-authz-grant-06</code> with its dependents (C-01 as IdP, C-17, C-34, AF-15, AF-17).</li>
+<li><strong>Indicators.</strong> The architecture review board (ARB) defines three: working-group last call; support in C-01's product; support in two MCP clients used internally.</li>
+<li><strong>Pilot behind the gateway.</strong> One internal tool accepts ID-JAG-derived tokens through C-34 for a read-only use, with the revision pinned and the classic token-exchange path (AF-15) kept as fallback.</li>
+<li><strong>Decision.</strong> When two of three indicators are met, the ARB accepts an ADR for read-only tools; write tools wait for RFC publication and a test suite.</li>
+<li><strong>Measure.</strong> KPIs from Chapter 62: delegations bounded (100%), approvals per approver per day, misuse detections.</li>
+</ol>
+<p><strong>Failure branch — the incompatible revision.</strong> If a later revision changes a claim the pilot relies on, the pinned revision and the fallback path mean the pilot breaks alone; the ADR's reopening condition ("incompatible revision before RFC") triggers a review rather than an outage.</p>
+<h2 id="636-failure-modes">63.6 Failure modes</h2>
+<h3 id="6361-failure-modes-of-adopting-the-future">63.6.1 Failure modes of adopting the future</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Betting on a draft</td>
+<td>Building a critical path on a draft revision</td>
+<td>Breakage on incompatible revisions; lock-in to a vendor's pre-standard version</td>
+<td>Pin, isolate, fallback path, indicators (Section 63.5.2)</td>
+</tr>
+<tr>
+<td>Waiting too long</td>
+<td>Treating "not urgent" as "later" for long-lived risks</td>
+<td>Harvested traffic, expiring deadlines (Chapter 60A)</td>
+<td>Start when the standard is final</td>
+</tr>
+<tr>
+<td>Moving risk, not removing it</td>
+<td>Strong sign-in with weak recovery</td>
+<td>Takeover through recovery and help desk</td>
+<td>Recovery at sign-in assurance (Section 63.3.2)</td>
+</tr>
+<tr>
+<td>Trusting vendor statistics</td>
+<td>Adoption or detection claims without method</td>
+<td>Decisions on unrepresentative data</td>
+<td>Ask for method; prefer independent tests and own telemetry</td>
+</tr>
+<tr>
+<td>Agent autonomy ahead of controls</td>
+<td>Agents given write tools before intent binding and approval exist</td>
+<td>Prompt-injected financial actions (AT-14)</td>
+<td>Human approval for high-risk tools (AZ-09); gateway policy</td>
+</tr>
+<tr>
+<td>Proofing monoculture</td>
+<td>One vendor's detector for all onboarding</td>
+<td>Single model failure becomes a fraud wave</td>
+<td>Continuous testing; second vendor or verifiable evidence route</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 63.2 — Failure modes of adopting emerging identity technology.</em></p>
+<h3 id="6362-common-mistakes">63.6.2 Common mistakes</h3>
+<ul>
+<li>Citing adoption figures without saying who measured them and over which population.</li>
+<li>Presenting a forecast as a fact, or a draft as a standard.</li>
+<li>Removing password fallback before recovery is designed.</li>
+<li>Treating MCP or A2A support in a product as evidence of secure authorization.</li>
+<li>Planning post-quantum signatures for short-lived tokens before relying parties can verify them.</li>
+</ul>
+<h2 id="637-trade-offs">63.7 Trade-offs</h2>
+<h3 id="6371-decisions">63.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Enterprise One's position (Nov 2026)</th>
+<th>Choose to move faster when</th>
+<th>Cost of moving now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synced passkeys for customers</td>
+<td>Adopt (default), with step-up for payments</td>
+<td>—</td>
+<td>Recovery design; provider-account dependence</td>
+</tr>
+<tr>
+<td>Device-bound keys for administrators</td>
+<td>Adopt (required)</td>
+<td>—</td>
+<td>Hardware logistics</td>
+</tr>
+<tr>
+<td>Wallet credentials for onboarding and recovery</td>
+<td>Pilot now; mandatory acceptance by Dec 2027</td>
+<td>Member-State wallets in use by customers</td>
+<td>Verifier operations; trust lists</td>
+</tr>
+<tr>
+<td>ID-JAG for enterprise agents</td>
+<td>Pilot behind C-34, read-only</td>
+<td>Last call and IdP support (Section 63.5.2)</td>
+<td>Revision churn</td>
+</tr>
+<tr>
+<td>WIMSE credentials</td>
+<td>Watch</td>
+<td>A credential draft reaches RFC with mesh support</td>
+<td>Early implementation work</td>
+</tr>
+<tr>
+<td>AuthZEN between PEPs and PDP</td>
+<td>Adopt (Chapter 27)</td>
+<td>—</td>
+<td>PDP latency engineering</td>
+</tr>
+<tr>
+<td>SSF/CAEP receivers in SaaS</td>
+<td>Adopt where offered; require in contracts</td>
+<td>IPSIE Implementer's Draft</td>
+<td>Contract leverage needed</td>
+</tr>
+<tr>
+<td>Hybrid post-quantum key agreement</td>
+<td>Adopt at the edge (ADR-020 wave 1)</td>
+<td>—</td>
+<td>Middlebox compatibility</td>
+</tr>
+<tr>
+<td>Post-quantum token signatures</td>
+<td>Watch</td>
+<td>Relying-party library support; size budget</td>
+<td>Token size, cookie limits</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 63.3 — Enterprise One's positions on emerging technologies.</em></p>
+<h3 id="6372-comparison-with-alternatives">63.7.2 Comparison with alternatives</h3>
+<p>An organisation can be a <strong>leader</strong> (adopt drafts early, shape standards, accept rework), a <strong>fast follower</strong> (adopt at final status with production references) or a <strong>laggard</strong> (adopt when forced). Enterprise One is a fast follower by policy, with two exceptions: it leads where its regulation creates the need (FAPI 2.0, wallet acceptance) and where the risk is time-dependent (hybrid key agreement).</p>
+<h3 id="6373-when-not-to-use-it">63.7.3 When not to use it</h3>
+<ul>
+<li><strong>Wallets for workforce single sign-on.</strong> The workforce already has managed devices and phishing-resistant passkeys; a wallet adds a verifier and trust lists without reducing risk. Use device-bound passkeys and the workforce IdP.</li>
+<li><strong>Autonomous agents on payment paths.</strong> Until intent binding and prompt-injection defences are proven, agents should execute payments only with per-transaction human approval bound to the payment's parameters (AZ-09, AZ-13), as in FS-10.</li>
+<li><strong>Post-quantum signatures on short-lived tokens now.</strong> Tokens that live minutes gain nothing from quantum-resistant signatures today and pay in size; start with key agreement and long-lived trust anchors (Chapter 60A).</li>
+<li><strong>Removing customer passwords before recovery is redesigned.</strong> Removing the password moves attackers to recovery; redesign recovery first (Chapter 11).</li>
+<li><strong>Behavioural or "continuous biometric" authentication as a replacement for credentials.</strong> These are risk signals, useful inside a risk engine (C-05); they do not authenticate on their own. Use them as signals, with explicit privacy assessment (Chapter 51).</li>
+<li><strong>Building on unadopted individual drafts.</strong> An individual Internet-Draft — for example the agent extensions proposed for SCIM — has no working-group consensus; prototype with it if useful, but do not ship dependencies on it.</li>
+</ul>
+<h2 id="638-production-reality">63.8 Production reality</h2>
+<h3 id="6381-the-horizon-review-at-enterprise-one">63.8.1 The horizon review at Enterprise One</h3>
+<p>Twice a year, the identity architecture function presents the horizon board (Figure 63.1) to the ARB with changes since the last review, the indicators of Table 63.3 and any proposed change of position. The review is short because the standards watch (Chapter 61) does the continuous work; the horizon review decides positions.</p>
+<h3 id="6382-budget-and-capacity">63.8.2 Budget and capacity</h3>
+<p>Enterprise One reserves a fixed share of the identity platform teams' capacity (illustrative: 10%) for pilots of drafted technologies, so that adoption decisions are made on its own evidence rather than on vendor statements. A pilot without indicators and an exit plan is not funded.</p>
+<h3 id="6383-telemetry-as-the-source-of-truth">63.8.3 Telemetry as the source of truth</h3>
+<p>The most reliable evidence about the future of authentication at Enterprise One is its own telemetry: passkey sign-in share, recovery volumes and routes, proofing failure reasons, agent delegations and approvals (Chapter 62's KPIs). Industry figures are context; internal trends decide.</p>
+<h2 id="639-security">63.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Recovery and proofing paths; synced-credential provider accounts; agent delegations; long-lived trust anchors</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Fraud groups using synthetic media; help-desk social engineers; prompt-injection authors targeting agents; adversaries harvesting encrypted traffic</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Recovery flows (LF-05); capture pipelines for proofing; credential-provider accounts; agent tool inputs (TB-10); classical key exchange on long-lived data paths</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-2C (customer plane); TB-10 (agents); TB-9 (custody)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Injected deepfake passes proofing (Spoofing); provider-account takeover exposes synced passkeys (Spoofing); prompt injection causes an agent to act beyond intent (Elevation of privilege); harvest-now-decrypt-later (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Recovery at sign-in assurance; verifiable evidence routes; injection-tested proofing; device-bound keys at AAL3; gateway policy and human approval for agents; hybrid key agreement</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Recovery-abuse and new-payee correlation (Chapter 53); proofing failure analytics; agent misuse rules; fallback-to-classical TLS monitoring (Chapter 60A)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Reverse recovery and revoke credentials (Chapter 56); retest detectors; rotate trust anchors per ADR-020</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 63.4 — Emerging threat model for the next five years.</em></p>
+<h2 id="6310-practice">63.10 Practice</h2>
+<h3 id="63101-practical-implementation-exercises-over-the-labs">63.10.1 Practical implementation: exercises over the labs</h3>
+<p>The emerging mechanisms of this chapter are exercised in earlier labs: Lab 04 (passkeys), Lab 32 (SD-JWT VC and OpenID4VC shapes), Lab 39 (Shared Signals), Lab 40 (MCP authorization, CIMD, ID-JAG checks) and Lab 41 (post-quantum algorithms). For each, identify which component would change if the draft it uses changed incompatibly.</p>
+<h3 id="63102-exercises">63.10.2 Exercises</h3>
+<ol>
+<li>Pick three rows of Figure 63.1 and re-check their status today. Did any move between classes?</li>
+<li>Write "what would change my mind" indicators for a technology this chapter does not cover (for example device-bound session credentials, Chapter 10).</li>
+<li>Using the FIDO Passkey Index figures, explain why "36% of sign-ins" does not mean "36% of users".</li>
+<li>Redesign step 4 of Section 63.5.1 for a market where no wallet exists and chip reading is unavailable. What do you give up?</li>
+</ol>
+<h3 id="63103-investigation-fincens-deepfake-alert-against-enterprise-ones-proofing">63.10.3 Investigation: FinCEN's deepfake alert against Enterprise One's proofing</h3>
+<p>Read FinCEN alert FIN-2024-Alert004 (13 November 2024) and its red-flag indicators. Questions: (a) Which indicators can Enterprise One's proofing pipeline and risk engine (C-05) observe automatically, and which need a human? (b) Which of Chapter 11's controls address each indicator, and which indicator has no control? (c) What telemetry would let Enterprise One measure whether deepfake attempts are increasing in its own traffic?</p>
+<h3 id="63104-architecture-challenge">63.10.4 Architecture challenge</h3>
+<p>Design Enterprise One's authentication and authorization for 2030 under two scenarios: (A) wallets are widely used by EU customers and ID-JAG is an RFC with broad support; (B) wallet use is low and agent authorization remains fragmented. For each, state the architecture changes, the indicators that would tell Enterprise One which scenario it is in by 2028, and the decisions that are right in both.</p>
+<h3 id="63105-review-questions">63.10.5 Review questions</h3>
+<ol>
+<li>What distinguishes "standardised", "drafted" and "speculative" in this chapter?</li>
+<li>Why do synced passkeys make the credential provider account a recovery path?</li>
+<li>What did FinCEN's 2024 alert report, and what controls does Enterprise One use against injection attacks?</li>
+<li>What is the status of ID-JAG and of MCP's current revision, and why does Enterprise One pilot rather than adopt?</li>
+<li>Why does Enterprise One start post-quantum migration with key agreement rather than token signatures?</li>
+<li>Name one indicator that would change the author's forecast on passkeys.</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Separate standardised, drafted and speculative; date every status; label every forecast.</li>
+<li>Passkeys are winning sign-in; recovery and proofing are where attacks move.</li>
+<li>Wallet acceptance is mandated in the EU by December 2027; usage will lag acceptance.</li>
+<li>Agent authorization is converging on delegation through exchange and a gateway; binding approved intent is the open problem.</li>
+<li>Continuous and externalised authorization are standardised; adoption depends on enforcement points.</li>
+<li>Post-quantum migration is a decade of work whose start is now; signatures in tokens come last.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>FIDO Alliance, <em>Passkey Index 2026</em> (15 October 2026) — methodology in the full report.</li>
+<li>FinCEN, <em>FIN-2024-Alert004</em> — red-flag indicators for deepfake media.</li>
+<li>Chapters 8, 11, 40A, 50, 52A and 60A — the mechanisms behind each forecast.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>FIDO Alliance, "Passkey Index 2026": https://fidoalliance.org/passkey-index-2026/ ; "7 billion passkeys and counting" (15 October 2026): https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/ (accessed 2026-11-24).</li>
+<li>FIDO Alliance specifications download (CTAP 2.2, 2.3; Credential Exchange): https://fidoalliance.org/specifications/download/ (accessed 2026-11-24).</li>
+<li>FinCEN, "FinCEN Issues Alert on Fraud Schemes Involving Deepfake Media Targeting Financial Institutions" (13 November 2024): https://fincen.gov/news/news-releases/fincen-issues-alert-fraud-schemes-involving-deepfake-media-targeting-financial (accessed 2026-11-24).</li>
+<li>IETF Datatracker — SPICE and SCIM working-group documents (accessed 2026-11-24); ID-JAG, Transaction Tokens, WIMSE, SD-JWT VC as cited in Chapters 29, 30, 50 and 52A.</li>
+<li>OpenID Foundation — IPSIE specifications page (accessed 2026-11-24); AuthZEN, SSF, CAEP, RISC, OpenID4VC and OpenID Federation as cited in Chapters 20, 27, 40A and 50.</li>
+<li>NIST IR 8547, FIPS 203–205, and EO 14412 / OMB M-26-15 — as cited in Chapter 60A.</li>
+<li>CISA, Scattered Spider advisory AA23-320A (updated 29 July 2025) — as cited in Chapter 11.</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch62.html">← Chapter 62</a><a href="ch64.html">Chapter 64 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#631-why">63.1 Why</a><a href="#632-foundations">63.2 Foundations</a><a href="#633-mental-models">63.3 Mental models</a><a href="#634-mechanics-the-outlook-by-topic">63.4 Mechanics: the outlook by topic</a><a href="#635-end-to-end-flows">63.5 End-to-end flows</a><a href="#636-failure-modes">63.6 Failure modes</a><a href="#637-trade-offs">63.7 Trade-offs</a><a href="#638-production-reality">63.8 Production reality</a><a href="#639-security">63.9 Security</a><a href="#6310-practice">63.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

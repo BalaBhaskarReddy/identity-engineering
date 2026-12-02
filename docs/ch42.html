@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 42 — Identity Governance and Administration — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html" aria-current="page"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part VII · Enterprise Identity Management</div><h1>Chapter 42 — Identity Governance and Administration</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Identity governance and administration (IGA) answers the questions an auditor, a regulator and an incident responder all ask: <em>who has access to what, why, who approved it, and is it still right?</em> Provisioning (Chapters 19 and 41) moves accounts; governance decides what those accounts should hold and keeps the decision honest over time. It does so with a catalogue of entitlements and their owners, request and approval workflows, separation-of-duty rules, roles, periodic and event-driven certifications, and the evidence that all of this happened.</p>
+<p>This chapter explains IGA's architecture and each of its functions — entitlement governance, access requests, approval workflows, separation of duties, access certification, role mining, policy compliance, audit evidence and governance automation — with an engineer's view of where each succeeds and where it degenerates into box-ticking. It has no laboratory of its own; requests, approvals, separation of duties and fail-closed certification run in Lab 46 (Chapter 41) and Lab 10 (Chapter 22). The investigation reads the 2020 enforcement action against Capital One for what it says about governing cloud entitlements.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Describe the components of an IGA platform and how it differs from runtime authorization.</li>
+<li>Govern an entitlement catalogue with owners, sensitivity and conflicts.</li>
+<li>Design request and approval workflows that are fast for low risk and strict for high risk.</li>
+<li>Implement preventive and detective separation-of-duty controls across applications.</li>
+<li>Run certifications that produce real decisions rather than rubber stamps.</li>
+<li>Use role mining carefully, map controls to regulation, and produce audit evidence automatically.</li>
+</ol>
+<h2 id="421-why">42.1 Why</h2>
+<h3 id="4211-historical-background">42.1.1 Historical background</h3>
+<p>Early identity management was about efficiency: create accounts faster, reset passwords less often. Governance arrived with financial regulation. After the accounting scandals of the early 2000s, Section 404 of the Sarbanes–Oxley Act of 2002 required US public companies' annual reports to include management's assessment of the effectiveness of internal control over financial reporting and, for larger companies, the external auditor's attestation on it — and auditors began testing who could change financial systems, who had approved that access, and whether anyone reviewed it. The answer, for years, was the <strong>spreadsheet campaign</strong>: export every application's users, send them to managers, collect signatures. It produced evidence that a review had happened and little else — managers approved hundreds of lines they did not understand.</p>
+<p>IGA platforms industrialised the process — connectors to collect entitlements, a catalogue with owners, request workflows, automated campaigns — and then had to fix what industrialisation exposed: <strong>role explosion</strong> (more roles than people), <strong>certification fatigue</strong> (reviewers approving everything), and <strong>blind spots</strong> (cloud permissions, SaaS-local roles and non-human identities outside the connectors). The current answer combines <strong>prevention</strong> at request time (separation of duties, expiry), <strong>event-driven</strong> micro-certifications instead of everything-every-quarter, <strong>usage data</strong> to inform decisions, and <strong>cloud infrastructure entitlement management</strong> (CIEM) for cloud permissions. Standards and regulation set the floor: NIST SP 800-53 includes separation of duties (AC-5), least privilege with review of user privileges (AC-6(7)) and privileged accounts (AC-6(5)), and PCI DSS v4.0.1 requires six-monthly review of user accounts and privileges and periodic review of application and system accounts at a frequency set by a targeted risk analysis.</p>
+<h3 id="4212-problems-being-solved">42.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Unexplained access</strong>: entitlements nobody can justify, held by people nobody remembers granting them to.</li>
+<li><strong>Toxic combinations</strong>: one person able to initiate and approve, or to change and deploy, across applications.</li>
+<li><strong>Accumulation</strong>: access that was right once and is no longer (Chapter 41's movers).</li>
+<li><strong>Unowned entitlements</strong>: roles and groups with no one accountable for who holds them.</li>
+<li><strong>Audit cost</strong>: evidence assembled by hand, every year, for every regulator.</li>
+</ul>
+<h2 id="422-foundations">42.2 Foundations</h2>
+<h3 id="4221-where-this-sits">42.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch42-where" aria-labelledby="fig-ch42-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 42.0</div><div class="ifig-title" id="fig-ch42-where-t">Where identity governance and administration sits in the human identity lifecycle</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 500" style="max-width:936px;margin:0 auto" role="img" aria-label="Where identity governance and administration sits in the human identity lifecycle. Canonical diagram CD-2 (Human identity lifecycle) with these components highlighted: 6 Authorization (step 6); 7 Delegation (step 7); 14 Audit (step 14); HR system (C-12); IGA (C-11); Logging (C-38); Apps and SaaS (300 apps); Policy decision (C-15); SIEM / ITDR (C-29)."><defs><marker id="ch42-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch42-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="STEPS"><rect x="2" y="9" width="896" height="180" rx="12"/><text x="14" y="26"><tspan x="14" dy="0">The fourteen lifecycle steps</tspan></text></g><g class="gf-g hl" data-id="SYS"><rect x="8" y="210.8" width="894" height="280.5" rx="12"/><text x="20" y="227.8"><tspan x="20" dy="0">Systems that perform the steps at Enterprise One</tspan></text></g><g class="gf-e solid" data-id="LS-01&gt;LS-02" data-from="LS-01" data-to="LS-02" style="--d:35ms"><path d="M130,64 L140,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-02&gt;LS-03" data-from="LS-02" data-to="LS-03" style="--d:70ms"><path d="M256,64 L266,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-03&gt;LS-04" data-from="LS-03" data-to="LS-04" style="--d:105ms"><path d="M382,64 L392,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-04&gt;LS-05" data-from="LS-04" data-to="LS-05" style="--d:140ms"><path d="M508,64 L518,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-05&gt;LS-06" data-from="LS-05" data-to="LS-06" style="--d:175ms"><path d="M634,64 L644,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid hl" data-id="LS-06&gt;LS-07" data-from="LS-06" data-to="LS-07" style="--d:210ms"><path d="M760,64 L770,64" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-07&gt;LS-08" data-from="LS-07" data-to="LS-08" style="--d:455ms"><path d="M828,85.2 L828,119" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-08&gt;LS-09" data-from="LS-08" data-to="LS-09" style="--d:455ms"><path d="M770,148 L760,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-09&gt;LS-10" data-from="LS-09" data-to="LS-10" style="--d:420ms"><path d="M644,148 L634,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-10&gt;LS-11" data-from="LS-10" data-to="LS-11" style="--d:385ms"><path d="M518,148 L508,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-11&gt;LS-12" data-from="LS-11" data-to="LS-12" style="--d:350ms"><path d="M392,148 L382,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-12&gt;LS-13" data-from="LS-12" data-to="LS-13" style="--d:315ms"><path d="M266,148 L256,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="LS-13&gt;LS-14" data-from="LS-13" data-to="LS-14" style="--d:280ms"><path d="M140,148 L130,148" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid hl" data-id="C-12&gt;C-11" data-from="C-12" data-to="C-11" style="--d:525ms"><path d="M140,278 L205,278" marker-end="url(#ch42-where-a)"/><text x="172" y="252" text-anchor="middle">joiner, mover, leaver</text></g><g class="gf-e solid" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:560ms"><path d="M325,278 L395,278" marker-end="url(#ch42-where-a)"/><text x="360" y="252" text-anchor="middle">accounts, groups</text></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:700ms"><path d="M265,299.2 L265,346.8" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="C-37&gt;APPS" data-from="C-37" data-to="APPS" style="--d:735ms"><path d="M325,368 L395,368" marker-end="url(#ch42-where-a)"/><text x="360" y="364" text-anchor="middle">SCIM</text></g><g class="gf-e solid" data-id="C-01&gt;APPS" data-from="C-01" data-to="APPS" style="--d:735ms"><path d="M455,299.2 L455,346.8" marker-end="url(#ch42-where-a)"/><text x="455" y="327" text-anchor="middle">SSO</text></g><g class="gf-e solid" data-id="P-EMP&gt;C-08" data-from="P-EMP" data-to="C-08" style="--d:630ms"><path d="M770,278 L705,278" marker-end="url(#ch42-where-a)"/><text x="738" y="252" text-anchor="middle">enrol, verify</text></g><g class="gf-e solid" data-id="C-08&gt;C-01" data-from="C-08" data-to="C-01" style="--d:595ms"><path d="M585,278 L515,278" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="C-02&gt;C-01" data-from="C-02" data-to="C-01" style="--d:770ms"><path d="M645,347 L645,330 Q645,322 637,322 L498,322 Q490,322 490,314 L490,299" marker-end="url(#ch42-where-a)"/><text x="567" y="326" text-anchor="middle">sync</text></g><g class="gf-e dotted hl" data-id="APPS&gt;C-15" data-from="APPS" data-to="C-15" style="--d:805ms"><path d="M515,376 L532,376 Q540,376 540,384 L540,404 Q540,412 548,412 L822,412 Q830,412 830,404 L830,389" marker-end="url(#ch42-where-a)"/><text x="700" y="416" text-anchor="middle">access evaluation</text></g><g class="gf-e solid hl" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:840ms"><path d="M80,389.2 L80,436.8" marker-end="url(#ch42-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:875ms"><path d="M140,464 L205,464" marker-end="url(#ch42-where-a)"/></g><g class="gf-e dotted" data-id="C-11&gt;C-30" data-from="C-11" data-to="C-30" style="--d:875ms"><path d="M205,290 L180,290 Q172,290 172,298 L172,442 Q172,450 180,450 L205,450" marker-end="url(#ch42-where-a)"/><text x="172" y="412" text-anchor="middle">leaver</text></g><g class="gf-e solid" data-id="C-30&gt;APPS" data-from="C-30" data-to="APPS" style="--d:875ms"><path d="M325,458 L447,458 Q455,458 455,450 L455,389.2" marker-end="url(#ch42-where-a)"/><text x="400" y="454" text-anchor="middle">session revoked</text></g><g class="gf-e dotted hl" data-id="APPS&gt;C-38" data-from="APPS" data-to="C-38" style="--d:735ms"><path d="M405,389 L405,395.5 Q405,402 398.5,402 L158,402 Q150,402 150,394 L150,373 Q150,368 145,368 L140,368" marker-end="url(#ch42-where-a)"/><text x="300" y="406" text-anchor="middle">events</text></g><g class="gf-n L-gov" data-id="LS-01" tabindex="0" role="button" aria-label="1 Creation (step 1): HR creates the worker record (C-12); IGA creates the identity (C-11)." style="--d:0ms"><rect class="gf-box" x="14" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="61.2" text-anchor="middle">1 Creation</text><text class="gf-id" x="72" y="77.2" text-anchor="middle">step 1</text></g><g class="gf-n L-gov" data-id="LS-02" tabindex="0" role="button" aria-label="2 Proofing (step 2): Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)." style="--d:35ms"><rect class="gf-box" x="140" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="61.2" text-anchor="middle">2 Proofing</text><text class="gf-id" x="198" y="77.2" text-anchor="middle">step 2</text></g><g class="gf-n L-gov" data-id="LS-03" tabindex="0" role="button" aria-label="3 Enrollment (step 3): The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)." style="--d:70ms"><rect class="gf-box" x="266" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="61.2" text-anchor="middle">3 Enrollment</text><text class="gf-id" x="324" y="77.2" text-anchor="middle">step 3</text></g><g class="gf-n L-gov" data-id="LS-04" tabindex="0" role="button" aria-label="4 Credential issuance (step 4): Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)." style="--d:105ms"><rect class="gf-box" x="392" y="35" width="116" height="58" rx="8"/><rect class="gf-bar" x="393" y="36" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="53.5" text-anchor="middle">4 Credential</text><text class="gf-t" x="450" y="69" text-anchor="middle">issuance</text><text class="gf-id" x="450" y="85" text-anchor="middle">step 4</text></g><g class="gf-n L-gov" data-id="LS-05" tabindex="0" role="button" aria-label="5 Authentication (step 5): The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)." style="--d:140ms"><rect class="gf-box" x="518" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="61.2" text-anchor="middle">5 Authentication</text><text class="gf-id" x="576" y="77.2" text-anchor="middle">step 5</text></g><g class="gf-n L-gov hl" data-id="LS-06" tabindex="0" role="button" aria-label="6 Authorization (step 6): Entitlements come from IGA-governed roles and from policy (C-11, C-15)." style="--d:175ms"><rect class="gf-box" x="644" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="61.2" text-anchor="middle">6 Authorization</text><text class="gf-id" x="702" y="77.2" text-anchor="middle">step 6</text></g><g class="gf-n L-gov hl" data-id="LS-07" tabindex="0" role="button" aria-label="7 Delegation (step 7): Approvals and agents act with bounded, recorded delegation (C-17)." style="--d:210ms"><rect class="gf-box" x="770" y="42.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="43.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="828" y="61.2" text-anchor="middle">7 Delegation</text><text class="gf-id" x="828" y="77.2" text-anchor="middle">step 7</text></g><g class="gf-n L-gov" data-id="LS-08" tabindex="0" role="button" aria-label="8 Access evaluation (step 8): Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)." style="--d:455ms"><rect class="gf-box" x="770" y="119" width="116" height="58" rx="8"/><rect class="gf-bar" x="771" y="120" width="4" height="56" rx="2"/><text class="gf-t" x="828" y="137.5" text-anchor="middle">8 Access</text><text class="gf-t" x="828" y="153" text-anchor="middle">evaluation</text><text class="gf-id" x="828" y="169" text-anchor="middle">step 8</text></g><g class="gf-n L-gov" data-id="LS-09" tabindex="0" role="button" aria-label="9 Monitoring (step 9): Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)." style="--d:420ms"><rect class="gf-box" x="644" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="645" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="702" y="145.2" text-anchor="middle">9 Monitoring</text><text class="gf-id" x="702" y="161.2" text-anchor="middle">step 9</text></g><g class="gf-n L-gov" data-id="LS-10" tabindex="0" role="button" aria-label="10 Rotation (step 10): Credentials and keys are rotated on schedule and after incidents (C-08, C-26)." style="--d:385ms"><rect class="gf-box" x="518" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="519" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="576" y="145.2" text-anchor="middle">10 Rotation</text><text class="gf-id" x="576" y="161.2" text-anchor="middle">step 10</text></g><g class="gf-n L-gov" data-id="LS-11" tabindex="0" role="button" aria-label="11 Revocation (step 11): Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)." style="--d:350ms"><rect class="gf-box" x="392" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="393" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="145.2" text-anchor="middle">11 Revocation</text><text class="gf-id" x="450" y="161.2" text-anchor="middle">step 11</text></g><g class="gf-n L-gov" data-id="LS-12" tabindex="0" role="button" aria-label="12 Suspension (step 12): Access is suspended during leave or an investigation (C-11, C-01)." style="--d:315ms"><rect class="gf-box" x="266" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="267" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="324" y="145.2" text-anchor="middle">12 Suspension</text><text class="gf-id" x="324" y="161.2" text-anchor="middle">step 12</text></g><g class="gf-n L-gov" data-id="LS-13" tabindex="0" role="button" aria-label="13 Termination (step 13): Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)." style="--d:280ms"><rect class="gf-box" x="140" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="141" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="198" y="145.2" text-anchor="middle">13 Termination</text><text class="gf-id" x="198" y="161.2" text-anchor="middle">step 13</text></g><g class="gf-n L-gov hl" data-id="LS-14" tabindex="0" role="button" aria-label="14 Audit (step 14): Evidence of who had which access, and who used it, is retained (C-29, C-11)." style="--d:245ms"><rect class="gf-box" x="14" y="126.8" width="116" height="42.5" rx="8"/><rect class="gf-bar" x="15" y="127.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="72" y="145.2" text-anchor="middle">14 Audit</text><text class="gf-id" x="72" y="161.2" text-anchor="middle">step 14</text></g><g class="gf-n L-gov hl" data-id="C-12" tabindex="0" role="button" aria-label="HR system (C-12): Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)." style="--d:490ms"><rect class="gf-box" x="20" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="275.2" text-anchor="middle">HR system</text><text class="gf-id" x="80" y="291.2" text-anchor="middle">C-12</text></g><g class="gf-n L-gov hl" data-id="C-11" tabindex="0" role="button" aria-label="IGA (C-11): Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications." style="--d:525ms"><rect class="gf-box" x="205" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="275.2" text-anchor="middle">IGA</text><text class="gf-id" x="265" y="291.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers." style="--d:560ms"><rect class="gf-box" x="395" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="275.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="455" y="291.2" text-anchor="middle">C-01</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA, passkeys (C-08): Enrolment and verification of device-bound passkeys and other authenticators." style="--d:595ms"><rect class="gf-box" x="585" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="275.2" text-anchor="middle">MFA, passkeys</text><text class="gf-id" x="645" y="291.2" text-anchor="middle">C-08</text></g><g class="gf-n L-principal actor" data-id="P-EMP" tabindex="0" role="button" aria-label="Employee (P-EMP): The person whose identity this is." style="--d:630ms"><rect class="gf-box" x="770" y="256.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="257.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="275.2" text-anchor="middle">Employee</text><text class="gf-id" x="830" y="291.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-secops hl" data-id="C-38" tabindex="0" role="button" aria-label="Logging (C-38): Logging pipeline: collects events from the IdP, applications and PDP in a common schema." style="--d:665ms"><rect class="gf-box" x="20" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="365.2" text-anchor="middle">Logging</text><text class="gf-id" x="80" y="381.2" text-anchor="middle">C-38</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): Pushes create, update and deactivate operations to applications and SaaS." style="--d:700ms"><rect class="gf-box" x="205" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="365.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="265" y="381.2" text-anchor="middle">C-37</text></g><g class="gf-n L-enforce hl" data-id="APPS" tabindex="0" role="button" aria-label="Apps and SaaS (300 apps): Relying parties and SCIM service providers holding local accounts and sessions." style="--d:735ms"><rect class="gf-box" x="395" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="396" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="455" y="365.2" text-anchor="middle">Apps and SaaS</text><text class="gf-id" x="455" y="381.2" text-anchor="middle">300 apps</text></g><g class="gf-n L-idp" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01." style="--d:770ms"><rect class="gf-box" x="585" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="586" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="645" y="365.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="645" y="381.2" text-anchor="middle">C-02</text></g><g class="gf-n L-authz hl" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Evaluates entitlements and attributes at access time." style="--d:805ms"><rect class="gf-box" x="770" y="346.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="771" y="347.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="830" y="365.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="830" y="381.2" text-anchor="middle">C-15</text></g><g class="gf-n L-secops hl" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Monitors use of the identity; detects anomalies and stale access." style="--d:840ms"><rect class="gf-box" x="20" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="21" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="455.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="80" y="471.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): Sends CAEP session-revoked and credential-change events to relying parties." style="--d:875ms"><rect class="gf-box" x="205" y="436.8" width="120" height="42.5" rx="8"/><rect class="gf-bar" x="206" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="455.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="265" y="471.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>6 Authorization</td><td>LS-06</td><td>Entitlements come from IGA-governed roles and from policy (C-11, C-15).</td><td>← LS-05; → LS-07</td></tr><tr><td>7 Delegation</td><td>LS-07</td><td>Approvals and agents act with bounded, recorded delegation (C-17).</td><td>← LS-06; → LS-08</td></tr><tr><td>14 Audit</td><td>LS-14</td><td>Evidence of who had which access, and who used it, is retained (C-29, C-11). In this chapter: Evidence: who had what, why, who approved, who reviewed — for auditors and for incident response.</td><td>← LS-13</td></tr><tr><td>HR system</td><td>C-12</td><td>Authoritative source for workers: hire, change and termination events (joiner, mover, leaver).</td><td>→ C-11 (joiner, mover, leaver)</td></tr><tr><td>IGA</td><td>C-11</td><td>Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: IGA: access requests and approvals, separation-of-duty rules, certification campaigns, role models and audit evidence.</td><td>← C-12; → C-01 (accounts, groups); → C-37; → C-30 (leaver)</td></tr><tr><td>Logging</td><td>C-38</td><td>Logging pipeline: collects events from the IdP, applications and PDP in a common schema.</td><td>→ C-29; ← APPS</td></tr><tr><td>Apps and SaaS</td><td>APPS</td><td>Relying parties and SCIM service providers holding local accounts and sessions.</td><td>← C-37; ← C-01; → C-15 (access evaluation); ← C-30; → C-38 (events)</td></tr><tr><td>Policy decision</td><td>C-15</td><td>Evaluates entitlements and attributes at access time. In this chapter: Enforces at run time what governance granted; governance decides who should hold a role, the PDP decides each request.</td><td>← APPS</td></tr><tr><td>SIEM / ITDR</td><td>C-29</td><td>Monitors use of the identity; detects anomalies and stale access.</td><td>← C-38; → C-30</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch42-where", {"nodes": {"LS-01": {"t": "1 Creation", "s": "step 1", "d": "HR creates the worker record (C-12); IGA creates the identity (C-11)."}, "LS-02": {"t": "2 Proofing", "s": "step 2", "d": "Identity is verified at hiring, outside the IdP; evidence is recorded by HR and IGA (Chapter 11)."}, "LS-03": {"t": "3 Enrollment", "s": "step 3", "d": "The employee enrols a device-bound passkey through a one-time bootstrap code (C-08, C-01)."}, "LS-04": {"t": "4 Credential issuance", "s": "step 4", "d": "Passkeys, certificates and device credentials are issued and bound to the identity (C-08, C-31)."}, "LS-05": {"t": "5 Authentication", "s": "step 5", "d": "The workforce IdP verifies a phishing-resistant authenticator (C-01, C-08)."}, "LS-06": {"t": "6 Authorization", "s": "step 6", "d": "Entitlements come from IGA-governed roles and from policy (C-11, C-15)."}, "LS-07": {"t": "7 Delegation", "s": "step 7", "d": "Approvals and agents act with bounded, recorded delegation (C-17)."}, "LS-08": {"t": "8 Access evaluation", "s": "step 8", "d": "Every request is evaluated at a PEP against current policy and attributes (C-15, C-18, C-19)."}, "LS-09": {"t": "9 Monitoring", "s": "step 9", "d": "Sign-ins, token issuance and decisions are logged and analysed (C-38, C-29)."}, "LS-10": {"t": "10 Rotation", "s": "step 10", "d": "Credentials and keys are rotated on schedule and after incidents (C-08, C-26)."}, "LS-11": {"t": "11 Revocation", "s": "step 11", "d": "Sessions, tokens and grants are revoked, and the events reach relying parties (C-30, C-01)."}, "LS-12": {"t": "12 Suspension", "s": "step 12", "d": "Access is suspended during leave or an investigation (C-11, C-01)."}, "LS-13": {"t": "13 Termination", "s": "step 13", "d": "Accounts are disabled and deprovisioned everywhere (C-11, C-37, C-02)."}, "LS-14": {"t": "14 Audit", "s": "step 14", "d": "Evidence of who had which access, and who used it, is retained (C-29, C-11). In this chapter: Evidence: who had what, why, who approved, who reviewed — for auditors and for incident response."}, "C-12": {"t": "HR system", "s": "C-12", "d": "Authoritative source for workers: hire, change and termination events (joiner, mover, leaver)."}, "C-11": {"t": "IGA", "s": "C-11", "d": "Turns HR events into identities, roles and entitlements; provisions C-01, C-02 and SCIM; runs requests and certifications. In this chapter: IGA: access requests and approvals, separation-of-duty rules, certification campaigns, role models and audit evidence."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Holds the account and its authenticators; issues sessions and tokens; blocks sign-in for leavers."}, "C-08": {"t": "MFA, passkeys", "s": "C-08", "d": "Enrolment and verification of device-bound passkeys and other authenticators."}, "P-EMP": {"t": "Employee", "s": "P-EMP", "d": "The person whose identity this is."}, "C-38": {"t": "Logging", "s": "C-38", "d": "Logging pipeline: collects events from the IdP, applications and PDP in a common schema."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "Pushes create, update and deactivate operations to applications and SaaS."}, "APPS": {"t": "Apps and SaaS", "s": "300 apps", "d": "Relying parties and SCIM service providers holding local accounts and sessions."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises accounts and groups for Kerberos and LDAP applications; synchronized with C-01."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Evaluates entitlements and attributes at access time. In this chapter: Enforces at run time what governance granted; governance decides who should hold a role, the PDP decides each request."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Monitors use of the identity; detects anomalies and stale access."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "Sends CAEP session-revoked and credential-change events to relying parties."}}, "edges": [["LS-01>LS-02", "LS-01", "LS-02", ""], ["LS-02>LS-03", "LS-02", "LS-03", ""], ["LS-03>LS-04", "LS-03", "LS-04", ""], ["LS-04>LS-05", "LS-04", "LS-05", ""], ["LS-05>LS-06", "LS-05", "LS-06", ""], ["LS-06>LS-07", "LS-06", "LS-07", ""], ["LS-07>LS-08", "LS-07", "LS-08", ""], ["LS-08>LS-09", "LS-08", "LS-09", ""], ["LS-09>LS-10", "LS-09", "LS-10", ""], ["LS-10>LS-11", "LS-10", "LS-11", ""], ["LS-11>LS-12", "LS-11", "LS-12", ""], ["LS-12>LS-13", "LS-12", "LS-13", ""], ["LS-13>LS-14", "LS-13", "LS-14", ""], ["C-12>C-11", "C-12", "C-11", "joiner, mover, leaver"], ["C-11>C-01", "C-11", "C-01", "accounts, groups"], ["C-11>C-37", "C-11", "C-37", ""], ["C-37>APPS", "C-37", "APPS", "SCIM"], ["C-01>APPS", "C-01", "APPS", "SSO"], ["P-EMP>C-08", "P-EMP", "C-08", "enrol, verify"], ["C-08>C-01", "C-08", "C-01", ""], ["C-02>C-01", "C-02", "C-01", "sync"], ["APPS>C-15", "APPS", "C-15", "access evaluation"], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""], ["C-11>C-30", "C-11", "C-30", "leaver"], ["C-30>APPS", "C-30", "APPS", "session revoked"], ["APPS>C-38", "APPS", "C-38", "events"]], "intro": "<strong>CD-2 · Human identity lifecycle.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch42-where-a", "markerHl": "ch42-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 42.0 — Where identity governance and administration sits in the human identity lifecycle (CD-2).</em></p>
+<p>Governance acts on the authorization and audit steps of canonical diagram CD-2. The IGA platform C-11 holds the entitlement catalogue and the identity warehouse (built from the HR system C-12 and from every target), runs request and approval workflows, enforces separation-of-duty rules, and runs certifications; what it grants becomes group memberships in the workforce IdP C-01 and accounts and roles in applications through SCIM services C-37 (Chapters 19 and 41). Those memberships are the inputs of role-based authorization AZ-04 (Chapter 22), and the policy decision service C-15 enforces at run time the rules — such as AZ-13's separation of duties for payment approval — that governance makes possible (Chapter 27). Cloud permissions in AWS IAM C-10 and IAM Identity Center C-09 (AZ-07, TB-5) are governed through C-11's CIEM function (Chapter 33). Privileged roles are granted as <em>eligibility</em> in PAM C-13, which governance certifies (AZ-08, Chapter 43). Every request, approval, decision and certification is logged to C-38 and kept as evidence; SIEM/ITDR C-29 uses it to tell legitimate access from abuse. Governance decides <em>who should hold</em> access; C-15 and the other PEPs decide <em>each request</em> — the distinction of Section 42.3.1.</p>
+<h3 id="4222-before-you-read">42.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 22</strong> — roles, role hierarchies, static and dynamic separation of duties.</li>
+<li><strong>Chapter 41</strong> — lifecycle states, birthright, mover deltas.</li>
+<li><strong>Chapter 21</strong> — authorization models and least privilege.</li>
+</ul>
+<h3 id="4223-key-terms">42.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IGA</td>
+<td>Identity governance and administration: the processes and platform that decide, record and review who holds which access.</td>
+</tr>
+<tr>
+<td>Entitlement</td>
+<td>A grantable unit of access: a group, role, permission set or application right.</td>
+</tr>
+<tr>
+<td>Entitlement catalogue</td>
+<td>The governed list of entitlements with owners, descriptions, sensitivity, approvers and conflicts.</td>
+</tr>
+<tr>
+<td>Access request</td>
+<td>A user's or manager's request for an entitlement, routed for approval.</td>
+</tr>
+<tr>
+<td>Access package</td>
+<td>A bundle of entitlements requested together for a purpose, with a policy and expiry.</td>
+</tr>
+<tr>
+<td>Separation of duties (SoD)</td>
+<td>A rule that one person must not hold, or exercise, two conflicting entitlements.</td>
+</tr>
+<tr>
+<td>Access certification</td>
+<td>A review in which a responsible person confirms or revokes access.</td>
+</tr>
+<tr>
+<td>Micro-certification</td>
+<td>A small, event-triggered certification of a few items.</td>
+</tr>
+<tr>
+<td>Role mining</td>
+<td>Analysis of existing assignments to propose roles.</td>
+</tr>
+<tr>
+<td>CIEM</td>
+<td>Cloud infrastructure entitlement management: analysis and governance of cloud permissions.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.1 — Governance terms.</em></p>
+<h2 id="423-mental-models">42.3 Mental models</h2>
+<h3 id="4231-governance-decides-who-should-hold-access-authorization-decides-each-request">42.3.1 Governance decides who should hold access; authorization decides each request</h3>
+<p>IGA works on assignments over days and months; the PDP works on requests in milliseconds. Governance cannot stop a misuse of legitimately held access, and authorization cannot tell whether an assignment should exist. Each needs the other: the PDP's role inputs are only as good as governance's assignments.</p>
+<p><strong>Rule:</strong> keep governance and runtime authorization separate but connected — governance produces assignments and constraints; PEPs enforce them per request.</p>
+<h3 id="4232-a-decision-is-only-as-good-as-the-reviewers-information">42.3.2 A decision is only as good as the reviewer's information</h3>
+<p>A manager shown "SAP_FI_ROLE_X7" for 400 people approves all of them. The same manager shown "Can post journal entries over 1M EUR — last used 11 months ago — no one else in the team holds it" decides.</p>
+<p><strong>Rule:</strong> never ask a reviewer to decide without a description, the usage history and the risk of the item.</p>
+<h3 id="4233-prevent-at-request-time-detect-at-review-time">42.3.3 Prevent at request time, detect at review time</h3>
+<p>A separation-of-duty conflict found at the quarterly review has already existed for months. The same conflict refused at request time never existed. Detection remains necessary for what prevention cannot see — local grants, cross-application combinations, data that changed.</p>
+<p><strong>Rule:</strong> put SoD and expiry into the request path, and keep certification for what slipped past.</p>
+<h3 id="4234-roles-are-a-product-with-an-owner">42.3.4 Roles are a product with an owner</h3>
+<p>A role is a promise: "people in this job need exactly this". Without an owner who maintains it as jobs change, roles drift into bundles of historical accidents, and new roles are created instead of fixing old ones.</p>
+<p><strong>Rule:</strong> give every role and entitlement an accountable owner, a description and a review date, and retire unowned ones.</p>
+<h3 id="4235-evidence-is-a-by-product-not-a-project">42.3.5 Evidence is a by-product, not a project</h3>
+<p>If evidence is assembled for audits, it is late, partial and expensive. If every grant, approval and decision is recorded as it happens, evidence is a query.</p>
+<p><strong>Rule:</strong> design every governance action to leave a machine-readable record of who, what, why, when and under which policy.</p>
+<h2 id="424-mechanics">42.4 Mechanics</h2>
+<h3 id="4241-iga-architecture">42.4.1 IGA architecture</h3>
+<p>An IGA platform has seven parts:</p>
+<ol>
+<li><strong>Identity warehouse</strong>: identities from the authoritative sources (HR, sponsors) joined with accounts from every target.</li>
+<li><strong>Connectors</strong>: read (and, for provisioning, write) accounts and entitlements in targets — SCIM, directory, database, API, file.</li>
+<li><strong>Entitlement catalogue</strong>: owners, descriptions, sensitivity, approvers, conflicts, birthright rules.</li>
+<li><strong>Policy engine</strong>: birthright, SoD, expiry and approval rules.</li>
+<li><strong>Workflow</strong>: requests, approvals, escalations, provisioning tasks for targets without connectors.</li>
+<li><strong>Certification</strong>: campaigns, micro-certifications, decision capture and remediation.</li>
+<li><strong>Analytics and audit</strong>: usage, outliers, role mining, evidence reports.</li>
+</ol>
+<p>Enterprise One's C-11 is product-neutral in this book (Appendix A, §4); its CIEM function reads AWS IAM policies, permission sets and role trust policies across accounts (TB-5) and treats them as entitlements like any other. IGA's connectors hold write access to nearly every system, which makes the platform itself a tier-0 system (Section 42.9).</p>
+<h3 id="4242-entitlement-governance">42.4.2 Entitlement governance</h3>
+<p>Every entitlement in the catalogue carries: an <strong>owner</strong> (accountable for who holds it); a <strong>description</strong> in business language; a <strong>sensitivity</strong> (which drives approval levels and review frequency); its <strong>grant paths</strong> (birthright rule, request, or not grantable); <strong>approvers</strong>; <strong>conflicts</strong> with other entitlements; and <strong>usage data</strong> where the target provides it. Entitlements without an owner are reviewed by the platform team and retired if nobody claims them. Cloud permissions are catalogued at the level users request them (permission sets, roles), with CIEM analysing the underlying policies for excess — permissions granted and never used.</p>
+<h3 id="4243-access-requests">42.4.3 Access requests</h3>
+<p>Users or managers request entitlements or <strong>access packages</strong> — bundles for a purpose, such as "payments operations analyst — month-end close", each with its policy, approvers and expiry. Requests carry a business justification; the platform checks eligibility (is the requester's job allowed to hold it?), SoD conflicts against everything the person already holds, and the maximum duration. Microsoft Entra, for example, offers access reviews and entitlement-management access packages as the platform features for these functions; other IGA products have equivalents.</p>
+<h3 id="4244-approval-workflows">42.4.4 Approval workflows</h3>
+<p>Approvals scale with risk: low-sensitivity entitlements are auto-approved within policy (birthright-adjacent, with expiry); medium need the manager; high need the manager and the entitlement owner; privileged entitlements create PAM eligibility rather than standing access (Chapter 43). Rules every workflow enforces: the requester never approves their own request; approvers must be current and active (a departed manager's queue escalates); timeouts <em>deny</em>, not approve; and the approval record names the policy that required it. Lab 46's request function implements the first two and SoD.</p>
+<h3 id="4245-separation-of-duties">42.4.5 Separation of duties</h3>
+<p>Chapter 22 owns SoD semantics — static SoD (conflicting roles never assigned together), dynamic SoD (not activated in the same session) and object-level SoD (the initiator of a payment is not its approver, AZ-13). Governance adds three things. <strong>Rule sets</strong> expressed in business terms across applications: "post vendor master data" in the ERP conflicts with "release payments" in the treasury system. <strong>Preventive enforcement</strong> at request time and at mover deltas (Section 41.5.3, step 4). <strong>Detective analysis</strong> of actual holdings across all targets, including grants made outside IGA, with each violation either remediated or accepted as an exception by the risk owner with compensating controls and an expiry. NIST SP 800-53's AC-5 is the control most auditors map this to.</p>
+<h3 id="4246-access-certification">42.4.6 Access certification</h3>
+<p>Certifications come in four shapes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Reviewer</th>
+<th>Scope</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User (manager) review</td>
+<td>Manager</td>
+<td>Everything a direct report holds</td>
+<td>Catching movers and role drift</td>
+</tr>
+<tr>
+<td>Entitlement (owner) review</td>
+<td>Entitlement owner</td>
+<td>Everyone holding a sensitive entitlement</td>
+<td>Privileged and sensitive access</td>
+</tr>
+<tr>
+<td>Account review</td>
+<td>Application owner</td>
+<td>Accounts in one application, incl. local and orphaned</td>
+<td>Applications with local administration</td>
+</tr>
+<tr>
+<td>Micro-certification</td>
+<td>Manager or owner</td>
+<td>A few items after an event (move, SoD exception, dormant access)</td>
+<td>Timely decisions with context</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.2 — Certification types.</em></p>
+<p>Decision quality depends on three design choices. <strong>Context</strong>: description, last use, peer comparison ("no one else in the team holds this"), and the original justification. <strong>Small batches</strong>: risk-based selection rather than everything; bulk "approve all" disabled for sensitive items. <strong>Fail closed</strong>: an item without a decision by the deadline is revoked, not kept (Lab 46's certification); a campaign that keeps undecided items is a ritual. Reviewers cannot certify their own access, and patterns such as approving everything within seconds are themselves flagged for the reviewer's manager.</p>
+<h3 id="4247-role-mining">42.4.7 Role mining</h3>
+<p>Role mining analyses existing assignments to propose roles. <strong>Bottom-up</strong> mining clusters people with similar entitlements; <strong>top-down</strong> engineering starts from job functions and business processes. Bottom-up is fast and dangerous: it encodes today's excess access as tomorrow's role, and the cluster "everyone in treasury who also has the payments console" may be an SoD violation, not a job. Enterprise One uses mining to <em>suggest</em> candidate roles, which an owner then defines top-down against the job description, tests against SoD rules, and publishes with a review date. Chapter 22 explains why roles remain the right expression for most entitlements; mining is a way to find them, not to define them.</p>
+<h3 id="4248-policy-compliance">42.4.8 Policy compliance</h3>
+<p>Governance maps controls to requirements once and reports against them continuously. Table 42.3 shows the mapping Enterprise One maintains for its principal regimes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Governance control at Enterprise One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCI DSS v4.0.1 7.2.4 — user accounts and privileges reviewed at least every six months; inappropriate access addressed; management acknowledgement</td>
+<td>Six-monthly entitlement-owner certification of all cardholder-data-environment access; fail-closed</td>
+</tr>
+<tr>
+<td>PCI DSS v4.0.1 7.2.5.1 — application and system account access reviewed at a frequency defined by targeted risk analysis</td>
+<td>Non-human identities certified by owners quarterly (Chapter 29)</td>
+</tr>
+<tr>
+<td>PCI DSS v4.0.1 8.2.4 — addition, deletion and modification of user IDs authorized with approval, implemented with only the privileges approved</td>
+<td>Request/approval records; provisioning only from approved requests</td>
+</tr>
+<tr>
+<td>NIST SP 800-53 AC-2 — account management and its enhancements</td>
+<td>Lifecycle automation (Chapter 41)</td>
+</tr>
+<tr>
+<td>NIST SP 800-53 AC-5 — separation of duties; AC-6(7) — review of user privileges</td>
+<td>SoD rule sets; certification</td>
+</tr>
+<tr>
+<td>SOC 2 trust services criteria for logical access</td>
+<td>Same evidence, mapped by the audit team</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.3 — Compliance mapping of governance controls (Enterprise One's selection).</em></p>
+<h3 id="4249-audit-evidence">42.4.9 Audit evidence</h3>
+<p>For each entitlement assignment, the evidence record holds: the identity (with HR link), the entitlement and its owner, how it was granted (birthright rule, request with justification, exception), who approved and when, the SoD check result, the expiry, every certification decision with reviewer and date, and the removal with reason. For each campaign: scope, reviewers, completion, decisions and remediation timestamps. These records answer the auditor's question in a query, and they answer the incident responder's question — "how did this account get that access?" — the same way.</p>
+<h3 id="42410-governance-automation">42.4.10 Governance automation</h3>
+<p>Automation closes the loop: decisions are executed, not ticketed. A revoke decision removes the membership through the connector within hours and is verified by reconciliation; an expiry removes access on the date; a mover triggers micro-certifications of requested access; an SoD exception expires and re-alerts. Lab 46's <code>certify</code> and <code>expire</code> functions show the core: revoke undecided items, remove expired grants, and purge after retention. What cannot be automated — targets without connectors — becomes a tracked task with an owner and a deadline, and appears in reconciliation until done.</p>
+<h2 id="425-end-to-end-flows">42.5 End-to-end flows</h2>
+<h3 id="4251-from-request-to-revocation">42.5.1 From request to revocation</h3>
+<p>Figure 42.1 shows the life of a requested entitlement at Enterprise One.</p>
+<figure class="ifig gf-fig" id="fig-ch42-mmd-1" aria-labelledby="fig-ch42-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 42.1</div><div class="ifig-title" id="fig-ch42-mmd-1-t">The life of a requested entitlement</div></div>
+    <div class="controls"></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg" viewBox="0 0 406 987" style="max-width:422.2px;margin:0 auto" role="img" aria-label="Diagram: The life of a requested entitlement. Elements: Request entitlement + justification; Eligible? job, sensitivity; Refused with reason; SoD check vs current holdings; Risk owner: exception with expiry or refuse; Approvals manager, owner (by sensitivity); Provision SCIM / connector; In use usage data collected; Certification or event review; Revoke + reconcile"><defs><marker id="ch42-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch42-mmd-1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-e solid" data-id="e0" data-from="R" data-to="E" style="--d:110ms"><path d="M142,60 L142,63.7 C142,67.3 142,74.7 142,82 C142,89.3 142,96.7 142,104" marker-end="url(#ch42-mmd-1-a)"/></g><g class="gf-e solid" data-id="e1" data-from="E" data-to="X" style="--d:550ms"><path d="M120,166.8 L114,173.8 C108,180.9 96,194.9 90,213.1 C84,231.3 84,253.7 84,276.2 C84,298.7 84,321.3 84,343 C84,364.7 84,385.3 84,404.7 C84,424 84,442 84,460 C84,478 84,496 84,515.5 C84,535 84,556 84,572.8 C84,589.7 84,602.3 84,615" marker-end="url(#ch42-mmd-1-a)"/><text x="84" y="410" text-anchor="middle">no</text></g><g class="gf-e solid" data-id="e2" data-from="E" data-to="S" style="--d:220ms"><path d="M162.6,167.5 L168,174.4 C173.4,181.3 184.2,195.2 189.6,207.1 C195,219 195,229 195,239" marker-end="url(#ch42-mmd-1-a)"/><text x="195" y="213" text-anchor="middle">yes</text></g><g class="gf-e solid" data-id="e3" data-from="S" data-to="RO" style="--d:330ms"><path d="M231.2,297.2 L244.5,305 C257.8,312.8 284.4,328.4 297.7,341.2 C311,354 311,364 311,374" marker-end="url(#ch42-mmd-1-a)"/><text x="311" y="348" text-anchor="middle">conflict</text></g><g class="gf-e solid" data-id="e4" data-from="S" data-to="A" style="--d:440ms"><path d="M178.4,305.8 L174.8,312.1 C171.2,318.5 164.1,331.3 160.6,348 C157,364.7 157,385.3 157,404.7 C157,424 157,442 159.7,454.7 C162.3,467.3 167.7,474.7 173,482" marker-end="url(#ch42-mmd-1-a)"/><text x="157" y="410" text-anchor="middle">clear</text></g><g class="gf-e solid" data-id="e5" data-from="RO" data-to="A" style="--d:440ms"><path d="M311,438 L311,441.7 C311,445.3 311,452.7 303.2,460 C295.3,467.3 279.7,474.7 264,482" marker-end="url(#ch42-mmd-1-a)"/></g><g class="gf-e solid" data-id="e6" data-from="A" data-to="P" style="--d:550ms"><path d="M241,546 L248.3,551.2 C255.7,556.3 270.3,566.7 277.7,576.8 C285,587 285,597 285,607" marker-end="url(#ch42-mmd-1-a)"/><text x="285" y="581" text-anchor="middle">approved</text></g><g class="gf-e solid" data-id="e7" data-from="A" data-to="X" style="--d:550ms"><path d="M183,546 L181,551.2 C179,556.3 175,566.7 162.8,578.2 C150.7,589.7 130.3,602.3 110,615" marker-end="url(#ch42-mmd-1-a)"/><text x="171" y="581" text-anchor="middle">denied or timed out</text></g><g class="gf-e solid" data-id="e8" data-from="P" data-to="U" style="--d:660ms"><path d="M285,655 L285,658.7 C285,662.3 285,669.7 285,677 C285,684.3 285,691.7 285,699" marker-end="url(#ch42-mmd-1-a)"/></g><g class="gf-e solid" data-id="e9" data-from="U" data-to="C" style="--d:770ms"><path d="M241,747 L231.7,752.2 C222.3,757.3 203.7,767.7 195.7,778.5 C187.7,789.3 190.4,800.6 193.1,811.9" marker-end="url(#ch42-mmd-1-a)"/></g><g class="gf-e solid" data-id="e10" data-from="C" data-to="U" style="--d:770ms"><path d="M218.7,816.8 L222.7,810.3 C226.8,803.9 234.9,790.9 242.8,779.3 C250.7,767.7 258.3,757.3 266,747" marker-end="url(#ch42-mmd-1-a)"/><text x="243" y="782" text-anchor="middle">keep</text></g><g class="gf-e solid" data-id="e11" data-from="C" data-to="V" style="--d:880ms"><path d="M201,882 L201,887.2 C201,892.3 201,902.7 211.8,912.8 C222.7,923 244.3,933 266,943" marker-end="url(#ch42-mmd-1-a)"/><text x="201" y="917" text-anchor="middle">revoke or no decision</text></g><g class="gf-e solid" data-id="e12" data-from="U" data-to="V" style="--d:880ms"><path d="M299,747 L301.8,752.2 C304.7,757.3 310.3,767.7 313.2,784 C316,800.3 316,822.7 316,845.2 C316,867.7 316,890.3 314.3,906.7 C312.7,923 309.3,933 306,943" marker-end="url(#ch42-mmd-1-a)"/><text x="316" y="849" text-anchor="middle">expiry</text></g><g class="gf-n" data-id="R" tabindex="0" role="button" aria-label="Request entitlement + justification" style="--d:0ms"><rect class="gf-box" x="54" y="12" width="176" height="48" rx="8"/><text class="gf-t" x="142" y="32" text-anchor="middle">Request</text><text class="gf-t" x="142" y="47.5" text-anchor="middle">entitlement + justification</text></g><g class="gf-n decision" data-id="E" tabindex="0" role="button" aria-label="Eligible? job, sensitivity" style="--d:110ms"><polygon class="gf-box" points="142,104 214.5,141 142,178 69.5,141"/><text class="gf-t" x="142" y="137" text-anchor="middle">Eligible?</text><text class="gf-t" x="142" y="152.5" text-anchor="middle">job, sensitivity</text></g><g class="gf-n" data-id="X" tabindex="0" role="button" aria-label="Refused with reason" style="--d:550ms"><rect class="gf-box" x="12" y="615" width="144" height="32" rx="8"/><text class="gf-t" x="84" y="634.8" text-anchor="middle">Refused with reason</text></g><g class="gf-n decision" data-id="S" tabindex="0" role="button" aria-label="SoD check vs current holdings" style="--d:220ms"><polygon class="gf-box" points="195,239 280,276 195,313 110,276"/><text class="gf-t" x="195" y="272" text-anchor="middle">SoD check</text><text class="gf-t" x="195" y="287.5" text-anchor="middle">vs current holdings</text></g><g class="gf-n" data-id="RO" tabindex="0" role="button" aria-label="Risk owner: exception with expiry or refuse" style="--d:330ms"><rect class="gf-box" x="228" y="374" width="166" height="64" rx="8"/><text class="gf-t" x="311" y="394.2" text-anchor="middle">Risk owner:</text><text class="gf-t" x="311" y="409.8" text-anchor="middle">exception with expiry or</text><text class="gf-t" x="311" y="425.2" text-anchor="middle">refuse</text></g><g class="gf-n" data-id="A" tabindex="0" role="button" aria-label="Approvals manager, owner (by sensitivity)" style="--d:440ms"><rect class="gf-box" x="125.5" y="482" width="139" height="64" rx="8"/><text class="gf-t" x="195" y="502.2" text-anchor="middle">Approvals</text><text class="gf-t" x="195" y="517.8" text-anchor="middle">manager, owner (by</text><text class="gf-t" x="195" y="533.2" text-anchor="middle">sensitivity)</text></g><g class="gf-n" data-id="P" tabindex="0" role="button" aria-label="Provision SCIM / connector" style="--d:550ms"><rect class="gf-box" x="220.5" y="607" width="129" height="48" rx="8"/><text class="gf-t" x="285" y="627" text-anchor="middle">Provision</text><text class="gf-t" x="285" y="642.5" text-anchor="middle">SCIM / connector</text></g><g class="gf-n" data-id="U" tabindex="0" role="button" aria-label="In use usage data collected" style="--d:660ms"><rect class="gf-box" x="212.5" y="699" width="145" height="48" rx="8"/><text class="gf-t" x="285" y="719" text-anchor="middle">In use</text><text class="gf-t" x="285" y="734.5" text-anchor="middle">usage data collected</text></g><g class="gf-n decision" data-id="C" tabindex="0" role="button" aria-label="Certification or event review" style="--d:770ms"><polygon class="gf-box" points="201,808 275.5,845 201,882 126.5,845"/><text class="gf-t" x="201" y="841" text-anchor="middle">Certification</text><text class="gf-t" x="201" y="856.5" text-anchor="middle">or event review</text></g><g class="gf-n" data-id="V" tabindex="0" role="button" aria-label="Revoke + reconcile" style="--d:880ms"><rect class="gf-box" x="233.5" y="943" width="135" height="32" rx="8"/><text class="gf-t" x="301" y="962.8" text-anchor="middle">Revoke + reconcile</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    
+  </div>
+  <script>
+  Book.graphFig("fig-ch42-mmd-1", {"nodes": {"R": {"t": "Request entitlement + justification", "s": "", "d": ""}, "E": {"t": "Eligible? job, sensitivity", "s": "", "d": ""}, "X": {"t": "Refused with reason", "s": "", "d": ""}, "S": {"t": "SoD check vs current holdings", "s": "", "d": ""}, "RO": {"t": "Risk owner: exception with expiry or refuse", "s": "", "d": ""}, "A": {"t": "Approvals manager, owner (by sensitivity)", "s": "", "d": ""}, "P": {"t": "Provision SCIM / connector", "s": "", "d": ""}, "U": {"t": "In use usage data collected", "s": "", "d": ""}, "C": {"t": "Certification or event review", "s": "", "d": ""}, "V": {"t": "Revoke + reconcile", "s": "", "d": ""}}, "edges": [["e0", "R", "E", ""], ["e1", "E", "X", "no"], ["e2", "E", "S", "yes"], ["e3", "S", "RO", "conflict"], ["e4", "S", "A", "clear"], ["e5", "RO", "A", ""], ["e6", "A", "P", "approved"], ["e7", "A", "X", "denied or timed out"], ["e8", "P", "U", ""], ["e9", "U", "C", ""], ["e10", "C", "U", "keep"], ["e11", "C", "V", "revoke or no decision"], ["e12", "U", "V", "expiry"]], "intro": "Hover over, tap or tab to any box to trace what it connects to; the connections are listed here. ", "hl": false, "marker": "ch42-mmd-1-a", "markerHl": "ch42-mmd-1-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 42.1 — The life of a requested entitlement: eligibility and SoD before approval, approvals by sensitivity, provisioning, then review or expiry. Timeouts and missing decisions end in refusal or revocation.</em></p>
+<h3 id="4252-governance-designs-compared">42.5.2 Governance designs compared</h3>
+<p>Figure 42.2 is interactive in the HTML edition: three governance designs against six findings.</p>
+<figure class="ifig" id="fig-ch42-certification" aria-labelledby="fig-ch42-certification-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 42.2</div><div class="ifig-title" id="fig-ch42-certification-t">Three governance designs against six findings — choose a design</div></div>
+    <div class="controls"><span role="group" aria-label="Governance design" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six governance findings evaluated for three designs: an annual spreadsheet campaign, a manager review with usage data and owner sign-off, and continuous governance with risk-based micro-certifications, preventive separation-of-duty checks and reconciliation. The continuous design detects or prevents all six; the spreadsheet campaign mostly produces evidence that a review took place."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch42-certification .controls, #fig-ch42-certification .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch42-certification .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch42-certification .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch42-certification .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch42-certification .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch42-certification .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch42-certification .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch42-certification .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch42-certification .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["A mover kept their previous team's payment-release role", "A user holds payment initiation and approval", "A local admin account exists in a SaaS tenant", "A service account's owner left last year", "A manager approves 400 items in five minutes", "The auditor asks: who approved this access, and when was it last reviewed?"], "opts": [["Annual spreadsheet campaign", [["bad", "Found at the next annual review, if the reviewer notices it among hundreds of lines."], ["bad", "Nothing checks combinations; the conflict sits in two different application exports."], ["bad", "Not in the export: the account was never provisioned by IGA."], ["bad", "Reviewed by nobody: the owner field is empty."], ["bad", "Accepted: the campaign records 100% completion."], ["part", "A signed spreadsheet exists, but it cannot show why the access was granted."]]], ["Manager review with usage data", [["part", "Flagged as unused for 90 days; revoked if the manager acts."], ["part", "Shown if both entitlements are in IGA's catalogue; still detected after the fact."], ["bad", "Still invisible without reconciliation."], ["part", "Escalated to the application owner as an item without a reviewer."], ["part", "Usage data helps, but bulk approval remains possible."], ["part", "Review decisions are recorded with reviewer and date."]]], ["Continuous governance", [["good", "Mover event removed old birthright; the requested role entered a grace period and expired without re-approval."], ["good", "Prevented: the second request failed the separation-of-duty check at request time."], ["good", "Reconciliation reported an account without an HR link within a day."], ["good", "Ownership transfer was part of the owner's leaver workflow; unowned NHIs are certified by the platform team."], ["good", "Micro-certifications of a few risky items; bulk approval disabled; rubber-stamp patterns flagged."], ["good", "Every grant has a request, an approver, a policy reason, an expiry and its review history."]]]], "tags": {"bad": "missed", "part": "detected late", "good": "prevented or caught"}, "sum": ["prevented or caught", "detected late", "missed"]};
+    var root = document.getElementById("fig-ch42-certification"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 42.2 — Three governance designs against six findings. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Annual spreadsheet campaign</th>
+<th>Manager review with usage data</th>
+<th>Continuous governance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mover kept previous team's payment-release role</td>
+<td>Missed</td>
+<td>Detected late</td>
+<td>Prevented or caught</td>
+</tr>
+<tr>
+<td>User holds payment initiation and approval</td>
+<td>Missed</td>
+<td>Detected late</td>
+<td>Prevented or caught</td>
+</tr>
+<tr>
+<td>Local admin account in a SaaS tenant</td>
+<td>Missed</td>
+<td>Missed</td>
+<td>Prevented or caught</td>
+</tr>
+<tr>
+<td>Service account whose owner left</td>
+<td>Missed</td>
+<td>Detected late</td>
+<td>Prevented or caught</td>
+</tr>
+<tr>
+<td>Manager approves 400 items in five minutes</td>
+<td>Missed</td>
+<td>Detected late</td>
+<td>Prevented or caught</td>
+</tr>
+<tr>
+<td>Auditor asks who approved and when reviewed</td>
+<td>Detected late</td>
+<td>Detected late</td>
+<td>Prevented or caught</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="4253-granting-and-governing-the-payment-approver-role-a-complete-walkthrough">42.5.3 Granting and governing the payment-approver role: a complete walkthrough</h3>
+<p>A senior analyst in payments operations, <code>u-1003</code>, needs the <code>payment-approver</code> entitlement, which lets holders approve workforce payments in the operations console behind the access proxy (AZ-13). It is a sensitive entitlement: its owner is the head of payments operations, it conflicts with <code>payment-initiator</code>, and holders must approve at AAL3 at or above 25,000 EUR (illustrative).</p>
+<ol>
+<li><strong>Request (C-11).</strong> Her manager requests <code>payment-approver</code> for her in C-11's catalogue with the justification "cover for month-end approvals; team approver leaving in July". C-11 records requester, beneficiary, justification and the policy that applies (sensitive: manager and owner approval, maximum 12 months).</li>
+<li><strong>Eligibility and SoD (C-11).</strong> C-11 checks that her job (<code>payments/ops-senior</code>) is eligible for the entitlement and checks SoD against everything she holds across all connected targets. She holds <code>payment-initiator</code> from a previous request. Conflict.</li>
+<li><strong>Resolution (C-11 → risk owner).</strong> The request cannot proceed with both. Chapter 22's model would let one person hold both roles under dynamic SoD — never active in the same session — with the object-level rule stopping anyone approving their own payment (Section 22.5.2). Enterprise One's catalogue is deliberately stricter for payment roles: it treats holding both as a static conflict that needs the risk owner's exception, so that no one person can both create and release payments. C-11 offers the two compliant options: drop <code>payment-initiator</code> as part of the request, or ask the risk owner for an exception. Her manager chooses to drop it; the request now contains a removal and an addition.</li>
+<li><strong>Approvals (C-11).</strong> The manager's approval is implicit in the request; the entitlement owner receives an approval task showing the justification, her current holdings after the change, the SoD result, and that four others in the team hold the role. He approves for 12 months. Had he not acted within five working days, the request would have been denied, not approved.</li>
+<li><strong>Provisioning (C-11 → C-01, C-37).</strong> C-11 removes her from the <code>payment-initiator</code> group and adds her to <code>payment-approver</code> in C-01; the operations console reads roles from C-01's groups (AZ-04). The SCIM responses and the effective time are recorded.</li>
+<li><strong>Runtime enforcement (C-15).</strong> When she approves a payment, the console asks the policy decision service C-15 (AZ-13): approver role present, initiator is not the approver, AAL3 for amounts at or above the threshold (Chapter 22, Lab 10). Governance made her an approver; C-15 decides each approval.</li>
+<li><strong>Micro-certification after events (C-11).</strong> In September she moves to a team-lead job in the same department. As for every requested grant, the mover delta (Chapter 41, Section 41.4.5) puts <code>payment-approver</code> on its 14-day grace expiry, and C-11 sends the re-justification to her new manager as a micro-certification with usage (she approved 212 payments in three months). He keeps it, so the grant restarts with a new 12-month expiry and his name as approver.</li>
+<li><strong>Periodic review (C-11).</strong> In the six-monthly owner certification of all <code>payment-approver</code> holders (Enterprise One's rule for sensitive entitlements; PCI DSS 7.2.4 requires it where the access is in cardholder-data scope), the owner sees each holder's last use and justification and confirms or revokes; undecided holders would be revoked at the deadline.</li>
+<li><strong>Expiry and evidence (C-11 → C-38, C-29).</strong> Twelve months after the latest approval the grant expires unless re-requested. The evidence record holds every step: request, SoD conflict and its resolution, approval, provisioning, both certifications, and expiry — one query for the auditor, one for an investigator.</li>
+</ol>
+<p><strong>Failure branch — the rubber stamp and the conflict across two systems.</strong> Two failures survive a well-built workflow. (a) <em>The rubber stamp</em>: in a later campaign, a reviewer approves all 380 items in her queue in four minutes, including <code>payment-approver</code> for someone who moved to marketing months ago and whose access was granted locally in the console, outside C-11 — so the mover delta never saw it. Enterprise One's controls: bulk approval is disabled for sensitive items; review speed is measured and an implausibly fast campaign is reopened with the reviewer's manager; and account reconciliation of the console reports role assignments not granted by C-11 as drift. (b) <em>The cross-system conflict</em>: a user holds "create vendor bank details" in the ERP and <code>payment-approver</code> in the console — each harmless alone, together a fraud path. No single application's SoD rule sees it; only C-11's cross-application rule set does, and only if both targets are connected. The rule set is therefore reviewed with the fraud team every year, and new applications that touch payments cannot go live without a connector. Detective controls caught both — late. The lesson for design is Section 42.3.3: what can be prevented should be.</p>
+<h2 id="426-failure-modes">42.6 Failure modes</h2>
+<h3 id="4261-operational-failure-modes">42.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certification fatigue</td>
+<td>Too many items, too little context</td>
+<td>Rubber-stamping</td>
+<td>Risk-based scope; micro-certifications; usage data; speed checks</td>
+</tr>
+<tr>
+<td>Role explosion</td>
+<td>Roles created per request</td>
+<td>Roles nobody understands</td>
+<td>Owners, review dates, retirement of unused roles</td>
+</tr>
+<tr>
+<td>Connector gaps</td>
+<td>Applications not connected</td>
+<td>Blind spots for SoD and review</td>
+<td>Connector as a go-live requirement; account reconciliation via exports</td>
+</tr>
+<tr>
+<td>Approval bottlenecks</td>
+<td>Few approvers, long queues</td>
+<td>Workarounds outside IGA</td>
+<td>Delegation with audit; auto-approval for low risk within policy</td>
+</tr>
+<tr>
+<td>Stale catalogue</td>
+<td>Entitlements without owners or descriptions</td>
+<td>Meaningless reviews</td>
+<td>Ownership attestation; retire unowned</td>
+</tr>
+<tr>
+<td>Remediation lag</td>
+<td>Revokes ticketed, not executed</td>
+<td>Decisions without effect</td>
+<td>Automated revocation and verification</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.4 — Operational failure modes of governance.</em></p>
+<h3 id="4262-common-mistakes">42.6.2 Common mistakes</h3>
+<ul>
+<li>Treating certification completion rate as the success metric.</li>
+<li>Mining roles bottom-up and publishing them as-is.</li>
+<li>Approvals that default to approve on timeout.</li>
+<li>SoD rules only within single applications.</li>
+<li>Governing human access and ignoring cloud permissions and non-human identities.</li>
+<li>Assembling audit evidence by hand each year.</li>
+</ul>
+<h2 id="427-trade-offs">42.7 Trade-offs</h2>
+<h3 id="4271-decisions">42.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certification model</td>
+<td>Periodic campaigns · event-driven micro-certifications · both</td>
+<td>Both: periodic for regulated scope, event-driven for everything else</td>
+<td>Event plumbing from lifecycle</td>
+</tr>
+<tr>
+<td>Review scope</td>
+<td>Everything · risk-based</td>
+<td>Risk-based, with full coverage of regulated and privileged access</td>
+<td>Risk model upkeep</td>
+</tr>
+<tr>
+<td>SoD enforcement</td>
+<td>Detective only · preventive + detective</td>
+<td>Preventive at request and mover; detective for gaps</td>
+<td>Rule-set maintenance with the business</td>
+</tr>
+<tr>
+<td>Role definition</td>
+<td>Bottom-up mining · top-down engineering · hybrid</td>
+<td>Hybrid: mine to suggest, define top-down</td>
+<td>Owner time</td>
+</tr>
+<tr>
+<td>Approval on timeout</td>
+<td>Approve · escalate · deny</td>
+<td>Escalate then deny</td>
+<td>Requesters must chase approvers</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>IGA suite · IdP-native governance · custom</td>
+<td>Suite for many heterogeneous targets; IdP-native where most apps federate to one IdP</td>
+<td>Licences versus coverage</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.5 — Governance decisions.</em></p>
+<h3 id="4272-comparison-with-alternatives">42.7.2 Comparison with alternatives</h3>
+<p>IdP-native governance (access reviews and access packages in the workforce IdP) covers applications that federate to that IdP and is often enough for SaaS-heavy organisations; IGA suites add connectors to heterogeneous on-premises and custom systems, cross-application SoD and richer analytics. Runtime policy (Chapters 25–27) is not an alternative: it enforces per request what governance grants. PAM (Chapter 43) governs privileged <em>use</em>; IGA governs who is <em>eligible</em>.</p>
+<h3 id="4273-when-not-to-use-it">42.7.3 When not to use it</h3>
+<ul>
+<li><strong>A heavyweight IGA suite in a small, SaaS-only organisation.</strong> Where every application federates to one IdP, its native access reviews, groups and access packages deliver the controls at a fraction of the cost; buy a suite when connectors to heterogeneous systems and cross-application SoD are needed.</li>
+<li><strong>Certification as the primary control.</strong> Reviews are slow and error-prone; expiry, event-driven removal and preventive SoD do most of the work. Use campaigns for regulated scope and as a backstop, not as the mechanism that keeps access right.</li>
+<li><strong>Role mining as role definition.</strong> Mined clusters reproduce today's excess. Use mining to propose candidates, and define roles top-down with owners.</li>
+<li><strong>Governance of customer access.</strong> Customers own their accounts and consents; IGA's request-approve-certify model does not apply. Use CIAM consent and account management (Chapters 11 and 46).</li>
+<li><strong>Governance as runtime authorization.</strong> A certification does not stop misuse of legitimately held access in the next minute. Use PDPs and PEPs for each request (Chapter 27), PAM for privileged use (Chapter 43) and detection for abuse (Chapter 55).</li>
+<li><strong>Quarterly review of everything.</strong> Reviewing every entitlement every quarter guarantees fatigue. Scope by risk and let expiry handle the long tail.</li>
+</ul>
+<h2 id="428-production-reality">42.8 Production reality</h2>
+<h3 id="4281-architecture-at-enterprise-one">42.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>C-11</strong> with connectors to C-01, C-02, the ERP, the treasury and payments systems, AWS (CIEM), the SaaS estate via SCIM, and CSV-based reconciliation for 23 applications without APIs (illustrative).</li>
+<li><strong>Catalogue:</strong> every entitlement owned; sensitivity in three levels; SoD rule set (cross-application) owned by the operational-risk team with the fraud team.</li>
+<li><strong>Requests:</strong> access packages per job family; maximum durations by sensitivity; deny on timeout.</li>
+<li><strong>Certifications:</strong> six-monthly owner reviews for PCI scope and privileged eligibility; quarterly for non-human identities; event-driven micro-certifications after moves, SoD exceptions and 90 days of non-use; fail-closed.</li>
+<li><strong>Evidence:</strong> all records in C-11, mirrored to C-38; audit queries maintained as code.</li>
+</ul>
+<h3 id="4282-operations-and-monitoring">42.8.2 Operations and monitoring</h3>
+<p>Metrics: revocation rate per campaign (near zero suggests rubber-stamping); median decision time per item; items decided in under five seconds; SoD violations open and their age; entitlements without owners; drift from reconciliation; time from revoke decision to verified removal.</p>
+<h2 id="429-security">42.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Catalogue, policies and SoD rules; connector credentials with write access to targets; evidence records</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Insiders seeking access through requests or approvals; compromised approvers; attackers who compromise IGA itself</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Request and approval interfaces; IGA administration; connector service accounts; reconciliation imports</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>IGA ↔ every target (write channel); IGA ↔ HR; workforce plane TB-2W</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Collusion between requester and approver (Elevation of privilege); compromised approver account (Spoofing); IGA administrator grants access outside workflow (Elevation/Repudiation); connector credential theft (Elevation); evidence tampering (Repudiation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>Self-approval impossible; approver eligibility; phishing-resistant approver sign-in; IGA as tier 0 with PAM for its administrators; connector credentials vaulted and scoped</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>Grants without workflow records; approval anomalies; reconciliation drift; changes to SoD rules</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke grants from a compromised period; rotate connector credentials; re-run certifications (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 42.6 — Governance threat model.</em></p>
+<h2 id="4210-practice">42.10 Practice</h2>
+<h3 id="42101-practical-implementation">42.10.1 Practical implementation</h3>
+<p>This chapter has no laboratory of its own. Requests with approver rules and separation of duties, expiry, fail-closed certification and reconciliation run in Lab 46's lifecycle engine (Chapter 41); role hierarchies and static and dynamic SoD in Lab 10 (Chapter 22); runtime enforcement of AZ-13 in Labs 11 and 15.</p>
+<h3 id="42102-exercises">42.10.2 Exercises</h3>
+<ol>
+<li>Extend Lab 46's certification with usage data: items unused for 90 days are pre-marked "revoke" and need an explicit "keep" with a reason.</li>
+<li>Write a cross-application SoD rule set for Enterprise One's procure-to-pay process (vendor master, purchase orders, goods receipt, invoice, payment release) and test it against invented holdings.</li>
+<li>Design an access package for "month-end close — treasury" with entitlements, approvers, duration and SoD checks.</li>
+<li>Define the evidence record schema for an entitlement assignment and write the query that answers "who approved access X for person Y, and when was it last reviewed?".</li>
+<li>Propose metrics that would show a certification programme is producing decisions rather than signatures.</li>
+</ol>
+<h3 id="42103-investigation">42.10.3 Investigation</h3>
+<p>On 6 August 2020 the US Office of the Comptroller of the Currency assessed an $80 million civil money penalty against Capital One, stating that the bank had failed to establish effective risk assessment processes before migrating significant information technology operations to the public cloud and had failed to correct the resulting deficiencies in a timely manner. The penalty followed the 2019 intrusion in which, according to the US Department of Justice's announcement of 29 July 2019, data was accessed "through a misconfigured web application firewall that enabled access to the data"; a GitHub user alerted Capital One on 17 July 2019, and Capital One contacted the FBI on 19 July. Analyse the case from a governance perspective: what a cloud entitlement inventory (CIEM) would have to contain to show which roles a component such as a web application firewall could assume and what data those roles could read; which governance controls — entitlement ownership, certification of non-human identities' permissions, least-privilege analysis of unused permissions — map to "risk assessment before migration"; why cloud permissions are often outside traditional IGA; and what evidence a regulator would expect an IGA programme to produce after such an incident. Distinguish what the public sources state from what they do not.</p>
+<h3 id="42104-architecture-challenge">42.10.4 Architecture challenge</h3>
+<p>Enterprise One's auditors report that its last three certification campaigns revoked 0.4% of items while reconciliation found 6% drift. Redesign the governance programme: which reviews to stop, which to make event-driven, what context reviewers see, how SoD moves into the request path, how cloud and non-human entitlements enter the catalogue, how evidence is produced continuously, and how you would show the auditors within two quarters that the new design works.</p>
+<h3 id="42105-review-questions">42.10.5 Review questions</h3>
+<ol>
+<li>How does governance differ from runtime authorization, and why does each need the other?</li>
+<li>What must every entitlement in the catalogue carry?</li>
+<li>Why should approval timeouts deny rather than approve?</li>
+<li>Name the four certification types and when each fits.</li>
+<li>What is the danger of bottom-up role mining?</li>
+<li>Which PCI DSS v4.0.1 and NIST SP 800-53 requirements do governance controls map to?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>IGA decides who should hold access and proves it; PDPs decide each request. Neither replaces the other.</li>
+<li>Owned, described entitlements and context for reviewers are what make decisions real.</li>
+<li>Prevent separation-of-duty conflicts at request time; detect the rest across applications.</li>
+<li>Certify by risk and by event, fail closed, and measure revocations, not completion.</li>
+<li>Evidence should be a query over records created as governance happens.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>NIST SP 800-53 Rev. 5, controls AC-2, AC-5 and AC-6 with enhancements.</li>
+<li>PCI DSS v4.0.1, Requirement 7 (restrict access by business need to know) and Requirement 8.</li>
+<li>Microsoft Learn, <em>Microsoft Entra ID and PCI-DSS Requirement 7</em> — an example mapping of governance features to requirements.</li>
+<li>OCC, News Release 2020-101, 6 August 2020.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>NIST SP 800-53 Rev. 5, <em>Security and Privacy Controls for Information Systems and Organizations</em>, AC-2, AC-5, AC-6 [NIST-SP-800-53r5].</li>
+<li>PCI Security Standards Council, <em>PCI DSS v4.0.1</em>, June 2024, Requirements 7.2.4, 7.2.5.1, 8.2.4 [PCI-DSS-4.0.1].</li>
+<li>Office of the Comptroller of the Currency, <em>OCC Assesses $80 Million Civil Money Penalty Against Capital One</em>, News Release 2020-101, 6 August 2020 [OCC-2020-101].</li>
+<li>US Department of Justice, USAO Western District of Washington, press release, 29 July 2019 [DOJ-CAPITALONE-2019].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch41.html">← Chapter 41</a><a href="ch43.html">Chapter 43 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#421-why">42.1 Why</a><a href="#422-foundations">42.2 Foundations</a><a href="#423-mental-models">42.3 Mental models</a><a href="#424-mechanics">42.4 Mechanics</a><a href="#425-end-to-end-flows">42.5 End-to-end flows</a><a href="#426-failure-modes">42.6 Failure modes</a><a href="#427-trade-offs">42.7 Trade-offs</a><a href="#428-production-reality">42.8 Production reality</a><a href="#429-security">42.9 Security</a><a href="#4210-practice">42.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

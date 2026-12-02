@@ -1,0 +1,68 @@
+<figure class="ifig" id="fig-ch59-pod" aria-labelledby="fig-ch59-pod-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 59.1</div><div class="ifig-title" id="fig-ch59-pod-t">A deployment and a request through the Kubernetes identity reference architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the deployment</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Admission refuses</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Group injection</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Six columns: an engineer or CI pipeline, the Kubernetes API server, SPIRE, the payments-api pod, the Istio mesh and AWS. The first flow authenticates a CI deployment with structured authentication, authorizes it, admits the pod, issues its SPIFFE ID, makes an mTLS call and an AWS call. The second shows admission refusing a pod with the default service account; the third a group-injection attempt neutralised by prefixed mapping."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch59-pod .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch59-pod .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch59-pod .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch59-pod .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch59-pod .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["dev", "Engineer / CI", "kubectl, deploy"], ["api", "kube-apiserver", "authn + admission"], ["spire", "SPIRE", "C-22"], ["pod", "payments-api pod", "SA payments-api"], ["mesh", "Istio", "C-21"], ["aws", "AWS", "Pod Identity"]], "modes": [[{"f": "dev", "t": "api", "l": "CI OIDC token, aud kubernetes-prod-deploy", "k": "1 Authenticate", "d": "AuthenticationConfiguration: issuer, audience, CEL claim rule, mapping to ci:..., user rule (Lab 42)."}, {"f": "api", "t": "api", "l": "RBAC: ci:deployers may create Deployments in payments", "k": "2 Authorize"}, {"f": "api", "t": "api", "l": "VAP: named SA, no automount, digest-pinned image -> admit", "k": "3 Admission"}, {"f": "spire", "t": "pod", "l": "attest node + workload; SVID spiffe://prod.../ns/payments/sa/payments-api", "k": "4 Workload identity"}, {"f": "pod", "t": "mesh", "l": "mTLS with SVID to ledger; AuthorizationPolicy allows POST /v1/postings", "k": "5 Service call", "d": "AZ-06; FS-06 extended."}, {"f": "pod", "t": "aws", "l": "Pod Identity credentials for role prod-payments-api", "k": "6 Cloud call", "d": "AF-10; session tags ns and sa."}], [{"f": "dev", "t": "api", "l": "deploy pod with default SA and :latest image", "k": "1 Request"}, {"f": "api", "t": "dev", "l": "denied: named SA required; image not pinned by digest", "k": "2 Admission refuses", "warn": true, "d": "Without the policy the pod would get a SPIFFE ID and IAM role meant for nobody in particular."}], [{"f": "dev", "t": "api", "l": "token with group system:masters", "k": "1 Group injection", "warn": true, "d": "Attack point: an IdP group named like a Kubernetes system group."}, {"f": "api", "t": "api", "l": "mapped to oidc:system:masters (prefix) -> no privilege", "k": "2 Neutralised"}, {"f": "api", "t": "api", "l": "without prefix: userValidationRules refuse system: groups", "k": "3 Backstop"}]], "play": "Play the deployment"};
+    var root = document.getElementById("fig-ch59-pod"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>

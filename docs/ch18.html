@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18 — Legacy and Network Authentication Protocols — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html" aria-current="page"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part III · Federation and Authentication Protocols</div><h1>Chapter 18 — Legacy and Network Authentication Protocols</h1><div class="meta"><span class="chip">Standards checked 2026-11-21</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Beneath the web protocols of this part sits an older layer that still authenticates most enterprise logons, file shares, printers, VPNs and network devices: Kerberos and NTLM in Active Directory, LDAP directories, and RADIUS and TACACS+ for network access and device administration. These protocols were designed for closed networks, shared secrets and symmetric cryptography. They remain essential, and they remain where attackers move laterally once inside: pass-the-hash, NTLM relay, Kerberoasting and golden tickets are standard tradecraft.</p>
+<p>This chapter explains how each protocol works, why its weaknesses arise from its design, what changed in 2025–2026 (Microsoft's NTLM phase-out plan, RC4 removal from Kerberos defaults, TACACS+ over TLS 1.3, the BlastRADIUS response), and how to modernise without breaking the business. Lab 49 is a teaching model of Kerberos exchanges and attacks plus LDAP safety checks.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Trace the Kerberos AS, TGS and AP exchanges and say which key protects each ticket.</li>
+<li>Explain Kerberoasting, AS-REP roasting, golden tickets and their defences.</li>
+<li>Explain NTLM's challenge-response, pass-the-hash and relay, and the state of its deprecation.</li>
+<li>Use LDAP safely: TLS, signing and channel binding, filter escaping, bind semantics.</li>
+<li>Compare RADIUS and TACACS+, and explain BlastRADIUS and the move to TLS transports.</li>
+<li>Plan a modernisation path for legacy authentication in a hybrid estate.</li>
+</ol>
+<h2 id="181-why">18.1 Why</h2>
+<h3 id="1811-historical-background">18.1.1 Historical background</h3>
+<p>Kerberos was designed at MIT's Project Athena in the 1980s [Steiner1988Kerberos]; version 5 was published as RFC 1510 in 1993 and revised as RFC 4120 in 2005. Microsoft adopted it for Active Directory in Windows 2000, keeping the older NTLM challenge-response protocol for compatibility, workgroups and cases Kerberos could not serve. LDAP (current specification RFC 4511, 2006) became the standard directory protocol. RADIUS (RFC 2865, 2000) authenticated dial-up and later VPN, Wi-Fi and 802.1X users; TACACS+, published as Informational RFC 8907 in 2020 after decades of use, controls administrator access to network devices.</p>
+<p>2024–2026 brought overdue changes. <strong>BlastRADIUS</strong> (CVE-2024-3596, July 2024) showed that an MD5 chosen-prefix collision lets a network attacker turn a RADIUS reject into an accept. TACACS+ gained a TLS 1.3 transport in RFC 9887 (December 2025). Microsoft announced a three-phase plan to disable NTLM by default and changed Kerberos KDC defaults to stop issuing RC4 service tickets for accounts without explicit settings during 2026 (CVE-2026-20833).</p>
+<h3 id="1812-problems-being-solved">18.1.2 Problems being solved</h3>
+<ul>
+<li><strong>Single sign-on inside a network</strong>: one Windows logon, then file shares, intranet sites and databases without passwords (Kerberos).</li>
+<li><strong>Authentication without a domain controller reachable</strong> or with non-domain systems (NTLM, historically).</li>
+<li><strong>A central directory</strong> of users, groups and attributes that applications query (LDAP).</li>
+<li><strong>Centralised network access and device administration</strong>: one place to authenticate VPN, Wi-Fi and switch administrators, with accounting (RADIUS, TACACS+).</li>
+</ul>
+<h2 id="182-foundations">18.2 Foundations</h2>
+<h3 id="1821-where-this-sits">18.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch18-where" aria-labelledby="fig-ch18-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 18.0</div><div class="ifig-title" id="fig-ch18-where-t">Where Kerberos, NTLM, LDAP and RADIUS sit in the Enterprise One ecosystem</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 962 610" style="max-width:1000.5px;margin:0 auto" role="img" aria-label="Where Kerberos, NTLM, LDAP and RADIUS sit in the Enterprise One ecosystem. Canonical diagram CD-1 (Enterprise identity ecosystem) with these components highlighted: Employees (P-EMP); Devices (P-DEV); Workforce IdP (C-01); Access proxy (C-19); Directory (AD) (C-02); Legacy apps (on-prem); PAM (C-13)."><defs><marker id="ch18-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch18-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g hl" data-id="PRIN"><rect x="6" y="46.8" width="148" height="360.5" rx="12"/><text x="18" y="63.8"><tspan x="18" dy="0">Principals</tspan></text></g><g class="gf-g hl" data-id="TB-2W"><rect x="174" y="46.8" width="304" height="136.5" rx="12"/><text x="186" y="63.8"><tspan x="186" dy="0">TB-2W Workforce</tspan></text></g><g class="gf-g" data-id="TB-2C"><rect x="174" y="206.8" width="304" height="80.5" rx="12"/><text x="186" y="223.8"><tspan x="186" dy="0">TB-2C Customer plane</tspan></text></g><g class="gf-g" data-id="TB-7"><rect x="174" y="304.8" width="304" height="80.5" rx="12"/><text x="186" y="321.8"><tspan x="186" dy="0">TB-7 Partner federation</tspan></text></g><g class="gf-g hl" data-id="TB-0"><rect x="488" y="46.8" width="304" height="80.5" rx="12"/><text x="500" y="63.8"><tspan x="500" dy="0">TB-0 Edge</tspan></text></g><g class="gf-g" data-id="AUTHZ"><rect x="488" y="144.8" width="304" height="136.5" rx="12"/><text x="500" y="161.8"><tspan x="500" dy="0">Authorization platform</tspan></text></g><g class="gf-g" data-id="TB-4"><rect x="488" y="298.8" width="304" height="192.5" rx="12"/><text x="500" y="315.8"><tspan x="500" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g" data-id="TB-5"><rect x="802" y="46.8" width="152" height="136.5" rx="12"/><text x="814" y="63.8"><tspan x="814" dy="0">TB-5 AWS accounts</tspan></text></g><g class="gf-g hl" data-id="TB-6"><rect x="802" y="206.8" width="152" height="136.5" rx="12"/><text x="814" y="223.8"><tspan x="814" dy="0">TB-6 On-premises</tspan></text></g><g class="gf-g hl" data-id="TB-8"><rect x="802" y="347.8" width="152" height="93.5" rx="12"/><text x="814" y="364.8"><tspan x="814" dy="0">TB-8 Privileged</tspan><tspan x="814" dy="13">admin</tspan></text></g><g class="gf-g" data-id="TB-9"><rect x="6" y="516.8" width="472" height="80.5" rx="12"/><text x="18" y="533.8"><tspan x="18" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g" data-id="SECOPS"><rect x="488" y="516.8" width="466" height="80.5" rx="12"/><text x="500" y="533.8"><tspan x="500" dy="0">Security operations</tspan></text></g><g class="gf-e solid hl" data-id="P-EMP&gt;C-01" data-from="P-EMP" data-to="C-01" style="--d:35ms"><path d="M142,94 L186,94" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="P-CUST&gt;C-03" data-from="P-CUST" data-to="C-03" style="--d:490ms"><path d="M142,150 L162,150 Q170,150 170,158 L170,246 Q170,254 178,254 L186,254" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="P-PART&gt;C-06" data-from="P-PART" data-to="C-06" style="--d:700ms"><path d="M142,206 L150,206 Q158,206 158,214 L158,344 Q158,352 166,352 L186,352" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="P-WL&gt;C-22" data-from="P-WL" data-to="C-22" style="--d:910ms"><path d="M142,318 L145,318 Q148,318 148,321 L148,478 Q148,486 156,486 L466,486 Q474,486 474,478 L474,404 Q474,396 482,396 L500,396" marker-end="url(#ch18-where-a)"/><text x="310" y="490" text-anchor="middle">attest</text></g><g class="gf-e solid" data-id="C-11&gt;C-01" data-from="C-11" data-to="C-01" style="--d:70ms"><path d="M334,94 L318,94" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-08" data-from="C-01" data-to="C-08" style="--d:245ms"><path d="M252,115.2 L252,128.8" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-11&gt;C-37" data-from="C-11" data-to="C-37" style="--d:280ms"><path d="M400,115.2 L400,128.8" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-06&gt;C-03" data-from="C-06" data-to="C-03" style="--d:700ms"><path d="M252,330.8 L252,275.2" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-03&gt;C-05" data-from="C-03" data-to="C-05" style="--d:525ms"><path d="M318,254 L334,254" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid hl" data-id="C-01&gt;C-19" data-from="C-01" data-to="C-19" style="--d:105ms"><path d="M314,73 L314,38 Q314,30 322,30 L592,30 Q600,30 600,38 L600,73" marker-end="url(#ch18-where-a)"/><text x="460" y="34" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="C-03&gt;C-18" data-from="C-03" data-to="C-18" style="--d:490ms"><path d="M318,262 L322,262 Q326,262 326,266 L326,282 Q326,290 334,290 L475,290 Q483,290 483,282 L483,143 Q483,135 491,135 L690,135 Q698,135 698,127 L698,115" marker-end="url(#ch18-where-a)"/><text x="405" y="294" text-anchor="middle">tokens</text></g><g class="gf-e solid" data-id="C-18&gt;C-15" data-from="C-18" data-to="C-15" style="--d:420ms"><path d="M740.4,115.2 L740.4,143 L740.4,143 L740.4,170.8" marker-end="url(#ch18-where-a)"/><text x="760" y="150" text-anchor="middle">decision</text></g><g class="gf-e solid" data-id="C-14&gt;C-15" data-from="C-14" data-to="C-15" style="--d:420ms"><path d="M632,192 L648,192" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-21&gt;SVC" data-from="C-21" data-to="SVC" style="--d:805ms"><path d="M632,346 L648,346" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-22&gt;C-21" data-from="C-22" data-to="C-21" style="--d:910ms"><path d="M566,380.8 L566,367.2" marker-end="url(#ch18-where-a)"/><text x="566" y="378" text-anchor="middle">SVIDs</text></g><g class="gf-e solid" data-id="C-35&gt;C-34" data-from="C-35" data-to="C-34" style="--d:1050ms"><path d="M648,458 L632,458" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-34&gt;SVC" data-from="C-34" data-to="SVC" style="--d:1015ms"><path d="M632,452 L636,452 Q640,452 640,448 L640,356 Q640,352 644,352 L648,352" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:945ms"><path d="M780,402 L789,402 Q797,402 797,394 L797,166 Q797,158 805,158 L814,158" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-01&gt;C-09" data-from="C-01" data-to="C-09" style="--d:175ms"><path d="M304,73 L304,22 Q304,14 312,14 L928,14 Q936,14 936,22 L936,73" marker-end="url(#ch18-where-a)"/><text x="720" y="18" text-anchor="middle">federation into AWS</text></g><g class="gf-e solid" data-id="C-09&gt;C-10" data-from="C-09" data-to="C-10" style="--d:315ms"><path d="M878,115.2 L878,128.8" marker-end="url(#ch18-where-a)"/></g><g class="gf-e dotted hl" data-id="C-13&gt;C-02" data-from="C-13" data-to="C-02" style="--d:980ms"><path d="M942,408 L946.5,408 Q951,408 951,403.5 L951,258.5 Q951,254 946.5,254 L942,254" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:1120ms"><path d="M252,543 L252,510 Q252,502 260,502 L476,502 Q484,502 484,494 L484,418 Q484,410 492,410 L500,410" marker-end="url(#ch18-where-a)"/><text x="368" y="506" text-anchor="middle">upstream CA</text></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:1155ms"><path d="M334,564 L318,564" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-38&gt;C-29" data-from="C-38" data-to="C-29" style="--d:1200ms"><path d="M632,564 L648,564" marker-end="url(#ch18-where-a)"/></g><g class="gf-e solid" data-id="C-29&gt;C-30" data-from="C-29" data-to="C-30" style="--d:1200ms"><path d="M780,564 L814,564" marker-end="url(#ch18-where-a)"/></g><g class="gf-n L-principal hl" data-id="P-EMP" tabindex="0" role="button" aria-label="Employees (P-EMP): 10,000 employees and contractors; workforce identities governed from the HR record." style="--d:0ms"><rect class="gf-box" x="18" y="72.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="91.2" text-anchor="middle">Employees</text><text class="gf-id" x="80" y="107.2" text-anchor="middle">P-EMP</text></g><g class="gf-n L-principal" data-id="P-CUST" tabindex="0" role="button" aria-label="Customers (P-CUST): Two million retail payment and lending customers; customer identities live in the CIAM plane." style="--d:210ms"><rect class="gf-box" x="18" y="128.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="147.2" text-anchor="middle">Customers</text><text class="gf-id" x="80" y="163.2" text-anchor="middle">P-CUST</text></g><g class="gf-n L-principal" data-id="P-PART" tabindex="0" role="button" aria-label="Partners (P-PART): 500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)." style="--d:350ms"><rect class="gf-box" x="18" y="184.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="185.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="203.2" text-anchor="middle">Partners</text><text class="gf-id" x="80" y="219.2" text-anchor="middle">P-PART</text></g><g class="gf-n L-principal" data-id="P-AGT" tabindex="0" role="button" aria-label="AI agents (P-AGT): Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)." style="--d:455ms"><rect class="gf-box" x="18" y="240.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="241.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="259.2" text-anchor="middle">AI agents</text><text class="gf-id" x="80" y="275.2" text-anchor="middle">P-AGT</text></g><g class="gf-n L-principal" data-id="P-WL" tabindex="0" role="button" aria-label="Workloads (P-WL): About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads." style="--d:665ms"><rect class="gf-box" x="18" y="296.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="297.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="315.2" text-anchor="middle">Workloads</text><text class="gf-id" x="80" y="331.2" text-anchor="middle">P-WL</text></g><g class="gf-n L-principal hl" data-id="P-DEV" tabindex="0" role="button" aria-label="Devices (P-DEV): About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)." style="--d:875ms"><rect class="gf-box" x="18" y="352.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="353.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="371.2" text-anchor="middle">Devices</text><text class="gf-id" x="80" y="387.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-idp hl" data-id="C-01" tabindex="0" role="button" aria-label="Workforce IdP (C-01): Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS." style="--d:35ms"><rect class="gf-box" x="186" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="91.2" text-anchor="middle">Workforce IdP</text><text class="gf-id" x="252" y="107.2" text-anchor="middle">C-01</text></g><g class="gf-n L-gov" data-id="C-11" tabindex="0" role="button" aria-label="IGA / CIEM (C-11): Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM." style="--d:70ms"><rect class="gf-box" x="334" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="91.2" text-anchor="middle">IGA / CIEM</text><text class="gf-id" x="400" y="107.2" text-anchor="middle">C-11</text></g><g class="gf-n L-idp" data-id="C-08" tabindex="0" role="button" aria-label="MFA and passkeys (C-08): Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers." style="--d:245ms"><rect class="gf-box" x="186" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="147.2" text-anchor="middle">MFA and passkeys</text><text class="gf-id" x="252" y="163.2" text-anchor="middle">C-08</text></g><g class="gf-n L-gov" data-id="C-37" tabindex="0" role="button" aria-label="SCIM services (C-37): SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS." style="--d:280ms"><rect class="gf-box" x="334" y="128.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="147.2" text-anchor="middle">SCIM services</text><text class="gf-id" x="400" y="163.2" text-anchor="middle">C-37</text></g><g class="gf-n L-idp" data-id="C-03" tabindex="0" role="button" aria-label="Customer IdP / AS (C-03): Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)." style="--d:490ms"><rect class="gf-box" x="186" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="251.2" text-anchor="middle">Customer IdP / AS</text><text class="gf-id" x="252" y="267.2" text-anchor="middle">C-03</text></g><g class="gf-n L-idp" data-id="C-05" tabindex="0" role="button" aria-label="Risk engine (C-05): Authentication risk signals for adaptive authentication and step-up." style="--d:525ms"><rect class="gf-box" x="334" y="232.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="251.2" text-anchor="middle">Risk engine</text><text class="gf-id" x="400" y="267.2" text-anchor="middle">C-05</text></g><g class="gf-n L-idp" data-id="C-06" tabindex="0" role="button" aria-label="Federation broker (C-06): Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims." style="--d:700ms"><rect class="gf-box" x="186" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="349.2" text-anchor="middle">Federation broker</text><text class="gf-id" x="252" y="365.2" text-anchor="middle">C-06</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication." style="--d:735ms"><rect class="gf-box" x="334" y="330.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="331.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="349.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="400" y="365.2" text-anchor="middle">C-07</text></g><g class="gf-n L-enforce hl" data-id="C-19" tabindex="0" role="button" aria-label="Access proxy (C-19): Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13)." style="--d:105ms"><rect class="gf-box" x="500" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="91.2" text-anchor="middle">Access proxy</text><text class="gf-id" x="566" y="107.2" text-anchor="middle">C-19</text></g><g class="gf-n L-enforce" data-id="C-18" tabindex="0" role="button" aria-label="API gateway (C-18): Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)." style="--d:140ms"><rect class="gf-box" x="648" y="72.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="91.2" text-anchor="middle">API gateway</text><text class="gf-id" x="714" y="107.2" text-anchor="middle">C-18</text></g><g class="gf-n L-authz" data-id="C-14" tabindex="0" role="button" aria-label="Policy admin (C-14): Policy administration point: policy repository and CI pipeline that tests and signs policy bundles." style="--d:385ms"><rect class="gf-box" x="500" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="189.2" text-anchor="middle">Policy admin</text><text class="gf-id" x="566" y="205.2" text-anchor="middle">C-14</text></g><g class="gf-n L-authz" data-id="C-15" tabindex="0" role="button" aria-label="Policy decision (C-15): Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships." style="--d:420ms"><rect class="gf-box" x="648" y="170.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="171.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="189.2" text-anchor="middle">Policy decision</text><text class="gf-id" x="714" y="205.2" text-anchor="middle">C-15</text></g><g class="gf-n L-authz" data-id="C-16" tabindex="0" role="button" aria-label="ReBAC store (C-16): Relationship store (OpenFGA) for sharing and delegation relationships." style="--d:560ms"><rect class="gf-box" x="500" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="245.2" text-anchor="middle">ReBAC store</text><text class="gf-id" x="566" y="261.2" text-anchor="middle">C-16</text></g><g class="gf-n L-authz" data-id="C-17" tabindex="0" role="button" aria-label="Token exchange (C-17): RFC 8693 token exchange and the transaction-token service for call chains and agents." style="--d:595ms"><rect class="gf-box" x="648" y="226.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="227.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="245.2" text-anchor="middle">Token exchange</text><text class="gf-id" x="714" y="261.2" text-anchor="middle">C-17</text></g><g class="gf-n L-enforce" data-id="C-21" tabindex="0" role="button" aria-label="Service mesh (C-21): Fine-grained PEP and mutual TLS between services (Istio)." style="--d:770ms"><rect class="gf-box" x="500" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="343.2" text-anchor="middle">Service mesh</text><text class="gf-id" x="566" y="359.2" text-anchor="middle">C-21</text></g><g class="gf-n L-enforce" data-id="SVC" tabindex="0" role="button" aria-label="Microservices (APIs): Resource servers and business services: the final, object-level enforcement point." style="--d:805ms"><rect class="gf-box" x="648" y="324.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="325.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="343.2" text-anchor="middle">Microservices</text><text class="gf-id" x="714" y="359.2" text-anchor="middle">APIs</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE (C-22): Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs." style="--d:910ms"><rect class="gf-box" x="500" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="399.2" text-anchor="middle">SPIRE</text><text class="gf-id" x="566" y="415.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys." style="--d:945ms"><rect class="gf-box" x="648" y="380.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="381.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="399.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="714" y="415.2" text-anchor="middle">C-23</text></g><g class="gf-n L-enforce" data-id="C-34" tabindex="0" role="button" aria-label="MCP gateway (C-34): PEP for agent tool calls and resource server for MCP." style="--d:1015ms"><rect class="gf-box" x="500" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="455.2" text-anchor="middle">MCP gateway</text><text class="gf-id" x="566" y="471.2" text-anchor="middle">C-34</text></g><g class="gf-n L-machine" data-id="C-35" tabindex="0" role="button" aria-label="Agent runtime (C-35): Where enterprise agents run, each with its own workload identity." style="--d:1050ms"><rect class="gf-box" x="648" y="436.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="437.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="455.2" text-anchor="middle">Agent runtime</text><text class="gf-id" x="714" y="471.2" text-anchor="middle">C-35</text></g><g class="gf-n L-idp" data-id="C-09" tabindex="0" role="button" aria-label="Identity Center (C-09): AWS IAM Identity Center: workforce federation from C-01 into AWS accounts." style="--d:175ms"><rect class="gf-box" x="814" y="72.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="73.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="91.2" text-anchor="middle">Identity Center</text><text class="gf-id" x="878" y="107.2" text-anchor="middle">C-09</text></g><g class="gf-n L-authz" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Issues temporary AWS credentials and evaluates IAM policies for every AWS API call." style="--d:315ms"><rect class="gf-box" x="814" y="128.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="129.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="147.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="878" y="163.2" text-anchor="middle">C-10</text></g><g class="gf-n L-idp hl" data-id="C-02" tabindex="0" role="button" aria-label="Directory (AD) (C-02): On-premises Active Directory forest: directory and Kerberos KDC." style="--d:630ms"><rect class="gf-box" x="814" y="232.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="233.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="251.2" text-anchor="middle">Directory (AD)</text><text class="gf-id" x="878" y="267.2" text-anchor="middle">C-02</text></g><g class="gf-n L-enforce hl" data-id="LEG" tabindex="0" role="button" aria-label="Legacy apps (on-prem): Kerberos, LDAP and SAML applications in the data centres, reached through C-19." style="--d:840ms"><rect class="gf-box" x="814" y="288.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="289.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="307.2" text-anchor="middle">Legacy apps</text><text class="gf-id" x="878" y="323.2" text-anchor="middle">on-prem</text></g><g class="gf-n L-gov hl" data-id="C-13" tabindex="0" role="button" aria-label="PAM (C-13): Privileged access: vault, just-in-time elevation and session recording for about 300 administrators." style="--d:980ms"><rect class="gf-box" x="814" y="386.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="387.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="405.2" text-anchor="middle">PAM</text><text class="gf-id" x="878" y="421.2" text-anchor="middle">C-13</text></g><g class="gf-n L-custody" data-id="C-27" tabindex="0" role="button" aria-label="Secrets mgmt (C-27): AWS Secrets Manager and a vault: secret storage and dynamic secrets." style="--d:1085ms"><rect class="gf-box" x="18" y="542.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="19" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="80" y="561.2" text-anchor="middle">Secrets mgmt</text><text class="gf-id" x="80" y="577.2" text-anchor="middle">C-27</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root CA and issuing CAs; upstream authority for SPIRE." style="--d:1120ms"><rect class="gf-box" x="186" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="187" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="252" y="561.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="252" y="577.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Key custody: HSM pair on premises and AWS KMS; dual control for root keys." style="--d:1155ms"><rect class="gf-box" x="334" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="335" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="400" y="561.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="400" y="577.2" text-anchor="middle">C-26</text></g><g class="gf-n L-secops" data-id="C-38" tabindex="0" role="button" aria-label="Logging pipeline (C-38): OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema." style="--d:1190ms"><rect class="gf-box" x="500" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="501" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="566" y="561.2" text-anchor="middle">Logging pipeline</text><text class="gf-id" x="566" y="577.2" text-anchor="middle">C-38</text></g><g class="gf-n L-secops" data-id="C-29" tabindex="0" role="button" aria-label="SIEM / ITDR (C-29): Detection and correlation of identity threats." style="--d:1200ms"><rect class="gf-box" x="648" y="542.8" width="132" height="42.5" rx="8"/><rect class="gf-bar" x="649" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="714" y="561.2" text-anchor="middle">SIEM / ITDR</text><text class="gf-id" x="714" y="577.2" text-anchor="middle">C-29</text></g><g class="gf-n L-secops" data-id="C-30" tabindex="0" role="button" aria-label="Shared Signals (C-30): SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03." style="--d:1200ms"><rect class="gf-box" x="814" y="542.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="815" y="543.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="878" y="561.2" text-anchor="middle">Shared Signals</text><text class="gf-id" x="878" y="577.2" text-anchor="middle">C-30</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>Employees</td><td>P-EMP</td><td>10,000 employees and contractors; workforce identities governed from the HR record.</td><td>→ C-01</td></tr><tr><td>Devices</td><td>P-DEV</td><td>About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31).</td><td></td></tr><tr><td>Workforce IdP</td><td>C-01</td><td>Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS.</td><td>← P-EMP; ← C-11; → C-08; → C-19 (tokens); → C-09 (federation into AWS)</td></tr><tr><td>Access proxy</td><td>C-19</td><td>Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13). In this chapter: OIDC in front, Kerberos constrained delegation behind (Section 18.5.3).</td><td>← C-01</td></tr><tr><td>Directory (AD)</td><td>C-02</td><td>On-premises Active Directory forest: directory and Kerberos KDC. In this chapter: Active Directory: directory, KDC, LDAP; tier 0 (Section 18.8.1).</td><td>← C-13</td></tr><tr><td>Legacy apps</td><td>LEG</td><td>Kerberos, LDAP and SAML applications in the data centres, reached through C-19. In this chapter: Kerberos-, NTLM- and LDAP-integrated applications (AF-03).</td><td></td></tr><tr><td>PAM</td><td>C-13</td><td>Privileged access: vault, just-in-time elevation and session recording for about 300 administrators.</td><td>→ C-02</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch18-where", {"nodes": {"P-EMP": {"t": "Employees", "s": "P-EMP", "d": "10,000 employees and contractors; workforce identities governed from the HR record."}, "P-CUST": {"t": "Customers", "s": "P-CUST", "d": "Two million retail payment and lending customers; customer identities live in the CIAM plane."}, "P-PART": {"t": "Partners", "s": "P-PART", "d": "500 partner organizations: partner users federate through the broker (C-06), partner systems use M2M OAuth (C-07)."}, "P-AGT": {"t": "AI agents", "s": "P-AGT", "d": "Enterprise, customer-facing and partner-operated agents: principals with their own identity plus a bounded delegation (AF-15, AF-16)."}, "P-WL": {"t": "Workloads", "s": "P-WL", "d": "About 200 microservices (some 2,000 production pods), CI/CD pipelines and on-premises workloads."}, "P-DEV": {"t": "Devices", "s": "P-DEV", "d": "About 17,000 managed laptops and mobile devices with TPM- or platform-backed device identities (C-31)."}, "C-01": {"t": "Workforce IdP", "s": "C-01", "d": "Workforce identity provider and OpenID Provider (Microsoft Entra ID); SAML IdP for older SaaS."}, "C-11": {"t": "IGA / CIEM", "s": "C-11", "d": "Identity governance: joiner-mover-leaver from HR (C-12), access requests, certification, entitlement analytics; provisions C-01, C-02 and SCIM."}, "C-08": {"t": "MFA and passkeys", "s": "C-08", "d": "Authenticator verification: device-bound passkeys for the workforce, synced passkeys and OTP fallback for customers."}, "C-37": {"t": "SCIM services", "s": "C-37", "d": "SCIM 2.0 provisioning that pushes accounts and groups to applications and SaaS."}, "C-03": {"t": "Customer IdP / AS", "s": "C-03", "d": "Customer identity provider, OpenID Provider and authorization server (Keycloak on EKS)."}, "C-05": {"t": "Risk engine", "s": "C-05", "d": "Authentication risk signals for adaptive authentication and step-up."}, "C-06": {"t": "Federation broker", "s": "C-06", "d": "Relying party to 500 partner IdPs and identity provider to internal applications in both planes; translates protocols and maps claims."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Authorization server for partner systems and partner agents: client credentials with Private Key JWT or mTLS client authentication."}, "C-19": {"t": "Access proxy", "s": "C-19", "d": "Identity-aware proxy: the workforce PEP for internal and legacy web applications (no VPN trust); also an SSH/TCP gateway from managed devices to unprivileged accounts (privileged sessions go through PAM, C-13). In this chapter: OIDC in front, Kerberos constrained delegation behind (Section 18.5.3)."}, "C-18": {"t": "API gateway", "s": "C-18", "d": "Coarse PEP at the edge: validates tokens (issuer, audience, scope, client) before a request enters (AZ-01)."}, "C-14": {"t": "Policy admin", "s": "C-14", "d": "Policy administration point: policy repository and CI pipeline that tests and signs policy bundles."}, "C-15": {"t": "Policy decision", "s": "C-15", "d": "Policy decision service (OPA and Cedar) behind an AuthZEN interface; uses C-16 for relationships."}, "C-16": {"t": "ReBAC store", "s": "C-16", "d": "Relationship store (OpenFGA) for sharing and delegation relationships."}, "C-17": {"t": "Token exchange", "s": "C-17", "d": "RFC 8693 token exchange and the transaction-token service for call chains and agents."}, "C-21": {"t": "Service mesh", "s": "C-21", "d": "Fine-grained PEP and mutual TLS between services (Istio)."}, "SVC": {"t": "Microservices", "s": "APIs", "d": "Resource servers and business services: the final, object-level enforcement point."}, "C-22": {"t": "SPIRE", "s": "C-22", "d": "Workload identity issuer: attests nodes and workloads and issues X.509- and JWT-SVIDs."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "EKS Pod Identity (and IRSA where required): federates pods into AWS IAM roles without stored keys."}, "C-34": {"t": "MCP gateway", "s": "C-34", "d": "PEP for agent tool calls and resource server for MCP."}, "C-35": {"t": "Agent runtime", "s": "C-35", "d": "Where enterprise agents run, each with its own workload identity."}, "C-09": {"t": "Identity Center", "s": "C-09", "d": "AWS IAM Identity Center: workforce federation from C-01 into AWS accounts."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Issues temporary AWS credentials and evaluates IAM policies for every AWS API call."}, "C-02": {"t": "Directory (AD)", "s": "C-02", "d": "On-premises Active Directory forest: directory and Kerberos KDC. In this chapter: Active Directory: directory, KDC, LDAP; tier 0 (Section 18.8.1)."}, "LEG": {"t": "Legacy apps", "s": "on-prem", "d": "Kerberos, LDAP and SAML applications in the data centres, reached through C-19. In this chapter: Kerberos-, NTLM- and LDAP-integrated applications (AF-03)."}, "C-13": {"t": "PAM", "s": "C-13", "d": "Privileged access: vault, just-in-time elevation and session recording for about 300 administrators."}, "C-27": {"t": "Secrets mgmt", "s": "C-27", "d": "AWS Secrets Manager and a vault: secret storage and dynamic secrets."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root CA and issuing CAs; upstream authority for SPIRE."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Key custody: HSM pair on premises and AWS KMS; dual control for root keys."}, "C-38": {"t": "Logging pipeline", "s": "C-38", "d": "OpenTelemetry Collector and CloudTrail: identity telemetry in a common schema."}, "C-29": {"t": "SIEM / ITDR", "s": "C-29", "d": "Detection and correlation of identity threats."}, "C-30": {"t": "Shared Signals", "s": "C-30", "d": "SSF transmitter and receiver: CAEP and RISC events between IdPs, SaaS and ITDR; revokes sessions in C-01 and C-03."}}, "edges": [["P-EMP>C-01", "P-EMP", "C-01", ""], ["P-CUST>C-03", "P-CUST", "C-03", ""], ["P-PART>C-06", "P-PART", "C-06", ""], ["P-WL>C-22", "P-WL", "C-22", "attest"], ["C-11>C-01", "C-11", "C-01", ""], ["C-01>C-08", "C-01", "C-08", ""], ["C-11>C-37", "C-11", "C-37", ""], ["C-06>C-03", "C-06", "C-03", ""], ["C-03>C-05", "C-03", "C-05", ""], ["C-01>C-19", "C-01", "C-19", "tokens"], ["C-03>C-18", "C-03", "C-18", "tokens"], ["C-18>C-15", "C-18", "C-15", "decision"], ["C-14>C-15", "C-14", "C-15", ""], ["C-21>SVC", "C-21", "SVC", ""], ["C-22>C-21", "C-22", "C-21", "SVIDs"], ["C-35>C-34", "C-35", "C-34", ""], ["C-34>SVC", "C-34", "SVC", ""], ["C-23>C-10", "C-23", "C-10", ""], ["C-01>C-09", "C-01", "C-09", "federation into AWS"], ["C-09>C-10", "C-09", "C-10", ""], ["C-13>C-02", "C-13", "C-02", ""], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-38>C-29", "C-38", "C-29", ""], ["C-29>C-30", "C-29", "C-30", ""]], "intro": "<strong>CD-1 · Enterprise identity ecosystem.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch18-where-a", "markerHl": "ch18-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 18.0 — Where Kerberos, NTLM, LDAP and RADIUS sit in the Enterprise One ecosystem (CD-1).</em></p>
+<p>Figure 18.0 highlights the on-premises corner of the ecosystem, behind TB-6. Active Directory C-02 is directory, credential store and Kerberos key distribution center for the on-premises estate; legacy applications authenticate users with Kerberos (falling back to NTLM) or by LDAP bind, and authorize them by AD group (AF-03). Two modern components meet the legacy ones at precise points: the identity-aware access proxy C-19 authenticates users with OpenID Connect against the workforce IdP C-01 and then obtains Kerberos service tickets to the legacy application on their behalf (Section 18.5.3; Chapters 16, 39); and directory synchronisation projects AD identities into C-01 (Chapter 44). Domain controllers are tier-0 assets administered only through the privileged administration plane TB-8 and PAM C-13 (Chapter 43). RADIUS and TACACS+ belong to the network: network access control C-32 authenticates devices with EAP-TLS and TPM-backed certificates (AF-08, Chapter 31A). What crosses these boundaries is a Kerberos ticket, an NTLM challenge response, an LDAP bind or a RADIUS exchange — each older than the protocols of Chapters 12–16 and each with its own attack catalogue (Section 18.9).</p>
+<h3 id="1822-before-you-read">18.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 4A</strong> — symmetric keys, MACs and why password-derived keys are guessable offline.</li>
+<li><strong>Chapter 6</strong> — password hashing and the gap between a hash and a credential.</li>
+<li><strong>Chapter 12A</strong> — compare Kerberos tickets with signed tokens: both are bearer artifacts.</li>
+</ul>
+<h3 id="1823-key-terms">18.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KDC</td>
+<td>Key Distribution Center: Authentication Service (AS) plus Ticket-Granting Service (TGS); on AD domain controllers</td>
+</tr>
+<tr>
+<td>TGT</td>
+<td>Ticket-Granting Ticket, encrypted with the realm's <code>krbtgt</code> key</td>
+</tr>
+<tr>
+<td>Service ticket</td>
+<td>Ticket for one service principal (SPN), encrypted with that service account's key</td>
+</tr>
+<tr>
+<td>SPN</td>
+<td>Service Principal Name, e.g. <code>HTTP/reports.corp.example</code></td>
+</tr>
+<tr>
+<td>Pre-authentication</td>
+<td>Proof of the password (encrypted timestamp) before the KDC replies</td>
+</tr>
+<tr>
+<td>NT hash</td>
+<td>MD4 of the user's password; NTLM's long-term secret</td>
+</tr>
+<tr>
+<td>LDAPS / StartTLS</td>
+<td>LDAP over TLS on its own port / upgrading a plain LDAP connection to TLS</td>
+</tr>
+<tr>
+<td>RADIUS shared secret</td>
+<td>Static secret between a RADIUS client (NAS) and server</td>
+</tr>
+<tr>
+<td>AAA</td>
+<td>Authentication, authorization and accounting</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.1 — Key terms — Legacy and Network Authentication Protocols.</em></p>
+<h2 id="183-mental-models">18.3 Mental models</h2>
+<h3 id="1831-kerberos-is-a-ticket-office-with-symmetric-keys">18.3.1 Kerberos is a ticket office with symmetric keys</h3>
+<p>The KDC knows every principal's long-term key. Tickets are sealed with the key of the party that will open them: TGTs with <code>krbtgt</code>'s key, service tickets with the service's key.</p>
+<p><strong>Rule:</strong> whoever holds a key can forge every ticket sealed with it — protect <code>krbtgt</code> as the realm's root and make service keys unguessable.</p>
+<h3 id="1832-a-password-derived-key-is-a-password">18.3.2 A password-derived key is a password</h3>
+<p>When a key is derived from a human password, any ciphertext under it is an offline guessing oracle.</p>
+<p><strong>Rule:</strong> service accounts get long random keys (managed service accounts); user accounts keep pre-authentication on.</p>
+<h3 id="1833-ntlm-proves-possession-of-a-hash-to-anyone-for-anything">18.3.3 NTLM proves possession of a hash, to anyone, for anything</h3>
+<p>NTLM authenticates with a response computed from the NT hash, not bound to the target or the channel by default; whoever has the hash, or can relay the exchange, is the user.</p>
+<p><strong>Rule:</strong> reduce NTLM to zero; until then, enforce signing and channel binding everywhere it remains.</p>
+<h3 id="1834-network-aaa-protocols-trusted-the-network">18.3.4 Network AAA protocols trusted the network</h3>
+<p>RADIUS over UDP and TACACS+ over TCP protect attributes with MD5-based constructions and shared secrets designed for trusted links.</p>
+<p><strong>Rule:</strong> carry AAA over TLS (or IPsec), require message authentication on every packet, and treat the shared secret as a credential.</p>
+<h2 id="184-mechanics">18.4 Mechanics</h2>
+<h3 id="1841-kerberos-kdc-tgts-and-service-tickets">18.4.1 Kerberos: KDC, TGTs and service tickets</h3>
+<p>Kerberos runs three exchanges (RFC 4120):</p>
+<ol>
+<li><strong>AS exchange.</strong> The client asks the AS for a TGT, proving knowledge of the password with <strong>pre-authentication</strong> — a timestamp encrypted with the key derived from the user's password. The AS returns a TGT, sealed with the <code>krbtgt</code> key, and a session key sealed with the user's key.</li>
+<li><strong>TGS exchange.</strong> To reach a service, the client sends the TGT, an <strong>authenticator</strong> (its name and a timestamp sealed with the TGT session key) and the target SPN. The TGS returns a <strong>service ticket</strong> sealed with the service account's long-term key and a new session key.</li>
+<li><strong>AP exchange.</strong> The client presents the service ticket and a fresh authenticator to the service, which opens the ticket with its own key (from a keytab) — without contacting the KDC — checks the authenticator's time (a tolerance of typically five minutes, which is also Active Directory's default) and a replay cache, and optionally authenticates itself back (mutual authentication).</li>
+</ol>
+<p>Listing 18.1 is the TGS of Lab 49's teaching model. Note what it does <em>not</em> check: whether the requester is allowed to use the service. Authorization belongs to the service (in AD, using group information carried in the ticket's PAC).</p>
+<p><em>Listing 18.1 — The TGS exchange in Lab 49's teaching model (excerpt of <code>labs/lab-49-legacy-kerberos-ldap/src/kerberos_model.py</code>; Python 3.13; teaching model — not the Kerberos wire protocol)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tgs_exchange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">authenticator</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">spn</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""TGS-REQ/TGS-REP: any holder of a valid TGT may ask for a ticket to any SPN (authorization is the service's job)."""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">unseal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">[</span><span class="sa">f</span><span class="s2">"krbtgt/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">realm</span><span class="si">}</span><span class="s2">"</span><span class="p">],</span> <span class="n">tgt</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;</span> <span class="n">t</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">KrbError</span><span class="p">(</span><span class="s2">"KRB_AP_ERR_TKT_EXPIRED"</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">unseal</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]),</span> <span class="n">authenticator</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s2">"client"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">t</span><span class="p">[</span><span class="s2">"client"</span><span class="p">]</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"ts"</span><span class="p">]</span> <span class="o">-</span> <span class="n">now</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">SKEW</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">KrbError</span><span class="p">(</span><span class="s2">"KRB_AP_ERR_BADMATCH or SKEW"</span><span class="p">)</span>
+    <span class="n">account</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spns</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">spn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">account</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">KrbError</span><span class="p">(</span><span class="s2">"KDC_ERR_S_PRINCIPAL_UNKNOWN"</span><span class="p">)</span>
+    <span class="n">skey</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+    <span class="n">ticket</span> <span class="o">=</span> <span class="n">seal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">[</span><span class="n">account</span><span class="p">],</span> <span class="p">{</span><span class="s2">"client"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"client"</span><span class="p">],</span> <span class="s2">"key"</span><span class="p">:</span> <span class="n">skey</span><span class="o">.</span><span class="n">hex</span><span class="p">(),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="s2">"spn"</span><span class="p">:</span> <span class="n">spn</span><span class="p">})</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"ticket"</span><span class="p">:</span> <span class="n">ticket</span><span class="p">,</span> <span class="s2">"enc_part"</span><span class="p">:</span> <span class="n">seal</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]),</span> <span class="p">{</span><span class="s2">"key"</span><span class="p">:</span> <span class="n">skey</span><span class="o">.</span><span class="n">hex</span><span class="p">()})}</span>
+</code></pre></div>
+<p>▲ <strong>Attack points.</strong> Because any authenticated user may request a ticket for any SPN, and the ticket is sealed with the service account's password-derived key, an attacker can request tickets and guess the password offline (<strong>Kerberoasting</strong>). Accounts with pre-authentication disabled hand out material for offline guessing to anyone (<strong>AS-REP roasting</strong>). A stolen <code>krbtgt</code> key mints TGTs for any user (<strong>golden ticket</strong>); a stolen service key mints service tickets for that service (<strong>silver ticket</strong>). Figure 18.2 steps through these.</p>
+<p><strong>Encryption types and the RC4 change.</strong> Kerberos keys and tickets use AES (RFC 3962, AES with HMAC-SHA1; RFC 8009, AES with HMAC-SHA2) or, historically, RC4-HMAC, whose key is the NT hash. Under Microsoft's changes for CVE-2026-20833, the January 2026 updates added KDC audit events for RC4 use; from the April 2026 updates the default for accounts without an explicit <code>msds-SupportedEncryptionTypes</code> value became AES-SHA1 only, with a temporary rollback setting that later updates remove (Microsoft's article gives both April and July 2026 for parts of the enforcement, so check current guidance).</p>
+<p><strong>FAST and PKINIT.</strong> Kerberos armoring (FAST, RFC 6113) wraps the AS exchange in a protected channel derived from another ticket, protecting pre-authentication from offline attack; Active Directory calls it Kerberos armoring. PKINIT (RFC 4556) replaces password pre-authentication with public-key certificates — the basis of smart-card logon and of Windows Hello for Business key trust.</p>
+<h3 id="1842-active-directory">18.4.2 Active Directory</h3>
+<p>Active Directory combines a KDC on every domain controller, an LDAP directory of users, groups, computers and service accounts, DNS, and Group Policy. Its security is concentrated in a few objects — <code>krbtgt</code>, domain controllers, and privileged groups — which is why AD is the classic tier-0 asset (Chapter 44). <strong>Group managed service accounts</strong> (gMSA) give services long random passwords rotated by the domain, defeating Kerberoasting (Lab 49). In hybrid estates a synchronisation service (Microsoft Entra Connect or Cloud Sync) projects AD identities into the cloud IdP, making the sync server tier-0 as well.</p>
+<h3 id="1843-ldap-and-ldaps">18.4.3 LDAP and LDAPS</h3>
+<p>LDAP (RFC 4511) is a request/response protocol over TCP: <strong>bind</strong> (authenticate), <strong>search</strong> with a base DN, scope and <strong>filter</strong>, and modify operations. Authentication (RFC 4513) is either a <strong>simple bind</strong> (DN and password, in clear unless TLS is used) or a <strong>SASL bind</strong> (for example GSSAPI with Kerberos). Three rules:</p>
+<ul>
+<li><strong>Always TLS.</strong> Use LDAPS (TLS from connection start, conventionally port 636) or StartTLS before binding; in AD, require LDAP signing and channel binding so that NTLM or simple binds cannot be relayed or downgraded (Microsoft advisory ADV190023).</li>
+<li><strong>An empty password is not a login.</strong> RFC 4513 defines a bind with a name and an empty password as an <em>unauthenticated</em> bind, which many servers report as success; applications that authenticate users by binding must refuse empty passwords (Lab 49).</li>
+<li><strong>Escape filter values.</strong> A username such as <code>*)(objectClass=*</code> changes a concatenated filter's structure (LDAP injection); RFC 4515 escaping turns it into a literal (Lab 49).</li>
+</ul>
+<h3 id="1844-ntlm-and-its-security-limitations">18.4.4 NTLM and its security limitations</h3>
+<p>NTLM is a challenge-response protocol (specified by Microsoft in MS-NLMP). The server sends a challenge; the client returns a response computed from the challenge and the <strong>NT hash</strong> (MD4 of the password); the server, or a domain controller on its behalf, verifies it. NTLMv2 adds client nonces and target information; NTLMv1 is cryptographically weak and Microsoft announced changes to it for Windows 11 24H2 and Windows Server 2025. The limitations follow from the design:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Consequence</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The NT hash is password-equivalent</td>
+<td><strong>Pass-the-hash</strong>: a hash taken from memory or disk authenticates without the password</td>
+<td>Credential Guard, tiering, LAPS, no NTLM</td>
+</tr>
+<tr>
+<td>No binding to target or channel by default</td>
+<td><strong>NTLM relay</strong>: an attacker forwards a victim's exchange to another server</td>
+<td>SMB signing, LDAP signing and channel binding, Extended Protection for Authentication on HTTP</td>
+</tr>
+<tr>
+<td>No mutual authentication</td>
+<td>Client cannot verify the server</td>
+<td>Kerberos</td>
+</tr>
+<tr>
+<td>Responses enable offline guessing</td>
+<td>Captured exchanges cracked, especially NTLMv1</td>
+<td>Disable NTLMv1; strong passwords; no NTLM</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.2 — NTLM and its security limitations.</em></p>
+<p>Microsoft's plan, published in early 2026: <strong>Phase 1</strong>, enhanced NTLM auditing, available in Windows Server 2025 and Windows 11 24H2 and later; <strong>Phase 2</strong>, in the second half of 2026, IAKerb and a local KDC (pre-release) so that Kerberos works where domain-controller connectivity or local accounts used to force NTLM, and core components trying Kerberos first; <strong>Phase 3</strong>, with the next major Windows Server release and matching client releases, network NTLM blocked by default and re-enabled only by policy. NTLM remains in the operating system for now; Microsoft gave no date for removal or for Phase 3.</p>
+<p>Figure 18.1 shows NTLM relay.</p>
+<figure class="ifig gf-fig" id="fig-ch18-mmd-1" aria-labelledby="fig-ch18-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 18.1</div><div class="ifig-title" id="fig-ch18-mmd-1-t">NTLM relay</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 475" role="img" aria-label="Sequence diagram: NTLM relay. Participants: Victim workstation, Attacker host, Target server (SMB without signing)."><defs><marker id="ch18-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch18-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="220" y1="57" x2="220" y2="469"/><line class="sq-life" x1="450" y1="57" x2="450" y2="469"/><line class="sq-life" x1="680" y1="57" x2="680" y2="469"/><g class="sq-head"><rect x="120" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="220" y="37.2" text-anchor="middle">Victim workstation</text></g><g class="sq-head"><rect x="350" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="450" y="37.2" text-anchor="middle">Attacker host</text></g><g class="sq-head"><rect x="580" y="10" width="200" height="47" rx="9"/><text class="sq-hn" x="680" y="30.5" text-anchor="middle">Target server</text><text class="sq-hs" x="680" y="46" text-anchor="middle">SMB without signing</text></g><g class="sq-i sq-m" data-step="0" data-x1="220" data-x2="450" data-y="116"><text class="sq-l" x="335" y="93" text-anchor="middle">connects (coerced, or poisoned name</text><text class="sq-l" x="335" y="106.5" text-anchor="middle">resolution)</text><line x1="230" y1="116" x2="448.5" y2="116" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="220" cy="116" r="9"/><text class="sq-nt" x="220" y="119.6" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="450" data-x2="680" data-y="153.5"><text class="sq-l" x="565" y="144" text-anchor="middle">NEGOTIATE (as the victim)</text><line x1="460" y1="153.5" x2="678.5" y2="153.5" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="450" cy="153.5" r="9"/><text class="sq-nt" x="450" y="157.1" text-anchor="middle">2</text></g><g class="sq-i sq-m dotted" data-step="2" data-x1="680" data-x2="450" data-y="191"><text class="sq-l" x="565" y="181.5" text-anchor="middle">CHALLENGE (server nonce)</text><line x1="670" y1="191" x2="451.5" y2="191" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="680" cy="191" r="9"/><text class="sq-nt" x="680" y="194.6" text-anchor="middle">3</text></g><g class="sq-i sq-m warn dotted" data-step="3" data-x1="450" data-x2="220" data-y="228.5"><text class="sq-l" x="335" y="219" text-anchor="middle">CHALLENGE (same nonce, relayed)</text><line x1="440" y1="228.5" x2="221.5" y2="228.5" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="450" cy="228.5" r="9"/><text class="sq-nt" x="450" y="232.1" text-anchor="middle">4</text></g><g class="sq-i sq-m" data-step="4" data-x1="220" data-x2="450" data-y="279.5"><text class="sq-l" x="335" y="256.5" text-anchor="middle">AUTHENTICATE (response from</text><text class="sq-l" x="335" y="270" text-anchor="middle">victim NT hash)</text><line x1="230" y1="279.5" x2="448.5" y2="279.5" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="220" cy="279.5" r="9"/><text class="sq-nt" x="220" y="283.1" text-anchor="middle">5</text></g><g class="sq-i sq-m warn" data-step="5" data-x1="450" data-x2="680" data-y="317"><text class="sq-l" x="565" y="307.5" text-anchor="middle">AUTHENTICATE (relayed unchanged)</text><line x1="460" y1="317" x2="678.5" y2="317" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="450" cy="317" r="9"/><text class="sq-nt" x="450" y="320.6" text-anchor="middle">6</text></g><g class="sq-i sq-s" data-step="6" data-x1="680" data-x2="680" data-y="345.8"><rect x="536.2" y="333" width="287.7" height="25.5" rx="7"/><text class="sq-l" x="687" y="348.5" text-anchor="middle">domain controller validates response, success</text><circle class="sq-num" cx="536.2" cy="345.8" r="9"/><text class="sq-nt" x="536.2" y="349.4" text-anchor="middle">7</text></g><g class="sq-i sq-m dotted" data-step="7" data-x1="680" data-x2="450" data-y="394"><text class="sq-l" x="565" y="384.5" text-anchor="middle">session as the victim</text><line x1="670" y1="394" x2="451.5" y2="394" marker-end="url(#ch18-mmd-1-a)"/><circle class="sq-num" cx="680" cy="394" r="9"/><text class="sq-nt" x="680" y="397.6" text-anchor="middle">8</text></g><g class="sq-i sq-n warn" data-step="8" data-y="427.5"><rect x="530" y="410" width="300" height="39" rx="6"/><text class="sq-l" x="680" y="425.5" text-anchor="middle">SMB signing, LDAP channel binding or EPA bind the</text><text class="sq-l" x="680" y="439" text-anchor="middle">exchange to the channel and break the relay</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch18-mmd-1", {"steps": [{"k": "Step 1", "d": "Victim workstation → Attacker host: connects (coerced, or poisoned name resolution)", "w": false}, {"k": "Step 2", "d": "Attacker host → Target server: NEGOTIATE (as the victim)", "w": false}, {"k": "Step 3", "d": "Target server → Attacker host: CHALLENGE (server nonce)", "w": false}, {"k": "Step 4", "d": "Attacker host → Victim workstation: CHALLENGE (same nonce, relayed)", "w": true}, {"k": "Step 5", "d": "Victim workstation → Attacker host: AUTHENTICATE (response from victim NT hash)", "w": false}, {"k": "Step 6", "d": "Attacker host → Target server: AUTHENTICATE (relayed unchanged)", "w": true}, {"k": "Step 7", "d": "Target server: domain controller validates response, success", "w": false}, {"k": "Step 8", "d": "Target server → Attacker host: session as the victim", "w": false}, {"k": "Note", "d": "Over Target server: SMB signing, LDAP channel binding or EPA bind the exchange to the channel and break the relay", "w": true}], "intro": "8 steps between 3 participants, with 1 note. Press <strong>Step through</strong> to follow the exchange one message at a time; highlighted steps in amber are error or attack paths."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 18.1 — NTLM relay. The attacker never learns the password or hash; it forwards the challenge-response between victim and target. Binding the authentication to the session (signing, channel binding) defeats it; removing NTLM removes it.</em></p>
+<h3 id="1845-radius">18.4.5 RADIUS</h3>
+<p>RADIUS (RFC 2865) runs between a <strong>network access server</strong> (VPN concentrator, Wi-Fi controller, switch acting as 802.1X authenticator) and a RADIUS server, over UDP, protected by a <strong>shared secret</strong>. The client sends Access-Request; the server replies Access-Accept, Access-Reject or Access-Challenge. User passwords in the <code>User-Password</code> attribute are hidden with an MD5-based construction; the server authenticates its responses with an MD5-based <strong>Response Authenticator</strong>. In 802.1X, the EAP conversation (for example EAP-TLS with device certificates, Chapter 31A) is carried inside RADIUS.</p>
+<p><strong>BlastRADIUS</strong> (CVE-2024-3596, July 2024) used an MD5 chosen-prefix collision so that a man-in-the-middle between client and server could turn an Access-Reject into a valid Access-Accept. The mitigations were to require the <code>Message-Authenticator</code> attribute (HMAC-MD5 over the whole packet) in all requests and responses, and to move RADIUS onto TLS (RadSec). RADIUS over TLS was first published as Experimental RFC 6614 (2012); the IETF RADEXT working group's revision for the standards track, draft-ietf-radext-radiusdtls-bis (revision -18, September 2026), was still an Internet-Draft.</p>
+<h3 id="1846-tacacs">18.4.6 TACACS+</h3>
+<p>TACACS+ (RFC 8907, Informational) separates authentication, authorization and accounting for <strong>device administration</strong>: an administrator logging in to a router is authenticated, each command can be authorized individually, and every command is accounted. It runs over TCP; its "obfuscation" XORs the body with an MD5-derived pad keyed by a shared secret — not encryption by modern standards. <strong>RFC 9887</strong> (December 2025) defines TACACS+ over TLS 1.3, providing real confidentiality, integrity and server (and optionally client) authentication with certificates.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>RADIUS</th>
+<th>TACACS+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main use</td>
+<td>Network access (VPN, Wi-Fi, 802.1X)</td>
+<td>Device administration</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>UDP (TLS/DTLS variants)</td>
+<td>TCP; TLS 1.3 per RFC 9887</td>
+</tr>
+<tr>
+<td>AAA separation</td>
+<td>Authentication and authorization combined</td>
+<td>Separate; per-command authorization</td>
+</tr>
+<tr>
+<td>Body protection</td>
+<td>Password attribute only (MD5 hiding)</td>
+<td>Whole body obfuscated (MD5 pad); TLS in RFC 9887</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.3 — TACACS+.</em></p>
+<h2 id="185-end-to-end-flows">18.5 End-to-end flows</h2>
+<h3 id="1851-kerberos-and-the-attacks-on-it">18.5.1 Kerberos, and the attacks on it</h3>
+<p>Figure 18.2 steps through a normal Kerberos logon and service access, then Kerberoasting and a golden ticket, on Enterprise One's on-premises domain (C-02, TB-6).</p>
+<figure class="ifig" id="fig-ch18-kerberos" aria-labelledby="fig-ch18-kerberos-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 18.2</div><div class="ifig-title" id="fig-ch18-kerberos-t">Kerberos exchanges and the attacks on them — choose a scenario</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Play the scenario</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-mode="0" aria-pressed="true">Normal logon</button><button class="btn" type="button" data-mode="1" aria-pressed="false">Kerberoasting</button><button class="btn" type="button" data-mode="2" aria-pressed="false">Golden ticket</button></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 246" role="img" aria-label="Three columns: client, key distribution center and service. In a normal logon the client obtains a ticket-granting ticket sealed with the krbtgt key, then a service ticket sealed with the service account&#x27;s key, and presents it to the service. Kerberoasting requests service tickets and guesses weak service passwords offline. A golden ticket is a TGT forged with a stolen krbtgt key."></svg>
+    <pre class="msg" aria-live="polite"></pre>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch18-kerberos .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch18-kerberos .msg { font-family: var(--font-mono); font-size: 12px; background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; min-height: 3.6em; }
+    #fig-ch18-kerberos .panel { font-size: 14px; min-height: 2.6em; }
+    #fig-ch18-kerberos .panel .k { font-weight: 600; margin-right: 6px; color: var(--accent); }
+    #fig-ch18-kerberos .panel .warn { color: var(--warn); font-weight: 600; }
+  </style>
+  <script>
+  (function () {
+    var D = {"cols": [["c", "Client", "workstation / user"], ["kdc", "KDC", "domain controller (AS + TGS)"], ["s", "Service", "HTTP/reports (svc account)"]], "modes": [[{"f": "c", "t": "kdc", "l": "AS-REQ + pre-auth", "k": "1 AS-REQ", "d": "The client proves knowledge of the password: a timestamp sealed with the key derived from the user's password (pre-authentication)."}, {"f": "kdc", "t": "c", "l": "AS-REP: TGT + session key", "k": "2 TGT", "d": "The TGT is sealed with the realm's krbtgt key, which only KDCs hold; the session key is sealed with the user's key."}, {"f": "c", "t": "kdc", "l": "TGS-REQ: TGT + authenticator + SPN", "k": "3 TGS-REQ", "d": "To reach a service the client sends the TGT, a fresh authenticator sealed with the TGT session key, and the SPN."}, {"f": "kdc", "t": "c", "l": "TGS-REP: service ticket", "k": "4 Service ticket", "d": "The service ticket is sealed with the service account's long-term key. The KDC does not check whether the user may use the service; the service decides."}, {"f": "c", "t": "s", "l": "AP-REQ: ticket + authenticator", "k": "5 AP-REQ", "d": "The service opens the ticket with its own key (keytab), checks the authenticator time (skew limit) and its replay cache. It never contacts the KDC."}, {"f": "s", "t": "c", "l": "AP-REP (mutual auth, optional)", "k": "6 Done", "d": "Optionally the service proves itself back. Single sign-on: no password was sent to the service."}], [{"f": "c", "t": "kdc", "l": "log on as any user", "k": "1 Foothold", "d": "The attacker controls any domain account, for example through phishing."}, {"f": "c", "t": "kdc", "l": "TGS-REQ for many SPNs", "k": "2 Ask for tickets", "warn": true, "d": "Attack point: any authenticated user may request a ticket for any SPN. The attacker requests tickets for service accounts that have SPNs."}, {"f": "kdc", "t": "c", "l": "tickets sealed with service keys", "k": "3 Receive", "d": "Each ticket is sealed with a key derived from the service account's password."}, {"f": "c", "t": "c", "l": "offline password guessing", "k": "4 Crack offline", "warn": true, "d": "Attack point: no further KDC traffic. A human-chosen password falls to a wordlist (Lab 49); a gMSA's long random key does not."}, {"f": "c", "t": "s", "l": "use cracked service account", "k": "5 Use", "d": "Service accounts are often privileged. Defences: gMSA, AES only, monitoring of bulk ticket requests."}], [{"f": "kdc", "t": "kdc", "l": "krbtgt key stolen from a DC", "k": "1 Tier-0 compromise", "warn": true, "d": "Attack point: with domain-controller access (or replication rights) the attacker extracts the krbtgt key."}, {"f": "c", "t": "c", "l": "forge TGT for any user", "k": "2 Forge", "d": "Offline, the attacker seals a TGT for Administrator (or anyone) with the stolen key."}, {"f": "c", "t": "kdc", "l": "TGS-REQ with forged TGT", "k": "3 Present", "d": "The TGS opens it with the krbtgt key and cannot distinguish it from a real one."}, {"f": "kdc", "t": "c", "l": "service tickets as that user", "k": "4 Tickets", "d": "The attacker receives tickets for any service as the impersonated user (Lab 49)."}, {"f": "c", "t": "s", "l": "access anything", "k": "5 Recover", "d": "Recovery: rebuild trust in domain controllers and rotate krbtgt twice (waiting for replication and ticket lifetimes between rotations)."}]], "play": "Play the scenario"};
+    var root = document.getElementById("fig-ch18-kerberos"), B = window.Book, svg = root.querySelector("svg"), panel = root.querySelector(".panel"), msg = root.querySelector(".msg");
+    var X = {}, w = 820 / D.cols.length, bw = Math.min(190, w - 14);
+    D.cols.forEach(function (c, i) {
+      var x = 40 + w * i + w / 2; X[c[0]] = x;
+      svg.appendChild(B.svg("rect", { x: x - bw / 2, y: 10, width: bw, height: 46, rx: 9, fill: "var(--surface)", stroke: "var(--rule)", "stroke-width": 1.5 }));
+      svg.appendChild(B.svg("text", { x: x, y: 30, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "var(--ink)" }, c[1]));
+      svg.appendChild(B.svg("text", { x: x, y: 47, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, c[2]));
+      svg.appendChild(B.svg("line", { x1: x, y1: 56, x2: x, y2: 238, stroke: "var(--rule)", "stroke-dasharray": "4 4" }));
+    });
+    var layer = B.svg("g", {}); svg.appendChild(layer);
+    var dot = B.svg("circle", { r: 7, fill: "var(--accent)", visibility: "hidden" }); svg.appendChild(dot);
+    var S = D.modes[0];
+    function y(j) { return 80 + 26 * j; }
+    function draw(i) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      S.forEach(function (s, j) {
+        var on = j === i, done = j < i, x1 = X[s.f], x2 = X[s.t], bad = s.warn, col = on ? (bad ? "var(--warn)" : "var(--accent)") : done ? "var(--muted)" : "var(--rule)";
+        if (x1 === x2) layer.appendChild(B.svg("rect", { x: x1 - 85, y: y(j) - 9, width: 170, height: 18, rx: 6, fill: on ? (bad ? "var(--warn-soft)" : "var(--accent-soft)") : "none", stroke: col }));
+        else layer.appendChild(B.svg("line", { x1: x1, y1: y(j), x2: x2 + (x2 > x1 ? -6 : 6), y2: y(j), stroke: col, "stroke-width": on ? 2.4 : 1.4 }));
+        layer.appendChild(B.svg("text", { x: (x1 + x2) / 2, y: y(j) - 4 - (x1 === x2 ? -8 : 0), "text-anchor": "middle", "font-size": 11, fill: on ? "var(--ink)" : "var(--muted)" }, s.l));
+      });
+      var s = S[i];
+      panel.innerHTML = "<span class='k'>" + s.k + "</span>" + (s.warn ? "<span class='warn'>Attack point. </span>" : "") + s.d;
+      msg.textContent = s.m || "";
+      if (X[s.f] !== X[s.t]) B.travel(dot, [[X[s.f], y(i)], [X[s.t], y(i)]], 900); else dot.setAttribute("visibility", "hidden");
+    }
+    var stepper, playBtn = root.querySelector("[data-act=play]");
+    function mk() { stepper = new B.Stepper(S.length, draw, 3600); }
+    mk();
+    function stopUi() { stepper.stop(); playBtn.textContent = D.play; }
+    root.querySelector("[data-act=next]").onclick = function () { stopUi(); stepper.next(); };
+    root.querySelector("[data-act=prev]").onclick = function () { stopUi(); stepper.prev(); };
+    playBtn.onclick = function () {
+      if (stepper.playing()) { stopUi(); return; }
+      stepper.go(0); playBtn.textContent = "Pause";
+      stepper.play(function () { playBtn.textContent = "Play again"; });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (b) {
+      b.onclick = function () {
+        stopUi(); S = D.modes[+b.getAttribute("data-mode")];
+        Array.prototype.forEach.call(root.querySelectorAll("[data-mode]"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        mk(); stepper.go(0);
+      };
+    });
+    draw(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 18.2 — Kerberos exchanges and the attacks on them. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Normal</th>
+<th>Kerberoasting</th>
+<th>Golden ticket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AS-REQ with pre-auth (timestamp sealed with user key)</td>
+<td>Attacker logs on as any user</td>
+<td>Attacker has stolen the <code>krbtgt</code> key (from a DC)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AS-REP: TGT (sealed with <code>krbtgt</code> key) + session key</td>
+<td>Requests service tickets for SPNs of service accounts</td>
+<td>Forges a TGT for any user, offline</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TGS-REQ: TGT + authenticator + SPN</td>
+<td>Ticket sealed with the service account's password-derived key</td>
+<td>Presents it to the TGS, which cannot tell</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TGS-REP: service ticket (sealed with service key)</td>
+<td>Guesses the password offline; no further KDC traffic</td>
+<td>Receives tickets for any service as that user</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AP-REQ to service; service opens ticket with its key</td>
+<td>Uses the cracked service account</td>
+<td>Defence: protect DCs (tier 0), rotate <code>krbtgt</code> twice after compromise</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="1852-modernising-a-legacy-application">18.5.2 Modernising a legacy application</h3>
+<p>Enterprise One's reporting application (AF-03) uses Windows Integrated Authentication (Kerberos, falling back to NTLM). The modernisation sequence: audit NTLM use (Phase 1 events); set the service account to a gMSA with AES only; publish the application through the identity-aware proxy (C-19), which authenticates users with OIDC and phishing-resistant MFA and obtains Kerberos tickets to the backend on their behalf through Kerberos constrained delegation — a capability of some commercial proxies, such as Microsoft Entra application proxy, and not of the Envoy-based proxy used in the labs; then block NTLM to the server; finally, migrate the application to OIDC when it is next rebuilt.</p>
+<h3 id="1853-a-legacy-application-behind-the-access-proxy-a-complete-walkthrough">18.5.3 A legacy application behind the access proxy: a complete walkthrough</h3>
+<p>The reporting application after the third step of Section 18.5.2: published through the identity-aware access proxy C-19, with OIDC in front and Kerberos behind (flow AF-03). Which proxy products can perform the Kerberos step is product-specific (Section 18.5.2); the protocol steps are not.</p>
+<ol>
+<li><strong>Request.</strong> An employee on a managed laptop opens <code>https://reports.enterprise-one.example/</code>. The name resolves to C-19; the application server itself is not reachable from user networks (Section 18.8.1).</li>
+<li><strong>Modern authentication.</strong> C-19 has no session for her and runs an OpenID Connect sign-in with the workforce IdP C-01: passkey (Chapter 8, FS-02), Conditional Access on device compliance, ID token validated as in Chapter 16, Section 16.5.3. C-19 now knows her immutable identifier and her on-premises user principal name, synchronised from AD C-02 into C-01 (Chapter 44).</li>
+<li><strong>Protocol transition.</strong> The application only understands Kerberos. C-19's service account asks the KDC on C-02 for a service ticket <em>to itself</em> on her behalf (the S4U2self extension of Microsoft's MS-SFU protocol) — she never typed a password and never obtained a TGT, which is why this step is called protocol transition.</li>
+<li><strong>Constrained delegation.</strong> C-19 then asks the KDC for a ticket to the reporting application's service principal name on her behalf (S4U2proxy). The KDC issues it only because C-19's account is configured for constrained delegation to that one SPN; a request for any other service is refused.</li>
+<li><strong>Service access.</strong> C-19 presents the ticket in an AP-REQ (HTTP <code>Negotiate</code>) to the reporting application, whose gMSA-held AES key decrypts it. The application sees her as a normal domain user, reads her group memberships from the ticket's authorization data, and authorizes as it always did.</li>
+<li><strong>Records.</strong> C-01 logs the OIDC sign-in; C-02 logs the two service-ticket requests (event 4769) naming C-19's account and her user; C-19 logs the request mapping; all reach SIEM/ITDR C-29 through the logging pipeline C-38. A 4769 for this SPN that does <em>not</em> come from C-19 is now anomalous, because users no longer reach the server directly.</li>
+</ol>
+<p><strong>Failure branch — Kerberoasting the service account.</strong> An attacker with any domain account requests a service ticket for the reporting application's SPN (Figure 18.2, Kerberoasting column). The ticket is encrypted with the service account's key; offline, the attacker tries to guess the password from which that key is derived. With the original password service account — set by hand in 2016 and never rotated — the guess might succeed and give the attacker the service account. Two changes made in Section 18.5.2 defeat it: the account is a gMSA, whose password is long, random and rotated automatically by AD, so offline guessing is hopeless; and with RC4 disabled the ticket uses AES, removing the cheapest cracking path. Detection remains worthwhile: C-29 alerts on service-ticket requests for this SPN from sources other than C-19, and on any request for RC4 encryption (Chapter 53).</p>
+<h2 id="186-failure-modes">18.6 Failure modes</h2>
+<h3 id="1861-operational-failure-modes">18.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Why it happens</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kerberos fails, NTLM fallback</td>
+<td>SPN missing or duplicated, IP address used instead of name, DC unreachable</td>
+<td>Silent NTLM use (relay exposure)</td>
+<td>NTLM auditing; correct SPNs; IAKerb/local KDC (Phase 2)</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Unsynchronised hosts</td>
+<td><code>KRB_AP_ERR_SKEW</code> logon failures</td>
+<td>Domain time hierarchy; NTP</td>
+</tr>
+<tr>
+<td>RC4 removal breaks devices</td>
+<td>Old NAS, Linux keytabs, appliances with RC4-only keys</td>
+<td>Service tickets refused</td>
+<td>Audit events 201–209 first; regenerate keytabs with AES; explicit exceptions with expiry</td>
+</tr>
+<tr>
+<td>NTLM block breaks applications</td>
+<td>Hard-coded NTLM, local accounts</td>
+<td>Outages</td>
+<td>Phase 1 audit; per-server exceptions; fix applications</td>
+</tr>
+<tr>
+<td>LDAPS certificate expiry</td>
+<td>DC certificates not monitored</td>
+<td>Directory-bound apps fail</td>
+<td>Certificate monitoring (Chapter 31)</td>
+</tr>
+<tr>
+<td>RADIUS server unreachable</td>
+<td>UDP loss, server outage</td>
+<td>No VPN or Wi-Fi</td>
+<td>Redundant servers; health checks; TLS transport with keep-alive</td>
+</tr>
+<tr>
+<td><code>krbtgt</code> rotation errors</td>
+<td>Rotated twice too quickly</td>
+<td>Tickets invalid; widespread failures</td>
+<td>Rotate, wait for replication and ticket lifetime, rotate again</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.4 — Operational failure modes — Legacy and Network Authentication Protocols.</em></p>
+<h3 id="1862-common-mistakes">18.6.2 Common mistakes</h3>
+<ul>
+<li>Service accounts with human-chosen passwords and SPNs (Kerberoastable), often privileged.</li>
+<li>Accounts with pre-authentication disabled "for an old application".</li>
+<li>Unconstrained delegation on servers.</li>
+<li>LDAP simple binds over cleartext; applications that accept empty passwords.</li>
+<li>Concatenated LDAP filters.</li>
+<li>RADIUS shared secrets reused across all network devices and never rotated; no <code>Message-Authenticator</code>.</li>
+<li>Treating TACACS+ obfuscation as encryption.</li>
+<li>Assuming "we use Kerberos" means "we do not use NTLM" — without audit data.</li>
+</ul>
+<h2 id="187-trade-offs">18.7 Trade-offs</h2>
+<h3 id="1871-decisions">18.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy web apps</td>
+<td>Keep Kerberos/NTLM · proxy (C-19) with OIDC front end · rewrite to OIDC</td>
+<td>Proxy now; rewrite at next major change</td>
+<td>Proxy configuration; delegation setup</td>
+</tr>
+<tr>
+<td>NTLM</td>
+<td>Allow · audit · block per server · block by default</td>
+<td>Audit now, block per server as dependencies clear, default block when Windows Phase 3 ships</td>
+<td>Breakage risk; exception management</td>
+</tr>
+<tr>
+<td>Service accounts</td>
+<td>Password accounts · gMSA · workload identity</td>
+<td>gMSA for AD services; workload identity for new services (Part V)</td>
+<td>Application support for gMSA</td>
+</tr>
+<tr>
+<td>Directory access</td>
+<td>LDAPS simple bind · SASL/GSSAPI · move to OIDC/SCIM</td>
+<td>OIDC for authentication, SCIM for provisioning; LDAPS + signing for remaining reads</td>
+<td>Application change</td>
+</tr>
+<tr>
+<td>Network access AAA</td>
+<td>RADIUS/UDP with Message-Authenticator · RadSec · EAP-TLS with device certs</td>
+<td>EAP-TLS over RADIUS with Message-Authenticator now; RadSec where supported</td>
+<td>Device and server upgrades</td>
+</tr>
+<tr>
+<td>Device administration</td>
+<td>TACACS+ over TCP · TACACS+ over TLS 1.3 · PAM-brokered sessions</td>
+<td>TLS 1.3 where devices support RFC 9887; PAM for privileged sessions (Chapter 43)</td>
+<td>Device support</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.5 — Design decisions — Legacy and Network Authentication Protocols.</em></p>
+<h3 id="1872-comparison-with-alternatives">18.7.2 Comparison with alternatives</h3>
+<p>Modern equivalents exist for each role: OIDC and SAML replace Kerberos and NTLM for web applications (Chapters 12 and 16); SCIM and HR-driven provisioning replace LDAP as the integration point for user data (Chapter 19); EAP-TLS with device certificates and identity-aware proxies replace password-based VPN and network authentication (Chapters 31A and 39); privileged access management with short-lived certificates replaces shared device credentials (Chapter 43). Kerberos itself remains sound when configured well — AES keys, armoring, PKINIT, no delegation abuse — and will outlive NTLM by many years.</p>
+<h3 id="1873-when-not-to-use-it">18.7.3 When not to use it</h3>
+<p>Legacy protocols are not going away soon, and Kerberos in particular remains sound when configured well (Section 18.7.2). They are the wrong choice in these situations:</p>
+<ul>
+<li><strong>New web applications.</strong> Kerberos and NTLM need line of sight to a domain controller and domain-joined clients, do not cross organisational or internet boundaries, and carry no <code>acr</code> the application can require. Use OpenID Connect (Chapter 16), with the access proxy as the bridge while old applications remain.</li>
+<li><strong>NTLM, anywhere it can be avoided.</strong> It is relayable, has no mutual authentication by default and its hashes are password equivalents; Microsoft is removing it in phases (Section 18.4.4). Audit, then block per server, then by default.</li>
+<li><strong>LDAP bind as a web application's sign-in.</strong> The application receives the user's password in clear and passes it to the directory; it cannot offer passkeys or phishing resistance and becomes a password-collection point. Use OIDC for authentication; keep LDAP for directory reads, with LDAPS, signing and channel binding.</li>
+<li><strong>LDAP as the provisioning interface to SaaS.</strong> Use SCIM, which carries lifecycle events, including deactivation, explicitly (Chapter 19).</li>
+<li><strong>Unconstrained delegation.</strong> Any server trusted for it receives users' TGTs and can impersonate them anywhere in the domain. Use constrained or resource-based constrained delegation, scoped to named services (Section 18.5.3).</li>
+<li><strong>RADIUS over UDP with password-based EAP methods or without <code>Message-Authenticator</code>.</strong> BlastRADIUS showed the integrity gap; passwords in RADIUS are phishable and replayable. Use EAP-TLS with device certificates and require <code>Message-Authenticator</code>, moving to RadSec where supported (Section 18.7.1).</li>
+<li><strong>Password service accounts for new services.</strong> Kerberoasting turns a weak service-account password into the account. Use gMSA for AD services and workload identity for new ones (Part V).</li>
+</ul>
+<h2 id="188-production-reality">18.8 Production reality</h2>
+<h3 id="1881-architecture-at-enterprise-one">18.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>On-premises AD (C-02, TB-6).</strong> Tier-0 domain controllers administered only from privileged access workstations (TB-8); <code>krbtgt</code> rotated twice yearly (illustrative) and after any DC compromise; gMSA for all services; RC4 disabled; Kerberos armoring enabled; NTLM audited with a burn-down per server.</li>
+<li><strong>Legacy applications (AF-03).</strong> Published through the identity-aware proxy (C-19) with OIDC and phishing-resistant MFA in front and Kerberos constrained delegation behind; direct access from user networks blocked.</li>
+<li><strong>Directory access.</strong> Applications use LDAPS with signing and channel binding; new applications use OIDC and SCIM instead of LDAP.</li>
+<li><strong>Network access (C-32, AF-08).</strong> 802.1X with EAP-TLS and TPM-backed device certificates; RADIUS with <code>Message-Authenticator</code> required on every packet; RadSec to cloud-hosted RADIUS where supported.</li>
+<li><strong>Network device administration.</strong> TACACS+ over TLS 1.3 on devices that support RFC 9887, through the PAM platform (C-13); per-command authorization and accounting to the SIEM.</li>
+</ul>
+<h3 id="1882-operations-and-monitoring">18.8.2 Operations and monitoring</h3>
+<p>Monitor NTLM authentications per server and client (Phase 1 auditing), Kerberos RC4 audit events (201–209), service-ticket requests per user for many SPNs (Kerberoasting signal), TGTs with anomalous lifetimes or for non-existent users (golden-ticket signals), changes to privileged groups and delegation settings, LDAP binds without signing, RADIUS packets without <code>Message-Authenticator</code>, and TACACS+ command accounting. Detection content belongs to Chapter 53.</p>
+<h2 id="189-security">18.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td><code>krbtgt</code> and service keys; NT hashes; directory data; RADIUS and TACACS+ shared secrets</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attackers with a foothold on the internal network; malicious insiders; attackers on network paths to AAA servers</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>Domain controllers; workstations holding credentials; LDAP endpoints; RADIUS/TACACS+ paths</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-6 (on-premises to cloud), TB-8 (privileged administration)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>Kerberoasting and AS-REP roasting (Information disclosure → Spoofing); golden/silver tickets (Spoofing); pass-the-hash and NTLM relay (Spoofing); LDAP injection (Tampering); BlastRADIUS forgery (Spoofing); credential theft from TACACS+ traffic (Information disclosure)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>gMSA and AES; pre-authentication; armoring; DC tiering; NTLM reduction with signing and channel binding; LDAPS and escaping; Message-Authenticator and TLS transports</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>NTLM and RC4 audit events; ticket anomaly detection; privileged-group monitoring (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Double <code>krbtgt</code> rotation; service account key rotation; credential resets; AD forest recovery plan (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 18.6 — Security considerations — Legacy and Network Authentication Protocols.</em></p>
+<h2 id="1810-practice">18.10 Practice</h2>
+<h3 id="18101-practical-implementation-lab-49">18.10.1 Practical implementation: Lab 49</h3>
+<p>Lab 49 (<code>labs/lab-49-legacy-kerberos-ldap/</code>) is a <strong>teaching model</strong>, not Kerberos: JSON sealed with AES-GCM stands in for tickets so the key relationships are visible. Its 12 tests cover a full AS/TGS/AP exchange, pre-authentication and wrong passwords, AS-REP roasting of an account without pre-authentication, Kerberoasting of a weak service password and its failure against a random managed key, a golden ticket minted with the <code>krbtgt</code> key, clock skew and replay, tickets for another service, tampered TGTs, RFC 4515 filter escaping against injection, and refusal of cleartext and empty-password binds. A Samba AD domain controller is not part of the lab. Run <code>make test</code>.</p>
+<h3 id="18102-exercises">18.10.2 Exercises</h3>
+<ol>
+<li>Extend Lab 49 with a silver ticket: forge a service ticket with only the service account's key, and explain why the KDC never sees it.</li>
+<li>Write a query (in your SIEM's language, against Windows security events) that flags a user requesting service tickets for more than ten distinct SPNs in five minutes. What false positives do you expect?</li>
+<li>Design the NTLM burn-down for 400 servers using Phase 1 audit data: categories, owners, exception process and target dates.</li>
+<li>Write the RADIUS client configuration policy for Enterprise One's 2,000 network devices: secret length and uniqueness, rotation, <code>Message-Authenticator</code>, and RadSec adoption.</li>
+<li>Explain why rotating <code>krbtgt</code> once is not enough after a domain compromise.</li>
+</ol>
+<h3 id="18103-investigation">18.10.3 Investigation</h3>
+<p>Study <strong>BlastRADIUS</strong> (CVE-2024-3596) using the researchers' site and Cloudflare's write-up "RADIUS/UDP vulnerable to improved MD5 collision attack". Explain: what the Response Authenticator is computed over and why an MD5 chosen-prefix collision lets a man-in-the-middle forge an Access-Accept; why the attack needs a position between client and server; why requiring <code>Message-Authenticator</code> in every packet mitigates it; and which Enterprise One network-access paths (VPN, Wi-Fi, device administration) would have been exposed, and how RadSec and TACACS+ over TLS change that.</p>
+<h3 id="18104-architecture-challenge">18.10.4 Architecture challenge</h3>
+<p>Enterprise One's acquired regional bank (Chapter 17) runs a separate AD forest with 120 Kerberos and NTLM applications, RC4-only service accounts on old appliances, and RADIUS over UDP for its VPN. Design the 12-month plan to bring it to Enterprise One's baseline: trust between forests or migration, the RC4 and NTLM burn-down sequence aligned with Microsoft's 2026 changes, which applications to proxy, rewrite or retire, VPN replacement with an identity-aware proxy, and the detection coverage needed while legacy protocols remain.</p>
+<h3 id="18105-review-questions">18.10.5 Review questions</h3>
+<ol>
+<li>Which key seals a TGT, and which seals a service ticket? What follows for each key's protection?</li>
+<li>Why does Kerberoasting work, and what makes it fail?</li>
+<li>Why is the NT hash password-equivalent, and how does relay differ from pass-the-hash?</li>
+<li>What are the three phases of Microsoft's NTLM plan, and what is the state of Phase 3?</li>
+<li>Why must an LDAP-authenticating application refuse empty passwords?</li>
+<li>What did BlastRADIUS exploit, and what are the mitigations?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Kerberos is sound when its keys are: protect <code>krbtgt</code>, use random service keys and AES, keep pre-authentication.</li>
+<li>NTLM is password-equivalent and relayable; audit, bind and remove it as Microsoft's phases arrive.</li>
+<li>LDAP needs TLS, signing, escaping and correct bind semantics.</li>
+<li>RADIUS and TACACS+ were designed for trusted networks; require message authentication and move to TLS.</li>
+<li>Modernise by fronting legacy apps with an identity-aware proxy and rebuilding on OIDC and SCIM over time.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>RFC 4120 §1–§3 — the Kerberos exchanges as specified, including the role of the authenticator and replay cache.</li>
+<li>Microsoft, <em>Advancing Windows security: Disabling NTLM by default</em> and KB5073381 — the 2026 roadmap for NTLM and RC4.</li>
+<li>Goldberg, Haller, Heninger et al., <em>RADIUS/UDP Considered Harmful</em> (USENIX Security 2024) — the BlastRADIUS paper behind Section 18.4.5.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>IETF, RFC 4120 <em>The Kerberos Network Authentication Service (V5)</em> [RFC4120]; RFC 6113 <em>Kerberos Pre-Authentication Framework (FAST)</em> [RFC6113]; RFC 4556 <em>PKINIT</em> [RFC4556].</li>
+<li>Microsoft, [MS-NLMP] <em>NT LAN Manager (NTLM) Authentication Protocol</em> [MS-NLMP]; <em>Advancing Windows security: Disabling NTLM by default</em> (Windows IT Pro Blog, 2026) [MS-NTLM-2026]; KB5073381 <em>Kerberos KDC usage of RC4 … CVE-2026-20833</em> [MS-KB5073381].</li>
+<li>IETF, RFC 4511 <em>LDAP: The Protocol</em> [RFC4511]; RFC 4513 <em>LDAP: Authentication Methods and Security Mechanisms</em> [RFC4513]; RFC 4515 <em>LDAP: String Representation of Search Filters</em> [RFC4515].</li>
+<li>IETF, RFC 2865 <em>RADIUS</em> [RFC2865]; RFC 6614 <em>TLS Encryption for RADIUS</em>, Experimental [RFC6614]; draft-ietf-radext-radiusdtls-bis-18 (work in progress) [I-D.radext-radiusdtls-bis].</li>
+<li>IETF, RFC 8907 <em>The TACACS+ Protocol</em>, Informational [RFC8907]; RFC 9887 <em>TACACS+ over TLS 1.3</em> [RFC9887].</li>
+<li>BlastRADIUS researchers, https://blastradius.fail/, and Cloudflare, <em>RADIUS/UDP vulnerable to improved MD5 collision attack</em>, July 2024 [BLASTRADIUS-2024].</li>
+<li>Steiner, J., Neuman, C., Schiller, J., <em>Kerberos: An Authentication Service for Open Network Systems</em>, USENIX 1988 [Steiner1988Kerberos].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch17.html">← Chapter 17</a><a href="ch19.html">Chapter 19 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#181-why">18.1 Why</a><a href="#182-foundations">18.2 Foundations</a><a href="#183-mental-models">18.3 Mental models</a><a href="#184-mechanics">18.4 Mechanics</a><a href="#185-end-to-end-flows">18.5 End-to-end flows</a><a href="#186-failure-modes">18.6 Failure modes</a><a href="#187-trade-offs">18.7 Trade-offs</a><a href="#188-production-reality">18.8 Production reality</a><a href="#189-security">18.9 Security</a><a href="#1810-practice">18.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>

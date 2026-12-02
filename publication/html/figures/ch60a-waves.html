@@ -1,0 +1,52 @@
+<figure class="ifig" id="fig-ch60a-waves" aria-labelledby="fig-ch60a-waves-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 60A.2</div><div class="ifig-title" id="fig-ch60a-waves-t">Enterprise One&#x27;s cryptographic inventory, classified and placed in waves (Lab 41)</div></div>
+    <div class="controls"><span role="group" aria-label="Plan" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Ten inventory items with their quantum risk and migration wave from Lab 41&#x27;s plan: key exchange with long-lived secrecy first, long-lived trust anchors second, short-lived signatures last, with blockers named."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch60a-waves .controls, #fig-ch60a-waves .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch60a-waves .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch60a-waves .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch60a-waves .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch60a-waves .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch60a-waves .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch60a-waves .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch60a-waves .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch60a-waves .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Edge TLS (C-18)", "Mesh mTLS (C-21)", "Partner API mTLS (AF-13)", "Offline root CA (C-25)", "SPIRE CA (C-22)", "Workforce IdP signing (C-01)", "Customer AS signing (C-03)", "SAML to SaaS (AF-02)", "Customer passkeys (C-08)", "Agent code signing"], "opts": [["Risk and wave", [["bad", "HNDL: wave 1"], ["bad", "HNDL: wave 1"], ["bad", "HNDL: wave 1, blocked by partner stacks"], ["part", "Trust anchor: wave 2, blocked by HSM firmware"], ["good", "Short-lived: wave 3"], ["good", "Wave 3, vendor-dependent"], ["good", "Wave 3, RP libraries"], ["good", "Wave 3, SaaS-dependent"], ["good", "Wave 3, authenticator-dependent"], ["part", "Trust anchor: wave 2 (AWS KMS ML-DSA)"]]]], "tags": {"bad": "urgent", "part": "plan now", "good": "later"}, "sum": ["later", "plan now", "urgent"]};
+    var root = document.getElementById("fig-ch60a-waves"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>

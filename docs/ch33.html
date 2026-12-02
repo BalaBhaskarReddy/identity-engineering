@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 33 — Cloud Workload Identity — Identity Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/book.css">
+<script src="assets/book.js"></script>
+
+</head>
+<body>
+<button class="btn menu-toggle" type="button" aria-expanded="false">Contents</button>
+<div class="shell">
+<nav class="booknav" aria-label="Book contents"><a class="brand" href="index.html"><strong>Identity Engineering</strong><span>Interactive edition</span></a><h4>Front matter</h4><ol class="matter"><li><a href="preface.html"><span class="num">i</span>Preface</a></li><li><a href="how-to-use.html"><span class="num">ii</span>How to use this book</a></li><li><a href="prerequisites.html"><span class="num">iii</span>Prerequisites</a></li><li><a href="primer.html"><span class="num">iv</span>Protocol primer</a></li><li><a href="contents.html"><span class="num">v</span>Detailed contents</a></li><li><a href="copyright.html"><span class="num">vi</span>Copyright and publication</a></li></ol><h4>Part I</h4><ol><li><a href="ch01.html"><span class="num">1</span>Introduction to Digital Identity</a></li><li><a href="ch02.html"><span class="num">2</span>Identity, Authentication, Authorization and Accountability</a></li><li><a href="ch03.html"><span class="num">3</span>Types of Digital Identity</a></li><li><a href="ch04.html"><span class="num">4</span>Identity Architecture and Ecosystem</a></li><li><a href="ch04a.html"><span class="num">4A</span>Cryptographic Foundations for Identity Engineering</a></li></ol><h4>Part II</h4><ol><li><a href="ch05.html"><span class="num">5</span>Authentication Fundamentals</a></li><li><a href="ch06.html"><span class="num">6</span>Passwords and Passwordless Authentication</a></li><li><a href="ch07.html"><span class="num">7</span>Multi-Factor and Adaptive Authentication</a></li><li><a href="ch08.html"><span class="num">8</span>FIDO2, WebAuthn, CTAP and Passkeys</a></li><li><a href="ch09.html"><span class="num">9</span>Biometrics and Hardware-Backed Authentication</a></li><li><a href="ch10.html"><span class="num">10</span>Sessions, Cookies and Authentication State After Login</a></li><li><a href="ch11.html"><span class="num">11</span>Identity Proofing, Enrollment and Recovery</a></li></ol><h4>Part III</h4><ol><li><a href="ch12.html"><span class="num">12</span>SAML 2.0</a></li><li><a href="ch12a.html"><span class="num">12A</span>Tokens and Assertions: JWT and the JOSE Family</a></li><li><a href="ch13.html"><span class="num">13</span>OAuth 2.0 Architecture and Fundamentals</a></li><li><a href="ch14.html"><span class="num">14</span>Modern OAuth 2.0 Security</a></li><li><a href="ch15.html"><span class="num">15</span>Advanced OAuth Capabilities</a></li><li><a href="ch16.html"><span class="num">16</span>OpenID Connect</a></li><li><a href="ch17.html"><span class="num">17</span>Enterprise Federation and Single Sign-On</a></li><li><a href="ch18.html"><span class="num">18</span>Legacy and Network Authentication Protocols</a></li><li><a href="ch19.html"><span class="num">19</span>SCIM and Identity Provisioning</a></li><li><a href="ch20.html"><span class="num">20</span>Advanced Federation and Financial-Grade Identity</a></li></ol><h4>Part IV</h4><ol><li><a href="ch21.html"><span class="num">21</span>Authorization Fundamentals</a></li><li><a href="ch22.html"><span class="num">22</span>Role-Based Access Control</a></li><li><a href="ch23.html"><span class="num">23</span>Attribute-Based Access Control</a></li><li><a href="ch24.html"><span class="num">24</span>Relationship-Based Access Control</a></li><li><a href="ch25.html"><span class="num">25</span>Policy-Based Authorization</a></li><li><a href="ch26.html"><span class="num">26</span>Modern Authorization Engines</a></li><li><a href="ch27.html"><span class="num">27</span>Authorization Architecture and Enforcement</a></li><li><a href="ch28.html"><span class="num">28</span>Advanced Authorization and Delegation</a></li></ol><h4>Part V</h4><ol><li><a href="ch29.html"><span class="num">29</span>Non-Human Identity Engineering</a></li><li><a href="ch30.html"><span class="num">30</span>Service-to-Service Authentication and Authorization</a></li><li><a href="ch31.html"><span class="num">31</span>PKI, X.509 and Mutual TLS</a></li><li><a href="ch31a.html"><span class="num">31A</span>Device Identity, Attestation and Network Access</a></li><li><a href="ch32.html"><span class="num">32</span>SPIFFE and SPIRE</a></li><li><a href="ch33.html" aria-current="page"><span class="num">33</span>Cloud Workload Identity</a></li><li><a href="ch34.html"><span class="num">34</span>Machine-to-Machine OAuth</a></li><li><a href="ch35.html"><span class="num">35</span>Secrets and Credential Lifecycle Management</a></li><li><a href="ch36.html"><span class="num">36</span>Service Mesh Identity and Security</a></li></ol><h4>Part VI</h4><ol><li><a href="ch37.html"><span class="num">37</span>Zero Trust Principles</a></li><li><a href="ch38.html"><span class="num">38</span>NIST Zero Trust and BeyondCorp</a></li><li><a href="ch39.html"><span class="num">39</span>Zero Trust Networking and Microsegmentation</a></li><li><a href="ch40.html"><span class="num">40</span>Continuous Authentication and Authorization</a></li><li><a href="ch40a.html"><span class="num">40A</span>Shared Signals: SSF, CAEP and RISC</a></li></ol><h4>Part VII</h4><ol><li><a href="ch41.html"><span class="num">41</span>Identity Lifecycle Management</a></li><li><a href="ch42.html"><span class="num">42</span>Identity Governance and Administration</a></li><li><a href="ch43.html"><span class="num">43</span>Privileged Access Management</a></li><li><a href="ch44.html"><span class="num">44</span>Directory Services and Enterprise Identity</a></li></ol><h4>Part VIII</h4><ol><li><a href="ch45.html"><span class="num">45</span>API Authentication and Authorization</a></li><li><a href="ch46.html"><span class="num">46</span>Browser, Mobile, SPA and BFF Security</a></li><li><a href="ch47.html"><span class="num">47</span>Distributed Systems and Multi-Cloud Identity</a></li><li><a href="ch48.html"><span class="num">48</span>Multi-Tenant Identity and B2B Security</a></li></ol><h4>Part IX</h4><ol><li><a href="ch49.html"><span class="num">49</span>Decentralized Identity and DID</a></li><li><a href="ch50.html"><span class="num">50</span>Verifiable Credentials and Digital Identity Wallets</a></li><li><a href="ch51.html"><span class="num">51</span>Privacy-Preserving Identity</a></li><li><a href="ch52.html"><span class="num">52</span>AI Agent Identity and Autonomous Authorization</a></li><li><a href="ch52a.html"><span class="num">52A</span>Agent Protocol Security: MCP, Agent-to-Agent Trust and Enterprise-Managed Authorization</a></li></ol><h4>Part X</h4><ol><li><a href="ch53.html"><span class="num">53</span>Identity Threat Detection and Response</a></li><li><a href="ch54.html"><span class="num">54</span>Identity Attacks and Exploitation Techniques</a></li><li><a href="ch55.html"><span class="num">55</span>Identity Security Monitoring and Audit</a></li><li><a href="ch56.html"><span class="num">56</span>Identity Incident Response and Recovery</a></li></ol><h4>Part XI</h4><ol><li><a href="ch57.html"><span class="num">57</span>Building an Enterprise Identity Platform</a></li><li><a href="ch58.html"><span class="num">58</span>Cloud Identity Architecture</a></li><li><a href="ch59.html"><span class="num">59</span>Kubernetes and Cloud-Native Identity Reference Architecture</a></li><li><a href="ch60.html"><span class="num">60</span>Identity Platform Operations, Migration and Resilience</a></li><li><a href="ch60a.html"><span class="num">60A</span>Post-Quantum Migration for Identity Infrastructure</a></li></ol><h4>Part XII</h4><ol><li><a href="ch61.html"><span class="num">61</span>Identity Standards and Regulatory Frameworks</a></li><li><a href="ch62.html"><span class="num">62</span>Enterprise Identity Governance and Architecture Maturity</a></li><li><a href="ch63.html"><span class="num">63</span>Future of Authentication and Authorization</a></li><li><a href="ch64.html"><span class="num">64</span>The Complete Enterprise Identity Blueprint</a></li></ol><h4>Back matter</h4><ol class="matter"><li><a href="glossary.html"><span class="num">·</span>Glossary</a></li><li><a href="acronyms.html"><span class="num">·</span>Acronyms</a></li><li><a href="standards.html"><span class="num">·</span>Standards index</a></li><li><a href="rfc-index.html"><span class="num">·</span>RFC index</a></li><li><a href="diagram-index.html"><span class="num">·</span>Architecture diagram index</a></li><li><a href="lab-index.html"><span class="num">·</span>Laboratory index</a></li><li><a href="bibliography.html"><span class="num">·</span>Bibliography</a></li><li><a href="subject-index.html"><span class="num">·</span>Subject index</a></li></ol><h4>Appendices</h4><ol class="matter"><li><a href="appendix-a.html"><span class="num">A</span>Enterprise One architecture</a></li><li><a href="canonical.html"><span class="num">B</span>Canonical diagrams</a></li><li><a href="appendix-c.html"><span class="num">C</span>Architecture decisions</a></li></ol></nav>
+<main><article class="chapter"><header class="chapter-head"><div class="eyebrow">Part V · Machine and Workload Identity</div><h1>Chapter 33 — Cloud Workload Identity</h1><div class="meta"><span class="chip">Standards checked 2026-11-23</span></div></header><h2 id="chapter-overview">Chapter overview</h2>
+<p>Workloads call cloud APIs constantly — reading objects, publishing messages, fetching secrets, decrypting with KMS. Every one of those calls needs a cloud credential, and for a decade the default was an access key pasted into configuration. Cloud providers now offer something better: short-lived credentials obtained by proving where a workload runs — an instance, a Kubernetes service account, a CI job — and exchanging that proof with the provider's token service. This chapter covers the AWS mechanisms Enterprise One uses (IAM roles, STS, AssumeRole and AssumeRoleWithWebIdentity, IAM Roles for Service Accounts, EKS Pod Identity, IAM Roles Anywhere), Kubernetes service account tokens as the identity they build on, the equivalent Azure and Google Cloud mechanisms, and cross-account and cross-cloud identity.</p>
+<p>Lab 22 writes Terraform for EKS Pod Identity, IRSA and GitHub Actions federation and tests the trust policies against simulated token claims — including the misconfigurations that turn federation into an open door.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After studying this chapter you will be able to:</p>
+<ol>
+<li>Explain IAM roles, STS and the AssumeRole family, and what a role session is.</li>
+<li>Describe Kubernetes bound service account tokens and why they replaced secret-based tokens.</li>
+<li>Compare IRSA and EKS Pod Identity and choose between them.</li>
+<li>Write and test trust policies for OIDC federation (Kubernetes, CI/CD) with correct <code>sub</code> and <code>aud</code> conditions.</li>
+<li>Explain Azure workload identity federation and Google Cloud Workload Identity Federation in the same model.</li>
+<li>Design cross-account and cross-cloud identity with credential isolation and short lifetimes.</li>
+</ol>
+<h2 id="331-why">33.1 Why</h2>
+<h3 id="3311-historical-background">33.1.1 Historical background</h3>
+<p>AWS IAM users with access keys were the first cloud workload credential: long-lived, copyable, and routinely leaked through code repositories and images. Instance profiles let EC2 instances obtain role credentials from the instance metadata service (IMDS) without stored keys — but any process on the instance, or any attacker who could make the instance fetch a URL, could read them. The Capital One breach of 2019 used a server-side request forgery through a misconfigured web application firewall to reach the metadata service and read credentials of a role with excessive S3 permissions (Section 33.10.3); AWS introduced IMDSv2, with session tokens obtained by PUT requests, in November 2019.</p>
+<p>Containers made instance-level roles too coarse: every pod on a node shared the node's role. AWS added IAM Roles for Service Accounts (IRSA, September 2019), federating each EKS cluster's service account token issuer as an OIDC provider so that pods could call <code>AssumeRoleWithWebIdentity</code> with their projected tokens; then EKS Pod Identity (November 2023), in which the EKS Auth service assumes the role for the pod and adds session tags describing it. IAM Roles Anywhere extended role sessions to on-premises workloads with X.509 certificates from a private CA. Azure replaced its pod-managed identity with workload identity federation on Microsoft Entra ID, and Google Cloud built Workload Identity Federation on RFC 8693 token exchange. CI/CD platforms became OIDC issuers, so that a GitHub Actions job can assume a role with no stored secret.</p>
+<h3 id="3312-problems-being-solved">33.1.2 Problems being solved</h3>
+<ul>
+<li><strong>No stored cloud keys</strong> in code, images, CI systems or configuration (AP-04, R-06).</li>
+<li><strong>Per-workload credentials</strong>, not per node or per account.</li>
+<li><strong>Short-lived sessions</strong> that expire without revocation.</li>
+<li><strong>Attribution:</strong> every API call traceable to a workload through role session names and tags.</li>
+<li><strong>Cross-account and cross-cloud access</strong> without sharing keys between environments.</li>
+</ul>
+<h2 id="332-foundations">33.2 Foundations</h2>
+<h3 id="3321-where-this-sits">33.2.1 Where this sits</h3>
+<figure class="ifig gf-fig" id="fig-ch33-where" aria-labelledby="fig-ch33-where-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 33.0</div><div class="ifig-title" id="fig-ch33-where-t">Where cloud workload identity sits in the machine identity architecture</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="whole" aria-pressed="false">Show whole diagram</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="gf-svg has-hl" viewBox="0 0 900 490" style="max-width:936px;margin:0 auto" role="img" aria-label="Where cloud workload identity sits in the machine identity architecture. Canonical diagram CD-6 (Machine identity architecture) with these components highlighted: ledger (workload); EKS Pod Identity (C-23); Secrets management (C-27); AWS APIs (AWS); AWS IAM / STS (C-10); IAM Roles Anywhere (C-24); CI/CD pipeline (C-33); On-prem workload (TB-6)."><defs><marker id="ch33-where-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch33-where-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gf-ah hl" d="M0,0 L10,5 L0,10 z"/></marker></defs><g class="gf-g" data-id="DEVS"><rect x="14" y="42.8" width="152" height="280.5" rx="12"/><text x="26" y="59.8"><tspan x="26" dy="0">Devices</tspan></text></g><g class="gf-g hl" data-id="TB-4"><rect x="188" y="42.8" width="339" height="280.5" rx="12"/><text x="200" y="59.8"><tspan x="200" dy="0">TB-4 Runtime trust domain</tspan></text></g><g class="gf-g hl" data-id="TB-9"><rect x="14" y="395" width="513" height="96" rx="12"/><text x="26" y="412"><tspan x="26" dy="0">TB-9 Key custody</tspan></text></g><g class="gf-g hl" data-id="TB-5"><rect x="746" y="29.8" width="148" height="341.2" rx="12"/><text x="758" y="46.8"><tspan x="758" dy="0">TB-5 AWS</tspan><tspan x="758" dy="13">accounts</tspan></text></g><g class="gf-e solid" data-id="C-31&gt;P-DEV" data-from="C-31" data-to="P-DEV" style="--d:175ms"><path d="M90,161 L90,111.2" marker-end="url(#ch33-where-a)"/><text x="90" y="144" text-anchor="middle">device certificate</text></g><g class="gf-e solid" data-id="P-DEV&gt;C-32" data-from="P-DEV" data-to="C-32" style="--d:315ms"><path d="M26,90 L21,90 Q16,90 16,95 L16,285 Q16,290 21,290 L26,290" marker-end="url(#ch33-where-a)"/></g><g class="gf-e solid" data-id="AGENT&gt;WLA" data-from="AGENT" data-to="WLA" style="--d:210ms"><path d="M265,168.8 L265,111.2" marker-end="url(#ch33-where-a)"/><text x="265" y="144" text-anchor="middle">SVID</text></g><g class="gf-e solid" data-id="C-22&gt;AGENT" data-from="C-22" data-to="AGENT" style="--d:350ms"><path d="M265,268.8 L265,211.2" marker-end="url(#ch33-where-a)"/><text x="265" y="244" text-anchor="middle">node attestation</text></g><g class="gf-e solid" data-id="WLA&gt;WLB" data-from="WLA" data-to="WLB" style="--d:70ms"><path d="M330,90 L385,90" marker-end="url(#ch33-where-a)"/><text x="358" y="86" text-anchor="middle">mTLS</text></g><g class="gf-e solid hl" data-id="C-23&gt;WLB" data-from="C-23" data-to="WLB" style="--d:245ms"><path d="M450,168.8 L450,111.2" marker-end="url(#ch33-where-a)"/><text x="450" y="144" text-anchor="middle">credentials</text></g><g class="gf-e solid hl" data-id="C-23&gt;C-10" data-from="C-23" data-to="C-10" style="--d:280ms"><path d="M515,185.8 L632.2,185.8 Q636.5,185.8 636.5,190 L636.5,190 Q636.5,194.2 640.8,194.2 L758,194.2" marker-end="url(#ch33-where-a)"/></g><g class="gf-e solid hl" data-id="WLB&gt;AWS" data-from="WLB" data-to="AWS" style="--d:105ms"><path d="M515,90 L758,90" marker-end="url(#ch33-where-a)"/><text x="640" y="86" text-anchor="middle">signed API calls</text></g><g class="gf-e solid" data-id="WLB&gt;OCLOUD" data-from="WLB" data-to="OCLOUD" style="--d:140ms"><path d="M515,90 L632,90 Q640,90 640,98 L640,138.8" marker-end="url(#ch33-where-a)"/><text x="515" y="132" text-anchor="middle">federated token</text></g><g class="gf-e solid" data-id="C-25&gt;C-22" data-from="C-25" data-to="C-22" style="--d:560ms"><path d="M265,428.8 L265,311.2" marker-end="url(#ch33-where-a)"/><text x="265" y="374" text-anchor="middle">upstream CA</text></g><g class="gf-e solid" data-id="C-26&gt;C-25" data-from="C-26" data-to="C-25" style="--d:560ms"><path d="M154,450 L200,450" marker-end="url(#ch33-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-28" data-from="C-25" data-to="C-28" style="--d:560ms"><path d="M330,440 L352,440 Q360,440 360,432 L360,338 Q360,330 368,330 L442,330 Q450,330 450,322 L450,311" marker-end="url(#ch33-where-a)"/></g><g class="gf-e solid" data-id="C-25&gt;C-31" data-from="C-25" data-to="C-31" style="--d:560ms"><path d="M200,450 L188,450 Q180,450 180,442 L180,208 Q180,200 172,200 L154,200" marker-end="url(#ch33-where-a)"/><text x="180" y="374" text-anchor="middle">device CA</text></g><g class="gf-e solid hl" data-id="C-33&gt;C-10" data-from="C-33" data-to="C-10" style="--d:420ms"><path d="M702,240 L782,240 Q790,240 790,232 L790,211" marker-end="url(#ch33-where-a)"/><text x="740" y="256" text-anchor="middle">OIDC token</text></g><g class="gf-e solid hl" data-id="ONPREM&gt;C-24" data-from="ONPREM" data-to="C-24" style="--d:490ms"><path d="M702,330 L758,330" marker-end="url(#ch33-where-a)"/><text x="730" y="334" text-anchor="middle">certificate</text></g><g class="gf-e solid hl" data-id="C-24&gt;C-10" data-from="C-24" data-to="C-10" style="--d:490ms"><path d="M844.8,301 L844.8,256.1 L844.8,256.1 L844.8,211.2" marker-end="url(#ch33-where-a)"/></g><g class="gf-e solid" data-id="PART&gt;C-07" data-from="PART" data-to="C-07" style="--d:665ms"><path d="M702,450 L758,450" marker-end="url(#ch33-where-a)"/><text x="730" y="435.5" text-anchor="middle">client</text><text x="730" y="448.5" text-anchor="middle">credentials</text></g><g class="gf-e dotted hl" data-id="C-27&gt;WLB" data-from="C-27" data-to="WLB" style="--d:595ms"><path d="M515,444 L532,444 Q540,444 540,436 L540,106 Q540,98 532,98 L515,98" marker-end="url(#ch33-where-a)"/></g><g class="gf-n L-principal" data-id="P-DEV" tabindex="0" role="button" aria-label="Managed device (P-DEV): Laptop or phone with a TPM- or enclave-backed key (AF-08)." style="--d:0ms"><rect class="gf-box" x="26" y="68.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="87.2" text-anchor="middle">Managed device</text><text class="gf-id" x="90" y="103.2" text-anchor="middle">P-DEV</text></g><g class="gf-n L-machine" data-id="C-31" tabindex="0" role="button" aria-label="Device management (C-31): UEM: enrols devices, requests TPM-attested device certificates, reports posture." style="--d:175ms"><rect class="gf-box" x="26" y="161" width="128" height="58" rx="8"/><rect class="gf-bar" x="27" y="162" width="4" height="56" rx="2"/><text class="gf-t" x="90" y="179.5" text-anchor="middle">Device</text><text class="gf-t" x="90" y="195" text-anchor="middle">management</text><text class="gf-id" x="90" y="211" text-anchor="middle">C-31</text></g><g class="gf-n L-enforce" data-id="C-32" tabindex="0" role="button" aria-label="Network access (C-32): 802.1X authenticator and RADIUS: EAP-TLS with the device certificate." style="--d:315ms"><rect class="gf-box" x="26" y="268.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="287.2" text-anchor="middle">Network access</text><text class="gf-id" x="90" y="303.2" text-anchor="middle">C-32</text></g><g class="gf-n L-machine" data-id="WLA" tabindex="0" role="button" aria-label="payments-api (workload): A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret." style="--d:35ms"><rect class="gf-box" x="200" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="87.2" text-anchor="middle">payments-api</text><text class="gf-id" x="265" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine hl" data-id="WLB" tabindex="0" role="button" aria-label="ledger (workload): A workload that also calls AWS APIs with Pod Identity credentials." style="--d:70ms"><rect class="gf-box" x="385" y="68.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="87.2" text-anchor="middle">ledger</text><text class="gf-id" x="450" y="103.2" text-anchor="middle">workload</text></g><g class="gf-n L-machine" data-id="AGENT" tabindex="0" role="button" aria-label="SPIRE agent (per node): Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API." style="--d:210ms"><rect class="gf-box" x="200" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="187.2" text-anchor="middle">SPIRE agent</text><text class="gf-id" x="265" y="203.2" text-anchor="middle">per node</text></g><g class="gf-n L-machine hl" data-id="C-23" tabindex="0" role="button" aria-label="EKS Pod Identity (C-23): Vouches for the pod and returns temporary AWS credentials for its role (AF-10)." style="--d:245ms"><rect class="gf-box" x="385" y="168.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="187.2" text-anchor="middle">EKS Pod Identity</text><text class="gf-id" x="450" y="203.2" text-anchor="middle">C-23</text></g><g class="gf-n L-machine" data-id="C-22" tabindex="0" role="button" aria-label="SPIRE server (C-22): Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)." style="--d:350ms"><rect class="gf-box" x="200" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="287.2" text-anchor="middle">SPIRE server</text><text class="gf-id" x="265" y="303.2" text-anchor="middle">C-22</text></g><g class="gf-n L-machine" data-id="C-28" tabindex="0" role="button" aria-label="cert-manager (C-28): Certificates for ingress and non-SPIFFE workloads from the issuing CA." style="--d:385ms"><rect class="gf-box" x="385" y="268.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="386" y="269.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="450" y="287.2" text-anchor="middle">cert-manager</text><text class="gf-id" x="450" y="303.2" text-anchor="middle">C-28</text></g><g class="gf-n L-custody" data-id="C-26" tabindex="0" role="button" aria-label="HSM / KMS (C-26): Root and signing keys; dual control." style="--d:525ms"><rect class="gf-box" x="26" y="428.8" width="128" height="42.5" rx="8"/><rect class="gf-bar" x="27" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="90" y="447.2" text-anchor="middle">HSM / KMS</text><text class="gf-id" x="90" y="463.2" text-anchor="middle">C-26</text></g><g class="gf-n L-custody" data-id="C-25" tabindex="0" role="button" aria-label="Private PKI (C-25): Offline root and constrained issuing CAs; upstream authority for SPIRE." style="--d:560ms"><rect class="gf-box" x="200" y="428.8" width="130" height="42.5" rx="8"/><rect class="gf-bar" x="201" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="265" y="447.2" text-anchor="middle">Private PKI</text><text class="gf-id" x="265" y="463.2" text-anchor="middle">C-25</text></g><g class="gf-n L-custody hl" data-id="C-27" tabindex="0" role="button" aria-label="Secrets management (C-27): For the secrets that cannot yet be eliminated: rotated, leased, audited." style="--d:595ms"><rect class="gf-box" x="385" y="421" width="130" height="58" rx="8"/><rect class="gf-bar" x="386" y="422" width="4" height="56" rx="2"/><text class="gf-t" x="450" y="439.5" text-anchor="middle">Secrets</text><text class="gf-t" x="450" y="455" text-anchor="middle">management</text><text class="gf-id" x="450" y="471" text-anchor="middle">C-27</text></g><g class="gf-n L-enforce hl" data-id="AWS" tabindex="0" role="button" aria-label="AWS APIs (AWS): S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)." style="--d:105ms"><rect class="gf-box" x="758" y="68.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="69.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="87.2" text-anchor="middle">AWS APIs</text><text class="gf-id" x="820" y="103.2" text-anchor="middle">AWS</text></g><g class="gf-n L-authz hl" data-id="C-10" tabindex="0" role="button" aria-label="AWS IAM / STS (C-10): Exchanges federated tokens and certificates for temporary role credentials." style="--d:280ms"><rect class="gf-box" x="758" y="168.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="169.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="187.2" text-anchor="middle">AWS IAM / STS</text><text class="gf-id" x="820" y="203.2" text-anchor="middle">C-10</text></g><g class="gf-n L-machine hl" data-id="C-24" tabindex="0" role="button" aria-label="IAM Roles Anywhere (C-24): X.509 from the private CA in exchange for temporary credentials (AF-11)." style="--d:490ms"><rect class="gf-box" x="758" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="759" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="820" y="319.5" text-anchor="middle">IAM Roles</text><text class="gf-t" x="820" y="335" text-anchor="middle">Anywhere</text><text class="gf-id" x="820" y="351" text-anchor="middle">C-24</text></g><g class="gf-n L-enforce ext" data-id="OCLOUD" tabindex="0" role="button" aria-label="Other clouds (Azure, Google Cloud): Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload&#x27;s Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)." style="--d:140ms"><rect class="gf-box" x="565" y="138.8" width="150" height="42.5" rx="8"/><rect class="gf-bar" x="566" y="139.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="157.2" text-anchor="middle">Other clouds</text><text class="gf-id" x="640" y="173.2" text-anchor="middle">Azure, Google Cloud</text></g><g class="gf-n L-machine hl" data-id="C-33" tabindex="0" role="button" aria-label="CI/CD pipeline (C-33): Issues OIDC tokens per job; federated to AWS by trust policy (AF-14)." style="--d:420ms"><rect class="gf-box" x="578" y="218.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="219.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="237.2" text-anchor="middle">CI/CD pipeline</text><text class="gf-id" x="640" y="253.2" text-anchor="middle">C-33</text></g><g class="gf-n L-machine hl" data-id="ONPREM" tabindex="0" role="button" aria-label="On-prem workload (TB-6): Server in the data centre with a private-PKI certificate." style="--d:455ms"><rect class="gf-box" x="578" y="301" width="124" height="58" rx="8"/><rect class="gf-bar" x="579" y="302" width="4" height="56" rx="2"/><text class="gf-t" x="640" y="319.5" text-anchor="middle">On-prem</text><text class="gf-t" x="640" y="335" text-anchor="middle">workload</text><text class="gf-id" x="640" y="351" text-anchor="middle">TB-6</text></g><g class="gf-n L-machine ext" data-id="PART" tabindex="0" role="button" aria-label="Partner system (TB-7): A partner&#x27;s backend calling Enterprise One APIs (AF-13)." style="--d:630ms"><rect class="gf-box" x="578" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="579" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="640" y="447.2" text-anchor="middle">Partner system</text><text class="gf-id" x="640" y="463.2" text-anchor="middle">TB-7</text></g><g class="gf-n L-idp" data-id="C-07" tabindex="0" role="button" aria-label="M2M auth server (C-07): Client credentials with Private Key JWT or mTLS; sender-constrained tokens." style="--d:665ms"><rect class="gf-box" x="758" y="428.8" width="124" height="42.5" rx="8"/><rect class="gf-bar" x="759" y="429.8" width="4" height="40.5" rx="2"/><text class="gf-t" x="820" y="447.2" text-anchor="middle">M2M auth server</text><text class="gf-id" x="820" y="463.2" text-anchor="middle">C-07</text></g><circle class="gf-pulse" r="6" visibility="hidden"/></svg></div>
+    
+    <div class="panel" aria-live="polite"></div>
+    <table class="gf-print"><thead><tr><th>Element</th><th>ID</th><th>Role</th><th>Connections</th></tr></thead><tbody><tr><td>ledger</td><td>WLB</td><td>A workload that also calls AWS APIs with Pod Identity credentials.</td><td>← WLA; ← C-23; → AWS (signed API calls); → OCLOUD (federated token); ← C-27</td></tr><tr><td>EKS Pod Identity</td><td>C-23</td><td>Vouches for the pod and returns temporary AWS credentials for its role (AF-10). In this chapter: Pod Identity agent and EKS Auth: AssumeRoleForPodIdentity, six transitive session tags (AF-10, Section 33.5.3).</td><td>→ WLB (credentials); → C-10</td></tr><tr><td>Secrets management</td><td>C-27</td><td>For the secrets that cannot yet be eliminated: rotated, leased, audited.</td><td>→ WLB</td></tr><tr><td>AWS APIs</td><td>AWS</td><td>S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07).</td><td>← WLB</td></tr><tr><td>AWS IAM / STS</td><td>C-10</td><td>Exchanges federated tokens and certificates for temporary role credentials. In this chapter: Trust policies are the authorization decision on federated tokens; permission policies, boundaries and SCPs decide each call (AZ-07).</td><td>← C-23; ← C-33; ← C-24</td></tr><tr><td>IAM Roles Anywhere</td><td>C-24</td><td>X.509 from the private CA in exchange for temporary credentials (AF-11). In this chapter: Trust anchor = the dedicated Roles Anywhere issuing CA, not the services CA (AF-11).</td><td>← ONPREM; → C-10</td></tr><tr><td>CI/CD pipeline</td><td>C-33</td><td>Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: GitHub Actions-style OIDC tokens; production roles require the environment form of sub (AF-14).</td><td>→ C-10 (OIDC token)</td></tr><tr><td>On-prem workload</td><td>ONPREM</td><td>Server in the data centre with a private-PKI certificate.</td><td>→ C-24 (certificate)</td></tr></tbody></table>
+  </div>
+  <script>
+  Book.graphFig("fig-ch33-where", {"nodes": {"P-DEV": {"t": "Managed device", "s": "P-DEV", "d": "Laptop or phone with a TPM- or enclave-backed key (AF-08)."}, "C-31": {"t": "Device management", "s": "C-31", "d": "UEM: enrols devices, requests TPM-attested device certificates, reports posture."}, "C-32": {"t": "Network access", "s": "C-32", "d": "802.1X authenticator and RADIUS: EAP-TLS with the device certificate."}, "WLA": {"t": "payments-api", "s": "workload", "d": "A workload: obtains its X.509-SVID from the local SPIRE agent; no stored secret."}, "WLB": {"t": "ledger", "s": "workload", "d": "A workload that also calls AWS APIs with Pod Identity credentials."}, "AGENT": {"t": "SPIRE agent", "s": "per node", "d": "Per-node agent: attests workloads (Kubernetes, Unix selectors) and serves the Workload API."}, "C-23": {"t": "EKS Pod Identity", "s": "C-23", "d": "Vouches for the pod and returns temporary AWS credentials for its role (AF-10). In this chapter: Pod Identity agent and EKS Auth: AssumeRoleForPodIdentity, six transitive session tags (AF-10, Section 33.5.3)."}, "C-22": {"t": "SPIRE server", "s": "C-22", "d": "Attests nodes, holds registration entries and signs SVIDs under the trust domain (AF-09)."}, "C-28": {"t": "cert-manager", "s": "C-28", "d": "Certificates for ingress and non-SPIFFE workloads from the issuing CA."}, "C-26": {"t": "HSM / KMS", "s": "C-26", "d": "Root and signing keys; dual control."}, "C-25": {"t": "Private PKI", "s": "C-25", "d": "Offline root and constrained issuing CAs; upstream authority for SPIRE."}, "C-27": {"t": "Secrets management", "s": "C-27", "d": "For the secrets that cannot yet be eliminated: rotated, leased, audited."}, "AWS": {"t": "AWS APIs", "s": "AWS", "d": "S3, KMS, DynamoDB and other services; every call evaluated by IAM (AZ-07)."}, "C-10": {"t": "AWS IAM / STS", "s": "C-10", "d": "Exchanges federated tokens and certificates for temporary role credentials. In this chapter: Trust policies are the authorization decision on federated tokens; permission policies, boundaries and SCPs decide each call (AZ-07)."}, "C-24": {"t": "IAM Roles Anywhere", "s": "C-24", "d": "X.509 from the private CA in exchange for temporary credentials (AF-11). In this chapter: Trust anchor = the dedicated Roles Anywhere issuing CA, not the services CA (AF-11)."}, "OCLOUD": {"t": "Other clouds", "s": "Azure, Google Cloud", "d": "Microsoft Azure and Google Cloud: Entra federated identity credentials and Google Workload Identity Federation exchange the workload's Kubernetes or AWS identity for short-lived credentials; no stored keys (Chapter 58)."}, "C-33": {"t": "CI/CD pipeline", "s": "C-33", "d": "Issues OIDC tokens per job; federated to AWS by trust policy (AF-14). In this chapter: GitHub Actions-style OIDC tokens; production roles require the environment form of sub (AF-14)."}, "ONPREM": {"t": "On-prem workload", "s": "TB-6", "d": "Server in the data centre with a private-PKI certificate."}, "PART": {"t": "Partner system", "s": "TB-7", "d": "A partner's backend calling Enterprise One APIs (AF-13)."}, "C-07": {"t": "M2M auth server", "s": "C-07", "d": "Client credentials with Private Key JWT or mTLS; sender-constrained tokens."}}, "edges": [["C-31>P-DEV", "C-31", "P-DEV", "device certificate"], ["P-DEV>C-32", "P-DEV", "C-32", ""], ["AGENT>WLA", "AGENT", "WLA", "SVID"], ["C-22>AGENT", "C-22", "AGENT", "node attestation"], ["WLA>WLB", "WLA", "WLB", "mTLS"], ["C-23>WLB", "C-23", "WLB", "credentials"], ["C-23>C-10", "C-23", "C-10", ""], ["WLB>AWS", "WLB", "AWS", "signed API calls"], ["WLB>OCLOUD", "WLB", "OCLOUD", "federated token"], ["C-25>C-22", "C-25", "C-22", "upstream CA"], ["C-26>C-25", "C-26", "C-25", ""], ["C-25>C-28", "C-25", "C-28", ""], ["C-25>C-31", "C-25", "C-31", "device CA"], ["C-33>C-10", "C-33", "C-10", "OIDC token"], ["ONPREM>C-24", "ONPREM", "C-24", "certificate"], ["C-24>C-10", "C-24", "C-10", ""], ["PART>C-07", "PART", "C-07", "client credentials"], ["C-27>WLB", "C-27", "WLB", ""]], "intro": "<strong>CD-6 · Machine identity architecture.</strong> The highlighted components are the subject of this chapter; the rest of the canonical diagram is dimmed for context. Hover over, tap or tab to any component to see its role and connections, or show the whole diagram.", "hl": true, "marker": "ch33-where-a", "markerHl": "ch33-where-h"});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 33.0 — Where cloud workload identity sits in the machine identity architecture (CD-6).</em></p>
+<p>Figure 33.0 highlights the paths by which Enterprise One's workloads reach AWS without stored keys, all ending at AWS IAM and STS C-10 across the account boundary TB-5. Pods in the EKS clusters C-20 such as <code>ledger</code> obtain role sessions through EKS Pod Identity C-23 (AF-10), on the strength of a projected service account token that the cluster's control plane issues (TB-4); pipelines on the CI/CD platform C-33 present a per-job OIDC token to <code>AssumeRoleWithWebIdentity</code> (AF-14; the lifecycle of that identity is Section 29.5.3); on-premises servers exchange a certificate from the dedicated issuing CA of the private PKI for a session through IAM Roles Anywhere C-24 (AF-11, TB-6; Chapter 31). Every resulting API call to S3, KMS and the other AWS services is decided by IAM (AZ-07) on the session's role, tags, boundaries and SCPs (Chapter 58), and recorded in CloudTrail for the logging pipeline C-38 and the SIEM C-29. Secrets management C-27 is shown because the secrets that remain (Chapter 35) are themselves fetched with these sessions. Workforce access to AWS is a different path — people federate through IAM Identity Center C-09 from the workforce IdP (Chapter 17) — and service-to-service identity inside the cluster is SPIRE's (Chapter 32), whose JWT-SVIDs can also be federated to Azure or Google Cloud as external tokens (Section 33.4.8). This chapter owns flagship scenario FS-06 — a Kubernetes workload obtains identity and calls an external service — walked through in Section 33.5.3; Chapter 59 extends it.</p>
+<h3 id="3322-before-you-read">33.2.2 Before you read</h3>
+<ul>
+<li><strong>Chapter 29</strong> — NHI lifecycle and the credential ladder.</li>
+<li><strong>Chapter 16</strong> — OIDC tokens and discovery, which cloud federation reuses.</li>
+<li><strong>Chapter 15</strong> — token exchange (RFC 8693), the model behind Google's STS.</li>
+<li><strong>Chapter 32</strong> — SPIFFE identities, which can also federate to clouds as JWT-SVIDs.</li>
+</ul>
+<h3 id="3323-key-terms">33.2.3 Key terms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IAM role</td>
+<td>An AWS identity with permission policies and a trust policy saying who may assume it; it has no long-term credentials.</td>
+</tr>
+<tr>
+<td>Trust policy</td>
+<td>The role's resource policy naming principals allowed to call <code>sts:AssumeRole*</code>, with conditions.</td>
+</tr>
+<tr>
+<td>Role session</td>
+<td>Temporary credentials (access key ID, secret, session token) returned by STS, with a name, tags and an expiry.</td>
+</tr>
+<tr>
+<td>AssumeRoleWithWebIdentity</td>
+<td>STS operation exchanging an OIDC token from a federated provider for a role session.</td>
+</tr>
+<tr>
+<td>IAM OIDC provider</td>
+<td>An IAM resource registering an external OIDC issuer (an EKS cluster, GitHub Actions) as a federated principal.</td>
+</tr>
+<tr>
+<td>Projected service account token</td>
+<td>A Kubernetes token issued by the TokenRequest API for a pod, with an audience and expiry, mounted as a file and rotated by the kubelet.</td>
+</tr>
+<tr>
+<td>IRSA</td>
+<td>IAM Roles for Service Accounts: projected token → <code>AssumeRoleWithWebIdentity</code> for the role annotated on the service account.</td>
+</tr>
+<tr>
+<td>EKS Pod Identity</td>
+<td>EKS Auth service assumes a role mapped to a (cluster, namespace, service account) association and returns credentials with session tags.</td>
+</tr>
+<tr>
+<td>Session tags</td>
+<td>Key-value tags attached to a role session, usable in policy conditions as <code>aws:PrincipalTag/&lt;key&gt;</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 33.1 — Cloud workload identity terms.</em></p>
+<h2 id="333-mental-models">33.3 Mental models</h2>
+<h3 id="3331-a-trust-policy-is-an-authorization-policy-on-tokens">33.3.1 A trust policy is an authorization policy on tokens</h3>
+<p>When a role trusts a federated OIDC provider, STS validates the token's signature, issuer and expiry; everything else — <em>which</em> tokens from that issuer may assume the role — is decided by the trust policy's conditions on claims such as <code>sub</code> and <code>aud</code>. An issuer signs tokens for every service account in a cluster and every repository on GitHub; a trust policy without precise conditions trusts all of them.</p>
+<p><strong>Rule:</strong> every web-identity trust policy conditions <code>aud</code> exactly and <code>sub</code> exactly (StringEquals, no wildcards) on the one workload the role is for.</p>
+<h3 id="3332-the-platform-vouches-the-policy-decides">33.3.2 The platform vouches; the policy decides</h3>
+<p>IRSA and EKS Pod Identity differ in who presents the workload's identity to AWS. In IRSA the pod presents its own token, and the trust policy matches the token's <code>sub</code>. In Pod Identity the EKS Auth service — an AWS service principal — vouches for the pod and attaches session tags; the association (cluster, namespace, service account → role) and optional trust conditions on those tags decide. In both, the cluster's control plane is the root of the workload's identity.</p>
+<p><strong>Rule:</strong> know which component vouches for the workload in each mechanism, and protect it as part of the trust boundary (TB-4/TB-5).</p>
+<h3 id="3333-sessions-are-the-unit-of-attribution">33.3.3 Sessions are the unit of attribution</h3>
+<p>CloudTrail records the role session, not the pod. Session names and tags (cluster, namespace, service account, pod) are what make "which workload did this?" answerable, and what allow attribute-based permissions shared safely by many workloads.</p>
+<p><strong>Rule:</strong> propagate workload attributes into role sessions (session tags) and use them in both permissions and detections.</p>
+<h3 id="3334-one-environment-one-account-one-issuer">33.3.4 One environment, one account, one issuer</h3>
+<p>Cross-environment trust is the most common way a non-production compromise becomes a production breach. Production roles trust only production clusters' issuers and production CI environments; cross-account access goes through explicit role chaining with conditions on session tags.</p>
+<p><strong>Rule:</strong> never let a non-production issuer, cluster or repository appear in a production trust policy.</p>
+<h2 id="334-mechanics">33.4 Mechanics</h2>
+<h3 id="3341-iam-roles-sts-and-the-assumerole-family">33.4.1 IAM roles, STS and the AssumeRole family</h3>
+<p>STS issues role sessions through <code>AssumeRole</code> (an AWS principal assumes a role, possibly in another account), <code>AssumeRoleWithWebIdentity</code> (an OIDC token from a federated provider), <code>AssumeRoleWithSAML</code> (a SAML assertion, used by workforce federation through IAM Identity Center, C-09) and service-specific APIs such as the EKS Auth API's <code>AssumeRoleForPodIdentity</code>, which the Pod Identity agent calls. A session's permissions are the intersection of the role's permission policies with any session policy, bounded by permission boundaries and organisation SCPs (Chapter 58). Sessions expire; the default and maximum durations are configured per role (Lab 22's deploy role sets a one-hour maximum).</p>
+<h3 id="3342-kubernetes-service-account-tokens">33.4.2 Kubernetes service account tokens</h3>
+<p>Kubernetes issues service account tokens through the TokenRequest API. Since v1.22 pods receive a short-lived, automatically rotating token in a projected volume; since v1.24 Kubernetes no longer creates long-lived Secret-based tokens automatically, and the feature gate that stopped them went GA and was removed in v1.27. Tokens are <strong>bound</strong>: deleting the pod invalidates its token for TokenReview at once, although an external OIDC validator keeps accepting it until <code>exp</code>. Tokens carry an audience that every consumer must check; since v1.33 (beta, on by default) kubelets may request tokens only for audiences referenced by pods on their node. The cluster publishes its issuer's OIDC discovery document and JWKS, which is what lets AWS, Azure and Google validate the tokens. An illustrative projected token's claims:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://oidc.eks.eu-west-1.amazonaws.com/id/EXAMPLE0000000000000000000000000"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system:serviceaccount:payments:ledger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"sts.amazonaws.com"</span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795433600</span><span class="p">,</span><span class="w"> </span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795430000</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"kubernetes.io"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payments"</span><span class="p">,</span><span class="w"> </span><span class="nt">"serviceaccount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ledger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">},</span><span class="w"> </span><span class="nt">"pod"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ledger-7d9f…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">}}}</span>
+</code></pre></div>
+<p><em>Illustrative value — not a real token; shape per Kubernetes bound tokens.</em></p>
+<h3 id="3343-irsa">33.4.3 IRSA</h3>
+<p>With IRSA, the cluster's issuer is registered as an IAM OIDC provider; a role's trust policy allows <code>sts:AssumeRoleWithWebIdentity</code> for that provider with conditions <code>&lt;provider&gt;:sub</code> = <code>system:serviceaccount:&lt;namespace&gt;:&lt;service-account&gt;</code> and <code>&lt;provider&gt;:aud</code> = <code>sts.amazonaws.com</code>; the service account is annotated <code>eks.amazonaws.com/role-arn</code>; a mutating webhook mounts a projected token with that audience and sets environment variables so the SDK calls STS. AWS's documentation shows <code>StringLike</code> with <code>*</code> to admit every service account in a namespace — a convenience that widens the role to every workload there.</p>
+<h3 id="3344-eks-pod-identity">33.4.4 EKS Pod Identity</h3>
+<p>With EKS Pod Identity, the role trusts the service principal <code>pods.eks.amazonaws.com</code> for <code>sts:AssumeRole</code> and <code>sts:TagSession</code>; an association maps cluster, namespace and service account to the role; EKS injects into the pod a projected service account token with audience <code>pods.eks.amazonaws.com</code> and the environment variables <code>AWS_CONTAINER_CREDENTIALS_FULL_URI</code> (the node-local agent at <code>169.254.170.23</code>) and <code>AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE</code>; the agent serves credentials to the SDKs, obtained from the EKS Auth service with <code>AssumeRoleForPodIdentity</code>, which assumes the role and attaches six transitive session tags — <code>eks-cluster-arn</code>, <code>eks-cluster-name</code>, <code>kubernetes-namespace</code>, <code>kubernetes-service-account</code>, <code>kubernetes-pod-name</code>, <code>kubernetes-pod-uid</code>. Trust policies can restrict on <code>aws:RequestTag/kubernetes-namespace</code> and <code>aws:RequestTag/kubernetes-service-account</code>; permission policies use <code>${aws:PrincipalTag/...}</code>. Tags are on by default and can be disabled if policies become too large (<code>PackedPolicyTooLarge</code>). Since June 2025, associations can name a target role in another account, and EKS performs the role chaining. Lab 22's module (excerpt):</p>
+<p><em>Listing 33.1 — EKS Pod Identity association (excerpt of <code>labs/lab-22-eks-workload-identity/terraform/good/pod_identity.tf</code>; Terraform, AWS provider ~&gt; 6.0; parsed and checked by Lab 22, not applied).</em></p>
+<div class="highlight"><pre><span></span><code><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_eks_pod_identity_association"</span><span class="w"> </span><span class="nv">"ledger"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="na">cluster_name</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nv">var.cluster_name</span>
+<span class="w">  </span><span class="na">namespace</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="nv">var.namespace</span>
+<span class="w">  </span><span class="na">service_account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.service_account</span>
+<span class="w">  </span><span class="na">role_arn</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="nv">aws_iam_role.ledger_pod_identity.arn</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>IRSA</th>
+<th>EKS Pod Identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who calls STS</td>
+<td>The pod (SDK with projected token)</td>
+<td>EKS Auth service, via the node agent</td>
+</tr>
+<tr>
+<td>Per-cluster IAM setup</td>
+<td>One OIDC provider per cluster; trust policy names its issuer</td>
+<td>None; the service principal is the same for all clusters</td>
+</tr>
+<tr>
+<td>Mapping</td>
+<td>Service account annotation + trust policy <code>sub</code></td>
+<td>Association (cluster, namespace, service account → role)</td>
+</tr>
+<tr>
+<td>Session attributes</td>
+<td>Session name only</td>
+<td>Six transitive session tags for ABAC</td>
+</tr>
+<tr>
+<td>Cross-account</td>
+<td>Role chaining by the application, or a provider per account</td>
+<td>Target role in the association (since June 2025)</td>
+</tr>
+<tr>
+<td>Works outside EKS</td>
+<td>Any cluster whose issuer AWS can reach</td>
+<td>EKS only</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 33.2 — IRSA and EKS Pod Identity.</em></p>
+<h3 id="3345-trust-policy-evaluation">33.4.5 Trust policy evaluation</h3>
+<p>Lab 22 evaluates trust policies against simulated requests (Listing 33.2): an Allow statement must match the principal, the action and every condition; a condition on a key the request does not carry does not match; otherwise the request is implicitly denied.</p>
+<p><em>Listing 33.2 — A teaching evaluator for the IAM policy subset used by Lab 22 (excerpt of <code>labs/lab-22-eks-workload-identity/src/trust_policy.py</code>; Python 3.13)</em></p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">statements</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">principal</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Implicit deny unless some Allow statement matches principal, action and every condition.</span>
+<span class="sd">    Any matching Allow suffices, so a statement whose conditions fail does not stop later statements.</span>
+<span class="sd">    Explicit Deny statements are not modelled: the trust policies of Lab 22 contain none."""</span>
+    <span class="n">first_failure</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statements</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Allow"</span> <span class="ow">or</span> <span class="n">action</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s2">"actions"</span><span class="p">]:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="n">principal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">principal</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">p</span><span class="p">[</span><span class="s2">"identifiers"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s2">"principals"</span><span class="p">]):</span>
+            <span class="k">continue</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s2">"conditions"</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">_match</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"test"</span><span class="p">],</span> <span class="n">context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">]),</span> <span class="n">c</span><span class="p">[</span><span class="s2">"values"</span><span class="p">])]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">failed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"allowed"</span>
+        <span class="n">first_failure</span> <span class="o">=</span> <span class="n">first_failure</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"condition not satisfied: </span><span class="si">{</span><span class="n">failed</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># keep looking; report if none allows</span>
+    <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">first_failure</span> <span class="ow">or</span> <span class="s2">"no statement allows this principal and action (implicit deny)"</span>
+</code></pre></div>
+<h3 id="3346-cicd-federation">33.4.6 CI/CD federation</h3>
+<p>GitHub Actions issues OIDC tokens from <code>https://token.actions.githubusercontent.com</code> to jobs with the <code>id-token: write</code> permission; <code>sub</code> encodes the repository and the trigger — <code>repo:ORG/REPO:environment:NAME</code> when the job uses an environment, otherwise <code>ref:refs/heads/BRANCH</code>, <code>ref:refs/tags/TAG</code> or <code>pull_request</code> — and can be customised, for example to use stable <code>repository_id</code> values; for repositories created after 15 July 2026 the default format embeds owner and repository IDs. Enterprise One's production deploy roles require <code>environment:production</code>, which GitHub can protect with required reviewers; Lab 22 shows the same role refusing a feature branch, a pull request and another repository, and a wildcard variant admitting an attacker's pull request.</p>
+<h3 id="3347-azure-and-google-cloud">33.4.7 Azure and Google Cloud</h3>
+<p><strong>Microsoft Entra ID workload identity federation</strong> adds a <em>federated identity credential</em> to an application or user-assigned managed identity: issuer, subject and audience values that must match the external token case-sensitively. The workload presents the external token as a <code>client_assertion</code> in a client credentials request and receives an Entra access token. Supported sources include Kubernetes clusters (AKS and others), GitHub Actions, Google Cloud, AWS and SPIFFE. <strong>Google Cloud Workload Identity Federation</strong> uses <em>workload identity pools</em> (one per environment is recommended) and <em>providers</em> for each external IdP; <em>attribute mappings</em> written in CEL map token claims to <code>google.subject</code> (required, at most 127 characters), <code>google.groups</code> and up to 50 custom attributes; an <em>attribute condition</em> (CEL) rejects tokens that do not match; the Security Token Service performs an RFC 8693 exchange; access is granted directly to <code>principal://…/subject/&lt;value&gt;</code> or <code>principalSet://…</code> identifiers, or through service-account impersonation. In both, the same rule as AWS applies: the mapping and condition are the authorization decision.</p>
+<h3 id="3348-cross-account-cross-cloud-and-on-premises">33.4.8 Cross-account, cross-cloud and on-premises</h3>
+<p>Cross-account access (TB-5) uses role chaining: the workload's session assumes a role in the target account whose trust policy names the source role and conditions on transitive session tags (for Pod Identity, the cluster and namespace). Cross-cloud access federates one provider's tokens into another — for example, an EKS projected token or a JWT-SVID as the external token for Entra ID or Google WIF. On-premises workloads use IAM Roles Anywhere (C-24, AF-11): a trust anchor (Enterprise One's dedicated issuing CA, Chapter 31) and a profile mapping certificates to roles; the workload signs a session request with its certificate's key.</p>
+<h2 id="335-end-to-end-flows">33.5 End-to-end flows</h2>
+<h3 id="3351-a-pod-reading-statements-with-eks-pod-identity-af-10">33.5.1 A pod reading statements with EKS Pod Identity (AF-10)</h3>
+<p>Figure 33.1 compares the two EKS flows.</p>
+<figure class="ifig gf-fig" id="fig-ch33-mmd-1" aria-labelledby="fig-ch33-mmd-1-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 33.1</div><div class="ifig-title" id="fig-ch33-mmd-1-t">EKS Pod Identity (AF-10): the EKS Auth service vouches for the pod and tags the session</div></div>
+    <div class="controls"><button class="btn" type="button" data-act="prev" aria-label="Previous step">◀</button><button class="btn primary" type="button" data-act="play">Step through</button><button class="btn" type="button" data-act="next" aria-label="Next step">▶</button><button class="btn" type="button" data-act="all">Show all</button></div>
+  </div>
+  <div class="ifig-body">
+    <div class="gf-scroll"><svg class="sq-svg" viewBox="0 0 900 688" role="img" aria-label="Sequence diagram: EKS Pod Identity (AF-10): the EKS Auth service vouches for the pod and tags the session. Participants: ledger pod (SA payments/ledger), EKS Pod Identity agent (node), EKS Auth service, AWS STS / IAM, Amazon S3."><defs><marker id="ch33-mmd-1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="sq-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ch33-mmd-1-x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path class="sq-ax" d="M1,1 L9,9 M9,1 L1,9"/></marker></defs><line class="sq-life" x1="102.8" y1="72.5" x2="102.8" y2="682"/><line class="sq-life" x1="276.4" y1="72.5" x2="276.4" y2="682"/><line class="sq-life" x1="450" y1="72.5" x2="450" y2="682"/><line class="sq-life" x1="623.6" y1="72.5" x2="623.6" y2="682"/><line class="sq-life" x1="797.2" y1="72.5" x2="797.2" y2="682"/><g class="sq-head"><rect x="22" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="102.8" y="38.2" text-anchor="middle">ledger pod</text><text class="sq-hs" x="102.8" y="53.8" text-anchor="middle">SA payments/ledger</text></g><g class="sq-head"><rect x="195.6" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="276.4" y="30.5" text-anchor="middle">EKS Pod Identity</text><text class="sq-hn" x="276.4" y="46" text-anchor="middle">agent</text><text class="sq-hs" x="276.4" y="61.5" text-anchor="middle">node</text></g><g class="sq-head"><rect x="369.2" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="450" y="45" text-anchor="middle">EKS Auth service</text></g><g class="sq-head"><rect x="542.8" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="623.6" y="45" text-anchor="middle">AWS STS / IAM</text></g><g class="sq-head"><rect x="716.4" y="10" width="161.6" height="62.5" rx="9"/><text class="sq-hn" x="797.2" y="45" text-anchor="middle">Amazon S3</text></g><g class="sq-i sq-m" data-step="0" data-x1="102.8" data-x2="276.4" data-y="131.5"><text class="sq-l" x="189.6" y="108.5" text-anchor="middle">SDK credential request + projected</text><text class="sq-l" x="189.6" y="122" text-anchor="middle">SA token</text><line x1="112.8" y1="131.5" x2="274.9" y2="131.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="102.8" cy="131.5" r="9"/><text class="sq-nt" x="102.8" y="135.1" text-anchor="middle">1</text></g><g class="sq-i sq-m" data-step="1" data-x1="276.4" data-x2="450" data-y="182.5"><text class="sq-l" x="363.2" y="159.5" text-anchor="middle">Exchange token for role</text><text class="sq-l" x="363.2" y="173" text-anchor="middle">credentials (cluster, token)</text><line x1="286.4" y1="182.5" x2="448.5" y2="182.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="276.4" cy="182.5" r="9"/><text class="sq-nt" x="276.4" y="186.1" text-anchor="middle">2</text></g><g class="sq-i sq-n" data-step="2" data-y="216"><rect x="319.8" y="198.5" width="260.4" height="39" rx="6"/><text class="sq-l" x="450" y="214" text-anchor="middle">Validate token, find association</text><text class="sq-l" x="450" y="227.5" text-anchor="middle">prod-a/payments/ledger</text></g><g class="sq-i sq-m" data-step="3" data-x1="450" data-x2="623.6" data-y="286.5"><text class="sq-l" x="536.8" y="263.5" text-anchor="middle">AssumeRole + TagSession</text><text class="sq-l" x="536.8" y="277" text-anchor="middle">(pods.eks.amazonaws.com)</text><line x1="460" y1="286.5" x2="622.1" y2="286.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="450" cy="286.5" r="9"/><text class="sq-nt" x="450" y="290.1" text-anchor="middle">3</text></g><g class="sq-i sq-n" data-step="4" data-y="320"><rect x="493.4" y="302.5" width="260.4" height="39" rx="6"/><text class="sq-l" x="623.6" y="318" text-anchor="middle">Trust policy - service principal, RequestTag</text><text class="sq-l" x="623.6" y="331.5" text-anchor="middle">namespace and SA</text></g><g class="sq-i sq-m dotted" data-step="5" data-x1="623.6" data-x2="450" data-y="417.5"><text class="sq-l" x="536.8" y="367.5" text-anchor="middle">Session with tags</text><text class="sq-l" x="536.8" y="381" text-anchor="middle">eks-cluster-name,</text><text class="sq-l" x="536.8" y="394.5" text-anchor="middle">kubernetes-namespace,</text><text class="sq-l" x="536.8" y="408" text-anchor="middle">kubernetes-service-account</text><line x1="613.6" y1="417.5" x2="451.5" y2="417.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="623.6" cy="417.5" r="9"/><text class="sq-nt" x="623.6" y="421.1" text-anchor="middle">4</text></g><g class="sq-i sq-m dotted" data-step="6" data-x1="450" data-x2="276.4" data-y="455"><text class="sq-l" x="363.2" y="445.5" text-anchor="middle">Temporary credentials</text><line x1="440" y1="455" x2="277.9" y2="455" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="450" cy="455" r="9"/><text class="sq-nt" x="450" y="458.6" text-anchor="middle">5</text></g><g class="sq-i sq-m dotted" data-step="7" data-x1="276.4" data-x2="102.8" data-y="492.5"><text class="sq-l" x="189.6" y="483" text-anchor="middle">Temporary credentials</text><line x1="266.4" y1="492.5" x2="104.3" y2="492.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="276.4" cy="492.5" r="9"/><text class="sq-nt" x="276.4" y="496.1" text-anchor="middle">6</text></g><g class="sq-i sq-m" data-step="8" data-x1="102.8" data-x2="797.2" data-y="530"><text class="sq-l" x="450" y="520.5" text-anchor="middle">GetObject ledger/2026-11.pdf</text><line x1="112.8" y1="530" x2="795.7" y2="530" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="102.8" cy="530" r="9"/><text class="sq-nt" x="102.8" y="533.6" text-anchor="middle">7</text></g><g class="sq-i sq-n" data-step="9" data-y="563.5"><rect x="667" y="546" width="217" height="39" rx="6"/><text class="sq-l" x="775.5" y="561.5" text-anchor="middle">Permission policy - PrincipalTag</text><text class="sq-l" x="775.5" y="575" text-anchor="middle">namespace payments and SA ledger</text></g><g class="sq-i sq-m dotted" data-step="10" data-x1="797.2" data-x2="102.8" data-y="620.5"><text class="sq-l" x="450" y="611" text-anchor="middle">object</text><line x1="787.2" y1="620.5" x2="104.3" y2="620.5" marker-end="url(#ch33-mmd-1-a)"/><circle class="sq-num" cx="797.2" cy="620.5" r="9"/><text class="sq-nt" x="797.2" y="624.1" text-anchor="middle">8</text></g><g class="sq-i sq-n" data-step="11" data-y="647.2"><rect x="32.8" y="636.5" width="660.8" height="25.5" rx="6"/><text class="sq-l" x="363.2" y="652" text-anchor="middle">IRSA instead - Pod calls STS AssumeRoleWithWebIdentity directly, trust policy matches token sub and aud</text></g><circle class="sq-dot" r="6" visibility="hidden"/></svg></div>
+    <div class="panel" aria-live="polite"></div>
+  </div>
+  <script>
+  Book.seqFig("fig-ch33-mmd-1", {"steps": [{"k": "Step 1", "d": "ledger pod → EKS Pod Identity agent: SDK credential request + projected SA token", "w": false}, {"k": "Step 2", "d": "EKS Pod Identity agent → EKS Auth service: Exchange token for role credentials (cluster, token)", "w": false}, {"k": "Note", "d": "Over EKS Auth service: Validate token, find association prod-a/payments/ledger", "w": false}, {"k": "Step 3", "d": "EKS Auth service → AWS STS / IAM: AssumeRole + TagSession (pods.eks.amazonaws.com)", "w": false}, {"k": "Note", "d": "Over AWS STS / IAM: Trust policy - service principal, RequestTag namespace and SA", "w": false}, {"k": "Step 4", "d": "AWS STS / IAM → EKS Auth service: Session with tags eks-cluster-name, kubernetes-namespace, kubernetes-service-account", "w": false}, {"k": "Step 5", "d": "EKS Auth service → EKS Pod Identity agent: Temporary credentials", "w": false}, {"k": "Step 6", "d": "EKS Pod Identity agent → ledger pod: Temporary credentials", "w": false}, {"k": "Step 7", "d": "ledger pod → Amazon S3: GetObject ledger/2026-11.pdf", "w": false}, {"k": "Note", "d": "Over Amazon S3: Permission policy - PrincipalTag namespace payments and SA ledger", "w": false}, {"k": "Step 8", "d": "Amazon S3 → ledger pod: object", "w": false}, {"k": "Note", "d": "Over ledger pod and AWS STS / IAM: IRSA instead - Pod calls STS AssumeRoleWithWebIdentity directly, trust policy matches token sub and aud", "w": false}], "intro": "8 steps between 5 participants, with 4 notes. Press <strong>Step through</strong> to follow the exchange one message at a time."});
+  </script>
+</figure>
+
+<p class="caption"><em>Figure 33.1 — EKS Pod Identity (AF-10): the EKS Auth service vouches for the pod and tags the session; IRSA, noted at the end, has the pod present its own token to STS. TB-4 to TB-5.</em></p>
+<h3 id="3352-testing-trust-policies">33.5.2 Testing trust policies</h3>
+<p>Figure 33.2 is interactive in the HTML edition: choose a trust-policy configuration and see which requesters can assume the role.</p>
+<figure class="ifig" id="fig-ch33-trust-policies" aria-labelledby="fig-ch33-trust-policies-t">
+  <div class="ifig-head">
+    <div><div class="ifig-badge">Interactive figure 33.2</div><div class="ifig-title" id="fig-ch33-trust-policies-t">Who can assume the role? Four trust-policy configurations — choose one</div></div>
+    <div class="controls"><span role="group" aria-label="Trust-policy configuration" class="opts"></span></div>
+  </div>
+  <div class="ifig-body">
+    <svg viewBox="0 0 900 70" role="img" aria-label="Six requesters evaluated against four web-identity trust policies, as in Lab 22: exact sub and aud conditions, a wildcard sub, no aud condition, and no conditions. Only exact conditions admit the intended workload alone; a wildcard admits other service accounts and repositories, a missing aud admits tokens minted for other audiences, and no conditions admit every token."></svg>
+    <div class="cards" aria-live="polite"></div>
+  </div>
+  <style>
+    #fig-ch33-trust-policies .controls, #fig-ch33-trust-policies .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    #fig-ch33-trust-policies .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    #fig-ch33-trust-policies .card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--paper); font-size: 13.5px; transition: background 0.35s ease, border-color 0.35s ease; }
+    #fig-ch33-trust-policies .card h4 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+    #fig-ch33-trust-policies .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+    #fig-ch33-trust-policies .bad { border-color: var(--warn); background: var(--warn-soft); }
+    #fig-ch33-trust-policies .part { border-color: var(--accent); background: var(--accent-soft); }
+    #fig-ch33-trust-policies .good { border-color: var(--ok); background: var(--ok-soft); }
+    @media (max-width: 640px) { #fig-ch33-trust-policies .cards { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+  (function () {
+    var D = {"rows": ["Intended workload (ledger SA / production environment)", "Other service account in the namespace", "Pull request from a fork of the repository", "Another repository in the organisation", "Intended sub, token minted for another audience", "Any token from the same issuer"], "opts": [["Exact sub and aud (StringEquals)", [["good", "Allowed: sub system:serviceaccount:payments:ledger or repo:enterprise-one/payments-infra:environment:production, aud sts.amazonaws.com."], ["good", "Denied: condition not satisfied on sub."], ["good", "Denied: sub is repo:...:pull_request, not the production environment."], ["good", "Denied: different repository in sub."], ["good", "Denied: condition not satisfied on aud."], ["good", "Denied: only one sub value is listed."]]], ["Wildcard sub (StringLike)", [["good", "Allowed."], ["bad", "Allowed: system:serviceaccount:*:* or a namespace wildcard matches every service account."], ["bad", "Allowed: repo:enterprise-one/* matches the pull request's subject; untrusted code assumes the role."], ["bad", "Allowed: any repository in the organisation matches."], ["good", "Denied: aud is still checked exactly."], ["part", "Many tokens match the wildcard; only those with the right aud get in."]]], ["No aud condition", [["good", "Allowed."], ["good", "Denied: sub is exact."], ["good", "Denied: sub is exact."], ["good", "Denied: sub is exact."], ["bad", "Allowed: a token the workload obtained for another service (another audience) is replayed to STS."], ["good", "Denied unless the sub matches."]]], ["No conditions", [["good", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed."], ["bad", "Allowed: every token the issuer signs — every pod in the cluster, every job on the CI platform — assumes the role."]]]], "tags": {"bad": "role assumed by the wrong party", "part": "partly exposed", "good": "correct decision"}, "sum": ["correct", "partly exposed", "wrong party"]};
+    var root = document.getElementById("fig-ch33-trust-policies"), B = window.Book, svg = root.querySelector("svg"), cards = root.querySelector(".cards"), bar = root.querySelector(".opts"), btns = [];
+    var tagText = D.tags, fill = { bad: "var(--warn)", part: "var(--accent)", good: "var(--ok)" };
+    var seg = B.svg("g", {}); svg.appendChild(seg);
+    var cap = B.svg("text", { x: 450, y: 62, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, ""); svg.appendChild(cap);
+    D.opts.forEach(function (o, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = o[0];
+      b.onclick = function () { show(i); }; bar.appendChild(b); btns.push(b);
+    });
+    function show(i) {
+      var o = D.opts[i], n = D.rows.length, w = 860 / n;
+      btns.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+      while (seg.firstChild) seg.removeChild(seg.firstChild);
+      var c = { bad: 0, part: 0, good: 0 };
+      o[1].forEach(function (r, j) {
+        c[r[0]]++;
+        var rect = B.svg("rect", { x: 20 + w * j + 2, y: 14, width: 0, height: 30, rx: 6, fill: fill[r[0]], opacity: 0.85 });
+        seg.appendChild(rect);
+        if (B.reducedMotion()) rect.setAttribute("width", w - 4);
+        else setTimeout(function () { rect.setAttribute("width", w - 4); }, 60 * j);
+      });
+      cap.textContent = c.good + " " + D.sum[0] + " · " + c.part + " " + D.sum[1] + " · " + c.bad + " " + D.sum[2];
+      cards.innerHTML = D.rows.map(function (t, j) {
+        var r = o[1][j]; return "<div class='card " + r[0] + "'><h4><span>" + t + "</span><span class='tag'>" + tagText[r[0]] + "</span></h4>" + r[1] + "</div>";
+      }).join("");
+    }
+    show(0);
+  })();
+  </script>
+</figure>
+
+<details class="static-form">
+<summary>Text version of this figure</summary>
+<p class="caption"><em>Figure 33.2 — Four trust-policy configurations against six requesters, as evaluated by Lab 22. Interactive in the HTML edition.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requester</th>
+<th>Exact <code>sub</code> and <code>aud</code></th>
+<th><code>sub</code> with wildcard</th>
+<th>No <code>aud</code> condition</th>
+<th>No conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intended workload (ledger SA / production environment)</td>
+<td>Allowed</td>
+<td>Allowed</td>
+<td>Allowed</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Other service account in the namespace</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Pull request from a fork of the repository</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Another repository in the organisation</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Intended <code>sub</code>, token minted for another audience</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Any token from the same issuer</td>
+<td>Denied</td>
+<td>Partly</td>
+<td>Denied</td>
+<td>Allowed</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="3353-fs-06-a-kubernetes-workload-obtains-identity-and-calls-an-external-service-a-complete-walkthrough">33.5.3 FS-06 — a Kubernetes workload obtains identity and calls an external service: a complete walkthrough</h3>
+<p>This is the book's flagship walkthrough FS-06. The <code>ledger</code> service in cluster <code>prod-a</code> reads a monthly statement file from an S3 bucket encrypted with a KMS key, in the Payments-prod account. Figure 33.1 shows the message sequence; the steps say what each component checks.</p>
+<ol>
+<li><strong>Provisioning (catalogue → infrastructure as code → C-10, C-23).</strong> From <code>ledger</code>'s catalogue record (LF-06), the pipeline creates the role <code>ledger-pod-identity</code>, whose trust policy allows <code>sts:AssumeRole</code> and <code>sts:TagSession</code> only for the service principal <code>pods.eks.amazonaws.com</code>, with conditions on <code>aws:RequestTag/kubernetes-namespace</code> = <code>payments</code> and <code>aws:RequestTag/kubernetes-service-account</code> = <code>ledger</code>; a permission policy allowing <code>s3:GetObject</code> on <code>statements/*</code> when <code>aws:PrincipalTag/kubernetes-namespace</code> is <code>payments</code>; and the Pod Identity association (<code>prod-a</code>, <code>payments</code>, <code>ledger</code> → role) of Listing 33.1. The bucket policy and the KMS key policy allow that role. Lab 22's linter has checked the trust policy in CI.</li>
+<li><strong>Pod start (C-20).</strong> The <code>ledger</code> pod is scheduled with service account <code>ledger</code>. Because an association exists, EKS adds a projected service account token with audience <code>pods.eks.amazonaws.com</code> and the two environment variables that point the AWS SDK's container credential provider at the node-local Pod Identity agent (<code>169.254.170.23</code>) and at the token file. The kubelet obtains and rotates the token through the TokenRequest API; it names the pod and is bound to it (Section 33.4.2).</li>
+<li><strong>Credential request (pod → agent).</strong> On its first AWS call the SDK sends the token to the agent. The pod holds no AWS secret at any point.</li>
+<li><strong>Exchange (agent → EKS Auth).</strong> The agent calls <code>AssumeRoleForPodIdentity</code> with the token. The EKS Auth service validates it — signature by the cluster's issuer, audience and expiry — and looks up the association for (<code>prod-a</code>, <code>payments</code>, <code>ledger</code>).</li>
+<li><strong>Role assumption (EKS Auth → STS).</strong> EKS Auth assumes the role as <code>pods.eks.amazonaws.com</code>, attaching the six transitive session tags (cluster ARN and name, namespace, service account, pod name and UID). STS evaluates the trust policy: the principal and both <code>RequestTag</code> conditions match. It returns credentials for a session; the agent returns them to the SDK, which caches them until shortly before expiry.</li>
+<li><strong>The external call (pod → S3 → KMS; AZ-07).</strong> The SDK signs <code>GetObject statements/2026-11.pdf</code> with the session credentials. IAM evaluates the role's permission policy (the <code>PrincipalTag</code> condition matches), the permission boundary, the SCPs of the account and the bucket policy; because the object is encrypted with a KMS key, S3 asks KMS to decrypt on the session's behalf, and the KMS key policy is evaluated for the same principal. The object is returned over TLS.</li>
+<li><strong>Records (CloudTrail → C-38 → C-29).</strong> CloudTrail records the role assumption by <code>pods.eks.amazonaws.com</code> with the session tags, the KMS <code>Decrypt</code> and, with data events enabled for the bucket, the <code>GetObject</code> — each under the same role session. The logging pipeline joins them to the catalogue record through the role ARN and tags; C-29 alerts on assumptions of this role from any other cluster or namespace, and on reads outside <code>statements/</code>.</li>
+<li><strong>Expiry.</strong> No revocation is needed in normal operation: the session expires, the SDK fetches a new one through steps 3–5, and when the pod is deleted its token is no longer refreshed and expires.</li>
+</ol>
+<p><strong>Failure branch — another workload on the same node.</strong> An attacker gains code execution in the <code>reporting</code> pod scheduled on the same node. (a) It calls the Pod Identity agent with its <em>own</em> token: it receives <code>reporting</code>'s role session, which has no access to the statements bucket — the agent maps tokens to associations, not callers to whatever they ask for. (b) It tries the node's instance role through IMDS: IMDSv2 with a hop limit of one prevents a pod's network namespace from obtaining the session token (Section 33.8.1). (c) It cannot read <code>ledger</code>'s projected token, which is mounted only into <code>ledger</code>'s pod. If the attacker escapes to root on the node, the boundary moves: every projected token on that node can be read, so every role associated with a pod on that node can be assumed — the same node-level blast radius as SPIRE (Section 32.5.3). Detection: the role's session tags name a pod; CloudTrail shows <code>ledger</code>'s role used for calls that do not match the catalogue's expected pattern, or from a source outside the cluster's network. Recovery: cordon the node; revoke active sessions for each affected role (IAM's <code>AWSRevokeOlderSessions</code> deny on older <code>aws:TokenIssueTime</code>); let new sessions be issued only to pods on healthy nodes; investigate with the session tags (Chapter 56). High-value roles run on dedicated node pools so that a node holds few of them.</p>
+<h2 id="336-failure-modes">33.6 Failure modes</h2>
+<h3 id="3361-operational-failure-modes">33.6.1 Operational failure modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Cause</th>
+<th>Effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential fetch failures</td>
+<td>Pod Identity agent down; STS throttling</td>
+<td>Pods cannot call AWS</td>
+<td>Agent health checks; SDK retries with backoff; regional STS endpoints</td>
+</tr>
+<tr>
+<td>Token audience mismatch</td>
+<td>Projected token audience not <code>sts.amazonaws.com</code></td>
+<td><code>InvalidIdentityToken</code></td>
+<td>Webhook-managed tokens; tests</td>
+</tr>
+<tr>
+<td>Issuer unreachable or rotated</td>
+<td>Cluster recreated; OIDC provider stale</td>
+<td>IRSA fails for the new cluster</td>
+<td>Infrastructure as code creates provider and trust together</td>
+</tr>
+<tr>
+<td>Session tag policy too large</td>
+<td>Many tags and policies</td>
+<td><code>PackedPolicyTooLarge</code></td>
+<td>Disable unused tags; simplify policies</td>
+</tr>
+<tr>
+<td>Pod deleted, token still valid externally</td>
+<td>OIDC validation ignores binding</td>
+<td>Short window of use</td>
+<td>Short token lifetimes; network controls</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>Node or CI runner time wrong</td>
+<td>Tokens rejected</td>
+<td>NTP</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 33.3 — Operational failure modes of cloud workload identity.</em></p>
+<h3 id="3362-common-mistakes">33.6.2 Common mistakes</h3>
+<ul>
+<li><code>StringLike</code> with <code>*</code> on <code>sub</code> (any service account, any repository) or no <code>aud</code> condition (NHI6:2025).</li>
+<li>Leaving IMDSv1 enabled, or letting pods reach the node's instance role through IMDS.</li>
+<li>One role shared by many workloads without session-tag conditions.</li>
+<li>Production roles trusting non-production clusters or repositories.</li>
+<li>Long-lived IAM users for CI "because federation was hard to set up".</li>
+<li>Granting the GitHub OIDC provider trust to <code>pull_request</code> subjects on public repositories.</li>
+</ul>
+<h2 id="337-trade-offs">33.7 Trade-offs</h2>
+<h3 id="3371-decisions">33.7.1 Decisions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose when</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EKS mechanism</td>
+<td>EKS Pod Identity · IRSA</td>
+<td>Pod Identity by default (session tags, no per-cluster provider, cross-account targets); IRSA where Pod Identity is unavailable or for non-EKS clusters</td>
+<td>Pod Identity is EKS-only; IRSA needs a provider per cluster</td>
+</tr>
+<tr>
+<td>Role granularity</td>
+<td>Per workload · shared role with ABAC</td>
+<td>Per workload for sensitive data; shared with tags for uniform low-risk access</td>
+<td>Role count vs policy complexity</td>
+</tr>
+<tr>
+<td>CI subject binding</td>
+<td>Branch · environment · custom claims (IDs)</td>
+<td>Environment with protection rules; immutable IDs where repos are renamed</td>
+<td>Environment configuration</td>
+</tr>
+<tr>
+<td>On-premises workloads</td>
+<td>IAM Roles Anywhere · SPIRE JWT-SVID federation · access keys</td>
+<td>Roles Anywhere with private CA (C-24)</td>
+<td>PKI operations</td>
+</tr>
+<tr>
+<td>Cross-account</td>
+<td>Role chaining · resource policies · Pod Identity target roles</td>
+<td>Target roles for EKS; chaining with tag conditions elsewhere</td>
+<td>Trust policy sprawl</td>
+</tr>
+<tr>
+<td>Session duration</td>
+<td>15 min · 1 h · 12 h</td>
+<td>One hour; less for deployment roles</td>
+<td>Re-assumption frequency</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 33.4 — Cloud workload identity decisions.</em></p>
+<h3 id="3372-comparison-with-alternatives">33.7.2 Comparison with alternatives</h3>
+<p>Access keys in a secret store (Chapter 35) work everywhere and are still static secrets. Instance roles are simple but node-wide. Generic OIDC federation (IRSA, GitHub, SPIFFE) works across platforms and puts the whole authorization decision in a trust policy that must be written precisely. Provider-native attestation (EKS Pod Identity, Azure managed identities, GKE's integrated federation) reduces configuration and binds identity to the provider's control plane. Enterprise One uses provider-native mechanisms inside AWS and OIDC federation only where no native mechanism exists (ADR-010).</p>
+<h3 id="3373-when-not-to-use-it">33.7.3 When not to use it</h3>
+<ul>
+<li><strong>Generic OIDC federation where the provider has a native mechanism.</strong> IRSA, GitHub-style federation and JWT-SVID federation put the whole authorization decision in a trust policy that must be written exactly; on EKS, Pod Identity needs no per-cluster provider and gives session tags. Use the provider-native mechanism inside one cloud and generic federation only where none exists (ADR-010).</li>
+<li><strong>A shared role with tag-based permissions for sensitive data.</strong> Session tags make one role safe for many uniform, low-risk workloads; for payments and customer data the policy becomes hard to review and one mistake exposes everything. Use one role per workload there.</li>
+<li><strong>Cloud roles as service-to-service identity.</strong> A role session authenticates a workload to AWS, not to another workload; using SigV4 or AWS credentials between internal services couples them to one provider and loses the peer identity mTLS provides. Use SVIDs between services (Chapters 30 and 32).</li>
+<li><strong>IAM Roles Anywhere for workloads that already have a platform identity.</strong> Roles Anywhere exists for hosts with no platform token; for EKS pods and CI jobs it adds a PKI dependency for nothing.</li>
+<li><strong>Workload federation for a vendor that runs its own software in your account.</strong> A third party's product calling your APIs from its infrastructure needs an explicit cross-account role with an external ID or its own OAuth client (Chapter 34), not a trust policy on a token issuer you do not control.</li>
+<li><strong>Long session durations to avoid "too many" STS calls.</strong> SDKs cache sessions and refresh them before expiry; twelve-hour sessions only lengthen the window after a theft. Keep one hour or less.</li>
+</ul>
+<h2 id="338-production-reality">33.8 Production reality</h2>
+<h3 id="3381-architecture-at-enterprise-one">33.8.1 Architecture at Enterprise One</h3>
+<ul>
+<li><strong>EKS (C-20, C-23):</strong> EKS Pod Identity for all new workloads; IRSA retained for two legacy add-ons; IMDSv2 required with a hop limit that prevents pods from reaching instance credentials.</li>
+<li><strong>On-premises (C-24, TB-6):</strong> IAM Roles Anywhere with the dedicated Roles Anywhere issuing CA as trust anchor (Figure 31.1); each host's certificate is issued by that CA through automated enrollment, never by the services CA that anchors SPIRE, so that an SVID cannot be exchanged for AWS credentials.</li>
+<li><strong>CI/CD (C-33, AF-14):</strong> GitHub Actions OIDC; one deploy role per repository and environment; <code>environment:production</code> with required reviewers; no IAM users with access keys (exceptions recorded with expiry, Chapter 29).</li>
+<li><strong>Accounts (TB-5):</strong> workloads in Payments-prod; cross-account access through Pod Identity target roles or chaining with <code>aws:PrincipalTag/eks-cluster-name</code> conditions; SCPs deny <code>iam:CreateAccessKey</code> outside a break-glass path (Chapter 58).</li>
+</ul>
+<h3 id="3382-operations-monitoring-and-performance">33.8.2 Operations, monitoring and performance</h3>
+<p>STS calls are cached by SDKs until shortly before expiry, so credential traffic is small; the Pod Identity agent caches per pod. Monitor <code>AssumeRoleWithWebIdentity</code> and Pod Identity assumptions in CloudTrail by role, <code>sub</code> and session tags; alert on assumptions of production roles from unexpected clusters, repositories or environments; on IAM users with active keys; on IMDSv1 usage (the CloudWatch metric <code>MetadataNoToken</code> counts IMDS calls made without a session token); and on trust-policy changes. Lab 22's linter runs in CI on every Terraform change.</p>
+<h2 id="339-security">33.9 Security</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Role sessions; trust policies; OIDC providers; cluster issuers and their keys; CI OIDC configuration</td>
+</tr>
+<tr>
+<td>Threat actors</td>
+<td>Attacker in a pod or CI job; attacker exploiting SSRF; malicious contributor opening pull requests; insider editing trust policies</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td>IMDS; projected token files; CI workflows; IAM APIs; cluster control plane</td>
+</tr>
+<tr>
+<td>Trust boundaries</td>
+<td>TB-4 (cluster), TB-5 (accounts), TB-6 (on-premises to AWS)</td>
+</tr>
+<tr>
+<td>Attack scenarios</td>
+<td>SSRF to IMDS steals instance credentials (Information disclosure); wildcard <code>sub</code> lets another repository deploy (Elevation of privilege); token for another audience accepted (Spoofing); pod reads another pod's projected token on a shared node (Spoofing); non-production cluster trusted by production (Elevation)</td>
+</tr>
+<tr>
+<td>Preventive controls</td>
+<td>IMDSv2 and hop limits; exact trust conditions; per-workload roles; session tags in policies; separate accounts and issuers; Lab 22 linting</td>
+</tr>
+<tr>
+<td>Detective controls</td>
+<td>CloudTrail anomaly rules on assumptions; IMDSv1 metrics; trust-policy change alerts (Chapter 53)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Revoke active sessions (IAM attaches <code>AWSRevokeOlderSessions</code>, denying sessions whose <code>aws:TokenIssueTime</code> precedes the revocation); tighten trust; rotate cluster issuer keys if compromised (Chapter 56)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="caption"><em>Table 33.5 — Cloud workload identity threat model.</em></p>
+<h2 id="3310-practice">33.10 Practice</h2>
+<h3 id="33101-practical-implementation-lab-22">33.10.1 Practical implementation: Lab 22</h3>
+<p>Lab 22 (<code>labs/lab-22-eks-workload-identity/</code>) contains Terraform for an EKS Pod Identity role, association and tag-based permissions; an IRSA OIDC provider and role; and a GitHub Actions deploy role — plus a deliberately vulnerable module with three classic trust-policy mistakes. Python tests parse the Terraform with python-hcl2, lint it, and evaluate the trust and permission policies against simulated token claims; 9 tests (one skipped where no terraform binary is installed). The module is parsed and checked without an AWS account; <code>make validate</code> runs <code>terraform fmt</code> and <code>terraform validate</code> where Terraform is installed, and nothing is applied.</p>
+<h3 id="33102-exercises">33.10.2 Exercises</h3>
+<ol>
+<li>Add an IAM Roles Anywhere trust anchor and profile to Lab 22 and a test that the profile's role trust policy requires a specific certificate subject.</li>
+<li>Write a cross-account target role for the Pod Identity association and a trust condition on <code>aws:PrincipalTag/eks-cluster-name</code>; test it with tags from <code>prod-a</code> and <code>nonprod</code>.</li>
+<li>Extend the linter to flag GitHub trust policies that accept <code>pull_request</code> subjects.</li>
+<li>Map Lab 22's IRSA role to an equivalent Azure federated identity credential and a Google WIF provider with attribute condition; write both as Terraform.</li>
+<li>Write a CloudTrail query (any SIEM dialect) that finds production role assumptions whose web-identity <code>sub</code> is not in an allowlist.</li>
+</ol>
+<h3 id="33103-investigation">33.10.3 Investigation</h3>
+<p>In 2019 an attacker exploited a server-side request forgery in Capital One's ModSecurity-based web application firewall on AWS to relay requests to the EC2 instance metadata service, obtained credentials for the role attached to the instance, and — because that role had excessive permissions — listed and read private S3 buckets, exfiltrating data from over 100 million credit card applications; AWS later added IMDSv2. Analyse: which property of IMDSv1 made SSRF sufficient; how IMDSv2's PUT-obtained session token and hop limit change the attack; why least privilege on the role would have limited the impact more than any network control; how EKS Pod Identity or IRSA reduce the blast radius compared with node instance roles; and which CloudTrail signals (role credentials used from an IP outside AWS or the expected VPC, unusual <code>ListBuckets</code>) would have detected the theft.</p>
+<h3 id="33104-architecture-challenge">33.10.4 Architecture challenge</h3>
+<p>Enterprise One's analytics team wants its EKS workloads to read data in a Google Cloud BigQuery project owned by a partner. Design the identity path without any stored keys: which token the pod presents (projected token, JWT-SVID or AWS-issued), the Google WIF pool, provider, attribute mapping and condition, the principal identifier granted access, how the partner restricts access to exactly these workloads, how Enterprise One revokes access, and how both sides attribute queries to workloads.</p>
+<h3 id="33105-review-questions">33.10.5 Review questions</h3>
+<ol>
+<li>What does STS validate in <code>AssumeRoleWithWebIdentity</code>, and what is left to the trust policy?</li>
+<li>Why did Kubernetes move from Secret-based to projected service account tokens?</li>
+<li>Compare IRSA and EKS Pod Identity in who calls STS and what session attributes exist.</li>
+<li>What <code>sub</code> value should a production deploy role require for GitHub Actions, and why not a branch?</li>
+<li>What is an attribute condition in Google WIF and why is it essential?</li>
+<li>How does IMDSv2 mitigate SSRF-based credential theft?</li>
+</ol>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Cloud workload identity exchanges platform-attested proof for short-lived role sessions; no keys are stored.</li>
+<li>A web-identity trust policy is an authorization policy: condition <code>sub</code> and <code>aud</code> exactly.</li>
+<li>EKS Pod Identity vouches for pods and adds session tags; IRSA lets pods present their own tokens.</li>
+<li>Azure federated credentials and Google WIF mappings and conditions follow the same logic.</li>
+<li>Keep environments, accounts and issuers separate; chain roles explicitly with tag conditions.</li>
+</ul>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Amazon EKS User Guide — <em>EKS Pod Identity</em> (roles, session tags, target roles) and <em>IAM roles for service accounts</em>.</li>
+<li>Kubernetes documentation — <em>Service Accounts</em> (bound tokens, TokenRequest, legacy token history).</li>
+<li>Microsoft Learn — <em>Workload identity federation</em>; Google Cloud — <em>Workload Identity Federation</em>.</li>
+<li>AWS Security Blog — the November 2019 announcement of IMDSv2.</li>
+</ul>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li>AWS, <em>Amazon EKS User Guide</em>: EKS Pod Identity role and session tags; IAM roles for service accounts, accessed 2026-11-23 [AWS-EKS-PODID], [AWS-EKS-SA].</li>
+<li>AWS, <em>Amazon EKS Pod Identity simplifies the experience for cross-account access</em>, June 2025 [AWS-EKS-PODID-XACCT].</li>
+<li>Kubernetes, <em>Service Accounts</em> (concepts), accessed 2026-11-23 [K8S-SA].</li>
+<li>GitHub, <em>OpenID Connect reference</em>, accessed 2026-11-23 [GITHUB-ACTIONS-OIDC].</li>
+<li>Microsoft, <em>Workload identity federation</em> (Microsoft Entra Workload ID), accessed 2026-11-23 [MS-ENTRA-WIF].</li>
+<li>Google Cloud, <em>Workload Identity Federation</em>, accessed 2026-11-23 [GCP-WIF].</li>
+<li>IETF RFC 8693, <em>OAuth 2.0 Token Exchange</em>, Proposed Standard, January 2020 [RFC8693].</li>
+<li>AWS Security Blog, <em>Add defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities with enhancements to the EC2 Instance Metadata Service</em>, November 2019 [AWS-IMDSV2-2019].</li>
+</ul><nav class="chapnav" aria-label="Chapter navigation"><a href="ch32.html">← Chapter 32</a><a href="ch34.html">Chapter 34 →</a></nav></article></main>
+<aside class="onpage" aria-label="On this page"><h4>On this page</h4><a href="#chapter-overview">Chapter overview</a><a href="#learning-objectives">Learning objectives</a><a href="#331-why">33.1 Why</a><a href="#332-foundations">33.2 Foundations</a><a href="#333-mental-models">33.3 Mental models</a><a href="#334-mechanics">33.4 Mechanics</a><a href="#335-end-to-end-flows">33.5 End-to-end flows</a><a href="#336-failure-modes">33.6 Failure modes</a><a href="#337-trade-offs">33.7 Trade-offs</a><a href="#338-production-reality">33.8 Production reality</a><a href="#339-security">33.9 Security</a><a href="#3310-practice">33.10 Practice</a><a href="#key-takeaways">Key takeaways</a><a href="#further-reading">Further reading</a><a href="#official-references">Official references</a></aside>
+</div>
+</body>
+</html>
